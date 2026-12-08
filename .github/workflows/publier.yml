@@ -1,0 +1,47 @@
+name: Publier
+
+# À chaque fusion dans main : construit le site et les PDF, vérifie, puis remplace le
+# contenu de la branche « site ». Le serveur (cPanel) récupère cette branche par une tâche
+# planifiée ; il ne construit rien. Personne n'écrit sur « site » à la main.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publier
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - name: Bibliothèques de WeasyPrint
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
+      - run: npm ci
+      - run: pip install -r requirements.txt
+      - run: npm run build
+      - run: npm run pdf
+      - run: npm run verifier
+      - name: Pousser _site sur la branche « site »
+        run: |
+          cd _site
+          git init -q -b site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Publication de ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" site

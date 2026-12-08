@@ -1,0 +1,34 @@
+---
+layout: base.njk
+titre: Accueil
+---
+<h1>Guides de soudure de la carte n3-universal</h1>
+<p>Tu soudes une carte du projet n³ ? Choisis ta carte, puis laisse-toi guider pièce par pièce. Le site marche sans compte : ton avancement reste dans ce navigateur, rangé par numéro de carte.</p>
+
+<div class="modes">
+  <section class="carnet">
+    <h2>Souder</h2>
+    <p>À l'établi, téléphone posé à côté du fer : la prochaine pièce s'affiche, un appui par lot de pièces identiques, et la mise sous tension se déverrouille toute seule quand les contrôles sont faits.</p>
+    <a class="btn plein" href="/souder/">Commencer ou reprendre</a>
+  </section>
+  <section class="carnet">
+    <h2>Imprimer</h2>
+    <p>Le guide complet de chaque carte, en page à lire ou en PDF à imprimer, avec ses cases à cocher sur papier.</p>
+    <a class="btn" href="/imprimer/">Voir les guides</a>
+  </section>
+  <section class="carnet">
+    <h2>Explorer</h2>
+    <p class="bientot">La carte en 3D, pièce par pièce, arrive bientôt.</p>
+  </section>
+</div>
+
+<h2>Les cinq guides</h2>
+<div class="tuiles">
+{% for g in modele.guides %}
+  <a class="tuile" data-guide="{{ g.id }}" href="/guide/{{ g.id }}/">
+    <img src="/img/logos/n3-{{ g.id }}.png" alt="" width="48" height="52">
+    <span><b>{{ g.nom }}</b>{{ g.resume }}</span>
+  </a>
+{% endfor %}
+</div>
+<p>Commence par le <a href="/guide/commun/">guide commun</a> : outillage, gestes, pièces qui ont un sens, contrôles.</p>

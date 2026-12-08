@@ -1,0 +1,71 @@
+# Charte et réglages par guide. Les pièces viennent de source/n3u/<profil>/etapes.json,
+# les textes de data/guides/<profil>.md. Rien n'est recopié ici.
+commun:
+  nom: Guide commun
+  court: Commun
+  couleur: "#008B74"
+  resume: Outillage, gestes, pièces qui ont un sens, contrôles. À lire avant tout.
+
+msp1:
+  nom: msp1
+  court: msp1
+  couleur: "#2980B9"
+  resume: Station météo et tracker solaire, pile 18650 et boost 5,2 V.
+
+n3pp:
+  nom: n3pp
+  court: n3pp
+  couleur: "#F39C12"
+  resume: Serre, chargeur 5 V sur le jack.
+  # J1 compte comme pièce d'alimentation seulement si l'équipe s'en sert (décision du 08/12/2026).
+  entree:
+    question: Par où arrive le 5 V sur cette carte ?
+    defaut_alim: [J1, J2]
+    options:
+      - id: j2
+        libelle: Chargeur sur le jack J2 (cas normal)
+        alim: [J2]
+      - id: j1
+        libelle: Alimentation de secours sur le bornier J1
+        alim: [J1]
+      - id: inconnu
+        libelle: Je ne sais pas encore
+        alim: [J1, J2]
+
+ffp5cs-230v:
+  nom: ffp5cs 230 V
+  court: ffp5cs 230 V
+  couleur: "#FF6300"
+  resume: Aquaponie, bloc 5 V externe, modules relais (le 230 V reste hors de la carte).
+  entree:
+    question: Par où arrive le bloc 5 V ? (jamais les deux à la fois)
+    defaut_alim: [J1, J2]
+    options:
+      - id: j2
+        libelle: Sur le jack J2
+        alim: [J2]
+      - id: j1
+        libelle: Sur le bornier J1
+        alim: [J1]
+      - id: inconnu
+        libelle: Je ne sais pas encore
+        alim: [J1, J2]
+
+ffp5cs-12v:
+  nom: ffp5cs 12 V
+  court: ffp5cs 12 V
+  couleur: "#8E44AD"
+  resume: Aquaponie sur batterie AGM 12 V, buck 5,2 V, régulateur solaire PWM.
+  entree:
+    question: Utiliseras-tu J1 pour des essais sur table (buck débranché) ?
+    defaut_alim: [J1]
+    options:
+      - id: oui
+        libelle: Oui, J1 servira aux essais sur table
+        alim: [J1]
+      - id: non
+        libelle: Non, le 5 V arrive seulement du buck par J37
+        alim: []
+      - id: inconnu
+        libelle: Je ne sais pas encore
+        alim: [J1]

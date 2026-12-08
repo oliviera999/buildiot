@@ -1,0 +1,31 @@
+---
+layout: base.njk
+titre: Souder
+mode: souder
+souder: true
+---
+<h1>Souder une carte</h1>
+<div x-data="{ cartes: window.Avancement.lister() }" x-cloak>
+  <section class="carnet" x-show="cartes.length">
+    <h2>Reprendre</h2>
+    <div class="tuiles">
+      <template x-for="c in cartes" :key="c.profil + c.carte">
+        <a class="tuile" :data-guide="c.profil" :href="`/souder/${c.profil}/?carte=${encodeURIComponent(c.carte)}`">
+          <img :src="`/img/logos/n3-${c.profil}.png`" alt="" width="48" height="52">
+          <span><b x-text="`${c.profil} · carte ${c.carte}`"></b><span x-text="`${c.posees.length} pièces posées`"></span></span>
+        </a>
+      </template>
+    </div>
+  </section>
+</div>
+<h2>Nouvelle carte</h2>
+<p>Choisis le modèle de ta carte. Le numéro de la carte est demandé à l'étape suivante.</p>
+<div class="tuiles">
+{% for g in modele.profils %}
+  <a class="tuile" data-guide="{{ g.id }}" href="/souder/{{ g.id }}/">
+    <img src="/img/logos/n3-{{ g.id }}.png" alt="" width="48" height="52">
+    <span><b>{{ g.nom }}</b>{{ g.resume }} {{ g.quantite }} pièces.</span>
+  </a>
+{% endfor %}
+</div>
+<p>Pas de compte, pas de mot de passe : l'avancement reste dans ce navigateur, rangé par numéro de carte. Si tu changes d'appareil, l'avancement ne suit pas (pour l'instant).</p>
