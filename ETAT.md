@@ -1,108 +1,139 @@
 # État du chantier buildiot
 
-_Dernière mise à jour : 08/12/2026 (nuit). **Arrêt J1** : Oliv teste Souder à l'établi._
+_Dernière mise à jour : 09/12/2026 (nuit). J2, J3, l'habillage et J4 ont été faits en sessions
+parallèles, chacun dans sa PR en brouillon. **Oliv fusionne dans l'ordre ci-dessous.**_
+
+## Ordre de fusion
+
+Chaque PR a été vérifiée seule (CI verte), puis toutes ensemble dans cet ordre, dans une copie de
+travail : fusions sans conflit, build, PDF, `verifier` et tests navigateur au vert.
+
+| # | PR | Chantier | Contenu |
+|---|---|---|---|
+| 1 | n° 3 | socle (orchestrateur) | Règles de propriété des fichiers, consignes des sessions, tests navigateur dans la CI, CSP finale, hauteur réelle des images d'étape |
+| 2 | n° 4 | P — relecture de polarité | 35 marques relues, D9 corrigée, ordre C1–C7 puis C8–C9 |
+| 3 | n° 5 | F — fiches pièces (J2) | 374 fiches à deux niveaux, `/piece/…` |
+| 4 | n° 7 | H — habillage « atelier n³ » | Carnet, photos scotchées, Olu dans Souder, écran des contrôles sobre |
+| 5 | n° 6 | X — Explorer (J3) | Vue 3D par profil |
+| 6 | PR ForêtMap | C — API de comptes (J4) | À fusionner **avant** la PR buildiot de C |
+| 7 | PR buildiot | C — comptes et avancement (J4) | Connexion par ForêtMap, avancement synchronisé |
+
+Après la fusion d'une PR, GitHub peut demander de mettre la suivante à jour avec `main`
+(bouton « Update branch ») : c'est sans conflit.
 
 ## Fait
 
-- **J0 — Plan** ([`docs/plan-j0.md`](docs/plan-j0.md)), PR n° 1 fusionnée. PR ForêtMap n° 856
+- **J0 — Plan** ([`docs/plan-j0.md`](docs/plan-j0.md)) : PR n° 1 fusionnée. PR ForêtMap n° 856
   (retour Google vers `buildiot.`) fusionnée.
-- **J1 — Souder + Imprimer** (cette PR) :
-  - **Données** : `source/n3u/` (copie intacte de `n3_firmwires` @ `cd64d8a`, 100 fichiers,
-    empreintes dans `PROVENANCE.json`) ; textes des cinq guides importés une fois des Docs dans
-    `data/guides/` (révisions 19, 25, 14, 11 et 13 : les Docs passent en archive) ; logo n³ teinté
-    par guide et six portraits d'Olu (accord d'Oliv du 08/12).
-  - **Mode Souder** (`/souder/<profil>/`) : numéro de carte, puis rien d'autre à refaire.
-    - Réglage de départ unique : entrée choisie (n3pp et ffp5cs) et pièces « pas encore reçues ».
-    - Une touche par lot de pièces identiques non polarisées, une par pièce polarisée ou
-      d'alimentation, avec le rappel du sens.
-    - « Annuler » après chaque geste, sans confirmation ; barre « 18/86 · prochaine : R12 »
-      toujours visible.
-    - Encadrés d'Olu de l'étape visibles sans rien déplier ; bandeaux jaunes pour les points à
-      vérifier (J13, JP22…).
-    - Verrou de mise sous tension automatique : il reste fermé tant qu'une pièce d'alimentation
-      manque ou que C1 à C7 ne sont pas cochés ; C8 et C9 restent grisés jusque-là.
-    - Reprise sans clic : la dernière carte du profil se rouvre seule.
-  - **Touches comptées** (`npm run chrono`), toutes pièces reçues : msp1 41 pour 86 pièces,
-    n3pp 41 pour 78, ffp5cs 230 V 43 pour 96, ffp5cs 12 V 55 pour 114 (plus 1 pour « C'est
-    parti »). Vérifié aussi en navigateur : 40 touches sur msp1 avec une pièce mise de côté.
-  - **Imprimer** : page web de chaque guide et PDF A4 WeasyPrint (couverture au logo teinté,
-    sommaire avec numéros de page, cases à cocher, avertissements encadrés, lisible en noir et
-    blanc). commun 12 pages, msp1 et n3pp 23, ffp5cs 24 chacun.
-  - **Contrôles de la CI** (`npm run verifier`, bloquants) :
-    - empreintes de `source/n3u` et schéma de `etapes.json` ;
-    - aucune pièce orpheline ; ordre `poser_avant` respecté ; chaque pièce a un rôle ;
-    - chaque étape a son texte ; `[RELIRE…]` absent des pages ;
-    - **chaque passage de sécurité des guides retrouvé mot pour mot** dans la page du guide
-      (120 passages ; essai fait : un « jamais » retiré fait échouer la CI) ;
-    - liens et ancres internes ; aucune ressource externe (pas de CDN) ; aucune adresse e-mail ;
-    - cinq PDF présents.
-  - **Publication** : `verifier.yml` sur chaque PR ; `publier.yml` sur fusion dans `main`
-    (build, PDF, contrôles, puis remplacement de la branche `site`). `.htaccess` : cache et en-têtes
-    de sécurité (CSP testée : aucune erreur).
-  - **Captures** téléphone et PC : [`docs/captures/`](docs/captures/).
+- **J1 — Souder + Imprimer** : PR n° 2 fusionnée ; première publication sur la branche `site`
+  réussie.
+  - Touches comptées (`npm run chrono`) : msp1 41, n3pp 41, ffp5cs 230 V 43, ffp5cs 12 V 55.
+  - PDF : commun 12 pages, msp1 et n3pp 23, ffp5cs 24 chacun.
+- **Relecture de polarité** (PR n° 4, rapport `docs/rapports/relecture-polarite.md`) :
+  - 35 marques relues contre le KiCad : 30 concordent, 3 sont corrigées, 2 sont à vérifier sur
+    la carte.
+  - **D9 (ffp5cs 12 V)** : la carte ne porte **pas de K**. Elle a un cercle autour de la cathode
+    et un A côté anode.
+    - Les cases sont réécrites.
+    - Le point `d9-repere` s'affiche en bandeau jaune.
+  - Ordre des contrôles, écrit dans les cinq guides sans retirer un mot de sécurité :
+    - C1 à C7 carte débranchée ;
+    - puis C8 et C9 carte branchée, sous la surveillance d'un adulte.
+  - Cinq erreurs relevées par F sont corrigées : A1 « 25,4 mm », R58, Q11, « bornier J1 » en
+    n3pp, C8 TP3.
+- **J2 — Fiches pièces** (PR n° 5, rapport `docs/rapports/fiches.md`) :
+  - 374 fiches (une par pièce et par profil, 231 textes) : texte court, puis « Pour aller plus
+    loin » ;
+  - les pièces d'alimentation reprennent l'avertissement du guide mot pour mot ;
+  - contrôle bloquant : aucun chiffre électrique sans étiquette ;
+  - lien « Fiche » dans Souder.
+  
+  Le « Reporté à J2 » de J1 est réglé.
+- **Habillage « atelier n³ »** (PR n° 7, rapport `docs/rapports/habillage.md`) :
+  - accueil en couverture de carnet, avec Olu qui montre du doigt ;
+  - papier ligné et photos « scotchées » (les étapes à repères de polarité restent droites) ;
+  - Olu dans Souder (pose « montre ») ;
+  - pièces en étiquettes ;
+  - écran des contrôles sobre : fond blanc, sans Olu.
+  
+  Vérifié : PDF identique au pixel, axe 0 violation, Lighthouse accessibilité 100.
+- **J3 — Explorer** (PR n° 6, rapport `docs/rapports/explorer.md`) :
+  - `/explorer/<profil>/` (model-viewer 4.4.0 servi par le site) ;
+  - toucher une pièce affiche sa référence, son rôle, son étape et son sens ;
+  - surbrillance par étape ;
+  - repli lisible sans WebGL.
+  - Modèles meshopt : 3,1 à 3,4 Mo, ≈ 0,47 Mo en gzip `[mesuré]`. Le dépôt grossit d'environ
+    13 Mo.
+- **J4 — Comptes** (chantier C) : voir sa PR.
+  - Connexion par ForêtMap, avancement synchronisé.
+  - Sans compte, tout marche comme avant.
 
-## Décidé le 08/12/2026 (Oliv)
+## À faire par Oliv
 
-- Textes : tous repris, générique + « pour aller plus loin » **par référence** (fiches en J2).
-- Import unique des Docs dans `data/`, Docs archivés.
-- **J1 / J2 (entrée 5 V)** : l'entrée choisie au départ compte comme pièce d'alimentation ;
-  sans réponse (« je ne sais pas encore »), J1 et J2 comptent tous les deux. En ffp5cs 12 V,
-  J1 compte sauf si l'équipe dit ne pas s'en servir.
-- LED5 à l'étape 4, J2 à l'étape 5.
-- Logo n³ et portraits d'Olu publiés, avec la charte.
+1. **Fusionner** dans l'ordre ci-dessus.
+2. **ForêtMap, variables du serveur** (J4) : ajouter `https://buildiot.olution.info` à
+   `FRONTEND_ORIGINS` et à `FORETMAP_OAUTH_RETURN_ORIGINS`, puis redémarrer l'application.
+3. **cPanel** :
+   - créer le clone sur la branche `site` et la tâche planifiée ([README](README.md#publication)) ;
+   - faire pointer `buildiot.olution.info` vers ce dossier ;
+   - après la première publication, vérifier la compression des modèles 3D :
+     `curl -sI -H 'Accept-Encoding: gzip' https://buildiot.olution.info/modeles/n3u-msp1.glb`.
+4. **Sur téléphone** : l'accueil, Souder (étape, bulle d'Olu, verrou), une image d'étape dans un
+   guide, `/explorer/msp1/`, une fiche pièce, la connexion.
+5. **Sur la première carte reçue** (rapport de P) :
+   - D9 : un cercle et un A, pas de K ; corps en verre ou en plastique noir ?
+   - broche centrale du jack J2 dans le trou carré (au multimètre) ;
+   - côté cathode de LED5 : pastille carrée, bord plat du cercle ;
+   - brochage C B E de Q8 sur la fiche du lot acheté.
 
-## À tester par Oliv à l'établi (arrêt J1)
+## À trancher (Oliv)
 
-1. Sur téléphone, `/souder/` → un profil → numéro de carte : le rythme convient-il ?
-   (un appui par lot, « Annuler », reprise après fermeture du navigateur).
-2. Les lots groupés : faut-il en couper certains (par exemple les 8 résistances de 10 kΩ) ?
-3. Le verrou : la liste des blocages est-elle claire pour des élèves ?
-4. Un PDF imprimé : lisibilité en noir et blanc, taille des cases.
+- **ffp5cs, téléversement** : `ALIMENTATION.md` §10.6 demande d'ôter JP1 avant de brancher l'USB.
+  Les guides n'en parlent pas ; la fiche R24 le signale.
+- **D8** : faut-il accepter la P6KE18A à la place de la 1.5KE18A ? `COMMANDE.md` l'accepte.
+- **ffp5cs 12 V sur batterie** : faut-il poser LED5 ? Le chauffage J41 est-il permis ?
+  `ALIMENTATION.md` et le README de la carte le déconseillent ; le guide n'en dit rien.
+- **Vocabulaire des MOSFET** : « conduit / bloqué » partout ?
+- **ffp5cs 230 V, C9** : la ligne « USB en même temps : permis seulement si JP22 est sans
+  cavalier » peut se lire comme une permission. Faut-il la reformuler ?
+- **Olu dans Souder** : valider la pose « montre » et les quatre phrases fixes des petites bulles
+  (`src/assets/js/souder.js`).
+- **Coquille probable** dans les quatre guides de profil : « J'ai **reposé** la languette » →
+  « posé ».
+- **Toujours en attente** :
+  - JP22 (mesure du bloc 5 V) ;
+  - ordre des broches de l'OLED sur J13 ;
+  - liste des pièces d'alimentation ;
+  - ordre de mise sous tension du 12 V (`[RELIRE OLIV]`).
+- **Divers** : licence du dépôt, audience de l'application Google, étiquette `[calculé]` (à
+  garder ?).
+- **Marqueurs `[IMAGE …]` et `[PHOTO …]`** : affichés « à venir » ; à fournir ou à retirer.
 
-## Incohérence à trancher dans le guide commun
+## À signaler à `n3_firmwires` (puis réimport ici)
 
-Le guide commun demande de cocher **C1 à C9 avant de brancher**, mais **C8 et C9 se font carte
-branchée**. Le site applique : C1 à C7 carte débranchée lèvent le verrou ; C8 et C9 ne
-s'ouvrent qu'ensuite. Le texte du guide, lui, n'est pas modifié. **À corriger dans le texte ?**
+- D9 : retirer « repère K sérigraphié » de `orientation.marque`.
+- `poser_avant` des canaux de relais : R2 → JP6 (et non JP5), R31 → JP10 (et non JP9).
+- J12 sur msp1 : les données disent « LDR déportée », le guide et `generate.py` « humidité du
+  sol ».
+- Après correction : `node scripts/importer-n3u.mjs ../n3_firmwires` (ajouter `--glb-seulement`
+  pour ne refaire que les modèles 3D).
 
-## À trancher plus tard (affiché « à trancher » sur le site, ne bloque rien)
+## Laissé de côté
 
-- JP22 sur ffp5cs 230 V : attend la mesure du bloc 5 V sous charge.
-- Ordre des broches de l'OLED sur J13 : à vérifier sur le module reçu.
-- Liste des pièces d'alimentation (guide commun, section 8) : proposition à valider.
-- Ordre de mise sous tension du 12 V (ffp5cs 12 V) : proposé, à valider.
-- Proposition : ouverture (J5) bloquée tant qu'il reste une marque `[RELIRE POLARITÉ — OPUS]` ;
-  relecture par un agent distinct pendant J2, puis par Oliv. Décompte actuel des marques
-  `[RELIRE…]` : commun 10, msp1 21, n3pp 21, ffp5cs 230 V 24, ffp5cs 12 V 25.
-
-## Questions ouvertes
-
-- Licence du dépôt public.
-- Audience de l'application Google (domaine du lycée seulement ou externe) — pour J4.
-- `FRONTEND_ORIGINS` et `FORETMAP_OAUTH_RETURN_ORIGINS` côté ForêtMap (variables du serveur,
-  à régler par Oliv) — pour J4.
-- Les marqueurs `[IMAGE …]` du guide commun et les `[PHOTO …]` : affichés « à venir » ;
-  à fournir ou à retirer.
-- Tâche planifiée cPanel à créer par Oliv (commande dans le [README](README.md#publication)) ;
-  le sous-domaine `buildiot.olution.info` doit pointer vers ce dossier.
-- `[calculé]` existe dans les guides mais pas dans la liste des étiquettes du cahier des
-  charges : il est affiché comme les autres étiquettes. À garder ?
-
-## Reporté à J2
-
-- Fiches par référence (deux niveaux), qui remplacent les rôles repris des données pour A1,
-  H1 à H7 et J2 (n3pp, ffp5cs 230 V).
-- Contrôle « aucun chiffre sans étiquette » dans `data/` : il viendra avec les fiches (les
-  valeurs nominales des pièces, comme « 10 kΩ », ne portent pas d'étiquette).
-- Relecture des marques de polarité.
+- Images « polarité » et « à reprendre » de `etapes.json` : versionnées mais affichées nulle
+  part. À montrer dans Souder ou dans les fiches, ou à ignorer.
+- Thème sombre « établi » : non demandé.
+- `<aside class="olu">` garde son nom : le filtre `olus` en dépend. `habillage.js` lui pose
+  `role="note"`.
 
 ## Jalons
 
 | Jalon | État |
 |---|---|
-| J0 Plan | ✅ fait |
-| J1 Souder + Imprimer | ✅ fait, **arrêt : test à l'établi** |
-| J2 Fiches pièces | à faire |
-| J3 Explorer | à faire |
-| J4 Comptes (ForêtMap) | à faire |
-| J5 Recette et ouverture | à faire |
+| J0 Plan | ✅ fusionné |
+| J1 Souder + Imprimer | ✅ fusionné |
+| J2 Fiches pièces | ✅ PR n° 5, à fusionner |
+| J3 Explorer | ✅ PR n° 6, à fusionner |
+| Habillage « atelier n³ » | ✅ PR n° 7, à fusionner |
+| J4 Comptes (ForêtMap) | ✅ PR ForêtMap + PR buildiot, à fusionner |
+| J5 Recette et ouverture | après les tests à l'établi |
