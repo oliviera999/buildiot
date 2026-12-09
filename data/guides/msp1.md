@@ -52,7 +52,7 @@ Tout ce qui alimente la carte est **hors carte** : panneau, chargeur TP4056, pil
 ### Sécurité
 
 - ☐ Seule la sortie du boost réglé à 5,2 V va sur J1. [RELIRE POLARITÉ — OPUS]
-- ☐ Le boost n'est branché sur J1 qu'après le réglage à 5,2 V et après les contrôles du guide commun.
+- ☐ Le boost n'est branché sur J1 qu'après le réglage à 5,2 V et après les contrôles du guide commun : C1 à C7 d'abord, carte débranchée ; puis le boost est branché pour C8 et C9, sous la surveillance d'un adulte.
 - ☐ Le panneau ne se branche jamais sur J25 : J25 lit la tension de la pile, il ne la charge pas. La diode D11 limite les dégâts d'une erreur, elle ne l'autorise pas.
 
 ![Ouverture : carte msp1, pièces posées en couleur, pièces vides en gris](etape-0-ouverture.png)
@@ -385,9 +385,9 @@ Pour chaque condensateur :
 | C14 | 220 µF / 16 V | Tient le DevKit pendant les creux du rail 5 V, à la fermeture de Q7 [simulé] | ☐ | ☐ |
 | C1 | 1000 µF / 16 V | Réservoir du rail 5 V (le plus haut) | ☐ | ☐ |
 
-**Pourquoi C2 vaut 100 µF sur msp1 et pas 470 µF ?** À chaque réveil, Q7 se ferme sur C2 vide, et le rail 5 V chute un instant. Avec 100 µF, le 3,3 V du DevKit reste à 3,30 V ; avec 470 µF, il descend entre 2,97 V et 3,10 V [simulé]. La valeur 100 µF est validée par Oliv le 07/12/2026. Le démarrage d'un servo avec 100 µF n'est pas encore vérifié : regarde-le à la première mise sous tension. [à vérifier]
+**Pourquoi C2 vaut 100 µF sur msp1 et pas 470 µF ?** À chaque réveil, Q7 se ferme sur C2 vide, et le rail 5 V chute un instant. Avec C14 posé et le boost réglé à 5,2 V (limité à 1 A), le 3,3 V du DevKit reste à 3,30 V avec 100 µF ; avec 470 µF, il descend à 3,05-3,10 V [simulé]. [RELIRE — corrigé par relecture] La valeur 100 µF est validée par Oliv le 07/12/2026. Le démarrage d'un servo avec 100 µF n'est pas encore vérifié : regarde-le à la première mise sous tension. [à vérifier]
 
-> **Pour aller plus loin.** C14 (220 µF) est posé derrière la diode D5, du côté DevKit. Sans lui, avec C2 à 470 µF et un boost 5,1 V, le 3,3 V du DevKit tombe à 2,16 V pendant 2 ms [simulé]. [RELIRE OLIV]
+> **Pour aller plus loin.** C14 (220 µF) est posé derrière la diode D5, du côté DevKit. Sans lui, avec C2 à 470 µF et un boost 5,1 V limité à 1 A, le 3,3 V du DevKit descend jusqu'à 2,16 V et reste sous 3,0 V pendant 2 ms [simulé]. [RELIRE — corrigé par relecture] [RELIRE OLIV]
 
 [PHOTO un électrolytique de chaque valeur avec sa bande − — à prendre par Oliv]
 
@@ -454,7 +454,7 @@ Six trous M3 aux coins et sur les bords. Chaque trou reçoit une vis M3 et une e
 Les contrôles C1 à C9 sont décrits dans la section 7 du **Guide commun**. Fais-les dans l'ordre. Voici ce qui change pour msp1. [RELIRE POLARITÉ — OPUS] pour C2, C3, C4, C5 et C7.
 
 :::olu grave
-Consigne : la carte reste débranchée tant que C1 à C9 ne sont pas cochés et que la page « À reprendre » ne contient aucune pièce qui touche à l'alimentation.
+Consigne : la carte reste débranchée tant que C1 à C9 ne sont pas cochés et que la page « À reprendre » ne contient aucune pièce qui touche à l'alimentation. Dans l'ordre : C1 à C7 carte débranchée, puis C8 et C9 carte branchée, sous la surveillance d'un adulte.
 :::
 
 | Contrôle | Ce qui est propre à msp1 |

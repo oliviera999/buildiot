@@ -125,7 +125,7 @@ Consigne : avant chaque soudure d'une pièce de cette section, contrôle le sens
 
 ### 5.1 Les diodes
 
-Une diode laisse passer le courant dans un seul sens. Une bague (une barre) sur le corps marque la **cathode**, notée **K**. La carte porte aussi la lettre K du côté de la cathode. [à vérifier sur la carte réelle]
+Une diode laisse passer le courant dans un seul sens. Une bague (une barre) sur le corps marque la **cathode**, notée **K**. La carte porte aussi la lettre K du côté de la cathode. [à vérifier sur la carte réelle] Exception : D9, posée debout, n'a pas de lettre K sur la carte. Elle a un cercle autour du trou de la cathode (le corps se pose dessus, bague en bas) et la lettre A à côté du trou de l'anode. [RELIRE POLARITÉ — corrigé par relecture, à contrôler sur la carte]
 
 | Réf. | Pièce | Profils | Cathode (K) reliée à | Photo |
 |---|---|---|---|---|
@@ -179,7 +179,7 @@ Les pièces se posent debout, comme l'empreinte l'indique, sans plier les pattes
 
 ### 5.4 La LED de présence 5 V (LED5)
 
-Posée sur ffp5cs seulement (avec R13, 1 kΩ). Une LED a un **+** (anode, patte longue) et un **−** (cathode, côté plat du bord). [à vérifier : quel côté de la carte correspond à la cathode]
+Posée sur ffp5cs seulement (avec R13, 1 kΩ). Une LED a un **+** (anode, patte longue) et un **−** (cathode, côté plat du bord) [à vérifier sur la pièce reçue]. [à vérifier : quel côté de la carte correspond à la cathode]
 
 [PHOTO LED5 sur la carte] [PHOTO d'une LED neuve, patte longue et côté plat]
 
@@ -199,7 +199,7 @@ Posée sur ffp5cs seulement (avec R13, 1 kΩ). Une LED a un **+** (anode, patte 
 - ☐ Le bornier est bien plaqué sur la carte.
 - ☐ Je soude les broches des deux extrémités, puis les autres.
 
-**Les supports du DevKit** (A1) : deux barrettes femelles de 19 broches, qui se soudent en dernier. Le DevKit s'enfiche dedans, il n'est jamais soudé. La rangée de droite existe en deux positions sur la carte, selon la largeur du module (25,4 mm ou 22,86 mm entre les rangées). Le guide de ton profil te dit laquelle utiliser. [À CONFIRMER par Oliv avec le DevKit réel]
+**Les supports du DevKit** (A1) : deux barrettes femelles de 19 broches, qui se soudent en dernier. Le DevKit s'enfiche dedans, il n'est jamais soudé. La rangée de droite existe en deux positions sur la carte, selon la largeur du module (25,4 mm ou 22,86 mm entre les rangées). Le guide de ton profil te dit laquelle utiliser : pour le DevKit d'Oliv, c'est 25,4 mm [mesuré par Oliv, 07/12/2026]. Un DevKit d'un autre modèle se mesure d'abord. [RELIRE — corrigé par relecture]
 
 :::olu travail
 Une barrette est bien soudée quand elle est droite. Soude une broche, regarde, puis fais les autres.
@@ -211,8 +211,10 @@ Une barrette est bien soudée quand elle est droite. Soude une broche, regarde, 
 
 **Ces contrôles ne se sautent pas.** Tant que tous ne sont pas cochés, la carte n'est reliée à aucune source et le DevKit n'est pas enfiché. [RELIRE POLARITÉ — OPUS] pour C2, C3, C4 et C7.
 
+**Dans quel ordre.** C1 à C7 se font carte débranchée, sans DevKit : ils sont tous cochés avant la première mise sous tension. C8 et C9 se font ensuite, carte branchée, sous la surveillance d'un adulte : ce sont les deux seuls contrôles faits carte branchée (C8 sans DevKit, C9 avec le DevKit), dans les conditions décrites plus bas.
+
 :::olu grave
-Consigne : on ne branche pas la carte tant que les contrôles C1 à C9 ne sont pas cochés. Pas d'exception.
+Consigne : on ne branche pas la carte tant que les contrôles C1 à C9 ne sont pas cochés. Pas d'exception. Dans l'ordre : C1 à C7 carte débranchée, puis C8 et C9 carte branchée, sous la surveillance d'un adulte.
 :::
 
 ### Hors tension, sans DevKit
@@ -235,9 +237,9 @@ Consigne : on ne branche pas la carte tant que les contrôles C1 à C9 ne sont p
 
 ### Première mise sous tension
 
-**C8. Sans DevKit.** ☐ J'ai fermé la liste « À reprendre » des pièces d'alimentation (section 8). ☐ Je branche la source. ☐ TP2 (+5V) mesure un peu moins que la source (la chute dans Q12 est de quelques dixièmes de volt au plus [simulé]). ☐ TP3 (+3V3_SW) : 3,30 V si JP1 est fermé (ffp5cs), 0 V si JP1 est parké en 2-3 (msp1, n3pp) [simulé]. ☐ Rien ne chauffe, aucune odeur. ☐ Je coupe la source.
+**C8. Sans DevKit.** Seulement quand C1 à C7 sont tous cochés, sous la surveillance d'un adulte. ☐ J'ai fermé la liste « À reprendre » des pièces d'alimentation (section 8). ☐ Je branche la source. ☐ TP2 (+5V) mesure un peu moins que la source (la chute dans Q12 est de quelques dixièmes de volt au plus [simulé]). ☐ TP3 (+3V3_SW) : 3,30 V si JP1 est fermé (ffp5cs) [à vérifier : non simulé pour ffp5cs], 0 V si JP1 est parké en 2-3 (msp1, n3pp) [simulé]. [RELIRE — corrigé par relecture] ☐ Rien ne chauffe, aucune odeur. ☐ Je coupe la source.
 
-**C9. Avec le DevKit.** ☐ Source coupée, j'enfiche le DevKit sur ses supports, ses broches dans les bons trous. ☐ Je rebranche la source. ☐ TP2 ≈ 5,1 V et TP4 (3V3 du DevKit) ≈ 3,30 V [simulé, source 5,2 V, JP22 ôté]. ☐ Rien ne chauffe.
+**C9. Avec le DevKit.** Après C8, toujours sous la surveillance d'un adulte. ☐ Source coupée, j'enfiche le DevKit sur ses supports, ses broches dans les bons trous. ☐ Je rebranche la source. ☐ TP2 ≈ 5,1 V et TP4 (3V3 du DevKit) ≈ 3,30 V [simulé, source 5,2 V, JP22 ôté]. ☐ Rien ne chauffe.
 
 **Règle USB.** Le câble USB du DevKit ne se branche pas en même temps que la source quand JP22 est posé. [simulé] Dans ce cas, les deux sources se retrouvent reliées à travers la seule diode du DevKit. Quand JP22 est ôté et la source à 5,2 V, l'USB est permis en même temps. Le guide de ton profil dit lequel des deux cas s'applique.
 
