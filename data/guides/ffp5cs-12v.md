@@ -112,7 +112,7 @@ Coche la case de chaque résistance dans les tableaux. Une résistance qui manqu
 | 10 kΩ | R48 | 1 | Garde Q8 éteint tant que le GPIO13 flotte | ☐ | ☐ |
 | 18 kΩ | R39 | 1 | Bas de pont de la sonde du bus 12 V (actif avec JP12 en 1-2) | ☐ | ☐ |
 | 100 kΩ | R35 | 1 | Tire la grille de Q7 vers +5V (avec JP1 fermé, le rail reste alimenté) | ☐ | ☐ |
-| 100 kΩ | R38, R58 | 2 | Diviseur de la sonde du bus 12 V | ☐ | ☐ |
+| 100 kΩ | R38, R58 | 2 | R38 : haut du diviseur de la sonde du bus 12 V. R58 : bas de pont du profil 1S (JP12 en 2-3), posée mais hors circuit ici (JP12 en 1-2, c'est R39 qui travaille) [RELIRE — corrigé par relecture] | ☐ | ☐ |
 | 100 kΩ | R40 | 1 | Tient la grille de Q11 vers la masse : limite le courant de D9 | ☐ | ☐ |
 | 100 kΩ | R57 | 1 | Tient la grille de Q12 (protection contre l'inversion) à la masse | ☐ | ☐ |
 
@@ -414,7 +414,7 @@ Pour chaque pièce :
 | Réf. | Pièce à lire sur le boîtier | Ordre des pattes sur la carte (1, 2, 3) | Rôle en une phrase | Posée | Pas encore reçue |
 |---|---|---|---|---|---|
 | Q7 | IRF4905 | G, D, S | Interrupteur du rail capteurs et servos. Avec JP1 fermé, il reste fermé en permanence. | ☐ | ☐ |
-| Q11 | IRF4905 | G, D (entrée), S (sortie) | Protège le bus 12 V : si la batterie est branchée à l'envers, rien ne passe | ☐ | ☐ |
+| Q11 | IRF4905 | G, D (entrée), S (sortie) | Protège le bus 12 V : si la batterie est branchée à l'envers, rien ne passe [simulé] | ☐ | ☐ |
 | Q12 | IRF4905 | G, D, S | Protège l'entrée 5 V : si la source est branchée à l'envers, rien ne passe [simulé] | ☐ | ☐ |
 | U1 | LD1117V33 | GND, OUT, IN (ce n'est pas un 78xx) | Régulateur 3,3 V du rail capteurs | ☐ | ☐ |
 
@@ -422,7 +422,7 @@ Q7, Q11 et Q12 portent le même texte, mais ils ne se posent pas au même endroi
 
 [PHOTO Q7, Q11, Q12 et U1 sur la carte — à prendre par Oliv] [PHOTO un IRF4905 et un LD1117V33 côte à côte, texte lisible — à prendre par Oliv]
 
-**Pourquoi Q12 ?** Avec Q12, si la source est branchée à l'envers, le courant inverse mesure moins de 10 nA et la carte reprend normalement quand on la rebranche correctement [simulé]. [RELIRE OLIV] Q11 joue le même rôle sur le bus 12 V : aucun chiffre simulé n'est noté pour lui dans le dépôt que j'ai lu. [à vérifier]
+**Pourquoi Q12 ?** Avec Q12, si la source est branchée à l'envers, le courant inverse mesure moins de 10 nA et la carte reprend normalement quand on la rebranche correctement [simulé]. [RELIRE OLIV] Q11 joue le même rôle sur le bus 12 V : batterie branchée à l'envers (−12,8 V), le courant inverse reste sous 1 µA [simulé, rev 0.2]. [RELIRE — corrigé par relecture]
 
 ![Étape 6 : Q7, Q11, Q12, U1 (TO-220)](etape-6-to220.png)
 

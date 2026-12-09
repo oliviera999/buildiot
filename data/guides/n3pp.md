@@ -47,7 +47,7 @@ Une barrette sans capuchon est une position valide, pas un oubli.
 
 ### La source
 
-Tout ce qui alimente la carte est hors carte : un chargeur 5 V, 2 A, qui se branche sur le jack J2. Le jack J1 reste en secours. Une seule source à la fois. [RELIRE OLIV]
+Tout ce qui alimente la carte est hors carte : un chargeur 5 V, 2 A, qui se branche sur le jack J2. Le bornier J1 reste en secours. [RELIRE — corrigé par relecture] Une seule source à la fois. [RELIRE OLIV]
 
 **Pourquoi JP22 est posé ici.** D5 coûte 0,3 à 0,45 V [simulé]. Avec un chargeur à 5,0 V, la marge du régulateur du DevKit tombe à −0,15 V dans le pire cas et −0,01 V dans le cas typique. Avec JP22 posé, elle vaut +0,32 V [simulé]. Le prix à payer : l'USB du DevKit ne se branche jamais en même temps que le chargeur. [RELIRE OLIV]
 

@@ -199,7 +199,7 @@ Posée sur ffp5cs seulement (avec R13, 1 kΩ). Une LED a un **+** (anode, patte 
 - ☐ Le bornier est bien plaqué sur la carte.
 - ☐ Je soude les broches des deux extrémités, puis les autres.
 
-**Les supports du DevKit** (A1) : deux barrettes femelles de 19 broches, qui se soudent en dernier. Le DevKit s'enfiche dedans, il n'est jamais soudé. La rangée de droite existe en deux positions sur la carte, selon la largeur du module (25,4 mm ou 22,86 mm entre les rangées). Le guide de ton profil te dit laquelle utiliser. [À CONFIRMER par Oliv avec le DevKit réel]
+**Les supports du DevKit** (A1) : deux barrettes femelles de 19 broches, qui se soudent en dernier. Le DevKit s'enfiche dedans, il n'est jamais soudé. La rangée de droite existe en deux positions sur la carte, selon la largeur du module (25,4 mm ou 22,86 mm entre les rangées). Le guide de ton profil te dit laquelle utiliser : pour le DevKit d'Oliv, c'est 25,4 mm [mesuré par Oliv, 07/12/2026]. Un DevKit d'un autre modèle se mesure d'abord. [RELIRE — corrigé par relecture]
 
 :::olu travail
 Une barrette est bien soudée quand elle est droite. Soude une broche, regarde, puis fais les autres.
@@ -237,7 +237,7 @@ Consigne : on ne branche pas la carte tant que les contrôles C1 à C9 ne sont p
 
 ### Première mise sous tension
 
-**C8. Sans DevKit.** Seulement quand C1 à C7 sont tous cochés, sous la surveillance d'un adulte. ☐ J'ai fermé la liste « À reprendre » des pièces d'alimentation (section 8). ☐ Je branche la source. ☐ TP2 (+5V) mesure un peu moins que la source (la chute dans Q12 est de quelques dixièmes de volt au plus [simulé]). ☐ TP3 (+3V3_SW) : 3,30 V si JP1 est fermé (ffp5cs), 0 V si JP1 est parké en 2-3 (msp1, n3pp) [simulé]. ☐ Rien ne chauffe, aucune odeur. ☐ Je coupe la source.
+**C8. Sans DevKit.** Seulement quand C1 à C7 sont tous cochés, sous la surveillance d'un adulte. ☐ J'ai fermé la liste « À reprendre » des pièces d'alimentation (section 8). ☐ Je branche la source. ☐ TP2 (+5V) mesure un peu moins que la source (la chute dans Q12 est de quelques dixièmes de volt au plus [simulé]). ☐ TP3 (+3V3_SW) : 3,30 V si JP1 est fermé (ffp5cs) [à vérifier : non simulé pour ffp5cs], 0 V si JP1 est parké en 2-3 (msp1, n3pp) [simulé]. [RELIRE — corrigé par relecture] ☐ Rien ne chauffe, aucune odeur. ☐ Je coupe la source.
 
 **C9. Avec le DevKit.** Après C8, toujours sous la surveillance d'un adulte. ☐ Source coupée, j'enfiche le DevKit sur ses supports, ses broches dans les bons trous. ☐ Je rebranche la source. ☐ TP2 ≈ 5,1 V et TP4 (3V3 du DevKit) ≈ 3,30 V [simulé, source 5,2 V, JP22 ôté]. ☐ Rien ne chauffe.
 

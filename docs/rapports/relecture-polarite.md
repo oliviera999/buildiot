@@ -227,3 +227,29 @@ Ajouts du chantier :
 - `tests/souder.test.mjs` : un échec isolé vu en local (ffp5cs 12 V, « carte 7 », barre inchangée
   « 0/114 ») : c'est la course corrigée par l'orchestrateur dans le socle (`d1b1b0d`, attente des boutons),
   fusionnée dans cette branche. Mon test attend aussi le rendu des contrôles (5 s).
+
+## Complément du 09/12/2026 : contradictions relevées par la relecture des fiches (chantier F)
+
+L'orchestrateur m'a transmis les points 1, 2, 5, 6 et 10 de `docs/rapports/fiches.md` (branche
+`claude/j2-fiches`). Je les ai tous vérifiés contre `generate.py`, `etapes.json` et
+`simulation/SIMULATION.md` de `n3_firmwires` (lecture seule, commit `cd64d8a`). Les cinq sont des
+erreurs avérées. Chaque correction porte la marque `[RELIRE — corrigé par relecture]` pour qu'Oliv
+la retrouve.
+
+| n° | Guide | Avant | Source | Après |
+|---|---|---|---|---|
+| 1 | commun §6 (A1) | « Le guide de ton profil te dit laquelle utiliser. [À CONFIRMER par Oliv avec le DevKit réel] » | les quatre guides de profil : 25,4 mm [mesuré par Oliv, 07/12/2026] | « … : pour le DevKit d'Oliv, c'est 25,4 mm [mesuré par Oliv, 07/12/2026]. Un DevKit d'un autre modèle se mesure d'abord. » (la position 22,86 mm reste citée) |
+| 2a | ffp5cs 12 V, étape 1 | R38 et R58 : « Diviseur de la sonde du bus 12 V » | `generate.py` : R58 = « Bas du pont VBAT profil 1S (JP12 en 2-3) » ; JP12 en 1-2 → R39 (18 k) sous R38 ; R58 n'est reliée qu'à JP12-3 : hors circuit | R38 : haut du diviseur ; R58 : bas de pont du profil 1S, posée mais hors circuit ici (c'est R39 qui travaille) |
+| 2b | ffp5cs 12 V, étape 6 | « aucun chiffre simulé n'est noté pour [Q11] dans le dépôt que j'ai lu. [à vérifier] » | SIMULATION.md §7 (rev 0.2, bus 12 V repris tel quel en rev 0.3) : inversion −12,8 V → courant inverse < 1 µA | « batterie branchée à l'envers (−12,8 V), le courant inverse reste sous 1 µA [simulé, rev 0.2] » ; « rien ne passe » de Q11 dans le tableau reçoit `[simulé]` |
+| 5 | n3pp, ouverture | « Le jack J1 reste en secours. » | J1 = bornier (`TerminalBlock_bornier-2`), le jack est J2 | « Le bornier J1 reste en secours. » |
+| 6 | commun C8 | « TP3 : 3,30 V si JP1 est fermé (ffp5cs), 0 V si JP1 est parké en 2-3 (msp1, n3pp) [simulé] » | SIMULATION.md §3 simule le rail commuté (msp, n3pp) ; pour ffp5cs : « aucun effet, le rail est permanent », sans chiffre ; les guides ffp5cs disent « non simulé » | « 3,30 V si JP1 est fermé (ffp5cs) [à vérifier : non simulé pour ffp5cs], 0 V … (msp1, n3pp) [simulé] » |
+| 10a | msp1, étape 7 (C2) | « Avec 100 µF, 3,30 V ; avec 470 µF, entre 2,97 V et 3,10 V [simulé] » | SIMULATION.md §13.4 : 2,97 V = boost **5,1 V** ; 3,05-3,10 V = boost **5,2 V** (réglage de msp1) ; tous avec C14 et boost limité à 1 A | « Avec C14 posé et le boost réglé à 5,2 V (limité à 1 A), … 3,30 V avec 100 µF ; avec 470 µF, 3,05-3,10 V [simulé] » |
+| 10b | msp1, étape 7 (C14) | « Sans lui, avec C2 à 470 µF et un boost 5,1 V, le 3,3 V tombe à 2,16 V pendant 2 ms [simulé] » | §13.4 : boost 5,1 V **limité à 1 A**, mini 2,16 V, **sous 3,0 V** pendant 2,0 ms | « … boost 5,1 V limité à 1 A, le 3,3 V descend jusqu'à 2,16 V et reste sous 3,0 V pendant 2 ms [simulé] » |
+
+Aucun avertissement touché : les passages de sécurité retrouvés par `verifier` sont inchangés
+(18, 19, 20, 37, 31). Marques RELIRE après ce complément : commun 13, msp1 23, n3pp 22,
+ffp5cs 230 V 24, ffp5cs 12 V 29 (aucune baisse).
+
+Restent des décisions d'Oliv, non tranchées ici : les points « Décisions à prendre » du rapport
+fiches (JP1 ôté pour téléverser sur ffp5cs, P6KE18A pour D8, LED5 sur batterie, chauffage sur
+batterie, vocabulaire des MOSFET).
