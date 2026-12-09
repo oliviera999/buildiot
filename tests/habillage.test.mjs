@@ -1,0 +1,346 @@
+// Habillage « atelier n³ » : bulles d'Olu, états des pièces, vue sobre, accroches (fiches, Explorer),
+// cibles tactiles, angles. Lancer après « npm run build » : npm test
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { readFile, stat, mkdtemp, symlink, cp, mkdir, writeFile, rm } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { join, extname, dirname } from 'node:path';
+import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import { chromium } from 'playwright';
+
+const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SITE = join(RACINE, '_site');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.pdf': 'application/pdf', '.glb': 'model/gltf-binary', '.json': 'application/json' };
+const BULLES = ['Bien joué !', 'Une de plus de posée.', 'Et hop, la suivante !', 'Beau travail.'];
+let serveur, base, navigateur;
+
+before(async () => {
+  serveur = createServer(async (req, res) => {
+    let f = join(SITE, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+    try {
+      if ((await stat(f)).isDirectory()) f = join(f, 'index.html');
+      res.writeHead(200, { 'content-type': TYPES[extname(f)] || 'application/octet-stream' });
+      res.end(await readFile(f));
+    } catch {
+      res.writeHead(404).end();
+    }
+  });
+  await new Promise((r) => serveur.listen(0, r));
+  base = `http://localhost:${serveur.address().port}`;
+  navigateur = await chromium.launch();
+});
+after(async () => {
+  await navigateur?.close();
+  serveur?.close();
+});
+
+async function page(t, opts = {}) {
+  const ctx = await navigateur.newContext({ viewport: { width: 390, height: 844 }, ...opts });
+  const p = await ctx.newPage();
+  const erreurs = [];
+  const externes = [];
+  p.on('pageerror', (e) => erreurs.push(e.message));
+  p.on('request', (r) => { if (!r.url().startsWith(base) && !r.url().startsWith('data:')) externes.push(r.url()); });
+  t.after(async () => {
+    assert.deepEqual(erreurs, [], 'aucune erreur JavaScript');
+    assert.deepEqual(externes, [], 'aucune ressource externe (pas de CDN)');
+    await ctx.close();
+  });
+  return p;
+}
+async function demarrer(p, profil = 'msp1') {
+  await p.goto(`${base}/souder/${profil}/?carte=7`);
+  await p.getByRole('button', { name: "C'est parti" }).click();
+  await p.locator('.lots .lot button.btn.grand').first().waitFor({ state: 'visible', timeout: 5000 });
+}
+const poserLot = (p, sel = '.lots .lot:not(.alim) button.btn.grand') => p.locator(sel).first().click();
+
+test('petite bulle d\'Olu : elle apparaît après un lot posé (phrase fixe), puis disparaît seule après 2 s', async (t) => {
+  const p = await page(t);
+  await demarrer(p);
+  assert.equal(await p.locator('.olu-bulle').count(), 0, 'pas de bulle avant le premier geste');
+  await poserLot(p);
+  const bulle = p.locator('.olu-bulle');
+  await bulle.waitFor({ state: 'visible', timeout: 1000 });
+  assert.ok(BULLES.includes((await bulle.innerText()).trim()), 'une des phrases fixes');
+  assert.equal(await bulle.getAttribute('aria-hidden'), 'true', 'décorative : le message « posée » est déjà annoncé');
+  await p.waitForTimeout(1500);
+  assert.equal(await p.locator('.olu-bulle').count(), 1, 'encore là avant 2 s');
+  await p.waitForTimeout(900);
+  assert.equal(await p.locator('.olu-bulle').count(), 0, 'disparue après 2 s');
+});
+
+test('pas de bulle réjouie sur une pièce d\'alimentation', async (t) => {
+  const p = await page(t);
+  await demarrer(p);
+  await p.locator('.lots .lot.alim button.btn.grand').first().click();
+  await p.waitForTimeout(300);
+  assert.equal(await p.locator('.olu-bulle').count(), 0);
+});
+
+test('jamais d\'Olu sur l\'écran des contrôles (verrou) : ni bulle, ni message, vue sobre', async (t) => {
+  const p = await page(t);
+  await demarrer(p);
+  await poserLot(p);
+  await p.locator('.olu-bulle').waitFor({ state: 'visible', timeout: 1000 });
+  await p.getByRole('button', { name: 'Contrôles', exact: true }).click();
+  await p.locator('.verrou-panneau').waitFor({ state: 'visible' });
+  assert.equal(await p.locator('.olu-bulle').count(), 0, 'la bulle est retirée dès l\'ouverture des contrôles');
+  assert.equal(await p.locator('.olu-fin').count(), 0);
+  assert.equal(await p.locator('.vue-sobre .olu:visible, .vue-sobre .olu-portrait:visible, .vue-sobre img.olu-montre:visible').count(), 0, 'aucun portrait d\'Olu dans la vue');
+  // version sobre : fond blanc, pas de papier ligné, pas de marge rouge, pas d'angle
+  const style = await p.evaluate(() => ({
+    classe: document.body.classList.contains('sobre'),
+    fond: getComputedStyle(document.body).backgroundColor,
+    image: getComputedStyle(document.body).backgroundImage,
+    marge: getComputedStyle(document.body, '::before').display,
+    coche: getComputedStyle(document.querySelector('.case-controle input')).transform,
+    verrou: document.querySelector('.verrou-panneau').getBoundingClientRect().top,
+  }));
+  assert.ok(style.classe);
+  assert.equal(style.fond, 'rgb(255, 255, 255)');
+  assert.equal(style.image, 'none');
+  assert.equal(style.marge, 'none');
+  assert.equal(style.coche, 'none', 'cases droites sur cet écran');
+  assert.ok(style.verrou < 400, 'le panneau du verrou est tout en haut');
+  // retour sur une étape : le décor revient
+  await p.locator('.puce', { hasText: /^1$/ }).first().click();
+  assert.equal(await p.evaluate(() => document.body.classList.contains('sobre')), false);
+});
+
+test('pas de bulle quand une alerte (point à vérifier / à trancher) est affichée pour l\'étape', async (t) => {
+  const p = await page(t);
+  await demarrer(p, 'n3pp');
+  // cherche une étape qui affiche un bandeau jaune, hors alimentation
+  let trouve = false;
+  for (let n = 1; n <= 8 && !trouve; n++) {
+    await p.locator('.etapes-puces .puce', { hasText: new RegExp(`^${n}\\s*(✓)?$`) }).first().click();
+    if (await p.locator('.bandeau-jaune:visible').count()) {
+      const lot = p.locator('.lots .lot:not(.alim) button.btn.grand');
+      if (await lot.count()) { await lot.first().click(); trouve = true; }
+    }
+  }
+  assert.ok(trouve, 'n3pp a au moins une étape avec alerte et un lot hors alimentation');
+  await p.waitForTimeout(300);
+  assert.equal(await p.locator('.olu-bulle').count(), 0, 'aucune bulle sous une alerte');
+});
+
+test('étape finie : Olu montre du doigt « Étape finie. Prochaine : N. », puis disparaît au geste suivant', async (t) => {
+  const p = await page(t);
+  await demarrer(p);
+  for (let i = 0; i < 80; i++) {
+    if (await p.locator('.olu-fin').count()) break;
+    const b = p.locator('.lots .lot button.btn.grand').first();
+    if (!(await b.isVisible())) break;
+    await b.click();
+  }
+  const fin = p.locator('.olu-fin');
+  await fin.waitFor({ state: 'visible', timeout: 2000 });
+  assert.match((await fin.innerText()).replace(/\s+/g, ' '), /Étape finie\. Prochaine : 2\./);
+  assert.match(await fin.locator('img').getAttribute('src'), /\/img\/olu\/montre\.png$/);
+  assert.equal(await fin.locator('img').evaluate((i) => i.naturalWidth > 0), true, 'la pose « montre » se charge');
+  await poserLot(p, '.lots .lot button.btn.grand');
+  assert.equal(await p.locator('.olu-fin').count(), 0, 'le message part au geste suivant');
+});
+
+test('pièces en étiquettes : pastilles, posée (coche, fond pâle, bordure), pas encore reçue (barré gris)', async (t) => {
+  const p = await page(t);
+  await p.goto(`${base}/souder/msp1/?carte=7`);
+  // une pièce « pas encore reçue » au départ : barré gris conservé
+  const bascule = p.locator('.depart-etape').first().locator('.ref-bascule').last();
+  await bascule.click();
+  const manque = await bascule.evaluate((e) => ({ classe: e.className, deco: getComputedStyle(e).textDecorationLine, fond: getComputedStyle(e).backgroundColor, police: getComputedStyle(e).fontFamily + ' ' + getComputedStyle(e).fontWeight }));
+  assert.match(manque.classe, /manque/);
+  assert.equal(manque.deco, 'line-through');
+  assert.equal(manque.fond, 'rgb(107, 107, 107)');
+  assert.match(manque.police, /Raleway.* 800/, 'référence en Raleway 800');
+  await p.getByRole('button', { name: "C'est parti" }).click();
+  await p.locator('.lots .lot').first().waitFor({ state: 'visible' });
+  // pastilles
+  const polarise = p.locator('.lot.polarise').first();
+  assert.ok(await polarise.locator('.pastille.sens').isVisible(), 'pastille « sens à respecter »');
+  assert.match(await polarise.locator('.pastille.sens').innerText(), /Sens à respecter/);
+  const alim = p.locator('.lot.alim').first();
+  const pa = alim.locator('.pastille.lot-alim');
+  assert.match((await pa.innerText()).toLowerCase(), /alimentation/);
+  assert.ok(await pa.locator('.eclair').count(), 'éclair');
+  // pose d'une pièce seule dans un lot de plusieurs : une étiquette « posée » apparaît dans le lot
+  const groupe = p.locator('.lot:not(.unitaire)').first();
+  await groupe.locator('button.lien').first().click();
+  await groupe.locator('.lot-detail button.lien').first().click();
+  const posee = p.locator('.lot .etiquette-posee').first();
+  await posee.waitFor({ state: 'visible' });
+  const st = await posee.evaluate((e) => ({ coche: !!e.querySelector('.coche-v'), bordure: getComputedStyle(e).borderTopWidth, fond: getComputedStyle(e).backgroundColor, texte: e.textContent }));
+  assert.ok(st.coche, 'coche verte');
+  assert.equal(st.bordure, '2px', 'bordure pleine');
+  assert.notEqual(st.fond, 'rgba(0, 0, 0, 0)');
+  assert.match(st.texte, /posée/, 'dit aussi « posée » (pas que la couleur)');
+  // le bouton de pose fait au moins 56 px
+  assert.ok((await p.locator('.lots .lot button.btn.grand').first().boundingBox()).height >= 56);
+});
+
+test('accroche fiches : lien « Fiche » si d.pieces[ref].f existe, rien sinon', async (t) => {
+  const p = await page(t);
+  await p.route(/\/souder\/msp1\/(\?.*)?$/, async (route) => {
+    const rep = await route.fetch();
+    let html = await rep.text();
+    html = html.replace(/(<script type="application\/json" id="donnees-souder">)([\s\S]*?)(<\/script>)/, (_, a, json, c) => {
+      const d = JSON.parse(json);
+      d.pieces.D5.f = '/piece/msp1/D5/';
+      return a + JSON.stringify(d) + c;
+    });
+    await route.fulfill({ response: rep, body: html });
+  });
+  await demarrer(p);
+  const lienD5 = p.locator('.lot', { hasText: 'D5' }).locator('a.lien-fiche');
+  assert.equal(await lienD5.count(), 1);
+  assert.equal(await lienD5.getAttribute('href'), '/piece/msp1/D5/');
+  assert.ok((await lienD5.boundingBox()).height >= 44, 'cible tactile ≥ 44 px');
+  assert.equal(await p.locator('a.lien-fiche').count(), 1, 'aucune adresse inventée pour les autres pièces');
+});
+
+test('sans adresse de fiche : aucun lien « Fiche »', async (t) => {
+  const p = await page(t);
+  await demarrer(p);
+  assert.equal(await p.locator('a.lien-fiche').count(), 0);
+});
+
+test('cibles tactiles : ≥ 44 px (≥ 56 px pour la pose) sur l\'accueil et le mode Souder', async (t) => {
+  const p = await page(t);
+  await p.goto(`${base}/`);
+  for (const sel of ['.entete nav a', '.onglet-souder', '.onglets a.onglet', '.tuile']) {
+    for (const e of await p.locator(sel).all()) if (await e.isVisible()) assert.ok((await e.boundingBox()).height >= 44, `${sel} ≥ 44 px`);
+  }
+  await demarrer(p);
+  for (const sel of ['.puce', '.verrou', '.barre-prog', '.lot .lien']) {
+    for (const e of await p.locator(sel).all()) if (await e.isVisible()) assert.ok((await e.boundingBox()).height >= 44, `${sel} ≥ 44 px`);
+  }
+  for (const e of await p.locator('.lots .lot button.btn.grand').all()) assert.ok((await e.boundingBox()).height >= 56, 'bouton de pose ≥ 56 px');
+});
+
+test('photos scotchées : angle de ±1°, droit pour les étapes 1, 4, 6, 7, à plat au survol et sous « réduire les animations »', async (t) => {
+  const p = await page(t, { viewport: { width: 1280, height: 800 } });
+  await p.goto(`${base}/guide/msp1/`);
+  const angle = (sel) => p.locator(sel).first().evaluate((e) => getComputedStyle(e).transform);
+  assert.notEqual(await angle('a.image-etape[href*="/etape-3-"]'), 'none', 'étape 3 : inclinée');
+  for (const n of [1, 4, 6, 7]) assert.equal(await angle(`a.image-etape[href*="/etape-${n}-"]`), 'none', `étape ${n} : annotations de polarité, image droite`);
+  const photo = p.locator('a.image-etape[href*="/etape-3-"]').first();
+  assert.ok(await photo.evaluate((e) => e.classList.contains('photo')), 'classe .photo');
+  const alt = await photo.locator('img').getAttribute('alt');
+  assert.equal((await photo.locator('.photo-legende').innerText()).trim(), alt, 'la légende est le texte alternatif');
+  await photo.scrollIntoViewIfNeeded();
+  await photo.hover();
+  await p.waitForTimeout(400);
+  assert.equal(await angle('a.image-etape[href*="/etape-3-"]'), 'none', 'à plat au survol');
+  // réduire les animations
+  const ctx2 = await navigateur.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+  const q = await ctx2.newPage();
+  await q.goto(`${base}/guide/msp1/`);
+  assert.equal(await q.locator('a.image-etape[href*="/etape-3-"]').first().evaluate((e) => getComputedStyle(e).transform), 'none');
+  await ctx2.close();
+});
+
+test('papier ligné : lignes tous les 32 px, marge rouge fine sur téléphone, cartes restent blanches', async (t) => {
+  const p = await page(t);
+  await p.goto(`${base}/guide/msp1/`);
+  const s = await p.evaluate(() => ({
+    fond: getComputedStyle(document.body).backgroundColor,
+    image: getComputedStyle(document.body).backgroundImage,
+    marge: getComputedStyle(document.body, '::before').borderLeftWidth,
+    margeCouleur: getComputedStyle(document.body, '::before').borderLeftColor,
+    gauche: getComputedStyle(document.body, '::before').left,
+    carte: getComputedStyle(document.querySelector('.section-guide')).backgroundColor,
+    debordement: document.documentElement.scrollWidth - innerWidth,
+  }));
+  assert.equal(s.fond, 'rgb(246, 241, 231)');
+  assert.match(s.image, /repeating-linear-gradient/);
+  assert.match(s.image, /rgb\(227, 220, 205\)/);
+  assert.equal(s.marge, '1px', 'marge fine sur téléphone');
+  assert.equal(s.margeCouleur, 'rgb(229, 163, 163)');
+  assert.ok(parseFloat(s.gauche) <= 8, 'la marge ne rogne pas le texte');
+  assert.equal(s.carte, 'rgb(255, 255, 255)');
+  assert.ok(s.debordement <= 0, 'pas de défilement horizontal de la page');
+});
+
+test('cases à cocher des contrôles : vraie case, 28 px, coche blanche sur la couleur du guide', async (t) => {
+  const p = await page(t);
+  await demarrer(p);
+  await p.getByRole('button', { name: 'Contrôles', exact: true }).click();
+  const c = p.locator('.controle:not(.bloque) .case-controle input[type=checkbox]').first();
+  await c.check();
+  const s = await c.evaluate((e) => { const r = e.getBoundingClientRect(); return { l: r.width, h: r.height, fond: getComputedStyle(e).backgroundColor, apparence: getComputedStyle(e).appearance, coche: getComputedStyle(e, '::after').borderLeftColor }; });
+  assert.ok(Math.abs(s.l - 28) < 2 && Math.abs(s.h - 28) < 2);
+  assert.equal(s.apparence, 'none');
+  assert.equal(s.fond, 'rgb(31, 99, 145)', 'couleur (foncée) du guide msp1');
+  assert.equal(s.coche, 'rgb(255, 255, 255)');
+  assert.ok(await c.isChecked());
+});
+
+test('tableaux : traits fins, entête sur fond papier, lignes alternées, défilement sur téléphone', async (t) => {
+  const p = await page(t);
+  await p.goto(`${base}/guide/msp1/`);
+  const s = await p.evaluate(() => {
+    const th = document.querySelector('.tableau th');
+    const tr2 = document.querySelectorAll('.tableau tbody tr')[1].querySelector('td');
+    const w = document.querySelector('.tableau');
+    return { th: getComputedStyle(th).backgroundColor, trait: getComputedStyle(th).borderLeftColor, alterne: getComputedStyle(tr2).backgroundColor, ov: getComputedStyle(w).overflowX, tab: w.getAttribute('tabindex'), debord: document.documentElement.scrollWidth - innerWidth };
+  });
+  assert.equal(s.th, 'rgb(246, 241, 231)');
+  assert.equal(s.trait, 'rgb(221, 213, 196)');
+  assert.equal(s.alterne, 'rgb(252, 250, 245)');
+  assert.equal(s.ov, 'auto');
+  assert.equal(s.tab, '0', 'le tableau défilant se parcourt au clavier');
+  assert.ok(s.debord <= 0);
+});
+
+test('sommaire de carnet : numéros en Raleway, texte du lien inchangé', async (t) => {
+  const p = await page(t);
+  await p.goto(`${base}/guide/msp1/`);
+  const s = await p.evaluate(() => {
+    const a = [...document.querySelectorAll('.sommaire a')].find((x) => /Étape 4/.test(x.textContent));
+    return { num: a.querySelector('.som-num').textContent, police: getComputedStyle(a.querySelector('.som-num')).fontFamily, texte: a.textContent.replace(/\s+/g, ' ').trim() };
+  });
+  assert.equal(s.num, 'Étape 4');
+  assert.match(s.police, /Raleway/);
+  assert.match(s.texte, /^Étape 4 Transistor Q8 et points de test$/);
+});
+
+test('accueil : couverture de carnet, titre exact, Olu montre du doigt, trois modes, Explorer « bientôt » sans lien', async (t) => {
+  const p = await page(t);
+  await p.goto(`${base}/`);
+  assert.equal((await p.locator('h1').innerText()).trim(), 'Guides de soudure de la carte n3-universal');
+  assert.ok((await p.content()).includes('<h1 id="titre-accueil">Guides de soudure de la carte n3-universal</h1>'), 'titre conservé tel quel');
+  assert.equal(await p.locator('.couverture .olu-montre').getAttribute('src'), '/img/olu/montre.png');
+  assert.ok((await p.locator('.couverture-logo').boundingBox()).width >= 80, 'logo agrandi');
+  assert.deepEqual(await p.locator('.onglets > *').evaluateAll((l) => l.map((e) => e.querySelector('b').textContent.replace(/\s+/g, ' ').trim())), ['Souder', 'Imprimer', 'Explorer bientôt']);
+  if (!existsSync(join(SITE, 'explorer', 'index.html'))) {
+    assert.equal(await p.locator('a[href="/explorer/"]').count(), 0, 'pas de lien mort vers /explorer/');
+    assert.equal(await p.locator('.onglet-bientot').count(), 1);
+    assert.equal(await p.locator('.nav-bientot').count(), 1);
+  }
+  assert.equal(await p.locator('.tuile[data-guide]').count(), 5, 'cinq tuiles de guides');
+  for (const e of await p.locator('.tuile').all()) assert.notEqual(await e.evaluate((x) => getComputedStyle(x).borderLeftWidth), '0px', 'bande de couleur');
+});
+
+test('accroche Explorer : actif dès qu\'une page /explorer/ existe (build d\'essai hors du dépôt)', { timeout: 240000 }, async (t) => {
+  const tmp = await mkdtemp(join(tmpdir(), 'buildiot-explorer-'));
+  t.after(() => rm(tmp, { recursive: true, force: true }));
+  for (const d of ['lib', 'data', 'source', 'node_modules']) await symlink(join(RACINE, d), join(tmp, d));
+  await cp(join(RACINE, 'src'), join(tmp, 'src'), { recursive: true });
+  for (const f of ['eleventy.config.js', 'package.json']) await cp(join(RACINE, f), join(tmp, f));
+  await mkdir(join(tmp, 'deploy'));
+  await cp(join(RACINE, 'deploy', '.htaccess'), join(tmp, 'deploy', '.htaccess'));
+  await mkdir(join(tmp, 'src', 'explorer'));
+  await writeFile(join(tmp, 'src', 'explorer', 'index.njk'), '---\nlayout: base.njk\ntitre: Explorer\nmode: explorer\n---\n<h1>Explorer (page factice d\'essai)</h1>\n');
+  execFileSync(process.execPath, [join(RACINE, 'node_modules', '@11ty', 'eleventy', 'cmd.cjs')], { cwd: tmp, stdio: 'pipe' });
+  const accueil = await readFile(join(tmp, '_site', 'index.html'), 'utf8');
+  assert.equal((accueil.match(/href="\/explorer\/"/g) || []).length, 2, 'lien Explorer dans le menu et dans les onglets');
+  assert.ok(!accueil.includes('onglet-bientot') && !accueil.includes('nav-bientot'), 'plus de « bientôt »');
+  const explorer = await readFile(join(tmp, '_site', 'explorer', 'index.html'), 'utf8');
+  assert.match(explorer, /<a href="\/explorer\/" aria-current="page">Explorer<\/a>/, 'onglet courant dans le menu de la page Explorer');
+  const souder = await readFile(join(tmp, '_site', 'souder', 'index.html'), 'utf8');
+  assert.match(souder, /<a href="\/explorer\/" >Explorer<\/a>/, 'le menu de toutes les pages suit la même règle');
+});

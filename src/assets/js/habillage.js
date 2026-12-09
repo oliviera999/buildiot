@@ -34,6 +34,7 @@
       else { num.textContent = '·'; num.setAttribute('aria-hidden', 'true'); txt.textContent = t; }
       a.textContent = '';
       a.appendChild(num);
+      a.appendChild(document.createTextNode(' ')); // garde l'espace pour les lecteurs d'écran
       a.appendChild(txt);
     });
   }
