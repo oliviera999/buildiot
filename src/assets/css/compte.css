@@ -1,0 +1,48 @@
+/* Connexion ForêtMap (J4) : bloc de l'en-tête et vue enseignant /compte/cartes/.
+   Ne s'appuie que sur les variables de site.css (--guide, --encre…), pour suivre l'habillage. */
+
+.connexion[hidden],
+.connexion [hidden],
+.compte-cartes [hidden] { display: none !important; }
+
+.connexion { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15px; }
+.connexion > div,
+.connexion > form { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.connexion .btn { min-height: 44px; padding: 0 14px; font-size: 15px; }
+.connexion-lien {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px;
+  border: 0; background: none; color: var(--guide-fonce, #00695a); font-weight: 600; text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.connexion-nom { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--encre, #1f1e1b); }
+.connexion-temoin { width: 10px; height: 10px; border-radius: 50%; background: var(--vert, #1b6e45); flex: none; }
+.connexion[data-sync='attente'] .connexion-temoin { background: var(--jaune, #ffe14d); box-shadow: 0 0 0 1px var(--encre-2, #57524a) inset; }
+.connexion[data-sync='erreur'] .connexion-temoin { background: var(--rouge, #b71c1c); }
+.connexion form label { font-size: 14px; }
+.connexion form input {
+  width: 8.5em; min-height: 44px; padding: 0 10px; font: inherit; font-size: 18px; letter-spacing: 0.08em;
+  border: 2px solid var(--trait, #ddd5c4); border-radius: 10px; background: var(--carte, #fff);
+}
+.connexion-message {
+  flex-basis: 100%; margin: 0; padding: 6px 10px; border-radius: 8px;
+  background: var(--jaune-fond, #fff6c2); color: var(--encre, #1f1e1b); font-size: 14px;
+}
+
+/* ---------- vue enseignant ---------- */
+.compte-cartes .outils { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; margin: 12px 0; }
+.compte-cartes .outils label { display: flex; flex-direction: column; font-size: 14px; font-weight: 600; }
+.compte-cartes select { min-height: 44px; font: inherit; padding: 0 8px; border: 2px solid var(--trait, #ddd5c4); border-radius: 10px; background: var(--carte, #fff); }
+.compte-cartes .defile { overflow-x: auto; }
+.compte-cartes table { width: 100%; border-collapse: collapse; background: var(--carte, #fff); border-radius: var(--rayon, 12px); }
+.compte-cartes th,
+.compte-cartes td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--trait, #ddd5c4); }
+.compte-cartes th { font-family: Raleway, Cabin, sans-serif; font-size: 14px; color: var(--encre-2, #57524a); }
+.compte-cartes td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.compte-cartes .jauge {
+  display: block; height: 6px; margin-top: 4px; border-radius: 3px; background: var(--papier-2, #efe8d9);
+  background-image: linear-gradient(var(--guide, #008b74), var(--guide, #008b74));
+  background-size: calc(var(--part, 0) * 1%) 100%; background-repeat: no-repeat;
+}
+.compte-cartes .verrou { font-weight: 700; }
+.compte-cartes .verrou.ouvert { color: var(--vert, #1b6e45); }
+.compte-cartes .verrou.ferme { color: var(--rouge, #b71c1c); }

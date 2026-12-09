@@ -1,0 +1,37 @@
+---
+layout: base.njk
+titre: Avancement des cartes
+permalink: /compte/cartes/
+---
+<script type="application/json" id="donnees-cartes">{{ donneesCartes | json | safe }}</script>
+<section class="compte-cartes" id="cartes-enseignant">
+  <h1>Avancement des cartes</h1>
+  <p>Pour l'enseignant : où en est chaque carte, d'après les équipes connectées avec ForêtMap. Rien n'est rangé au nom d'un élève, seulement par carte (profil et numéro).</p>
+
+  <noscript><p class="carnet">Cette page a besoin de JavaScript.</p></noscript>
+  <p class="carnet" data-etat="attente">Chargement…</p>
+  <p class="carnet" data-etat="indisponible" hidden>Le service ForêtMap ne répond pas : la liste des cartes n'est pas disponible. Le reste du site marche sans.</p>
+  <p class="carnet" data-etat="hors" hidden>Connecte-toi avec un compte enseignant ForêtMap (bouton en haut de la page).</p>
+  <p class="carnet" data-etat="eleve" hidden>Cette page est réservée aux enseignants.</p>
+  <p class="carnet" data-etat="erreur" hidden>La liste n'a pas pu être chargée. Réessaie dans un moment.</p>
+  <p class="carnet" data-etat="chargement" hidden>Chargement de la liste…</p>
+
+  <div data-etat="liste" hidden>
+    <div class="outils">
+      <label>Carte
+        <select data-filtre>
+          <option value="">Toutes</option>
+          {% for p in modele.profils %}<option value="{{ p.id }}">{{ p.nom }}</option>{% endfor %}
+        </select>
+      </label>
+      <button type="button" class="btn" data-action="actualiser">Actualiser</button>
+    </div>
+    <div class="defile">
+      <table>
+        <thead><tr><th scope="col">Profil</th><th scope="col">Carte</th><th scope="col">Posées</th><th scope="col">Verrou</th><th scope="col">Dernière mise à jour</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p data-vide hidden>Aucune carte synchronisée pour l'instant.</p>
+  </div>
+</section>
