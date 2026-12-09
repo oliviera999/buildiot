@@ -1,0 +1,467 @@
+# Fiches des condensateurs (C…). Schéma et règles : data/fiches/LISEZMOI.md.
+
+C1:
+  - profils:
+      - msp1
+      - n3pp
+    generique: 'C1 est un gros condensateur électrolytique (1000 µF, 16 V). Un condensateur est un petit réservoir d''électricité : il se remplit quand la tension est là et se vide un peu quand la carte tire un courant d''un coup. Ici, C1 est le réservoir principal du rail `+5V`. Il a un sens : la bande « − » du boîtier se place côté pastille 2 (ronde), et la pastille carrée est le +. Lis aussi la tension sur le cylindre : ne pose jamais une pièce de tension plus basse.'
+    plus_loin: |-
+      **À quoi il est relié.** Une patte (pastille 1, le +) est sur le rail `+5V`, l'autre (pastille 2) sur la masse `GND`. Il se trouve donc juste après Q12, le transistor d'entrée protégé par R57, et alimente tout ce qui prend son 5 V sur ce rail : le DevKit à travers D5, et le régulateur U1 à travers Q7.
+
+      **Comment ça marche.** Quand un appareil de la carte réclame un courant d'un coup (le Wi-Fi du DevKit, un servo qui démarre sur msp1, le module relais de la pompe sur n3pp), la source et ses fils ne peuvent pas répondre instantanément. C1 fournit ce courant pendant quelques instants, puis la source le recharge. Le rail `+5V` reste ainsi plus stable. Au réveil, quand Q7 se ferme, C1 aide aussi à remplir ce qui est derrière Q7 (C11, et C2 sur msp1).
+
+      **Sans lui.** Chaque pointe de courant ferait chuter le rail `+5V`, et le DevKit risquerait de redémarrer. C1 compte comme pièce d'alimentation : il est branché directement sur le rail `+5V` et son sens compte.
+
+      **Pourquoi 1000 µF / 16 V.** Une grosse capacité pour tenir les pointes de courant ; une tension de service de 16 V, bien au-dessus des 5 V du rail. Le guide donne cette valeur sans autre justification chiffrée [à vérifier].
+    voir:
+      - Q12
+      - R57
+      - D12
+    nominal:
+      - 16 V
+  - profils:
+      - ffp5cs-230v
+      - ffp5cs-12v
+    generique: 'C1 est un gros condensateur électrolytique (1000 µF, 16 V). Un condensateur est un petit réservoir d''électricité : il se remplit quand la tension est là et se vide un peu quand la carte tire un courant d''un coup. Ici, C1 est le réservoir principal du rail `+5V`. Il a un sens : la bande « − » du boîtier se place côté pastille 2 (ronde), et la pastille carrée est le +. Lis aussi la tension sur le cylindre : ne pose jamais une pièce de tension plus basse.'
+    plus_loin: |-
+      **À quoi il est relié.** Une patte (pastille 1, le +) est sur le rail `+5V`, l'autre (pastille 2) sur la masse `GND`. Il se trouve juste après Q12, le transistor d'entrée protégé par R57. Ce rail alimente le DevKit (à travers D5), le régulateur U1 (à travers Q7 ou JP1), mais aussi les modules relais, les servos et les sondes (les modules relais prennent leur 5 V sur `+5V`).
+
+      **Comment ça marche.** Quand un module ou un servo réclame un courant d'un coup, la source et ses fils ne répondent pas instantanément. C1 fournit ce courant pendant quelques instants, puis la source le recharge. Le rail `+5V` reste plus stable.
+
+      **Sans lui.** Chaque enclenchement de relais ou démarrage de servo ferait chuter le rail `+5V`, et le DevKit risquerait de redémarrer. C1 compte comme pièce d'alimentation : il est branché directement sur le rail `+5V`, et son sens compte.
+
+      **Pourquoi 1000 µF / 16 V.** C'est le plus gros réservoir de la carte sur ce rail, qui nourrit plusieurs consommateurs à pointes de courant ; 16 V, bien au-dessus des 5 V du rail. Le guide ne donne pas de calcul pour la valeur [à vérifier].
+    voir:
+      - Q12
+      - R57
+      - D12
+    nominal:
+      - 16 V
+
+C2:
+  - profils:
+      - msp1
+    generique: 'C2 est un condensateur électrolytique (100 µF, 16 V) : un petit réservoir d''électricité. Sur msp1, il est le réservoir du rail 5 V qui alimente les servos du tracker. Attention : la sérigraphie de la carte indique « 470u/16V », mais sur msp1 tu poses un 100 µF / 16 V (décision d''Oliv du 07/12/2026). Il a un sens : la bande « − » se place côté pastille 2 (ronde). Lis la valeur et la tension sur le cylindre.'
+    plus_loin: |-
+      **À quoi il est relié.** Sa patte + (pastille 1) est sur `LDO_IN`, le 5 V qui sort de Q7 ; l'autre patte est à la masse `GND`. `LDO_IN` alimente U1, le régulateur 3,3 V des capteurs, et les servos de J15 et J16. C2 est donc derrière Q7, pas sur le rail `+5V` : c'est pour cela que le guide ne le compte pas comme pièce d'alimentation.
+
+      **Pourquoi une valeur plus petite que la sérigraphie.** Sur msp1, Q7 se ferme à chaque réveil sur un C2 vide, et le rail `+5V` chute un instant. Avec C2 à 100 µF et C14 posé, le 3,3 V du DevKit reste à 3,30 V ; avec 470 µF, il descend à 3,05-3,10 V avec le boost réglé à 5,2 V de msp1, et à 2,97 V avec un boost à 5,1 V (boost limité à 1 A) [simulé]. La valeur 100 µF a été validée par Oliv le 07/12/2026.
+
+      **Et les servos.** Avec un C2 plus petit, l'appel de courant d'un servo est surtout fourni par C1 à travers Q7 ; `LDO_IN` reste alors au moins à 4,9 V [simulé]. Le démarrage d'un servo avec 100 µF n'est pas simulé : à regarder à la première mise sous tension [à vérifier].
+
+      **Sans lui.** Les servos et U1 n'auraient plus de réservoir près d'eux.
+    voir:
+      - Q7
+      - J15
+      - J16
+      - C14
+    nominal:
+      - 100 µF
+      - 16 V
+  - profils:
+      - ffp5cs-230v
+      - ffp5cs-12v
+    generique: 'C2 est un condensateur électrolytique (470 µF, 16 V) : un petit réservoir d''électricité. Il tient le rail 5 V qui alimente les servos (les appels de courant des petits servos SG90). Il a un sens : la bande « − » se place côté pastille 2 (ronde). Lis la valeur et la tension sur le cylindre. La valeur est 470 µF sur ffp5cs, alors que msp1 utilise une valeur plus petite.'
+    plus_loin: |-
+      **À quoi il est relié.** Sa patte + (pastille 1) est sur `LDO_IN`, la patte − (pastille 2) à la masse `GND`. `LDO_IN` alimente les servos de J15 et J16 et U1, le régulateur 3,3 V des capteurs. Sur ffp5cs, JP1 est fermé : il court-circuite Q7, et `LDO_IN` est donc alimenté en permanence depuis le rail `+5V`.
+
+      **Comment ça marche.** Un servo qui démarre ou qui force tire un courant important d'un coup. C2 fournit ce courant pendant quelques instants, puis la source le recharge.
+
+      **Pourquoi 470 µF ici.** Sur msp1, la valeur est réduite parce que Q7 se ferme à chaque réveil sur un C2 vide, ce qui fait chuter le rail. Sur ffp5cs, JP1 est fermé : C2 se charge une fois à la mise sous tension, et ce creux n'a pas lieu. C'est une conséquence du montage, pas une mesure sur ffp5cs [à vérifier].
+
+      **Sans lui.** Les servos et U1 n'auraient plus de réservoir près d'eux, et chaque démarrage de servo se verrait davantage sur le rail.
+
+      **Tension.** C2 est un 16 V : ne le remplace pas par une pièce de tension plus basse.
+    voir:
+      - Q7
+      - J15
+      - J16
+      - JP1
+    nominal:
+      - 470 µF
+      - 16 V
+
+C3:
+  - profils:
+      - msp1
+      - n3pp
+      - ffp5cs-230v
+      - ffp5cs-12v
+    generique: 'C3 est un condensateur céramique de 100 nF, un petit disque sans sens. Il se place sur le rail 3,3 V des capteurs, entre ce rail et la masse. Son rôle : absorber les petites variations rapides de tension (le « bruit ») pour que les capteurs reçoivent une alimentation propre. C''est un condensateur de découplage.'
+    plus_loin: |-
+      **À quoi il est relié.** Une patte est sur `+3V3_SW`, le 3,3 V des capteurs fabriqué par U1, l'autre sur `GND`. Il partage ce rail avec les borniers de capteurs, comme J10.
+
+      **Comment ça marche.** Les fils vers les capteurs sont longs et les capteurs tirent des courants brefs. Le condensateur céramique réagit très vite : il fournit ces petits courants à la place du régulateur, qui est plus lent, et il coupe le bruit à haute fréquence. Le gros condensateur C12 s'occupe des variations lentes, C3 des variations rapides.
+
+      **Sur ce rail.** Sur msp1 et n3pp, `+3V3_SW` peut être coupé en sommeil (par Q7 et Q8, JP1 en 2-3) ; sur ffp5cs, JP1 est fermé et le rail reste alimenté. C3 joue le même rôle dans les deux cas.
+
+      **Sans lui.** La carte fonctionnerait peut-être, mais les mesures pourraient devenir bruitées ou instables [à vérifier sur la carte réelle].
+
+      **Pourquoi 100 nF.** C'est la valeur habituelle pour un découplage à côté d'un circuit : petite et rapide, elle complète le grand réservoir C12.
+    voir:
+      - U1
+      - C12
+
+C4:
+  - profils:
+      - msp1
+      - n3pp
+      - ffp5cs-230v
+      - ffp5cs-12v
+    generique: 'C4 est un condensateur céramique de 100 nF, un petit disque sans sens. Il se place sur le bus I2C (la liaison à deux fils qui relie l''écran OLED et les autres modules au DevKit), entre le 3,3 V et la masse. Son rôle : garder une alimentation propre pour ce bus. C''est un condensateur de découplage.'
+    plus_loin: |-
+      **À quoi il est relié.** Une patte est sur `+3V3_SW`, l'autre sur `GND`. Il partage ce rail avec J13 (l'écran OLED) et avec les pull-up R25 et R26 du bus I2C, qui tiennent les fils `I2C_SDA` et `I2C_SCL` à l'état haut.
+
+      **Comment ça marche.** Les signaux I2C (`I2C_SDA` et `I2C_SCL`) changent d'état très vite. Chaque changement provoque un petit appel de courant chez les modules I2C. Le condensateur céramique fournit ce courant sur place et coupe le bruit rapide avant qu'il ne se propage dans le reste du rail `+3V3_SW`.
+
+      **Sur ce rail.** Sur msp1 et n3pp, `+3V3_SW` peut être coupé en sommeil ; sur ffp5cs, JP1 est fermé et le rail reste alimenté. C4 joue le même rôle dans tous les cas.
+
+      **Sans lui.** Les modules I2C pourraient recevoir une alimentation bruitée, avec des échanges qui échouent par moments [à vérifier sur la carte réelle].
+
+      **Pourquoi 100 nF.** C'est la valeur habituelle pour un découplage local : petite et rapide.
+    voir:
+      - J13
+      - R25
+      - R26
+
+C5:
+  - profils:
+      - ffp5cs-12v
+    generique: 'C5 est un gros condensateur électrolytique (470 µF, 25 V) : un réservoir d''électricité. Il n''existe que sur ffp5cs 12 V, où la carte est alimentée par le bus 12 V d''une batterie AGM. Il lisse la tension de ce bus. Il a un sens : la bande « − » se place côté pastille 2 (ronde), et la pastille carrée est le +. Lis la tension sur le cylindre : C5 est un 25 V, il ne se confond pas avec une pièce de tension plus basse.'
+    plus_loin: |-
+      **À quoi il est relié.** Sa patte + (pastille 1) est sur `VBAT12_PROT`, le bus 12 V après la protection (Q11, D9 et D8) ; sa patte − (pastille 2) est sur `GND`. Le bus alimente ensuite le buck, le module qui fabrique le 5,2 V de la carte.
+
+      **Comment ça marche.** Le régulateur de charge PWM hache le courant : le bus 12 V ondule. C5 absorbe ces variations avec le buck et la TVS D8, qui écrête les surtensions.
+
+      **Pourquoi 25 V.** En charge d'absorption, une batterie AGM monte à 14,4 V [à vérifier]. 14,5 V ont été mesurés en sortie du régulateur PWM [mesuré]. Une pièce de tension plus basse n'aurait pas la marge. Une simulation de surtension de 30 V pendant 2 ms écrête le bus à 21,1 V par D8 [simulé] : C5 tient.
+
+      **Sans lui.** L'ondulation du bus serait mal absorbée. C5 compte comme pièce d'alimentation : il est sur le bus 12 V protégé, et son sens compte.
+
+      **Pourquoi 470 µF.** Le dépôt ne justifie pas cette valeur [à vérifier].
+    voir:
+      - Q11
+      - D8
+      - D9
+      - J26
+    nominal:
+      - 25 V
+
+C6:
+  - profils:
+      - msp1
+    generique: 'C6 est un condensateur céramique de 100 nF, un petit disque sans sens. Il filtre l''entrée analogique A du DevKit : il lisse la tension mesurée pour que le convertisseur (l''ADC, qui transforme une tension en nombre) lise une valeur stable. Sur msp1, cette entrée mesure une cellule de lumière (LDR) du tracker, branchée sur J31.'
+    plus_loin: |-
+      **À quoi il est relié.** Une patte est sur `ADC_A`, l'entrée analogique du DevKit, l'autre sur `GND`. En amont, R50 (1 kΩ) est en série entre le bornier J31 et l'entrée. Avec R43 (10 kΩ), JP16 fermé, la LDR forme un pont diviseur : la tension sur `ADC_A` change avec la lumière.
+
+      **Comment ça marche.** R50 et C6 forment un filtre : ensemble, ils laissent passer les variations lentes (la lumière qui change) et freinent le bruit rapide capté par les longs fils du capteur. Avec R50 seule, la fréquence de coupure serait vers 1,6 kHz [calculé] ; la résistance du capteur la baisse un peu.
+
+      **Sans lui.** La mesure serait plus bruitée, et R50 perdrait une partie de son intérêt. 
+
+      **Pourquoi 100 nF.** Avec R50 (1 kΩ), c'est un choix courant pour filtrer une entrée lente sans la ralentir trop. [à vérifier : le dépôt ne justifie pas la valeur]
+    voir:
+      - J31
+      - R50
+  - profils:
+      - n3pp
+    generique: 'C6 est un condensateur céramique de 100 nF, un petit disque sans sens. Il filtre l''entrée analogique A du DevKit : il lisse la tension mesurée pour que le convertisseur (l''ADC, qui transforme une tension en nombre) lise une valeur stable. Sur n3pp, cette entrée mesure une sonde d''humidité du sol branchée sur J31.'
+    plus_loin: |-
+      **À quoi il est relié.** Une patte est sur `ADC_A`, l'entrée analogique du DevKit, l'autre sur `GND`. En amont, R50 (1 kΩ) est en série entre le bornier J31 et l'entrée. Sur n3pp, JP16 est sans cavalier : le bas de pont R43 n'est pas posé, et la sonde du sol donne directement une tension.
+
+      **Comment ça marche.** R50 et C6 forment un filtre : ensemble, ils laissent passer les variations lentes (l'humidité du sol change doucement) et freinent le bruit rapide capté par les fils de la sonde. Avec R50 seule, la fréquence de coupure serait vers 1,6 kHz [calculé] ; la résistance de la sonde la baisse un peu.
+
+      **Sans lui.** La mesure de la sonde serait plus bruitée.
+
+      **Pourquoi 100 nF.** Avec R50 (1 kΩ), c'est un choix courant pour filtrer une entrée lente sans la ralentir trop. [à vérifier : le dépôt ne justifie pas la valeur]
+    voir:
+      - J31
+      - R50
+      - JP16
+
+C7:
+  - profils:
+      - msp1
+    generique: 'C7 est un condensateur céramique de 100 nF, un petit disque sans sens. Il filtre l''entrée analogique B du DevKit : il lisse la tension mesurée pour que le convertisseur (l''ADC, qui transforme une tension en nombre) lise une valeur stable. Sur msp1, cette entrée mesure une cellule de lumière (LDR) du tracker, branchée sur J32.'
+    plus_loin: |-
+      **À quoi il est relié.** Une patte est sur `ADC_B`, l'entrée analogique du DevKit, l'autre sur `GND`. En amont, R51 (1 kΩ) est en série entre le bornier J32 et l'entrée. Avec R44 (10 kΩ), JP17 fermé, la LDR forme un pont diviseur : la tension sur `ADC_B` change avec la lumière.
+
+      **Comment ça marche.** R51 et C7 forment un filtre : ensemble, ils laissent passer les variations lentes (la lumière qui change) et freinent le bruit rapide capté par les longs fils du capteur. Avec R51 seule, la fréquence de coupure serait vers 1,6 kHz [calculé] ; la résistance du capteur la baisse un peu.
+
+      **Sans lui.** La mesure serait plus bruitée, et R51 perdrait une partie de son intérêt. 
+
+      **Pourquoi 100 nF.** Avec R51 (1 kΩ), c'est un choix courant pour filtrer une entrée lente sans la ralentir trop. [à vérifier : le dépôt ne justifie pas la valeur]
+    voir:
+      - J32
+      - R51
+  - profils:
+      - n3pp
+    generique: 'C7 est un condensateur céramique de 100 nF, un petit disque sans sens. Il filtre l''entrée analogique B du DevKit : il lisse la tension mesurée pour que le convertisseur (l''ADC, qui transforme une tension en nombre) lise une valeur stable. Sur n3pp, cette entrée mesure une sonde d''humidité du sol branchée sur J32.'
+    plus_loin: |-
+      **À quoi il est relié.** Une patte est sur `ADC_B`, l'entrée analogique du DevKit, l'autre sur `GND`. En amont, R51 (1 kΩ) est en série entre le bornier J32 et l'entrée. Sur n3pp, JP17 est sans cavalier : le bas de pont R44 n'est pas posé, et la sonde du sol donne directement une tension.
+
+      **Comment ça marche.** R51 et C7 forment un filtre : ensemble, ils laissent passer les variations lentes (l'humidité du sol change doucement) et freinent le bruit rapide capté par les fils de la sonde. Avec R51 seule, la fréquence de coupure serait vers 1,6 kHz [calculé] ; la résistance de la sonde la baisse un peu.
+
+      **Sans lui.** La mesure de la sonde serait plus bruitée.
+
+      **Pourquoi 100 nF.** Avec R51 (1 kΩ), c'est un choix courant pour filtrer une entrée lente sans la ralentir trop. [à vérifier : le dépôt ne justifie pas la valeur]
+    voir:
+      - J32
+      - R51
+      - JP17
+
+C8:
+  - profils:
+      - msp1
+    generique: 'C8 est un condensateur céramique de 100 nF, un petit disque sans sens. Il filtre l''entrée analogique C du DevKit : il lisse la tension mesurée pour que le convertisseur (l''ADC, qui transforme une tension en nombre) lise une valeur stable. Sur msp1, cette entrée mesure une cellule de lumière (LDR) du tracker, branchée sur J33.'
+    plus_loin: |-
+      **À quoi il est relié.** Une patte est sur `ADC_C`, l'entrée analogique du DevKit, l'autre sur `GND`. En amont, R52 (1 kΩ) est en série entre le bornier J33 et l'entrée. Avec R45 (10 kΩ), JP18 fermé, la LDR forme un pont diviseur : la tension sur `ADC_C` change avec la lumière.
+
+      **Comment ça marche.** R52 et C8 forment un filtre : ensemble, ils laissent passer les variations lentes (la lumière qui change) et freinent le bruit rapide capté par les longs fils du capteur. Avec R52 seule, la fréquence de coupure serait vers 1,6 kHz [calculé] ; la résistance du capteur la baisse un peu.
+
+      **Sans lui.** La mesure serait plus bruitée, et R52 perdrait une partie de son intérêt. 
+
+      **Pourquoi 100 nF.** Avec R52 (1 kΩ), c'est un choix courant pour filtrer une entrée lente sans la ralentir trop. [à vérifier : le dépôt ne justifie pas la valeur]
+    voir:
+      - J33
+      - R52
+  - profils:
+      - n3pp
+    generique: 'C8 est un condensateur céramique de 100 nF, un petit disque sans sens. Il filtre l''entrée analogique C du DevKit : il lisse la tension mesurée pour que le convertisseur (l''ADC, qui transforme une tension en nombre) lise une valeur stable. Sur n3pp, cette entrée mesure une sonde d''humidité du sol branchée sur J33.'
+    plus_loin: |-
+      **À quoi il est relié.** Une patte est sur `ADC_C`, l'entrée analogique du DevKit, l'autre sur `GND`. En amont, R52 (1 kΩ) est en série entre le bornier J33 et l'entrée. Sur n3pp, JP18 est sans cavalier : le bas de pont R45 n'est pas posé, et la sonde du sol donne directement une tension.
+
+      **Comment ça marche.** R52 et C8 forment un filtre : ensemble, ils laissent passer les variations lentes (l'humidité du sol change doucement) et freinent le bruit rapide capté par les fils de la sonde. Avec R52 seule, la fréquence de coupure serait vers 1,6 kHz [calculé] ; la résistance de la sonde la baisse un peu.
+
+      **Sans lui.** La mesure de la sonde serait plus bruitée.
+
+      **Pourquoi 100 nF.** Avec R52 (1 kΩ), c'est un choix courant pour filtrer une entrée lente sans la ralentir trop. [à vérifier : le dépôt ne justifie pas la valeur]
+    voir:
+      - J33
+      - R52
+      - JP18
+
+C9:
+  - profils:
+      - msp1
+    generique: 'C9 est un condensateur céramique de 100 nF, un petit disque sans sens. Il filtre l''entrée analogique D du DevKit : il lisse la tension mesurée pour que le convertisseur (l''ADC, qui transforme une tension en nombre) lise une valeur stable. Sur msp1, cette entrée mesure une cellule de lumière (LDR) du tracker, branchée sur J34.'
+    plus_loin: |-
+      **À quoi il est relié.** Une patte est sur `ADC_D`, l'entrée analogique du DevKit, l'autre sur `GND`. En amont, R53 (1 kΩ) est en série entre le bornier J34 et l'entrée. Avec R46 (10 kΩ), JP19 fermé, la LDR forme un pont diviseur : la tension sur `ADC_D` change avec la lumière.
+
+      **Comment ça marche.** R53 et C9 forment un filtre : ensemble, ils laissent passer les variations lentes (la lumière qui change) et freinent le bruit rapide capté par les longs fils du capteur. Avec R53 seule, la fréquence de coupure serait vers 1,6 kHz [calculé] ; la résistance du capteur la baisse un peu.
+
+      **Sans lui.** La mesure serait plus bruitée, et R53 perdrait une partie de son intérêt. 
+
+      **Pourquoi 100 nF.** Avec R53 (1 kΩ), c'est un choix courant pour filtrer une entrée lente sans la ralentir trop. [à vérifier : le dépôt ne justifie pas la valeur]
+    voir:
+      - J34
+      - R53
+  - profils:
+      - n3pp
+    generique: 'C9 est un condensateur céramique de 100 nF, un petit disque sans sens. Il filtre l''entrée analogique D du DevKit : il lisse la tension mesurée pour que le convertisseur (l''ADC, qui transforme une tension en nombre) lise une valeur stable. Sur n3pp, cette entrée mesure une sonde d''humidité du sol branchée sur J34.'
+    plus_loin: |-
+      **À quoi il est relié.** Une patte est sur `ADC_D`, l'entrée analogique du DevKit, l'autre sur `GND`. En amont, R53 (1 kΩ) est en série entre le bornier J34 et l'entrée. Sur n3pp, JP19 est sans cavalier : le bas de pont R46 n'est pas posé, et la sonde du sol donne directement une tension.
+
+      **Comment ça marche.** R53 et C9 forment un filtre : ensemble, ils laissent passer les variations lentes (l'humidité du sol change doucement) et freinent le bruit rapide capté par les fils de la sonde. Avec R53 seule, la fréquence de coupure serait vers 1,6 kHz [calculé] ; la résistance de la sonde la baisse un peu.
+
+      **Sans lui.** La mesure de la sonde serait plus bruitée.
+
+      **Pourquoi 100 nF.** Avec R53 (1 kΩ), c'est un choix courant pour filtrer une entrée lente sans la ralentir trop. [à vérifier : le dépôt ne justifie pas la valeur]
+    voir:
+      - J34
+      - R53
+      - JP19
+
+C10:
+  - profils:
+      - msp1
+    generique: 'C10 est un condensateur céramique de 100 nF, un petit disque sans sens. Il filtre l''entrée analogique E du DevKit : il lisse la tension mesurée pour que le convertisseur (l''ADC, qui transforme une tension en nombre) lise une valeur stable. Sur msp1, cette entrée mesure le module d''humidité du sol branché sur J12.'
+    plus_loin: |-
+      **À quoi il est relié.** Une patte est sur `ADC_E`, l'entrée analogique du DevKit, l'autre sur `GND`. En amont, R54 (1 kΩ) est en série entre le bornier J12 et l'entrée. Sur msp1, JP20 est sans cavalier et R27 n'est pas posé : le module d'humidité donne déjà une tension, il n'a pas besoin de bas de pont.
+
+      **Comment ça marche.** R54 et C10 forment un filtre : ils laissent passer les variations lentes (l'humidité du sol change doucement) et freinent le bruit rapide capté par les fils du module. Avec R54 seule, la fréquence de coupure serait vers 1,6 kHz [calculé] ; la résistance de sortie du module la baisse un peu.
+
+      **Sans lui.** La mesure d'humidité serait plus bruitée.
+
+      **Pourquoi 100 nF.** Avec R54 (1 kΩ), c'est un choix courant pour filtrer une entrée lente. [à vérifier : le dépôt ne justifie pas la valeur]
+    voir:
+      - J12
+      - R54
+  - profils:
+      - n3pp
+      - ffp5cs-230v
+      - ffp5cs-12v
+    generique: 'C10 est un condensateur céramique de 100 nF, un petit disque sans sens. Il filtre l''entrée analogique E du DevKit : il lisse la tension mesurée pour que le convertisseur (l''ADC, qui transforme une tension en nombre) lise une valeur stable. Sur ce profil, cette entrée mesure la cellule de lumière (LDR) branchée sur J12.'
+    plus_loin: |-
+      **À quoi il est relié.** Une patte est sur `ADC_E`, l'entrée analogique du DevKit, l'autre sur `GND`. En amont, R54 (1 kΩ) est en série entre le bornier J12 et l'entrée. La LDR est entre `+3V3_SW` et l'entrée ; avec JP20 fermé, R27 (10 kΩ) la relie à la masse : c'est un pont diviseur, et la tension sur `ADC_E` change avec la lumière.
+
+      **Comment ça marche.** R54 et C10 forment un filtre : ils laissent passer les variations lentes (la lumière change doucement) et freinent le bruit rapide capté par les longs fils de la LDR. Avec R54 seule, la fréquence de coupure serait vers 1,6 kHz [calculé] ; la résistance du capteur la baisse un peu.
+
+      **Sans lui.** La mesure de lumière serait plus bruitée.
+
+      **Pourquoi 100 nF.** Avec R54 (1 kΩ), c'est un choix courant pour filtrer une entrée lente. [à vérifier : le dépôt ne justifie pas la valeur]
+    voir:
+      - J12
+      - R54
+      - R27
+      - JP20
+
+C11:
+  - profils:
+      - msp1
+      - n3pp
+      - ffp5cs-230v
+      - ffp5cs-12v
+    generique: 'C11 est un condensateur électrolytique (10 µF, 25 V) : un petit réservoir d''électricité. Il se place à l''entrée du régulateur U1, la pièce qui fabrique le 3,3 V des capteurs à partir du 5 V. Il garde l''entrée de U1 stable. Il a un sens : la bande « − » se place côté pastille 2 (ronde), et la pastille carrée est le +. Lis la tension sur le cylindre : ne pose jamais une pièce de tension plus basse.'
+    plus_loin: |-
+      **À quoi il est relié.** Sa patte + (pastille 1) est sur `LDO_IN`, l'entrée de U1 (broche 3 du LD1117) ; sa patte − (pastille 2) est sur `GND`. `LDO_IN` arrive du rail `+5V` : à travers Q7 sur msp1 et n3pp (JP1 en 2-3), directement par JP1 fermé sur ffp5cs.
+
+      **Comment ça marche.** Un régulateur linéaire comme le LD1117 a besoin d'une entrée propre : si elle bouge trop vite, sa sortie bouge aussi. C11 fournit les petits courants rapides que U1 réclame et lisse l'entrée. Il travaille avec C12, sur la sortie.
+
+      **Sans lui.** L'entrée de U1 serait plus nerveuse, et le 3,3 V des capteurs (`+3V3_SW`) risquerait d'être moins stable. C11 compte comme pièce d'alimentation : il est sur l'entrée du régulateur, et son sens compte.
+
+      **Pourquoi 10 µF / 25 V.** Les sources ne disent pas pourquoi cette valeur ni pourquoi 25 V plutôt que 16 V [à vérifier]. Le guide demande seulement de poser la valeur et la tension écrites dans la liste.
+    voir:
+      - U1
+      - Q7
+      - C12
+      - JP1
+    nominal:
+      - 25 V
+
+C12:
+  - profils:
+      - msp1
+      - n3pp
+      - ffp5cs-230v
+      - ffp5cs-12v
+    generique: 'C12 est un condensateur électrolytique (100 µF, 16 V) : un petit réservoir d''électricité. Il se place à la sortie du régulateur U1, celle qui donne le 3,3 V des capteurs. Un régulateur LD1117 a besoin de ce condensateur pour rester stable. Il a un sens : la bande « − » se place côté pastille 2 (ronde), et la pastille carrée est le +. Lis la tension sur le cylindre : ne pose jamais une pièce de tension plus basse.'
+    plus_loin: |-
+      **À quoi il est relié.** Sa patte + (pastille 1) est sur `+3V3_SW`, la sortie de U1 (broche 2 du LD1117) ; sa patte − (pastille 2) est sur `GND`. `+3V3_SW` alimente les capteurs, l'écran OLED et le bus I2C ; les condensateurs C3 et C4 y sont aussi reliés.
+
+      **Comment ça marche.** Un régulateur linéaire corrige sa sortie en continu. Pour que cette correction ne se mette pas à osciller, le LD1117 demande sur sa sortie un condensateur électrolytique d'au moins 10 µF, autant que C11 (c'est le guide qui le dit). C12 joue ce rôle et fournit aussi les gros appels de courant des capteurs.
+
+      **Sans lui.** Le régulateur pourrait devenir instable et le 3,3 V des capteurs ne serait plus fiable. C12 compte comme pièce d'alimentation : il est sur la sortie du régulateur, et son sens compte.
+
+      **Pourquoi 100 µF / 16 V.** Bien plus que le minimum demandé (la valeur de C11, 10 µF), ce qui laisse de la marge ; 16 V est largement au-dessus de 3,3 V.
+    voir:
+      - U1
+      - C11
+      - C3
+      - C4
+    nominal:
+      - 16 V
+
+C13:
+  - profils:
+      - msp1
+    generique: 'C13 est un condensateur céramique de 100 nF, un petit disque sans sens. Il filtre l''entrée `ADC_VBAT` du DevKit, celle qui mesure la tension de la cellule 18650 : il lisse la tension pour que le convertisseur (l''ADC, qui transforme une tension en nombre) lise une valeur stable.'
+    plus_loin: |-
+      **À quoi il est relié.** Une patte est sur `ADC_VBAT`, l'autre sur `GND`. La tension de la cellule arrive par J25, passe par le pont R38 (100 kΩ) et R58 (100 kΩ), JP12 étant en 2-3, puis par R49 (1 kΩ) en série. Le pont ramène 4,2 V à 2,10 V [calculé]. D11 limite la tension si une source trop haute est branchée par erreur.
+
+      **Comment ça marche.** Un pont de grosses résistances donne une source « molle » : l'entrée de l'ADC y puise de petites charges qui font bouger la mesure. C13 les fournit sur place. Avec R38 et R58 en parallèle plus R49, la coupure du filtre est vers 31 Hz [calculé] : seules les variations lentes de la pile passent.
+
+      **Sans lui.** La mesure de la pile fluctuerait, et le firmware pourrait mal juger l'état de charge.
+
+      **Pourquoi 100 nF.** Le dépôt ne justifie pas la valeur ; c'est un filtre courant pour une mesure lente [à vérifier].
+    voir:
+      - J25
+      - R38
+      - R58
+      - R49
+      - D11
+      - JP12
+  - profils:
+      - n3pp
+    generique: 'C13 est un condensateur céramique de 100 nF, un petit disque sans sens. Il filtre l''entrée `ADC_VBAT` du DevKit, celle qui mesure une tension : il lisse la tension pour que le convertisseur (l''ADC, qui transforme une tension en nombre) lise une valeur stable. Sur n3pp, il n''y a pas de batterie : la mesure sert à lire le 5 V du chargeur.'
+    plus_loin: |-
+      **À quoi il est relié.** Une patte est sur `ADC_VBAT`, l'autre sur `GND`. La tension arrive par J25, passe par le pont R38 (100 kΩ) et R58 (100 kΩ), JP12 étant en 2-3, puis par R49 (1 kΩ) en série. Le guide prévoit un fil entre J25-1 et le +5V de J18-1 : l'entrée lit alors 2,5 V [calculé]. Ce fil est à vérifier au premier allumage [à vérifier]. D11 limite la tension si une source trop haute est branchée par erreur.
+
+      **Pourquoi cette mesure.** n3pp n'a pas de batterie. Sans ce fil, le firmware croirait la batterie vide et partirait en veille d'urgence.
+
+      **Comment ça marche.** Un pont de grosses résistances donne une source « molle » : l'entrée de l'ADC y puise de petites charges qui font bouger la mesure. C13 les fournit sur place. Avec R38 et R58 en parallèle plus R49, la coupure du filtre est vers 31 Hz [calculé].
+
+      **Sans lui.** La mesure fluctuerait.
+
+      **Pourquoi 100 nF.** Le dépôt ne justifie pas la valeur ; c'est un filtre courant pour une mesure lente [à vérifier].
+    voir:
+      - J25
+      - R38
+      - R58
+      - R49
+      - D11
+      - JP12
+  - profils:
+      - ffp5cs-12v
+    generique: 'C13 est un condensateur céramique de 100 nF, un petit disque sans sens. Il filtre l''entrée `ADC_VBAT` du DevKit : il lisse la tension mesurée pour que le convertisseur (l''ADC, qui transforme une tension en nombre) lise une valeur stable. Sur ffp5cs 12 V, cette mesure est la sonde du bus 12 V, facultative.'
+    plus_loin: |-
+      **À quoi il est relié.** Une patte est sur `ADC_VBAT`, l'autre sur `GND`. La tension du bus arrive par J25, passe par le pont R38 (100 kΩ) et R39 (18 kΩ), JP12 étant en 1-2, puis par R49 (1 kΩ) en série. Le pont ramène 14,7 V à 2,24 V [calculé]. D11 limite la tension si une source trop haute est branchée par erreur.
+
+      **Comment ça marche.** Le pont est une source « molle » : l'entrée de l'ADC y puise de petites charges qui font bouger la mesure. C13 les fournit sur place. Avec R38 et R39 en parallèle plus R49, la coupure du filtre est vers 98 Hz [calculé] : seules les variations lentes du bus passent.
+
+      **Aujourd'hui.** Aucun firmware ne lit `ADC_VBAT` sur ce profil : la batterie est mesurée par l'INA226 [à vérifier]. La sonde est facultative, et C13 ne sert que si elle est posée et lue un jour.
+
+      **Sans lui.** La mesure fluctuerait.
+
+      **Pourquoi 100 nF.** Le dépôt ne justifie pas la valeur ; c'est un filtre courant pour une mesure lente [à vérifier].
+    voir:
+      - J25
+      - R38
+      - R39
+      - R49
+      - D11
+      - JP12
+
+C14:
+  - profils:
+      - msp1
+    generique: 'C14 est un condensateur électrolytique (220 µF, 16 V) : un petit réservoir d''électricité. Il se place juste derrière la diode D5, du côté du DevKit. Quand le rail 5 V de la carte chute un instant, D5 se bloque et C14 continue d''alimenter le DevKit. Il a un sens : la bande « − » se place côté pastille 2 (ronde), et la pastille carrée est le +. Lis la tension sur le cylindre : ne pose jamais une pièce de tension plus basse.'
+    plus_loin: |-
+      **À quoi il est relié.** Sa patte + (pastille 1) est sur `VIN_5V`, la broche 5 V du DevKit ; sa patte − (pastille 2) est sur `GND`. Il est derrière D5, donc « après la diode » : D5 empêche le courant de repartir vers le rail `+5V`, et C14 ne peut se vider que dans le DevKit.
+
+      **Comment ça marche.** À chaque réveil, Q7 se ferme sur C2 vide et le rail `+5V` chute un instant. La tension de `+5V` baisse, D5 se bloque, et C14 tient le DevKit. Dans la simulation (boost 5,1 V limité à 1 A, C2 à 470 µF, sans C14), le 3,3 V du DevKit descend jusqu'à 2,16 V et reste sous 3,0 V pendant 2,0 ms [simulé]. Avec la pose de msp1 (C2 à 100 µF et C14), il reste à 3,30 V, avec un boost à 5,1 V comme à 5,2 V [simulé].
+
+      **Sans lui.** Avec C2 à 100 µF mais sans C14, la simulation donne un creux à 2,74 V pendant 0,2 ms (boost 5,1 V limité à 1 A) [simulé] : pas forcément un redémarrage, mais une marge mince au moment où le firmware allume le rail. C14 compte comme pièce d'alimentation : il est sur la broche 5 V du DevKit, et son sens compte.
+
+      **Pourquoi 220 µF / 16 V.** La simulation montre l'effet de cette valeur sur le creux [simulé]. 16 V est largement au-dessus des 5 V.
+    voir:
+      - D5
+      - JP22
+      - Q7
+      - C2
+    nominal:
+      - 16 V
+  - profils:
+      - n3pp
+    generique: 'C14 est un condensateur électrolytique (220 µF, 16 V) : un petit réservoir d''électricité. Il se place juste derrière la diode D5, du côté du DevKit. Sur n3pp, le cavalier JP22 court-circuite D5 : C14 est alors relié directement au rail 5 V et sert de réservoir de plus, tout près du DevKit. Il a un sens : la bande « − » se place côté pastille 2 (ronde), et la pastille carrée est le +. Lis la tension sur le cylindre : ne pose jamais une pièce de tension plus basse.'
+    plus_loin: |-
+      **À quoi il est relié.** Sa patte + (pastille 1) est sur `VIN_5V`, la broche 5 V du DevKit ; sa patte − (pastille 2) est sur `GND`. Il est derrière D5. Sur n3pp, JP22 est posé et contourne D5 : le courant passe alors par le cavalier, et C14 reste le réservoir du DevKit.
+
+      **Comment ça marche.** Avec JP22 posé, D5 ne se bloque jamais : C14 ajoute simplement sa réserve à celle de C1, au plus près de la broche 5 V du DevKit. Sur n3pp, C2 n'est pas posé : quand Q7 se ferme au réveil, il n'a presque rien à remplir. Avec un boost et sans C2, la simulation donne 3,30 V au DevKit [simulé] ; elle n'a pas été refaite avec le chargeur de n3pp [à vérifier].
+
+      **Sans lui.** Le DevKit serait un peu plus sensible aux creux du rail (pointes du Wi-Fi, module relais) [à vérifier : non simulé pour n3pp]. C14 compte comme pièce d'alimentation : il est sur la broche 5 V du DevKit, et son sens compte.
+
+      **Pourquoi 220 µF / 16 V.** La valeur a été étudiée en simulation sur msp1 ; C14 est posé sur toutes les cartes. 16 V est largement au-dessus des 5 V.
+    voir:
+      - D5
+      - JP22
+      - Q7
+    nominal:
+      - 16 V
+  - profils:
+      - ffp5cs-230v
+      - ffp5cs-12v
+    generique: 'C14 est un condensateur électrolytique (220 µF, 16 V) : un petit réservoir d''électricité. Il se place juste derrière la diode D5, du côté du DevKit. Quand le rail 5 V de la carte chute un instant, D5 se bloque et C14 continue d''alimenter le DevKit. Il a un sens : la bande « − » se place côté pastille 2 (ronde), et la pastille carrée est le +. Lis la tension sur le cylindre : ne pose jamais une pièce de tension plus basse.'
+    plus_loin: |-
+      **À quoi il est relié.** Sa patte + (pastille 1) est sur `VIN_5V`, la broche 5 V du DevKit ; sa patte − (pastille 2) est sur `GND`. Il est derrière D5.
+
+      **Comment ça marche.** Quand le rail `+5V` chute un instant (l'appel d'un module relais, par exemple), D5 se bloque et C14 tient le DevKit. Sur ffp5cs, JP1 est fermé : le creux de fermeture de Q7 vu sur msp1 n'a pas lieu ici. Les simulations de C14 ont été faites sur msp1 [simulé] ; elles ne sont pas refaites pour ffp5cs [à vérifier].
+
+      **Sans lui.** Le DevKit serait plus sensible aux creux du rail `+5V`. C14 compte comme pièce d'alimentation : il est sur la broche 5 V du DevKit, et son sens compte.
+
+      **Pourquoi 220 µF / 16 V.** La valeur a été étudiée en simulation sur msp1 ; C14 est posé sur toutes les cartes. 16 V est largement au-dessus des 5 V.
+    voir:
+      - D5
+      - JP22
+      - Q7
+      - C2
+    nominal:
+      - 16 V

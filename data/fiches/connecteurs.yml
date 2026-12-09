@@ -1,0 +1,342 @@
+# Fiches des connecteurs, supports et jack (J… hors borniers). Schéma et règles : data/fiches/LISEZMOI.md.
+
+J2:
+  - profils:
+      - n3pp
+    generique: 'J2 est le jack, la prise ronde du chargeur (5,5 × 2,1 mm). C''est par lui que le 5 V du chargeur entre sur la carte. Il compte comme pièce d''alimentation : tout ce que la carte consomme passe par cette prise. Il a un sens : son ouverture regarde le bord gauche de la carte, et le centre de la fiche est le +.'
+    plus_loin: |-
+      **À quoi il est relié.** La broche 1 de J2 est sur `VIN_RAW`, l'entrée brute de la carte ; les broches 2 et 3 sont sur la masse (`GND`). `VIN_RAW` va vers Q12, le transistor qui bloque une inversion de polarité, puis rejoint le rail `+5V`. Le bornier J1 est sur le même signal `VIN_RAW` : c'est l'entrée de secours.
+
+      **Comment ça marche.** Le chargeur 5 V envoie son + par le centre de la fiche et son − par la bague. Le jack ne fait rien d'autre que relier mécaniquement ces deux contacts aux pistes de la carte. La protection contre l'inversion (Q12, R57) et celle contre les surtensions (D12) sont derrière lui.
+
+      **Pourquoi il compte comme pièce d'alimentation.** C'est le point d'entrée de toute l'énergie de la carte sur n3pp. Le guide n3pp le dit : « Le jack J2 reçoit du **5 V** seulement. Un bloc 12 V a la même fiche : lis l'étiquette du bloc avant de le brancher. »
+
+      **Sans lui.** La carte n'aurait plus d'entrée jack : il faudrait passer par J1. Une seule source à la fois, dit le guide.
+
+      **Pourquoi ce modèle.** C'est une prise de type DC-005, prévue pour environ 2,5 A d'après la conception [à vérifier : calibre de la pièce reçue]. Le sens du centre (+) reste [à vérifier sur la pièce réelle], comme l'écrit le guide.
+    voir:
+      - Q12
+      - R57
+      - D12
+      - C1
+  - profils:
+      - ffp5cs-230v
+    generique: 'J2 est le jack, la prise ronde du bloc d''alimentation 5 V (5,5 × 2,1 mm). C''est par lui que le 5 V du bloc entre sur la carte. Il compte comme pièce d''alimentation : tout ce que la carte consomme passe par cette prise. Le 230 V reste hors de la carte. Il a un sens : son ouverture regarde le bord gauche de la carte, et le centre de la fiche est le +.'
+    plus_loin: |-
+      **À quoi il est relié.** La broche 1 de J2 est sur `VIN_RAW`, l'entrée brute de la carte ; les broches 2 et 3 sont sur la masse (`GND`). `VIN_RAW` va vers Q12, le transistor qui bloque une inversion de polarité, puis rejoint le rail `+5V`, qui alimente aussi les modules relais. Le bornier J1 est sur le même signal `VIN_RAW`.
+
+      **Comment ça marche.** Le bloc envoie son + par le centre de la fiche et son − par la bague. Le jack relie seulement ces deux contacts aux pistes de la carte. La protection contre l'inversion (Q12, R57) et celle contre les surtensions (D12) sont derrière lui.
+
+      **Pourquoi il compte comme pièce d'alimentation.** C'est, avec J1, le point d'entrée de toute l'énergie de la carte sur ce profil. Le guide ffp5cs 230 V le dit : « Le jack J2 reçoit du **5 V** seulement. Un bloc 12 V a la même fiche : lis l'étiquette avant de brancher. » Il ajoute : « Jamais deux sources 5 V en même temps (J1 et J2 ensemble, ou bloc et USB sans JP22 ôté). » Le guide commun précise : « La carte porte « PAS DE 12V » près du jack. »
+
+      **Sans lui.** Le bloc se brancherait sur J1, le bornier. Une seule des deux entrées sert à la fois.
+
+      **Pourquoi ce modèle.** C'est une prise de type DC-005, prévue pour environ 2,5 A d'après la conception [à vérifier : calibre de la pièce reçue]. Le guide demande un bloc capable de fournir au moins deux ampères, trois de préférence. Le sens du centre (+) reste [à vérifier sur la pièce réelle], comme l'écrit le guide.
+    voir:
+      - Q12
+      - R57
+      - D12
+      - C1
+      - D5
+      - JP22
+
+J13:
+  - profils:
+      - msp1
+      - n3pp
+    generique: 'J13 est un support femelle à 4 trous, une petite prise où s''enfiche l''écran OLED. Le support se soude à la carte, l''écran se branche dessus et s''enlève sans fer à souder. L''écran affiche des mesures. Il utilise le bus I2C, une liaison à deux fils (SCL et SDA) qui sert à plusieurs petits modules. L''ordre des broches des écrans OLED varie d''un fournisseur à l''autre : compare avant de brancher.'
+    plus_loin: |-
+      **À quoi il est relié.** Broche 1 : `GND`. Broche 2 : `+3V3_SW`, le 3,3 V des capteurs. Broche 3 : `I2C_SCL`, l'horloge du bus. Broche 4 : `I2C_SDA`, les données. Les mêmes quatre signaux arrivent sur les autres supports I2C de la carte. Les résistances de rappel R25 (4,7 kΩ) et R26 (4,7 kΩ) tiennent SDA et SCL à `+3V3_SW` ; C4 découple ce rail.
+
+      **Comment ça marche.** L'écran est un SSD1306, 128 × 64 points, à l'adresse I2C 0x3C. Le DevKit parle au bus, l'écran répond à son adresse seulement.
+
+      **Sur ce profil.** `+3V3_SW` est le rail commuté : JP1 est parqué en 2-3 et le rail est coupé pendant le sommeil. L'écran s'éteint donc avec les capteurs, ce qui économise l'énergie.
+
+      **Sans lui.** Il n'y aurait pas d'endroit où brancher l'écran. La carte fonctionnerait quand même.
+
+      **Pourquoi un support.** Il se remplace sans dessouder. Le guide impose de vérifier l'ordre des broches du module reçu [à vérifier avec ton écran OLED réel] : un module à l'ordre différent peut recevoir le 3,3 V sur la mauvaise broche.
+    voir:
+      - R25
+      - R26
+      - C4
+      - J21
+  - profils:
+      - ffp5cs-230v
+      - ffp5cs-12v
+    generique: 'J13 est un support femelle à 4 trous, une petite prise où s''enfiche l''écran OLED. Le support se soude à la carte, l''écran se branche dessus et s''enlève sans fer à souder. L''écran affiche des informations. Il utilise le bus I2C, une liaison à deux fils (SCL et SDA) qui sert à plusieurs petits modules. L''ordre des broches des écrans OLED varie d''un fournisseur à l''autre : compare avant de brancher.'
+    plus_loin: |-
+      **À quoi il est relié.** Broche 1 : `GND`. Broche 2 : `+3V3_SW`, le 3,3 V des capteurs. Broche 3 : `I2C_SCL`, l'horloge du bus. Broche 4 : `I2C_SDA`, les données. Les mêmes quatre signaux arrivent sur les autres supports I2C de la carte. Les résistances de rappel R25 (4,7 kΩ) et R26 (4,7 kΩ) tiennent SDA et SCL à `+3V3_SW` ; C4 découple ce rail.
+
+      **Comment ça marche.** L'écran est un SSD1306, 128 × 64 points, à l'adresse I2C 0x3C. Le DevKit parle au bus, l'écran répond à son adresse seulement.
+
+      **Sur ce profil.** JP1 est fermé en 1-2 : `+3V3_SW` est alimenté en permanence, sans sommeil profond. L'écran reste donc allumé tant que la carte est sous tension.
+
+      **Sans lui.** Il n'y aurait pas d'endroit où brancher l'écran. La carte fonctionnerait quand même.
+
+      **Pourquoi un support.** Il se remplace sans dessouder. Le guide impose de vérifier l'ordre des broches du module reçu [à vérifier avec tes modules réels] : un module à l'ordre différent peut recevoir le 3,3 V sur la mauvaise broche.
+    voir:
+      - R25
+      - R26
+      - C4
+      - J14
+
+J14:
+  - profils:
+      - ffp5cs-230v
+      - ffp5cs-12v
+    generique: 'J14 est un support femelle à 4 trous pour un petit module sur le bus I2C. Le guide cite en exemple une horloge DS3231, qui garde l''heure. Le bus I2C est une liaison à deux fils (SCL et SDA) partagée par plusieurs modules. Un support se soude à la carte ; le module s''y enfiche et s''enlève sans fer à souder. L''ordre des broches des modules varie d''un fournisseur à l''autre : compare avant de brancher.'
+    plus_loin: |-
+      **À quoi il est relié.** Broche 1 : `GND`. Broche 2 : `+3V3_SW`, le 3,3 V des capteurs. Broche 3 : `I2C_SCL`. Broche 4 : `I2C_SDA`. Ce sont les mêmes fils que ceux de J13, J21, J22 et J28 : tous ces supports sont en parallèle sur le même bus. Les résistances R25 (4,7 kΩ) et R26 (4,7 kΩ) tiennent SDA et SCL à `+3V3_SW`.
+
+      **Comment ça marche.** Chaque module du bus répond à une adresse. Deux modules ne doivent pas avoir la même adresse, sinon ils se gênent. Le support lui-même ne fait que relier le module aux quatre fils.
+
+      **Sur ce profil.** JP1 est fermé en 1-2 : `+3V3_SW` est alimenté en permanence, et le module branché ici aussi.
+
+      **Sans lui.** On ne pourrait pas ajouter ce module d'extension ; le reste de la carte n'en serait pas affecté.
+
+      **Pourquoi un support.** Il permet d'ajouter ou de changer un module sans dessouder. Le guide demande de comparer l'ordre des broches du module reçu [à vérifier avec tes modules réels].
+    voir:
+      - J13
+      - R25
+      - R26
+
+J15:
+  - profils:
+      - msp1
+    generique: 'J15 est une barrette de 3 broches où se branche un servomoteur : un petit moteur qui tourne à un angle précis. Sur msp1, c''est le servo gauche-droite du tracker, la partie qui oriente le panneau. Les trois broches sont le signal, le 5 V commuté et la masse, dans cet ordre.'
+    plus_loin: |-
+      **À quoi il est relié.** Broche 1 : `SERVO_GROS_SIG`, le signal de commande, qui passe par R20 (220 Ω) depuis le DevKit. Broche 2 : `LDO_IN`, le 5 V déjà commuté par Q7. Broche 3 : `GND`. C2 (100 µF) lisse l'alimentation des servos.
+
+      **Comment ça marche.** Le DevKit envoie des impulsions courtes ; leur durée dit au servo l'angle à prendre. L'alimentation vient de `LDO_IN` : les servos suivent donc le rail capteurs.
+
+      **Sur ce profil.** JP1 est parqué en 2-3 : Q7 coupe le rail pendant le sommeil et le servo n'est plus alimenté. Deux petits servos sans signal tirent encore environ 10 mA [estimé] s'ils restent alimentés.
+
+      **Sans elle.** On ne pourrait pas brancher ce servo : le tracker ne bougerait pas.
+
+      **Pourquoi comme ça.** Une barrette se remplace et garde la carte identique pour tous les profils. Un petit servo bloqué peut tirer environ 0,65 A [estimé] : Q7 le supporte, ce courant compte pour la source 5 V.
+    voir:
+      - J16
+      - R20
+      - C2
+      - Q7
+      - JP1
+  - profils:
+      - ffp5cs-230v
+      - ffp5cs-12v
+    generique: 'J15 est une barrette de 3 broches où se branche un servomoteur : un petit moteur qui tourne à un angle précis. Sur ffp5cs, c''est le servo « gros ». Les trois broches sont le signal, le 5 V et la masse, dans cet ordre.'
+    plus_loin: |-
+      **À quoi elle est reliée.** Broche 1 : `SERVO_GROS_SIG`, le signal de commande, qui passe par R20 (220 Ω) depuis le DevKit. Broche 2 : `LDO_IN`, le 5 V déjà commuté par Q7. Broche 3 : `GND`. C2 (470 µF) lisse l'alimentation des servos.
+
+      **Comment ça marche.** Le DevKit envoie des impulsions courtes ; leur durée dit au servo l'angle à prendre. L'alimentation vient de `LDO_IN`, donc du même rail que les capteurs.
+
+      **Sur ce profil.** JP1 est fermé en 1-2 : il court-circuite Q7, `LDO_IN` reste à 5 V et le servo est alimenté en permanence, sans sommeil profond. La conception parle de servos « nourrisseurs » pour ffp5cs.
+
+      **Sans elle.** On ne pourrait pas brancher ce servo.
+
+      **Pourquoi comme ça.** Un petit servo bloqué peut tirer environ 0,65 A [estimé] : la source 5 V doit en tenir compte.
+    voir:
+      - J16
+      - R20
+      - C2
+      - Q7
+      - JP1
+
+J16:
+  - profils:
+      - msp1
+    generique: 'J16 est une barrette de 3 broches où se branche un servomoteur : un petit moteur qui tourne à un angle précis. Sur msp1, c''est le servo haut-bas du tracker. Les trois broches sont le signal, le 5 V commuté et la masse, dans le même ordre que J15.'
+    plus_loin: |-
+      **À quoi elle est reliée.** Broche 1 : `SERVO_PETITS_SIG`, le signal de commande, qui passe par R21 (220 Ω) depuis le DevKit. Broche 2 : `LDO_IN`, le 5 V déjà commuté par Q7. Broche 3 : `GND`. C2 (100 µF) lisse l'alimentation des servos.
+
+      **Comment ça marche.** Le DevKit envoie des impulsions courtes ; leur durée dit au servo l'angle à prendre. L'alimentation vient de `LDO_IN` : le servo suit le rail capteurs.
+
+      **Sur ce profil.** JP1 est parqué en 2-3 : Q7 coupe le rail pendant le sommeil et le servo n'est plus alimenté.
+
+      **Sans elle.** On ne pourrait pas brancher ce servo : le tracker ne bougerait pas dans cet axe.
+
+      **Pourquoi comme ça.** Une barrette se remplace sans dessouder. Un petit servo bloqué peut tirer environ 0,65 A [estimé] ; ce courant compte pour le choix de la source.
+    voir:
+      - J15
+      - R21
+      - C2
+      - Q7
+      - JP1
+  - profils:
+      - ffp5cs-230v
+      - ffp5cs-12v
+    generique: 'J16 est une barrette de 3 broches où se branche un servomoteur : un petit moteur qui tourne à un angle précis. Sur ffp5cs, c''est le servo « petits ». Les trois broches sont le signal, le 5 V et la masse, dans le même ordre que J15.'
+    plus_loin: |-
+      **À quoi elle est reliée.** Broche 1 : `SERVO_PETITS_SIG`, le signal de commande, qui passe par R21 (220 Ω) depuis le DevKit. Broche 2 : `LDO_IN`, le 5 V déjà commuté par Q7. Broche 3 : `GND`. C2 (470 µF) lisse l'alimentation des servos.
+
+      **Comment ça marche.** Le DevKit envoie des impulsions courtes ; leur durée dit au servo l'angle à prendre. L'alimentation vient de `LDO_IN`, donc du même rail que les capteurs.
+
+      **Sur ce profil.** JP1 est fermé en 1-2 : il court-circuite Q7, `LDO_IN` reste à 5 V et le servo est alimenté en permanence.
+
+      **Sans elle.** On ne pourrait pas brancher ce servo.
+
+      **Pourquoi comme ça.** Un petit servo bloqué peut tirer environ 0,65 A [estimé] : la source 5 V doit en tenir compte.
+    voir:
+      - J15
+      - R21
+      - C2
+      - Q7
+      - JP1
+
+J17:
+  - profils:
+      - n3pp
+    generique: 'J17 est une barrette de 6 broches : le header de service. Il donne accès au 3,3 V, à la masse, à EN (l''entrée de remise à zéro du DevKit), aux deux broches série RX0 et TX0 et au 5 V. Sur n3pp, il sert à lire le moniteur série avec un adaptateur USB-série quand le chargeur est branché, sans passer par l''USB du DevKit.'
+    plus_loin: |-
+      **À quoi elle est reliée.** Broche 1 : `+3V3`, le 3,3 V du DevKit. Broche 2 : `GND`. Broche 3 : `EN`, l'entrée d'activation du DevKit. Broche 4 : `SPARE_RX0` (RX0). Broche 5 : `SPARE_TX0` (TX0). Broche 6 : `+5V`, le rail de la carte. Ce sont les seuls signaux libres : tous les autres GPIO sont pris par la carte.
+
+      **Comment ça marche.** TX0 est la sortie série du DevKit. Un adaptateur USB-série 3,3 V la lit et la montre sur un ordinateur : c'est le moniteur série, sans toucher à l'USB du DevKit. D'après ALIMENTATION.md §10.6, sur n3pp avec JP22 posé : « débrancher le chargeur avant de brancher l'USB, ou OTA, ou moniteur série par un adaptateur USB-série 3,3 V sur J17 : deux fils seulement, GND (J17-2) et TX0 (J17-5) vers le RX de l'adaptateur. Ne relier ni J17-1 (3V3) ni J17-6 (+5V). »
+
+      **Ce qui n'est pas établi.** Envoyer des données vers RX0 par J17-4 n'est pas vérifié, car la puce USB du DevKit pilote la même ligne [à vérifier]. L'usage décrit se limite donc à la lecture.
+
+      **Sans elle.** Pas de moniteur série sans l'USB du DevKit, qui ne se branche jamais en même temps que le chargeur sur n3pp.
+
+      **Pourquoi comme ça.** La conception demande de laisser RX0 et TX0 libres pendant un téléversement par l'USB (note du schéma de la carte).
+    voir:
+      - J2
+      - D5
+      - JP22
+  - profils:
+      - msp1
+      - ffp5cs-230v
+      - ffp5cs-12v
+    generique: 'J17 est une barrette de 6 broches : le header de service. Il donne accès au 3,3 V, à la masse, à EN (l''entrée de remise à zéro du DevKit), aux deux broches série RX0 et TX0 et au 5 V. C''est un point d''accès pour des branchements de service.'
+    plus_loin: |-
+      **À quoi elle est reliée.** Broche 1 : `+3V3`, le 3,3 V du DevKit. Broche 2 : `GND`. Broche 3 : `EN`, l'entrée d'activation du DevKit. Broche 4 : `SPARE_RX0` (RX0). Broche 5 : `SPARE_TX0` (TX0). Broche 6 : `+5V`, le rail de la carte. Ce sont les seuls signaux libres : tous les autres GPIO sont pris par la carte.
+
+      **Comment ça marche.** TX0 est la sortie série du DevKit, RX0 son entrée. Un adaptateur USB-série 3,3 V peut lire TX0 pour afficher le moniteur série. ALIMENTATION.md §10.6 ne décrit cet usage que pour n3pp ; sur ce profil, il reste [à vérifier].
+
+      **Ce qui n'est pas établi.** Envoyer des données vers RX0 par J17-4 n'est pas vérifié, car la puce USB du DevKit pilote la même ligne [à vérifier]. Si tu y branches un adaptateur, le §10.6 demande : « Ne relier ni J17-1 (3V3) ni J17-6 (+5V). »
+
+      **Sans elle.** Aucun accès à EN, RX0 et TX0 par la carte. Le reste fonctionnerait.
+
+      **Pourquoi comme ça.** La carte est la même pour les quatre profils, et la barrette se soude partout. La conception demande de laisser RX0 et TX0 libres pendant un téléversement par l'USB.
+    voir:
+      - J20
+      - D5
+      - JP22
+
+J20:
+  - profils:
+      - msp1
+      - n3pp
+    generique: 'J20 est une barrette de 6 broches : un petit « rail » pour brancher des fils Dupont. Elle donne le 5 V (broches 1 et 2), la masse (3 et 4) et le 3,3 V commuté, celui des capteurs (5 et 6). Elle sert à alimenter de petits modules ajoutés plus tard.'
+    plus_loin: |-
+      **À quoi elle est reliée.** Broches 1 et 2 : `+5V`. Broches 3 et 4 : `GND`. Broches 5 et 6 : `+3V3_SW`. Les deux broches de chaque rail sont reliées entre elles : on a deux prises par tension. Les mêmes tensions sortent sur les borniers J18 (5 V) et J19 (3,3 V commuté).
+
+      **Comment ça marche.** La barrette ne fait que distribuer. `+5V` est le rail 5 V de la carte, derrière Q12. `+3V3_SW` sort du régulateur U1, alimenté à travers Q7.
+
+      **Sur ce profil.** JP1 est parqué en 2-3 : les broches 5 et 6 sont coupées pendant le sommeil, alors que les broches 1 et 2 restent à 5 V tant que la source est branchée.
+
+      **Sans elle.** On perdrait ce point de distribution ; le reste de la carte fonctionnerait.
+
+      **Pourquoi 6 broches.** La carte est la même pour tous les profils, et trois tensions en double donnent assez de prises pour des fils Dupont.
+    voir:
+      - J18
+      - J19
+      - U1
+      - Q7
+      - JP1
+  - profils:
+      - ffp5cs-230v
+      - ffp5cs-12v
+    generique: 'J20 est une barrette de 6 broches : un petit « rail » pour brancher des fils Dupont. Elle donne le 5 V (broches 1 et 2), la masse (3 et 4) et le 3,3 V des capteurs (5 et 6). Elle sert à alimenter de petits modules ajoutés plus tard.'
+    plus_loin: |-
+      **À quoi elle est reliée.** Broches 1 et 2 : `+5V`. Broches 3 et 4 : `GND`. Broches 5 et 6 : `+3V3_SW`. Les deux broches de chaque rail sont reliées entre elles : on a deux prises par tension. Les mêmes tensions sortent sur les borniers J18 (5 V) et J19 (3,3 V).
+
+      **Comment ça marche.** La barrette ne fait que distribuer. `+5V` est le rail 5 V de la carte, derrière Q12. `+3V3_SW` sort du régulateur U1, alimenté à travers Q7.
+
+      **Sur ce profil.** JP1 est fermé en 1-2 : il court-circuite Q7, donc les broches 5 et 6 restent alimentées en permanence, comme le 5 V.
+
+      **Sans elle.** On perdrait ce point de distribution ; le reste de la carte fonctionnerait.
+
+      **Pourquoi 6 broches.** La carte est la même pour tous les profils, et trois tensions en double donnent assez de prises pour des fils Dupont.
+    voir:
+      - J18
+      - J19
+      - U1
+      - Q7
+      - JP1
+
+J21:
+  - profils:
+      - msp1
+      - n3pp
+    generique: 'J21 est un support femelle à 4 trous : un port I2C libre, où l''on peut enficher un petit module (le guide msp1 cite un BME280 en exemple). Le bus I2C est une liaison à deux fils (SCL et SDA) partagée par plusieurs modules. Il n''est pas obligatoire : sans module, le port reste vide. L''ordre des broches des modules varie d''un fournisseur à l''autre : compare avant de brancher.'
+    plus_loin: |-
+      **À quoi il est relié.** Broche 1 : `GND`. Broche 2 : `+3V3_SW`, le 3,3 V des capteurs. Broche 3 : `I2C_SCL`. Broche 4 : `I2C_SDA`. Ce sont les mêmes fils que ceux de J13 : tous les supports I2C sont en parallèle sur le même bus. R25 (4,7 kΩ) et R26 (4,7 kΩ) tiennent SDA et SCL à `+3V3_SW`.
+
+      **Comment ça marche.** Le DevKit appelle chaque module par son adresse. Deux modules ne doivent pas avoir la même adresse. J21 est un « port libre » : la carte ne dit pas quel module y va, elle fournit seulement l'alimentation et le bus.
+
+      **Sur ce profil.** `+3V3_SW` est le rail commuté : JP1 est parqué en 2-3 et le rail est coupé pendant le sommeil. Un module branché ici s'éteint aussi.
+
+      **Sans lui.** Un port de moins pour ajouter un module. Rien d'autre ne change.
+
+      **Pourquoi un support.** Il permet d'ajouter un module plus tard sans dessouder.
+    voir:
+      - J13
+      - R25
+      - R26
+  - profils:
+      - ffp5cs-12v
+    generique: 'J21 est un support femelle à 4 trous : un port I2C libre, où l''on peut enficher un petit module. Le bus I2C est une liaison à deux fils (SCL et SDA) partagée par plusieurs modules. Il n''est pas obligatoire : sans module, le port reste vide. L''ordre des broches des modules varie d''un fournisseur à l''autre : compare avant de brancher.'
+    plus_loin: |-
+      **À quoi il est relié.** Broche 1 : `GND`. Broche 2 : `+3V3_SW`, le 3,3 V des capteurs. Broche 3 : `I2C_SCL`. Broche 4 : `I2C_SDA`. Ce sont les mêmes fils que ceux de J13 : tous les supports I2C sont en parallèle sur le même bus. R25 (4,7 kΩ) et R26 (4,7 kΩ) tiennent SDA et SCL à `+3V3_SW`.
+
+      **Comment ça marche.** Le DevKit appelle chaque module par son adresse. Deux modules ne doivent pas avoir la même adresse. J21 est un « port libre » : la carte ne dit pas quel module y va, elle fournit seulement l'alimentation et le bus.
+
+      **Sur ce profil.** JP1 est fermé en 1-2 : `+3V3_SW` est alimenté en permanence, et le module branché ici aussi.
+
+      **Sans lui.** Un port de moins pour ajouter un module. Rien d'autre ne change.
+
+      **Pourquoi un support.** Il permet d'ajouter un module plus tard sans dessouder.
+    voir:
+      - J13
+      - R25
+      - R26
+
+J22:
+  - profils:
+      - ffp5cs-12v
+    generique: 'J22 est un support femelle à 4 trous : un port I2C libre, où l''on peut enficher un petit module. Le bus I2C est une liaison à deux fils (SCL et SDA) partagée par plusieurs modules. Il n''est pas obligatoire : sans module, le port reste vide. L''ordre des broches des modules varie d''un fournisseur à l''autre : compare avant de brancher.'
+    plus_loin: |-
+      **À quoi il est relié.** Broche 1 : `GND`. Broche 2 : `+3V3_SW`, le 3,3 V des capteurs. Broche 3 : `I2C_SCL`. Broche 4 : `I2C_SDA`. Ce sont les mêmes fils que ceux de J13 : tous les supports I2C sont en parallèle sur le même bus. R25 (4,7 kΩ) et R26 (4,7 kΩ) tiennent SDA et SCL à `+3V3_SW`.
+
+      **Comment ça marche.** Le DevKit appelle chaque module par son adresse. Deux modules ne doivent pas avoir la même adresse. J22 est un « port libre » : la carte ne dit pas quel module y va, elle fournit seulement l'alimentation et le bus.
+
+      **Sur ce profil.** JP1 est fermé en 1-2 : `+3V3_SW` est alimenté en permanence, et le module branché ici aussi.
+
+      **Sans lui.** Un port de moins pour ajouter un module. Rien d'autre ne change.
+
+      **Pourquoi un support.** Il permet d'ajouter un module plus tard sans dessouder. La conception compte quatre ports I2C pour trois INA226 (mesure de courant) et une horloge DS3231 ; quel module va sur J22 reste [à vérifier].
+    voir:
+      - J13
+      - J21
+      - R25
+      - R26
+
+J28:
+  - profils:
+      - ffp5cs-12v
+    generique: 'J28 est un support femelle à 4 trous : le quatrième port I2C, prévu pour un INA226. Un INA226 est un petit module qui mesure la tension et le courant. Le bus I2C est une liaison à deux fils (SCL et SDA) partagée par plusieurs modules. L''ordre des broches des modules varie d''un fournisseur à l''autre : compare avant de brancher.'
+    plus_loin: |-
+      **À quoi il est relié.** Broche 1 : `GND`. Broche 2 : `+3V3_SW`, le 3,3 V des capteurs. Broche 3 : `I2C_SCL`. Broche 4 : `I2C_SDA`. Ce sont les mêmes fils que ceux de J13 : tous les supports I2C sont en parallèle sur le même bus. R25 (4,7 kΩ) et R26 (4,7 kΩ) tiennent SDA et SCL à `+3V3_SW`.
+
+      **Comment ça marche.** Le DevKit appelle chaque module par son adresse. Deux INA226 doivent donc avoir des adresses différentes sur le même bus, ce que règlent des cavaliers du module lui-même [à vérifier sur les modules reçus].
+
+      **Sur ce profil.** JP1 est fermé en 1-2 : `+3V3_SW` est alimenté en permanence, et le module branché ici aussi.
+
+      **Sans lui.** On perdrait une place pour un INA226. Rien d'autre ne change.
+
+      **Pourquoi un support.** La conception le décrit comme le 4e port I2C pour trois INA226 et une horloge DS3231. Un support permet d'ajouter ou de changer un module sans dessouder.
+    voir:
+      - J13
+      - J14
+      - J21
+      - J22
+      - R25
+      - R26
