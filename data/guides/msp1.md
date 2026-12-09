@@ -52,7 +52,7 @@ Tout ce qui alimente la carte est **hors carte** : panneau, chargeur TP4056, pil
 ### Sécurité
 
 - ☐ Seule la sortie du boost réglé à 5,2 V va sur J1. [RELIRE POLARITÉ — OPUS]
-- ☐ Le boost n'est branché sur J1 qu'après le réglage à 5,2 V et après les contrôles du guide commun.
+- ☐ Le boost n'est branché sur J1 qu'après le réglage à 5,2 V et après les contrôles du guide commun : C1 à C7 d'abord, carte débranchée ; puis le boost est branché pour C8 et C9, sous la surveillance d'un adulte.
 - ☐ Le panneau ne se branche jamais sur J25 : J25 lit la tension de la pile, il ne la charge pas. La diode D11 limite les dégâts d'une erreur, elle ne l'autorise pas.
 
 ![Ouverture : carte msp1, pièces posées en couleur, pièces vides en gris](etape-0-ouverture.png)
@@ -454,7 +454,7 @@ Six trous M3 aux coins et sur les bords. Chaque trou reçoit une vis M3 et une e
 Les contrôles C1 à C9 sont décrits dans la section 7 du **Guide commun**. Fais-les dans l'ordre. Voici ce qui change pour msp1. [RELIRE POLARITÉ — OPUS] pour C2, C3, C4, C5 et C7.
 
 :::olu grave
-Consigne : la carte reste débranchée tant que C1 à C9 ne sont pas cochés et que la page « À reprendre » ne contient aucune pièce qui touche à l'alimentation.
+Consigne : la carte reste débranchée tant que C1 à C9 ne sont pas cochés et que la page « À reprendre » ne contient aucune pièce qui touche à l'alimentation. Dans l'ordre : C1 à C7 carte débranchée, puis C8 et C9 carte branchée, sous la surveillance d'un adulte.
 :::
 
 | Contrôle | Ce qui est propre à msp1 |

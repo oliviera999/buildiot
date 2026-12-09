@@ -75,7 +75,7 @@ La tension du bloc n'est pas encore mesurée. Tant que cette mesure manque, JP22
 ### Sécurité
 
 - ☐ Le jack J2 reçoit du **5 V** seulement. Un bloc 12 V a la même fiche : lis l'étiquette avant de brancher.
-- ☐ Le bloc ne se branche qu'après les contrôles du Guide commun. [RELIRE POLARITÉ — OPUS]
+- ☐ Le bloc ne se branche qu'après les contrôles du Guide commun : C1 à C7 d'abord, carte débranchée ; puis le bloc est branché pour C8 et C9, sous la surveillance d'un adulte. [RELIRE POLARITÉ — OPUS]
 - ☐ Jamais deux sources 5 V en même temps (J1 et J2 ensemble, ou bloc et USB sans JP22 ôté).
 
 ![Ouverture : carte ffp5cs 230 V, pièces posées en couleur, pièces vides en gris](etape-0-ouverture.png)
@@ -492,7 +492,7 @@ Six trous M3 aux coins et sur les bords. Chaque trou reçoit une vis M3 et une e
 Les contrôles C1 à C9 sont décrits dans la section 7 du Guide commun. Fais-les dans l'ordre. Voici ce qui change pour ffp5cs 230 V. [RELIRE POLARITÉ — OPUS] pour C2, C3, C4, C5 et C7.
 
 :::olu grave
-Consigne : la carte reste débranchée tant que C1 à C9 ne sont pas cochés et que la page « À reprendre » ne contient aucune pièce qui touche à l'alimentation. Aucun module relais n'est branché pendant les contrôles.
+Consigne : la carte reste débranchée tant que C1 à C9 ne sont pas cochés et que la page « À reprendre » ne contient aucune pièce qui touche à l'alimentation. Aucun module relais n'est branché pendant les contrôles. Dans l'ordre : C1 à C7 carte débranchée, puis C8 et C9 carte branchée, sous la surveillance d'un adulte.
 :::
 
 | Contrôle | Ce qui est propre à ffp5cs 230 V |

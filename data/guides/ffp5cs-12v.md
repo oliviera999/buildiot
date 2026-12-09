@@ -69,7 +69,7 @@ Tout ce qui alimente la carte est hors carte : batterie AGM, régulateur solaire
 
 - ☐ Q11 protège la carte si la batterie est branchée à l'envers. Elle ne remplace pas ton contrôle de polarité. [RELIRE POLARITÉ — OPUS]
 - ☐ Le fusible lame est placé avant J26, jamais après la carte.
-- ☐ Le buck n'est relié à J37 qu'après le réglage à 5,2 V et après les contrôles du Guide commun.
+- ☐ Le buck n'est relié à J37 qu'après le réglage à 5,2 V et après les contrôles du Guide commun : C1 à C7 d'abord, carte débranchée ; puis le buck est relié pour C8 et C9, sous la surveillance d'un adulte.
 - ☐ Chaque pompe 12 V commandée par un relais porte sa diode de roue libre, côté pompe. Cette diode est hors de la carte et ne fait pas partie de ce guide ; un adulte la vérifie. [à vérifier]
 
 ![Ouverture : carte ffp5cs 12 V, pièces posées en couleur, pièces vides en gris](etape-0-ouverture.png)
@@ -124,7 +124,7 @@ Total : 2 + 6 + 1 + 1 + 1 + 3 + 1 + 3 + 1 + 2 + 6 + 1 + 1 + 1 + 1 + 1 + 2 + 1 + 
 
 ### Les cinq diodes
 
-[RELIRE POLARITÉ — OPUS] Avant chaque diode, fais les trois gestes de la section 5 du Guide commun : repérer la marque K de la carte, repérer la bague de la pièce, enfiler pour que les deux soient du même côté. Lis aussi la note sur D9 de la section 5.1.
+[RELIRE POLARITÉ — OPUS] Avant chaque diode, fais les trois gestes de la section 5 du Guide commun : repérer la marque K de la carte, repérer la bague de la pièce, enfiler pour que les deux soient du même côté. Lis aussi la note sur D9 de la section 5.1. Pour D9, la carte ne porte pas de K : un cercle marque le trou de la cathode et la lettre A celui de l'anode. [RELIRE POLARITÉ — corrigé par relecture, à contrôler sur la carte]
 
 :::olu vigilant
 Consigne : une diode se pose dans un seul sens. Vérifie la bague avant de souder.
@@ -173,14 +173,14 @@ Rôle : elle écrase les surtensions brusques du bus batterie. La carte attend u
 
 [PHOTO D8 sur la carte — à prendre par Oliv]
 
-**D9 — 1N4744A** (petite diode en verre, zener de 15 V)
+**D9 — 1N4744A** (petite diode en verre [à vérifier sur la pièce reçue], zener de 15 V)
 
-Rôle : elle limite la tension entre la grille et la source de Q11 à 15 V. Sur la carte : la cathode (K, la bague) est côté source de Q11, l'anode côté grille. D9 se pose « debout » sur la carte (anode en haut) : lis la note de la section 5.1 du Guide commun. [RELIRE POLARITÉ — OPUS] [à vérifier sur la carte réelle]
+Rôle : elle limite la tension entre la grille et la source de Q11 à 15 V. Sur la carte : la cathode (K, la bague) est côté source de Q11, l'anode côté grille. D9 se pose « debout » sur la carte (anode en haut) : lis la note de la section 5.1 du Guide commun. [RELIRE POLARITÉ — OPUS] [RELIRE POLARITÉ — corrigé par relecture, à contrôler sur la carte] [à vérifier sur la carte réelle]
 
 - ☐ J'ai lu « 1N4744A » sur la pièce.
-- ☐ J'ai repéré la marque K de D9 sur la carte. [à vérifier]
+- ☐ J'ai repéré sur la carte le cercle de D9 (trou de la cathode) et la lettre A (trou de l'anode) : D9 n'a pas de lettre K. [à vérifier]
 - ☐ J'ai repéré la bague de la zener.
-- ☐ Je l'ai enfilée, bague et K du même côté.
+- ☐ Je l'ai enfilée debout : le corps sur le cercle, bague en bas contre la carte, la patte du haut (anode) dans le trou marqué A.
 - ☐ J'ai soudé les deux pattes.
 - ☐ J'ai coupé les pattes.
 - ☐ J'ai vérifié les soudures.
@@ -528,7 +528,7 @@ Six trous M3 aux coins et sur les bords. Chaque trou reçoit une vis M3 et une e
 Les contrôles C1 à C9 sont décrits dans la section 7 du Guide commun. Fais-les dans l'ordre. Voici ce qui change pour ffp5cs 12 V. [RELIRE POLARITÉ — OPUS] pour C2, C3, C4, C5 et C7.
 
 :::olu grave
-Consigne : la carte reste débranchée de la batterie tant que C1 à C9 ne sont pas cochés et que la page « À reprendre » ne contient aucune pièce qui touche à l'alimentation. Un adulte branche la batterie.
+Consigne : la carte reste débranchée de la batterie tant que C1 à C9 ne sont pas cochés et que la page « À reprendre » ne contient aucune pièce qui touche à l'alimentation. Un adulte branche la batterie. Dans l'ordre : C1 à C7 carte débranchée, puis C8 et C9 carte branchée par un adulte, sous sa surveillance.
 :::
 
 | Contrôle | Ce qui est propre à ffp5cs 12 V |

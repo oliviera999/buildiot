@@ -56,7 +56,7 @@ Tout ce qui alimente la carte est hors carte : un chargeur 5 V, 2 A, qui se bran
 - ☐ JP22 est posé : **jamais le câble USB du DevKit en même temps que le chargeur.** Les deux sources se retrouveraient reliées à travers la seule diode du DevKit. [RELIRE POLARITÉ — OPUS]
 - ☐ Le jack J2 reçoit du **5 V** seulement. Un bloc 12 V a la même fiche : lis l'étiquette du bloc avant de le brancher.
 - ☐ Aucun 230 V sur la carte. Si la pompe fonctionne en 230 V, un adulte câble le module relais. Tu ne touches jamais à un fil 230 V.
-- ☐ Le chargeur ne se branche qu'après les contrôles du Guide commun.
+- ☐ Le chargeur ne se branche qu'après les contrôles du Guide commun : C1 à C7 d'abord, carte débranchée ; puis le chargeur est branché pour C8 et C9, sous la surveillance d'un adulte.
 
 ![Ouverture : carte n3pp, pièces posées en couleur, pièces vides en gris](etape-0-ouverture.png)
 
@@ -461,7 +461,7 @@ Six trous M3 aux coins et sur les bords. Chaque trou reçoit une vis M3 et une e
 Les contrôles C1 à C9 sont décrits dans la section 7 du Guide commun. Fais-les dans l'ordre. Voici ce qui change pour n3pp. [RELIRE POLARITÉ — OPUS] pour C2, C3, C4, C5 et C7.
 
 :::olu grave
-Consigne : la carte reste débranchée tant que C1 à C9 ne sont pas cochés et que la page « À reprendre » ne contient aucune pièce qui touche à l'alimentation.
+Consigne : la carte reste débranchée tant que C1 à C9 ne sont pas cochés et que la page « À reprendre » ne contient aucune pièce qui touche à l'alimentation. Dans l'ordre : C1 à C7 carte débranchée, puis C8 et C9 carte branchée, sous la surveillance d'un adulte.
 :::
 
 | Contrôle | Ce qui est propre à n3pp |
