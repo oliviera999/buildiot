@@ -2,25 +2,48 @@
 layout: base.njk
 titre: Accueil
 ---
-<h1>Guides de soudure de la carte n3-universal</h1>
-<p>Tu soudes une carte du projet n³ ? Choisis ta carte, puis laisse-toi guider pièce par pièce. Le site marche sans compte : ton avancement reste dans ce navigateur, rangé par numéro de carte.</p>
+{# Accroche Explorer (chantier X) : actif seulement si une page d'URL /explorer/ existe. #}
+{% set _explorer = [] %}{% for p in collections.all %}{% if p.url == '/explorer/' %}{% set _ = _explorer.push(1) %}{% endif %}{% endfor %}
+<section class="couverture" aria-labelledby="titre-accueil">
+  <div class="couverture-tranche" aria-hidden="true"></div>
+  <div class="couverture-corps">
+    <img class="couverture-logo" src="/img/logos/n3-commun.png" alt="Logo n³" width="132" height="142">
+    <div class="couverture-titre">
+      <p class="couverture-sur">Carnet de soudure · projet n³ · lycée Lyautey</p>
+      <h1 id="titre-accueil">Guides de soudure de la carte n3-universal</h1>
+      <p>Tu soudes une carte du projet n³ ? Choisis ta carte, puis laisse-toi guider pièce par pièce. Le site marche sans compte : ton avancement reste dans ce navigateur, rangé par numéro de carte.</p>
+    </div>
+    <div class="couverture-olu">
+      <img class="olu-montre" src="/img/olu/montre.png" alt="Olu montre du doigt" width="120" height="149">
+      <p class="bulle-olu"><b class="olu-nom">Olu</b>Par ici : choisis ton mode, je te montre la suite.</p>
+    </div>
+  </div>
+</section>
 
-<div class="modes">
-  <section class="carnet">
-    <h2>Souder</h2>
-    <p>À l'établi, téléphone posé à côté du fer : la prochaine pièce s'affiche, un appui par lot de pièces identiques, et la mise sous tension se déverrouille toute seule quand les contrôles sont faits.</p>
-    <a class="btn plein" href="/souder/">Commencer ou reprendre</a>
-  </section>
-  <section class="carnet">
-    <h2>Imprimer</h2>
-    <p>Le guide complet de chaque carte, en page à lire ou en PDF à imprimer, avec ses cases à cocher sur papier.</p>
-    <a class="btn" href="/imprimer/">Voir les guides</a>
-  </section>
-  <section class="carnet">
-    <h2>Explorer</h2>
-    <p class="bientot">La carte en 3D, pièce par pièce, arrive bientôt.</p>
-  </section>
-</div>
+<nav class="onglets" aria-label="Choisir un mode">
+  <a class="onglet onglet-souder" href="/souder/">
+    <b>Souder</b>
+    <span>À l'établi, téléphone posé à côté du fer : la prochaine pièce s'affiche, un appui par lot de pièces identiques, et la mise sous tension se déverrouille toute seule quand les contrôles sont faits.</span>
+    <span class="onglet-action">Commencer ou reprendre</span>
+  </a>
+  <a class="onglet" href="/imprimer/">
+    <b>Imprimer</b>
+    <span>Le guide complet de chaque carte, en page à lire ou en PDF à imprimer, avec ses cases à cocher sur papier.</span>
+    <span class="onglet-action">Voir les guides</span>
+  </a>
+  {% if _explorer.length %}
+  <a class="onglet" href="/explorer/">
+    <b>Explorer</b>
+    <span>La carte en 3D, pièce par pièce.</span>
+    <span class="onglet-action">Ouvrir la carte 3D</span>
+  </a>
+  {% else %}
+  <div class="onglet onglet-bientot" aria-disabled="true">
+    <b>Explorer <small class="etiquette">bientôt</small></b>
+    <span class="bientot">La carte en 3D, pièce par pièce, arrive bientôt.</span>
+  </div>
+  {% endif %}
+</nav>
 
 <h2>Les cinq guides</h2>
 <div class="tuiles">

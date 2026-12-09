@@ -68,7 +68,9 @@ for (const profil of PROFILS) {
     await p.locator('.barre-prog').waitFor();
     const avant = await barre(p);
     assert.match(avant, /^0\//);
-    // poser toute l'étape 1
+    // poser toute l'étape 1 (on attend d'abord qu'Alpine ait affiché le premier lot : sans cela,
+    // « isVisible » répond non tout de suite et la boucle s'arrête avant le premier geste)
+    await p.locator('.lots .lot button.btn.grand').first().waitFor({ state: 'visible', timeout: 5000 });
     for (let i = 0; i < 80; i++) {
       if ((await p.locator('.etape-num').first().innerText()) !== '1' && i > 0) break;
       const b = p.locator('.lots .lot button.btn.grand').first();

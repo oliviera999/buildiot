@@ -13,9 +13,18 @@ document.addEventListener('alpine:init', () => {
     minuteur: null,
     detail: {},
     stockageOk: true,
+    // Olu (habillage) : petite bulle brève après un lot posé, message « étape finie ».
+    bulle: '',
+    bulleMinuteur: null,
+    etapeFinie: '',
 
     init() {
       this.stockageOk = window.Avancement.disponible();
+      // Écran des contrôles : version sobre (fond blanc, ni papier ligné, ni angle, ni ruban, ni Olu).
+      this.$watch('vue', (v) => {
+        document.body.classList.toggle('sobre', v === 'controles');
+        if (v !== 'souder') this.effacerOlu();
+      });
       const url = new URL(location.href);
       let carte = (url.searchParams.get('carte') || '').trim();
       if (!carte) {
@@ -163,6 +172,28 @@ document.addEventListener('alpine:init', () => {
       return this.etat && this.blocages.length === 0;
     },
 
+    // ---------- Olu : jamais sur les contrôles (verrou), ni quand une alerte est affichée ----------
+    BULLES: ['Bien joué !', 'Une de plus de posée.', 'Et hop, la suivante !', 'Beau travail.'],
+    get alerteAffichee() {
+      // Même condition que le bandeau jaune « à vérifier / à trancher » de l'étape courante.
+      const e = this.d.etapes.find((x) => x.n === this.etape);
+      return !!e && this.pointsDe(e.lots.flatMap((l) => l.refs)).length > 0;
+    },
+    get oluPermis() {
+      return this.vue === 'souder' && this.stockageOk && !this.alerteAffichee;
+    },
+    effacerOlu() {
+      clearTimeout(this.bulleMinuteur);
+      this.bulle = '';
+      this.etapeFinie = '';
+    },
+    petiteBulle() {
+      // 4 phrases fixes, tournantes (aucun texte généré) ; disparaît seule après 2 s.
+      this.bulle = this.BULLES[this.fait % this.BULLES.length];
+      clearTimeout(this.bulleMinuteur);
+      this.bulleMinuteur = setTimeout(() => (this.bulle = ''), 2000);
+    },
+
     // ---------- gestes ----------
     noter(texte, annulation) {
       this.historique.push(annulation);
@@ -177,14 +208,21 @@ document.addEventListener('alpine:init', () => {
       this.etat.posees.push(...nouvelles);
       this.sauver();
       this.noter(`${this.plage(nouvelles)} : posée${nouvelles.length > 1 ? 's' : ''}`, { type: 'poser', refs: nouvelles, etape: this.etape });
+      this.effacerOlu();
+      const touchAlim = nouvelles.some((r) => this.estAlim(r));
       if (this.resteEtape(this.etape) === 0 && !this.toutPose) {
         this.etape = this.etapeCourante();
+        this.etapeFinie = `Étape finie. Prochaine : ${this.etape}.`;
         this.$nextTick(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      } else if (!touchAlim) {
+        // pas de bulle réjouie sur une pièce d'alimentation : le verrou reste ce qu'on voit en premier
+        this.petiteBulle();
       }
     },
     annuler() {
       const a = this.historique.pop();
       if (!a) return;
+      this.effacerOlu();
       if (a.type === 'poser') {
         this.etat.posees = this.etat.posees.filter((r) => !a.refs.includes(r));
         this.etape = a.etape;
@@ -234,10 +272,12 @@ document.addEventListener('alpine:init', () => {
       window.scrollTo({ top: 0 });
     },
     aller(vue) {
+      this.effacerOlu();
       this.vue = vue;
       window.scrollTo({ top: 0 });
     },
     changerEtape(n) {
+      this.effacerOlu();
       this.etape = n;
       this.vue = 'souder';
     },

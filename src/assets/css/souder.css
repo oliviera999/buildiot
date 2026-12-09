@@ -20,15 +20,15 @@
 .jauge { height: 6px; background: var(--papier-2); border-radius: 3px; overflow: hidden; margin: 4px 0 6px; }
 .jauge i { display: block; height: 100%; background: var(--guide); transition: width 0.3s; }
 .etapes-puces { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
-.puce { flex: none; min-width: 44px; min-height: 44px; border-radius: 10px; border: 2px solid var(--trait); background: var(--papier); font-weight: 700; color: var(--encre); padding: 0 6px; }
-.puce.texte { padding: 0 12px; font-weight: 600; }
+.puce { flex: none; min-width: 44px; min-height: 44px; border-radius: 10px; border: 2px solid var(--trait); background: var(--papier); font-family: Raleway, Cabin, sans-serif; font-weight: 800; color: var(--encre); padding: 0 6px; }
+.puce.texte { padding: 0 12px; font-family: Cabin, sans-serif; font-weight: 600; }
 .puce.finie { background: var(--guide-pale); border-color: var(--guide); color: var(--guide-fonce); }
-.puce.finie:not(.texte)::after { content: ' ✓'; }
-.puce.courante { background: var(--guide); border-color: var(--guide); color: var(--guide-encre); }
+.puce.finie:not(.texte)::after { content: ' ✓'; color: var(--vert); }
+.puce.courante { background: var(--guide-plein); border-color: var(--guide-plein); color: var(--guide-encre); }
 
 /* ---------- étape ---------- */
 .etape-tete h1 { display: flex; align-items: center; gap: 12px; font-size: clamp(24px, 5vw, 32px); margin: 8px 0 2px; }
-.etape-num { flex: none; display: grid; place-content: center; width: 48px; height: 48px; border-radius: 50%; background: var(--guide); color: var(--guide-encre); font-size: 26px; }
+.etape-num { flex: none; display: grid; place-content: center; width: 48px; height: 48px; border-radius: 50%; background: var(--guide-plein); color: var(--guide-encre); font-size: 26px; }
 .etape-reste { color: var(--encre-2); margin: 0 0 8px; }
 .bandeau-jaune { background: var(--jaune-fond); border-left: 6px solid var(--jaune); border-radius: 8px; padding: 10px 12px; margin: 8px 0; }
 .bandeau-jaune.petit { font-size: 15px; padding: 6px 10px; }
@@ -48,7 +48,7 @@
 .lot .btn.grand { margin-top: 10px; min-height: 64px; font-size: 20px; }
 .lot-detail { margin: 6px 0 0; padding-left: 18px; font-size: 15px; }
 .lot-detail li { margin: 6px 0; }
-.lien { background: none; border: 0; padding: 6px 0; min-height: 40px; color: var(--guide-fonce); text-decoration: underline; font-weight: 600; }
+.lien { background: none; border: 0; padding: 6px 0; min-height: 44px; color: var(--guide-fonce); text-decoration: underline; font-weight: 600; }
 .fin-etape .btn { margin-left: 8px; }
 .faits { columns: 2 220px; padding-left: 18px; }
 .consignes summary, .lots-faits summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
@@ -63,7 +63,7 @@
 .depart-etape h4 { margin: 14px 0 6px; font-size: 16px; }
 .depart-ligne { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0; }
 .depart-ligne .valeur { color: var(--encre-2); font-size: 14px; margin-left: 4px; }
-.ref-bascule { min-height: 44px; min-width: 52px; border-radius: 10px; border: 2px solid var(--trait); background: var(--carte); font-weight: 700; }
+.ref-bascule { min-height: 44px; min-width: 52px; border-radius: 10px; border: 2px solid var(--trait); background: var(--carte); font-family: Raleway, Cabin, sans-serif; font-weight: 800; }
 .ref-bascule.manque { background: #6b6b6b; border-color: #6b6b6b; color: #fff; text-decoration: line-through; }
 
 /* ---------- contrôles ---------- */
@@ -75,7 +75,8 @@
 .verrou-panneau small { display: block; color: var(--encre-2); }
 .controle { background: var(--carte); border-radius: var(--rayon); box-shadow: var(--ombre); padding: 10px 14px; margin: 12px 0; border-left: 8px solid var(--trait); }
 .controle.fait { border-left-color: var(--vert); }
-.controle.bloque { opacity: 0.6; }
+.controle.bloque { background: #f4f1ea; border-left-style: dashed; }
+.controle.bloque h3, .controle.bloque .case-controle { color: var(--encre-2); }
 .controle h3 { margin: 4px 0 6px; }
 .controle .groupe { display: block; font-family: Cabin; font-weight: 400; font-size: 14px; color: var(--encre-2); }
 .case-controle { display: flex; gap: 12px; align-items: flex-start; min-height: 48px; padding: 8px 0; border-top: 1px solid var(--papier-2); font-size: 17px; }
@@ -96,3 +97,59 @@
 .annonce:not(:has(span:not(:empty))):not(:has(.btn:not([style*='none']))) { display: none; }
 .annonce .btn { min-height: 48px; background: #fff; color: var(--encre); border-color: #fff; }
 .olu-etape .olu { margin: 10px 0; }
+
+/* =====================================================================
+   Habillage « atelier n³ » du mode Souder (décor : écran seulement ; le mode Souder n'est pas imprimé).
+   ===================================================================== */
+
+/* ---------- D. Pièces en étiquettes ---------- */
+.pastilles { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 6px 0 0; }
+.pastille { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 2px 12px; border-radius: 999px; font-size: 14px; font-weight: 700; line-height: 1.2; }
+.pastille.sens { background: #fff1e0; border: 2px solid #e67e22; color: #7a3f00; }
+.pastille.sens::before { content: '↻'; font-weight: 800; font-size: 16px; }
+.pastille.lot-alim { margin: 0; background: #fdecea; border: 2px solid var(--rouge); color: var(--rouge); }
+.eclair { flex: none; width: 12px; height: 16px; background: currentColor; clip-path: polygon(60% 0, 8% 58%, 44% 58%, 32% 100%, 92% 38%, 56% 38%); }
+.lot-alim::before { content: none; }
+
+/* pièce posée : coche verte, fond pâle de la couleur du guide, bordure pleine */
+.coche-v { flex: none; position: relative; display: inline-block; width: 20px; height: 20px; border-radius: 50%; background: var(--vert); }
+.coche-v::after { content: ''; position: absolute; left: 5px; top: 5px; width: 10px; height: 6px; border-left: 3px solid #fff; border-bottom: 3px solid #fff; transform: rotate(-45deg); }
+.etiquette-posee { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 4px 12px 4px 8px; border-radius: 10px; border: 2px solid var(--guide); background: var(--guide-pale); color: var(--encre); }
+.etiquette-posee b { font-family: Raleway, Cabin, sans-serif; font-weight: 800; }
+.lot-posees { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+ul.faits { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; columns: auto; padding: 0; margin: 8px 0; }
+.ref-bascule.posee { background: var(--guide-pale); border-color: var(--guide); border-width: 2px; color: var(--encre); }
+.ref-bascule.posee::after { content: ' ✓'; color: var(--vert); }
+.lien-fiche { display: inline-flex; align-items: center; min-height: 44px; margin-left: 8px; padding: 0 12px; border: 2px solid var(--guide-fonce); border-radius: 999px; color: var(--guide-fonce); font-weight: 700; font-size: 15px; text-decoration: none; vertical-align: middle; }
+.lien-fiche:hover { background: var(--guide-pale); }
+.lot-role { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 0; }
+
+/* ---------- C. Olu : bulles ---------- */
+.olu-etape .olu { grid-template-columns: 72px minmax(0, 1fr); align-items: end; background: none; padding: 0; margin: 14px 0; gap: 16px; }
+.olu-etape .olu-texte { position: relative; background: var(--guide-pale); border: 2px solid var(--guide); border-radius: 16px; padding: 10px 14px; margin: 0; }
+.olu-etape .olu-texte::before { content: ''; position: absolute; left: -9px; bottom: 18px; width: 14px; height: 14px; background: var(--guide-pale); border-left: 2px solid var(--guide); border-bottom: 2px solid var(--guide); transform: rotate(45deg); }
+.olu-fin { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; align-items: end; margin: 8px 0 4px; }
+.olu-bulle {
+  position: fixed; z-index: 15; left: 12px; bottom: 84px; display: flex; align-items: center; gap: 8px; pointer-events: none;
+  max-width: calc(100% - 24px); background: #fff; border: 2px solid var(--guide); border-radius: 16px; padding: 4px 14px 4px 6px;
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.5); font-family: Raleway, Cabin, sans-serif; font-weight: 700; font-size: 16px; color: var(--encre);
+  animation: bulle-entree 0.18s ease-out;
+}
+.olu-bulle img { width: 40px; height: auto; border-radius: 50%; background: #fff; }
+@keyframes bulle-entree { from { transform: translateY(6px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (min-width: 900px) { .olu-bulle { left: max(12px, calc(50% - 380px)); } }
+
+/* ---------- F. photo scotchée dans le mode Souder ---------- */
+.souder .image-etape { margin-top: 22px; }
+
+/* ---------- écran des contrôles : version sobre ----------
+   Fond blanc, pas de papier ligné, pas d'angle, pas de ruban, pas d'Olu : le verrou rouge se voit en premier. */
+body.sobre { background: #fff; background-image: none; }
+body.sobre::before { display: none; }
+.vue-sobre .case-controle input[type='checkbox'], .vue-sobre .controle, .vue-sobre .carnet { transform: none; }
+.vue-sobre .carnet, .vue-sobre .controle { box-shadow: none; border: 1px solid var(--trait); }
+.vue-sobre .verrou-panneau { box-shadow: none; }
+.vue-sobre .case-controle input[type='checkbox'] { border-color: var(--encre); }
+.vue-sobre .olu, .vue-sobre .olu-bulle, .vue-sobre .olu-fin, .vue-sobre .photo::before { display: none; }
+
+@media (prefers-reduced-motion: reduce) { .olu-bulle { animation: none; } }
