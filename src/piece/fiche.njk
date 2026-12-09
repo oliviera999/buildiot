@@ -70,7 +70,7 @@ mode: souder
   {% if f.etape and f.etape.image %}
   <figure class="carnet fiche-pastille">
     <a href="/guide/{{ f.profil }}/#{{ f.etape.sectionId }}">
-      <img src="/img/{{ f.profil }}/{{ f.etape.image | replace('.png', '') }}-800.webp" alt="Image de l'étape {{ f.etape.n }} : {{ f.etape.titre }}" width="800" height="309" loading="lazy">
+      <img src="/img/{{ f.profil }}/{{ f.etape.image | replace('.png', '') }}-800.webp" alt="Image de l'étape {{ f.etape.n }} : {{ f.etape.titre }}" width="800"{% if f.etape.hauteur %} height="{{ f.etape.hauteur }}"{% endif %} loading="lazy">
     </a>
     <figcaption>{{ f.ref }} se pose à l'étape {{ f.etape.n }}. <a href="/guide/{{ f.profil }}/#{{ f.etape.sectionId }}">Ouvrir l'étape dans le guide</a></figcaption>
   </figure>

@@ -5,6 +5,16 @@ import { lireFiches, indexer, urlFiche, piecesAlim, phrases } from '../../lib/fi
 
 const majuscule = (t) => (t ? t.charAt(0).toUpperCase() + t.slice(1) : t);
 
+/** Hauteur de la vignette d'étape (800 px de large), lue dans l'en-tête du PNG importé. */
+function hauteurVignette(profil, image) {
+  try {
+    const b = fs.readFileSync(new URL(`../../source/n3u/${profil}/${image}`, import.meta.url));
+    return Math.round((800 * b.readUInt32BE(20)) / b.readUInt32BE(16));
+  } catch {
+    return null;
+  }
+}
+
 /** Avertissement du guide commun (section 8) qui s'applique à toute pièce d'alimentation. */
 function regleAlim(commun) {
   const s8 = commun.sections.find((s) => /^8\./.test(s.titre));
@@ -68,7 +78,7 @@ export default function () {
         alim: alims.has(x.ref),
         remarque: x.remarque,
         roleGuide: x.role,
-        etape: e ? { n: e.n, titre: e.titre, image: e.image, sectionId: e.sectionId } : null,
+        etape: e ? { n: e.n, titre: e.titre, image: e.image, hauteur: hauteurVignette(p.id, e.image), sectionId: e.sectionId } : null,
         generique: rendre(v.generique, p.id),
         plusLoin: rendre(v.plus_loin, p.id),
         voir: v.voir
