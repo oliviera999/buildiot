@@ -62,7 +62,7 @@ ForêtMap » en haut à droite.
 - `scripts/controles/comptes.mjs` : jeton jamais rangé ni journalisé, clé d'avancement
   inchangée, bloc masqué par défaut sur chaque page, vue enseignant complète, API présente dans
   `connect-src`. Essai fait : ajouter `sessionStorage.setItem('x', jeton)` fait échouer la CI.
-- `tests/comptes.test.mjs` (8 tests, API simulée par une route Playwright) : API injoignable
+- `tests/comptes.test.mjs` (9 tests, API simulée par une route Playwright) : API injoignable
   (bouton masqué, Souder intact hors connexion), connexion et retour sur la page de départ,
   jeton absent de l'adresse, de localStorage, de sessionStorage et des cookies, synchronisation,
   « dernier écrit gagne » (409), double authentification, message d'erreur, vue enseignant.
@@ -83,6 +83,16 @@ ForêtMap » en haut à droite.
    Souder (voir le point 1 ci-dessous).
 6. Une carte jamais enregistrée sur un appareil porte une date nulle : l'état du serveur
    l'emporte toujours à la première ouverture.
+7. **Aucune requête vers ForêtMap hors du site publié** (`https://buildiot.olution.info`) : une
+   copie locale ou les tests des autres chantiers n'appellent jamais l'API (le bloc reste
+   masqué). Mes tests ouvrent une porte explicite (`window.__buildiotApi`, posé avant le
+   chargement de la page, jamais dans l'adresse). En production, tant que `FRONTEND_ORIGINS`
+   n'est pas réglée, le navigateur affiche un message CORS dans sa console, sans autre effet.
+
+## Intégration vérifiée
+
+Worktree détaché depuis le socle, puis fusions dans l'ordre P, F, H, X et cette branche : aucun
+conflit ; `npm run build`, `pdf`, `verifier` (0 erreur, 0 avertissement) et `npm test` : 64/64.
 
 ## Pas fait / limites
 
