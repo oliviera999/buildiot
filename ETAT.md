@@ -6,7 +6,8 @@ parallèles, chacun dans sa PR en brouillon. **Oliv fusionne dans l'ordre ci-des
 ## Ordre de fusion
 
 Chaque PR a été vérifiée seule (CI verte), puis toutes ensemble dans cet ordre, dans une copie de
-travail : fusions sans conflit, build, PDF, `verifier` et tests navigateur au vert.
+travail : fusions sans conflit, build, 5 PDF, `verifier` 0 erreur 0 avertissement, 64 tests
+navigateur sur 64.
 
 | # | PR | Chantier | Contenu |
 |---|---|---|---|
@@ -15,8 +16,8 @@ travail : fusions sans conflit, build, PDF, `verifier` et tests navigateur au ve
 | 3 | n° 5 | F — fiches pièces (J2) | 374 fiches à deux niveaux, `/piece/…` |
 | 4 | n° 7 | H — habillage « atelier n³ » | Carnet, photos scotchées, Olu dans Souder, écran des contrôles sobre |
 | 5 | n° 6 | X — Explorer (J3) | Vue 3D par profil |
-| 6 | PR ForêtMap | C — API de comptes (J4) | À fusionner **avant** la PR buildiot de C |
-| 7 | PR buildiot | C — comptes et avancement (J4) | Connexion par ForêtMap, avancement synchronisé |
+| 6 | ForêtMap n° 858 | C — API de comptes (J4) | À fusionner **avant** la n° 8. Brouillon : la CI de ForêtMap ne part qu'au passage « Ready for review » ; attendre qu'elle soit verte |
+| 7 | n° 8 | C — comptes et avancement (J4) | Connexion par ForêtMap, avancement synchronisé |
 
 Après la fusion d'une PR, GitHub peut demander de mettre la suivante à jour avec `main`
 (bouton « Update branch ») : c'est sans conflit.
@@ -64,15 +65,25 @@ Après la fusion d'une PR, GitHub peut demander de mettre la suivante à jour av
   - repli lisible sans WebGL.
   - Modèles meshopt : 3,1 à 3,4 Mo, ≈ 0,47 Mo en gzip `[mesuré]`. Le dépôt grossit d'environ
     13 Mo.
-- **J4 — Comptes** (chantier C) : voir sa PR.
-  - Connexion par ForêtMap, avancement synchronisé.
-  - Sans compte, tout marche comme avant.
+- **J4 — Comptes** (PR n° 8 et ForêtMap n° 858, rapport `docs/rapports/comptes.md`) :
+  - connexion facultative par ForêtMap (Google, double authentification saisie sur le site) ;
+    aucun jeton dans l'URL : jeton d'1 h gardé en mémoire ;
+  - avancement synchronisé entre appareils (le plus récent gagne), page `/compte/cartes/` pour
+    les profs ;
+  - l'API n'est appelée que depuis `https://buildiot.olution.info` ; sans compte ou sans API,
+    le bouton est masqué et tout marche comme avant ;
+  - côté ForêtMap : migration 408, routes `/api/buildiot/*`, jetons isolés du reste de l'API
+    et de G&L.
 
 ## À faire par Oliv
 
 1. **Fusionner** dans l'ordre ci-dessus.
-2. **ForêtMap, variables du serveur** (J4) : ajouter `https://buildiot.olution.info` à
-   `FRONTEND_ORIGINS` et à `FORETMAP_OAUTH_RETURN_ORIGINS`, puis redémarrer l'application.
+2. **ForêtMap, variables du serveur** (J4), après la fusion de la n° 858 :
+   - `FRONTEND_ORIGINS=https://buildiot.olution.info` (elle est vide aujourd'hui) ;
+   - `FORETMAP_OAUTH_RETURN_ORIGINS` : si elle existe, y ajouter `,https://buildiot.olution.info` ;
+     sinon ne rien faire ;
+   - redémarrer l'application. Tant que ce n'est pas fait, la console du navigateur montre un
+     refus CORS sur buildiot, sans gêne pour les élèves.
 3. **cPanel** :
    - créer le clone sur la branche `site` et la tâche planifiée ([README](README.md#publication)) ;
    - faire pointer `buildiot.olution.info` vers ce dossier ;
