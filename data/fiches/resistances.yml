@@ -1,0 +1,15 @@
+# Fiches des résistances (R…). Schéma : data/fiches/LISEZMOI.md.
+
+R57:
+  - profils: [msp1, n3pp, ffp5cs-230v, ffp5cs-12v]
+    generique: |-
+      R57 est une résistance de 100 kΩ. Elle relie la commande (la « grille ») du transistor Q12 à la masse. Grâce à elle, Q12 laisse passer le 5 V quand la source est branchée dans le bon sens, et le bloque si les fils sont inversés. Une résistance n'a pas de sens : elle se pose dans un sens ou dans l'autre.
+    plus_loin: |-
+      **À quoi elle est reliée.** Une patte de R57 va à la grille de Q12 (signal `Q12_G`), l'autre à la masse (`GND`). Q12 est un transistor MOSFET à canal P (IRF4905) placé juste après l'entrée 5 V : il reçoit l'entrée et la rend sur le rail `+5V` de la carte.
+
+      **Comment elle protège.** Un MOSFET à canal P conduit quand sa grille est nettement plus basse que sa source. R57 tient la grille à la masse. Branchée dans le bon sens, la source fait monter le rail `+5V` (d'abord à travers la diode interne de Q12) : la grille se retrouve alors bien plus bas que la source, et Q12 s'ouvre en grand. Il ne coûte que 0,05 à 0,14 V sous 1 A, selon la pièce [simulé]. Branchée à l'envers, la grille n'est jamais plus basse que la source : Q12 reste bloqué et le rail `+5V` reste à 0 V [simulé].
+
+      **Sans elle.** La grille de Q12 serait « en l'air » : Q12 pourrait rester bloqué, conduire à moitié en chauffant, ou conduire au hasard. La protection contre l'inversion ne serait plus garantie. C'est pour cela que R57 compte comme pièce d'alimentation.
+
+      **Pourquoi 100 kΩ.** Une fois chargée, la grille d'un MOSFET ne consomme presque aucun courant : une grande valeur suffit pour la tenir à la masse, sans gaspiller d'énergie. La valeur exacte n'est pas critique ; 100 kΩ est un choix courant pour ce rôle.
+    voir: [Q12, D12, C1]

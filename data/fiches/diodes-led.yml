@@ -1,0 +1,48 @@
+# Fiches des diodes et de la LED (D…, LED…). Schéma : data/fiches/LISEZMOI.md.
+
+D5:
+  - profils: [msp1, ffp5cs-12v]
+    generique: |-
+      D5 est une diode Schottky (1N5822). Une diode laisse passer le courant dans un seul sens, comme un clapet. D5 laisse le 5 V de la carte aller vers le DevKit, mais empêche le 5 V du câble USB du DevKit de remonter vers la carte et vers sa source. Elle a un sens : la bague (la cathode, K) se place du côté de la marque K de la carte.
+    plus_loin: |-
+      **À quoi elle est reliée.** Son anode est sur le rail `+5V` de la carte, sa cathode (la bague) sur `VIN_5V`, la broche 5 V du DevKit. Juste derrière elle, côté DevKit, le condensateur C14 sert de réservoir. Le cavalier JP22 est branché en parallèle de D5 : posé, il la court-circuite.
+
+      **Ce qu'elle coûte.** Une diode Schottky perd moins de tension qu'une diode ordinaire, mais elle en perd quand même : 0,3 à 0,45 V pour D5 [simulé]. C'est pour cela que la source de cette carte se règle à 5,2 V : le DevKit reçoit encore assez de tension pour que son propre régulateur fabrique le 3,3 V.
+
+      **Ce qu'elle permet.** Sur ce profil, JP22 reste sans cavalier. Grâce à D5, on peut brancher le câble USB du DevKit (pour téléverser un programme ou lire le moniteur série) alors que la carte est alimentée : le DevKit prend son courant sur celle des deux sources qui donne la tension la plus haute, et rien ne remonte vers la source de la carte [simulé].
+
+      **Sans elle.** Le 5 V de l'USB et celui de la source seraient reliés à travers la seule petite diode du DevKit, que la carte ne maîtrise pas (certains modules n'en ont pas). Il faudrait alors interdire l'USB carte alimentée. C'est pour cela que D5 compte comme pièce d'alimentation.
+
+      **Pourquoi une 1N5822.** C'est une diode Schottky prévue pour 3 A : une faible chute de tension et assez de réserve pour le courant du DevKit en Wi-Fi. Son trou est plus large que celui des petites diodes, et sa patte plus épaisse demande de chauffer un peu plus longtemps.
+    nominal: ['3 A']
+    voir: [C14, JP22, Q12, D12]
+  - profils: [n3pp]
+    generique: |-
+      D5 est une diode Schottky (1N5822). Une diode laisse passer le courant dans un seul sens, comme un clapet. Sur la carte, D5 est placée entre le 5 V de la carte et le DevKit ; sur n3pp, le cavalier JP22 est posé et la contourne. Elle se soude quand même, car la carte est la même pour tous les profils. Elle a un sens : la bague (la cathode, K) se place du côté de la marque K de la carte.
+    plus_loin: |-
+      **À quoi elle est reliée.** Son anode est sur le rail `+5V` de la carte, sa cathode (la bague) sur `VIN_5V`, la broche 5 V du DevKit. Le condensateur C14 est juste derrière elle, côté DevKit. Le cavalier JP22 est branché en parallèle de D5 : posé, il la court-circuite.
+
+      **Pourquoi JP22 la contourne sur n3pp.** D5 perd 0,3 à 0,45 V [simulé]. Avec un chargeur à 5,0 V, le régulateur du DevKit n'aurait plus assez de marge : elle tomberait à −0,15 V dans le pire cas [simulé]. Avec JP22 posé, le courant passe par le cavalier et la marge remonte à +0,32 V [simulé].
+
+      **Le prix à payer.** Sans D5 dans le circuit, plus rien n'empêche le 5 V du câble USB du DevKit de rencontrer celui du chargeur, à part la petite diode du DevKit, que la carte ne maîtrise pas. D'où la règle de n3pp : jamais le câble USB du DevKit en même temps que le chargeur.
+
+      **Pourquoi la poser quand même.** La carte est la même pour les quatre profils, et D5 reprend son rôle de clapet si JP22 est un jour ôté (par exemple avec une source réglée plus haut). Elle compte comme pièce d'alimentation : sans elle et sans JP22, le DevKit ne serait plus alimenté par la carte.
+
+      **Pourquoi une 1N5822.** C'est une diode Schottky prévue pour 3 A : une faible chute de tension et assez de réserve pour le courant du DevKit. Sa patte épaisse demande de chauffer un peu plus longtemps.
+    nominal: ['3 A']
+    voir: [JP22, C14, Q12, D12]
+  - profils: [ffp5cs-230v]
+    generique: |-
+      D5 est une diode Schottky (1N5822). Une diode laisse passer le courant dans un seul sens, comme un clapet. D5 laisse le 5 V de la carte aller vers le DevKit, mais empêche le 5 V du câble USB du DevKit de remonter vers la carte et vers le bloc 5 V. Elle a un sens : la bague (la cathode, K) se place du côté de la marque K de la carte.
+    plus_loin: |-
+      **À quoi elle est reliée.** Son anode est sur le rail `+5V` de la carte, sa cathode (la bague) sur `VIN_5V`, la broche 5 V du DevKit. Le condensateur C14 est juste derrière elle, côté DevKit. Le cavalier JP22 est branché en parallèle de D5 : posé, il la court-circuite.
+
+      **Ce qu'elle coûte.** D5 perd 0,3 à 0,45 V [simulé]. Avec un bloc qui donne 5,2 V sous charge, le régulateur du DevKit garde une petite marge, de +0,02 à +0,17 V [simulé] ; JP22 reste alors sans cavalier, et l'USB du DevKit est permis en même temps que le bloc. Avec un bloc à 5,0 V ou moins, il faudrait poser JP22 pour contourner D5, et l'USB serait alors interdit avec le bloc.
+
+      **Où on en est.** La tension du bloc n'est pas encore mesurée [à vérifier : mesure du bloc par Oliv]. Tant que cette mesure manque, le guide demande de laisser JP22 sans cavalier et de ne jamais brancher l'USB avec le bloc.
+
+      **Sans elle.** Le 5 V de l'USB et celui du bloc seraient reliés à travers la seule petite diode du DevKit, que la carte ne maîtrise pas. C'est pour cela que D5 compte comme pièce d'alimentation.
+
+      **Pourquoi une 1N5822.** C'est une diode Schottky prévue pour 3 A : une faible chute de tension et assez de réserve pour le courant du DevKit en Wi-Fi. Sa patte épaisse demande de chauffer un peu plus longtemps.
+    nominal: ['3 A']
+    voir: [JP22, C14, Q12, D12]

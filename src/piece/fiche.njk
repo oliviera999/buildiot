@@ -1,0 +1,80 @@
+---
+layout: base.njk
+pagination:
+  data: modele.fiches
+  size: 1
+  alias: f
+permalink: "{{ f.url }}"
+eleventyComputed:
+  titre: "{{ f.ref }} · {{ f.profilNom }}"
+  guide: "{{ f.profil }}"
+mode: souder
+---
+<link rel="stylesheet" href="/css/piece.css">
+<article class="fiche" data-ref="{{ f.ref }}">
+  <p class="fiche-fil"><a href="/souder/{{ f.profil }}/">← Revenir au mode Souder</a> · <a href="/piece/{{ f.profil }}/">Toutes les pièces {{ f.profilNom }}</a></p>
+
+  <header class="carnet fiche-tete">
+    <h1><span class="fiche-ref">{{ f.ref }}</span> <span class="fiche-valeur">{{ f.valeur }}</span></h1>
+    <p class="fiche-infos">
+      {{ f.profilNom }}{% if f.etape %} · <a href="/guide/{{ f.profil }}/#{{ f.etape.sectionId }}">étape {{ f.etape.n }} : {{ f.etape.titre }}</a>{% endif %}
+    </p>
+    <p class="fiche-etiquettes">
+      {% if f.polarise %}<span class="etiquette fiche-polarisee">polarisée</span>{% endif %}
+      {% if f.alim %}<span class="etiquette fiche-alim">alimentation</span>{% endif %}
+      {% if not f.polarise and not f.alim %}<span class="etiquette fiche-neutre">sans sens</span>{% endif %}
+    </p>
+    {% if f.polarise and f.sens %}<p class="fiche-sens"><b>Sens :</b> {{ f.sens | ligne | safe }}</p>{% endif %}
+  </header>
+
+
+  <section class="carnet fiche-generique">
+    <h2>À quoi sert {{ f.ref }} ?</h2>
+    {{ f.generique | safe }}
+  </section>
+
+  {% if f.alim and f.regle %}
+  <aside class="fiche-avertissement" aria-label="Avertissement du guide">
+    <h2>Pièce d'alimentation : l'avertissement du guide</h2>
+    {{ f.regle.html | safe }}
+    {% for s in f.securite %}
+    <h3>{{ s.titre }} ({{ f.profilNom }})</h3>
+    {{ s.html | safe }}
+    {% endfor %}
+    <p class="fiche-renvoi">La liste dont parle la règle est dans le guide commun. Voir le <a href="/guide/commun/#{{ f.regle.sectionId }}">guide commun, section « {{ f.regle.titre }} »</a>{% if f.securite.length %} et l'<a href="/guide/{{ f.profil }}/#{{ f.securite[0].sectionId }}">ouverture du guide {{ f.profilNom }}</a>{% endif %}.</p>
+  </aside>
+  {% endif %}
+
+  <details class="carnet fiche-plus-loin">
+    <summary>Pour aller plus loin</summary>
+    <div class="fiche-plus-loin-corps">
+      {{ f.plusLoin | safe }}
+      {% if f.nets.length %}
+      <h3>Brochage (données de la carte)</h3>
+      <div class="tableau"><table class="fiche-nets">
+        <thead><tr><th>Pastille</th><th>Reliée à</th></tr></thead>
+        <tbody>{% for n in f.nets %}<tr><td>{{ n.pad }}</td><td><code>{{ n.net }}</code></td></tr>{% endfor %}</tbody>
+      </table></div>
+      {% endif %}
+      <p class="fiche-donnees">Empreinte <code>{{ f.empreinte }}</code>{% if f.remarque %} · {{ f.remarque | ligne | safe }}{% endif %}</p>
+    </div>
+  </details>
+
+  {% if f.voir.length %}
+  <nav class="carnet fiche-voir" aria-label="Voir aussi">
+    <h2>Voir aussi</h2>
+    <ul>{% for v in f.voir %}<li><a href="{{ v.url }}"><b>{{ v.ref }}</b> {{ v.valeur }}</a></li>{% endfor %}</ul>
+  </nav>
+  {% endif %}
+
+  {% if f.etape and f.etape.image %}
+  <figure class="carnet fiche-pastille">
+    <a href="/guide/{{ f.profil }}/#{{ f.etape.sectionId }}">
+      <img src="/img/{{ f.profil }}/{{ f.etape.image | replace('.png', '') }}-800.webp" alt="Image de l'étape {{ f.etape.n }} : {{ f.etape.titre }}" width="800" height="309" loading="lazy">
+    </a>
+    <figcaption>{{ f.ref }} se pose à l'étape {{ f.etape.n }}. <a href="/guide/{{ f.profil }}/#{{ f.etape.sectionId }}">Ouvrir l'étape dans le guide</a></figcaption>
+  </figure>
+  {% endif %}
+
+  <p class="fiche-retour"><a class="btn plein grand" href="/souder/{{ f.profil }}/">Revenir au mode Souder</a></p>
+</article>

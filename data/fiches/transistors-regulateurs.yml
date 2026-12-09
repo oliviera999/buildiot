@@ -1,0 +1,31 @@
+# Fiches des transistors et du régulateur (Q…, U…). Schéma : data/fiches/LISEZMOI.md.
+
+Q8:
+  - profils: [msp1, n3pp]
+    generique: |-
+      Q8 est un petit transistor (BC337-40). Un transistor est un interrupteur commandé par un tout petit courant. Ici, le DevKit allume ou éteint Q8 par sa broche GPIO13, et Q8 commande à son tour le gros transistor Q7, qui coupe ou rétablit l'alimentation des capteurs. La carte peut ainsi éteindre ses capteurs pendant le sommeil, pour économiser l'énergie. Il a un sens : ses trois pattes (C, B, E) ont chacune leur trou.
+    plus_loin: |-
+      **À quoi il est relié.** La base de Q8 (patte du milieu, B) reçoit le signal du GPIO13 à travers R34, et R48 la relie à la masse. Son émetteur (E) est à la masse. Son collecteur (C) est relié à la grille de Q7 (signal `GATE_G`), que R35 tire vers le `+5V`.
+
+      **Comment ça marche.** GPIO13 à l'état haut : un petit courant entre dans la base, Q8 conduit et tire la grille de Q7 à la masse. Q7, un MOSFET à canal P, s'ouvre alors et alimente le régulateur U1, qui fabrique le 3,3 V des capteurs (`+3V3_SW`). GPIO13 à l'état bas, ou DevKit endormi : Q8 se bloque, R35 remonte la grille de Q7, et le rail des capteurs est coupé.
+
+      **Sur ce profil.** Le cavalier JP1 est parqué en 2-3 : il ne court-circuite pas Q7. C'est donc bien Q8 qui décide si les capteurs sont alimentés. C'est le cœur de l'économie d'énergie en sommeil.
+
+      **Sans lui.** La grille de Q7 resterait tirée vers le `+5V` par R35 : Q7 resterait bloqué, et les capteurs ne seraient jamais alimentés. Q8 compte comme pièce d'alimentation.
+
+      **Pourquoi un BC337-40.** C'est un transistor NPN courant et robuste ; le suffixe « -40 » désigne la classe qui amplifie le plus. Le courant qu'il doit tirer est minuscule : celui de R35, environ 50 µA [calculé]. R34 limite le courant pris au GPIO13 à environ 2,6 mA [calculé], largement assez pour que Q8 conduise franchement.
+    voir: [Q7, R34, R35, R48, U1, JP1]
+  - profils: [ffp5cs-230v, ffp5cs-12v]
+    generique: |-
+      Q8 est un petit transistor (BC337-40). Un transistor est un interrupteur commandé par un tout petit courant. Sur la carte, le DevKit allume ou éteint Q8 par sa broche GPIO13, et Q8 commande le gros transistor Q7, qui peut couper l'alimentation des capteurs. Sur ffp5cs, les capteurs restent toujours alimentés, mais Q8 se pose quand même, car la carte est la même pour tous les profils. Il a un sens : ses trois pattes (C, B, E) ont chacune leur trou.
+    plus_loin: |-
+      **À quoi il est relié.** La base de Q8 (patte du milieu, B) reçoit le signal du GPIO13 à travers R34, et R48 la relie à la masse. Son émetteur (E) est à la masse. Son collecteur (C) est relié à la grille de Q7 (signal `GATE_G`), que R35 tire vers le `+5V`.
+
+      **Comment ça marche sur msp1 et n3pp.** GPIO13 à l'état haut fait conduire Q8, qui ouvre Q7 : le régulateur U1 reçoit le 5 V et fabrique le 3,3 V des capteurs (`+3V3_SW`). GPIO13 à l'état bas : Q8 et Q7 se bloquent, le rail des capteurs est coupé.
+
+      **Sur ffp5cs.** Le cavalier JP1 est fermé en 1-2 : il court-circuite Q7, et le régulateur U1 est alimenté en permanence, quoi que fasse Q8.
+
+      **Pourquoi il compte quand même.** Q8 reste relié à la grille de Q7 et au `+5V` à travers R35 : il fait partie du circuit d'alimentation des capteurs. Le guide commun (section 8) le classe parmi les pièces d'alimentation sur les quatre profils, et la carte reste prête à fonctionner si JP1 est un jour ôté.
+
+      **Pourquoi un BC337-40.** C'est un transistor NPN courant et robuste ; le suffixe « -40 » désigne la classe qui amplifie le plus. Le courant qu'il doit tirer est minuscule : celui de R35, environ 50 µA [calculé].
+    voir: [Q7, R34, R35, R48, U1, JP1]

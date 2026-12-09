@@ -1,0 +1,17 @@
+---
+layout: base.njk
+permalink: /piece/
+titre: Fiches pièces
+mode: souder
+---
+<link rel="stylesheet" href="/css/piece.css">
+<h1>Fiches pièces</h1>
+<p>Chaque pièce posée a sa fiche, propre à son profil : un texte court, puis « Pour aller plus loin ».</p>
+<div class="tuiles">
+{% for p in modele.fichesParProfil %}
+  <a class="tuile" data-guide="{{ p.id }}" href="/piece/{{ p.id }}/">
+    <img src="/img/logos/n3-{{ p.id }}.png" alt="" width="48" height="52">
+    <span><b>{{ p.nom }}</b> {{ p.avecFiche }} fiches</span>
+  </a>
+{% endfor %}
+</div>

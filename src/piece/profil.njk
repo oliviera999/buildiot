@@ -1,0 +1,33 @@
+---
+layout: base.njk
+pagination:
+  data: modele.fichesParProfil
+  size: 1
+  alias: p
+permalink: "/piece/{{ p.id }}/"
+eleventyComputed:
+  titre: "Pièces {{ p.nom }}"
+  guide: "{{ p.id }}"
+mode: souder
+---
+<link rel="stylesheet" href="/css/piece.css">
+<p class="fiche-fil"><a href="/souder/{{ p.id }}/">← Revenir au mode Souder</a> · <a href="/piece/">Fiches des autres profils</a></p>
+<h1>Les pièces de {{ p.nom }}</h1>
+<p>Une fiche par pièce posée ({{ p.avecFiche }} sur {{ p.total }}), rangées par étape : à quoi elle sert, puis « Pour aller plus loin ».</p>
+{% for e in p.etapes %}
+<section class="carnet fiches-etape" id="etape-{{ e.n }}">
+  <h2>Étape {{ e.n }} · {{ e.titre }}</h2>
+  <ul class="fiches-liste">
+  {% for f in e.fiches %}
+    <li><a href="{{ f.url }}"><b>{{ f.ref }}</b> <span class="fiches-valeur">{{ f.valeur }}</span>{% if f.polarise %} <span class="etiquette fiche-polarisee">polarisée</span>{% endif %}{% if f.alim %} <span class="etiquette fiche-alim">alimentation</span>{% endif %}</a></li>
+  {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% if p.nonPoses.length %}
+<section class="carnet fiches-non-posees">
+  <h2>Non posées sur {{ p.nom }}</h2>
+  <p>Ces emplacements de la carte restent vides sur ce profil : pas de fiche ici.</p>
+  <p class="fiches-refs">{{ p.nonPoses | join(', ') }}</p>
+</section>
+{% endif %}
