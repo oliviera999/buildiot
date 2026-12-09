@@ -13,7 +13,7 @@ fichier a **un seul propriétaire**. Toutes les branches partent de `claude/gall
 | **P — Relecture polarité + ordre C8/C9** | `claude/relecture-polarite` | `data/guides/*.md`, `docs/rapports/relecture-polarite.md` |
 | **X — Explorer 3D (J3)** | `claude/j3-explorer` | `scripts/importer-n3u.mjs`, `source/n3u/**`, `src/explorer/**`, `src/assets/js/explorer.js`, `src/assets/css/explorer.css`, `src/_data/explorer.js`, `lib/explorer.mjs`, `eleventy.config.js`, `package.json`, `package-lock.json`, `scripts/controles/explorer.mjs`, `tests/explorer*.test.mjs` |
 | **C — Comptes ForêtMap (J4)** | buildiot `claude/j4-comptes` + ForetMap (PR séparée) | `src/assets/js/avancement.js`, `src/assets/js/compte.js`, `src/_includes/connexion.njk`, `src/compte/**`, `src/assets/css/compte.css`, `scripts/controles/comptes.mjs`, `tests/comptes*.test.mjs` |
-| **Orchestrateur** | `claude/gallant-lovelace-0ozos5` | `ETAT.md`, `README.md`, `docs/orchestration.md`, `deploy/.htaccess`, `.github/workflows/**`, `scripts/verifier.mjs`, `lib/modele.mjs`, `lib/rendu.mjs`, `data/profils.yml`, `data/a-trancher.yml` |
+| **Orchestrateur** | `claude/gallant-lovelace-0ozos5` | `docs/briefs/**`, `ETAT.md`, `README.md`, `docs/orchestration.md`, `deploy/.htaccess`, `.github/workflows/**`, `scripts/verifier.mjs`, `lib/modele.mjs`, `lib/rendu.mjs`, `data/profils.yml`, `data/a-trancher.yml` |
 
 Un chantier qui a besoin de changer un fichier qu'il ne possède pas **ne le modifie pas** : il le
 note dans son rapport (`docs/rapports/<chantier>.md`, fichier à lui), et l'orchestrateur s'en charge.
