@@ -101,10 +101,6 @@ passe seulement dans l'un de ces cas :
 
 ## Pas fait
 
-- **Les avertissements « rôle repris des données » de `verifier`** (A1, H1 à H7, J2) restent
-  affichés : ils viennent de `scripts/verifier.mjs`, qui n'est pas dans mon périmètre. Le correctif
-  pour l'orchestrateur est plus bas. Côté site, ces pièces ont maintenant une fiche, et leur rôle
-  affiché dans Souder vient de la fiche.
 - Le **lien « Fiche » dans le mode Souder** est l'affaire du chantier H (accroche `f` fournie).
 - La pastille montre l'image de l'étape entière : les données ne donnent pas la position de chaque
   pièce sur l'image, donc pas de repère de la pièce elle-même.
@@ -182,15 +178,9 @@ Contradictions entre sources (les fiches suivent la source la plus sûre, ou mar
 
 ## Fichiers hors périmètre à changer par l'orchestrateur
 
-- **`scripts/verifier.mjs`**, section 2 : ne plus avertir pour une pièce qui a une fiche. Par
-  exemple :
-
-  ```js
-  import { lireFiches, indexer } from '../lib/fiches.mjs';
-  const fiches = indexer(lireFiches().variantes);
-  // …
-  else if (!piece.role && !fiches.has(`${p.id}/${piece.ref}`)) sansRoleGuide.push(piece.ref);
-  ```
+- ~~`scripts/verifier.mjs` : ne plus avertir pour une pièce qui a une fiche~~ : fait par
+  l'orchestrateur (`2414540`), fusionné ici. `verifier` donne maintenant 0 erreur et
+  0 avertissement.
 
 - **`ETAT.md`** : J2 fait, « Reporté à J2 » soldé (fiches, contrôle des chiffres dans `data/fiches/`).
 - **`data/guides/*.md`** (chantier P) : les contradictions 1, 2, 5, 6 et 10 ci-dessus.
