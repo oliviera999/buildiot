@@ -4,7 +4,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { charger, GUIDES } from '../lib/modele.mjs';
 import { marquer } from '../lib/rendu.mjs';
 
@@ -161,6 +161,17 @@ if (!existsSync(SITE)) {
     const pdf = join(SITE, 'pdf', `guide-${g}.pdf`);
     if (!existsSync(pdf)) err(`PDF absent : /pdf/guide-${g}.pdf (lancer « npm run pdf »)`);
     else if (statSync(pdf).size < 50_000) err(`PDF suspect (trop petit) : /pdf/guide-${g}.pdf`);
+  }
+}
+
+// ---------- 8. Contrôles des autres chantiers ----------
+// Chaque fichier scripts/controles/<nom>.mjs exporte par défaut une fonction (async ou non)
+// qui reçoit { modele, RACINE, SITE, err, avert, info }. Ajouter un contrôle = ajouter un fichier.
+const dossierControles = join(RACINE, 'scripts', 'controles');
+if (existsSync(dossierControles)) {
+  for (const nom of readdirSync(dossierControles).filter((n) => n.endsWith('.mjs')).sort()) {
+    const mod = await import(pathToFileURL(join(dossierControles, nom)).href);
+    await mod.default({ modele, RACINE, SITE, err, avert, info: (m) => infos.push(m) });
   }
 }
 

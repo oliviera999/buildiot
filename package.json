@@ -8,7 +8,8 @@
     "dev": "eleventy --serve",
     "pdf": "python3 scripts/pdf.py",
     "verifier": "node scripts/verifier.mjs",
-    "chrono": "node scripts/chrono-souder.mjs"
+    "chrono": "node scripts/chrono-souder.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "3.1.8",
@@ -18,6 +19,7 @@
     "alpinejs": "3.17.6",
     "js-yaml": "5.5.1",
     "markdown-it": "14.3.3",
-    "markdown-it-container": "4.0.0"
+    "markdown-it-container": "4.0.0",
+    "playwright": "1.63.0"
   }
 }
