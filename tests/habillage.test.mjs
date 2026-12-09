@@ -57,6 +57,30 @@ async function demarrer(p, profil = 'msp1') {
   await p.locator('.lots .lot button.btn.grand').first().waitFor({ state: 'visible', timeout: 5000 });
 }
 const poserLot = (p, sel = '.lots .lot:not(.alim) button.btn.grand') => p.locator(sel).first().click();
+// Pose des lots (hors alimentation) l'un après l'autre jusqu'à ce que la bulle d'Olu apparaisse.
+// La bulle est volontairement retenue quand elle recouvrirait un avertissement : selon la mise en page
+// (lien « Fiche » présent ou non, taille de l'écran), elle peut venir au 1er ou au 5e lot.
+async function poserJusquaBulle(p, max = 12) {
+  for (let i = 0; i < max; i++) {
+    await poserLot(p);
+    if (await p.locator('.olu-bulle').waitFor({ state: 'visible', timeout: 700 }).then(() => true, () => false)) return i + 1;
+  }
+  throw new Error(`aucune bulle d'Olu après ${max} lots posés`);
+}
+// Fixe les données du mode Souder servies à la page (indépendant du chantier « fiches » : F remplit `f`
+// pour toutes les pièces) : toutes les adresses de fiche sont retirées, puis `fiches` est appliqué.
+async function donneesSouder(p, profil, fiches = {}) {
+  await p.route(new RegExp(`/souder/${profil}/(\\?.*)?$`), async (route) => {
+    const rep = await route.fetch();
+    const html = (await rep.text()).replace(/(<script type="application\/json" id="donnees-souder">)([\s\S]*?)(<\/script>)/, (_, a, json, c) => {
+      const d = JSON.parse(json);
+      for (const piece of Object.values(d.pieces)) delete piece.f;
+      for (const [ref, adresse] of Object.entries(fiches)) d.pieces[ref].f = adresse;
+      return a + JSON.stringify(d).replace(/</g, '\\u003c') + c;
+    });
+    await route.fulfill({ response: rep, body: html });
+  });
+}
 
 test('petite bulle d\'Olu : elle apparaît après un lot posé (phrase fixe), puis disparaît seule après 2 s', async (t) => {
   const p = await page(t);
@@ -72,7 +96,7 @@ test('petite bulle d\'Olu : elle apparaît après un lot posé (phrase fixe), pu
       if (!b && window.__bulle.debut !== null && window.__bulle.fin === null) window.__bulle.fin = t;
     }).observe(document.body, { childList: true, subtree: true });
   });
-  await poserLot(p);
+  await poserJusquaBulle(p);
   await p.waitForFunction(() => window.__bulle.fin !== null, null, { timeout: 6000 });
   const m = await p.evaluate(() => window.__bulle);
   assert.ok(BULLES.includes(m.texte), `une des phrases fixes (reçu : ${m.texte})`);
@@ -121,8 +145,7 @@ test('pas de bulle réjouie sur une pièce d\'alimentation', async (t) => {
 test('jamais d\'Olu sur l\'écran des contrôles (verrou) : ni bulle, ni message, vue sobre', async (t) => {
   const p = await page(t);
   await demarrer(p);
-  await poserLot(p);
-  await p.locator('.olu-bulle').waitFor({ state: 'visible', timeout: 1000 });
+  await poserJusquaBulle(p);
   await p.getByRole('button', { name: 'Contrôles', exact: true }).click();
   await p.locator('.verrou-panneau').waitFor({ state: 'visible' });
   assert.equal(await p.locator('.olu-bulle').count(), 0, 'la bulle est retirée dès l\'ouverture des contrôles');
@@ -221,16 +244,7 @@ test('pièces en étiquettes : pastilles, posée (coche, fond pâle, bordure), p
 
 test('accroche fiches : lien « Fiche » si d.pieces[ref].f existe, rien sinon', async (t) => {
   const p = await page(t);
-  await p.route(/\/souder\/msp1\/(\?.*)?$/, async (route) => {
-    const rep = await route.fetch();
-    let html = await rep.text();
-    html = html.replace(/(<script type="application\/json" id="donnees-souder">)([\s\S]*?)(<\/script>)/, (_, a, json, c) => {
-      const d = JSON.parse(json);
-      d.pieces.D5.f = '/piece/msp1/D5/';
-      return a + JSON.stringify(d) + c;
-    });
-    await route.fulfill({ response: rep, body: html });
-  });
+  await donneesSouder(p, 'msp1', { D5: '/piece/msp1/D5/' });
   await demarrer(p);
   const lienD5 = p.locator('.lot', { hasText: 'D5' }).locator('a.lien-fiche');
   assert.equal(await lienD5.count(), 1);
@@ -241,8 +255,22 @@ test('accroche fiches : lien « Fiche » si d.pieces[ref].f existe, rien sinon',
 
 test('sans adresse de fiche : aucun lien « Fiche »', async (t) => {
   const p = await page(t);
+  await donneesSouder(p, 'msp1'); // aucune pièce n'a de `f`
   await demarrer(p);
   assert.equal(await p.locator('a.lien-fiche').count(), 0);
+});
+
+test('avec des fiches pour toutes les pièces (chantier F) : un lien « Fiche » par pièce, bien rangé', async (t) => {
+  const p = await page(t);
+  const pieces = await (async () => {
+    const html = await readFile(join(SITE, 'souder', 'msp1', 'index.html'), 'utf8');
+    return Object.keys(JSON.parse(html.match(/id="donnees-souder">([\s\S]*?)<\/script>/)[1]).pieces);
+  })();
+  await donneesSouder(p, 'msp1', Object.fromEntries(pieces.map((r) => [r, `/piece/msp1/${r}/`])));
+  await demarrer(p);
+  const liens = await p.locator('.lots a.lien-fiche').evaluateAll((l) => l.map((a) => a.getAttribute('href')));
+  assert.ok(liens.length >= 1 && liens.every((h) => /^\/piece\/msp1\/[A-Z]+\d+\/$/.test(h)));
+  assert.equal(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, true, 'pas de débordement horizontal');
 });
 
 test('cibles tactiles : ≥ 44 px (≥ 56 px pour la pose) sur l\'accueil et le mode Souder', async (t) => {
