@@ -273,6 +273,25 @@ test('avec des fiches pour toutes les pièces (chantier F) : un lien « Fiche »
   assert.equal(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, true, 'pas de débordement horizontal');
 });
 
+test('synchronisation : un état déjà démarré reçu (avancement:maj) fait quitter l\'écran de départ pour Souder', async (t) => {
+  const p = await page(t);
+  await p.goto(`${base}/souder/msp1/?carte=7`);
+  await p.getByRole('button', { name: "C'est parti" }).waitFor({ state: 'visible' });
+  assert.equal(await p.locator('.depart-etape').first().isVisible(), true, 'on est sur l\'écran de départ');
+  await p.evaluate(() => {
+    window.dispatchEvent(new CustomEvent('avancement:maj', { detail: { v: 1, profil: 'msp1', carte: '7', depart: true, entree: null, posees: [], pasRecues: [], controles: {}, maj: '2999-01-01T00:00:00.000Z' } }));
+  });
+  await p.locator('.lots .lot button.btn.grand').first().waitFor({ state: 'visible', timeout: 3000 });
+  assert.equal(await p.locator('.depart-etape').first().isVisible(), false, 'l\'écran de départ est quitté');
+  assert.match(await p.locator('.barre-prog').innerText(), /^0\//);
+  // un état plus ancien, ou d'une autre carte, ne change rien
+  await p.getByRole('button', { name: 'Départ (entrée, pièces pas reçues)' }).click();
+  await p.locator('.depart-etape').first().waitFor({ state: 'visible' });
+  await p.evaluate(() => window.dispatchEvent(new CustomEvent('avancement:maj', { detail: { v: 1, profil: 'msp1', carte: '8', depart: true, posees: [], pasRecues: [], controles: {}, maj: '2999-01-01T00:00:00.000Z' } })));
+  await p.waitForTimeout(300);
+  assert.equal(await p.locator('.depart-etape').first().isVisible(), true, 'autre carte : ignoré');
+});
+
 test('cibles tactiles : ≥ 44 px (≥ 56 px pour la pose) sur l\'accueil et le mode Souder', async (t) => {
   const p = await page(t);
   await p.goto(`${base}/`);

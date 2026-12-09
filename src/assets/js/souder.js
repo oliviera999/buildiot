@@ -41,6 +41,8 @@ document.addEventListener('alpine:init', () => {
         this.etat = e;
         this.historique = [];
         this.effacerOlu();
+        // état déjà démarré ailleurs (autre appareil) : on quitte l'écran de départ
+        if (e.depart && this.vue === 'depart') { this.vue = 'souder'; this.etape = this.etapeCourante(); }
       });
     },
 
