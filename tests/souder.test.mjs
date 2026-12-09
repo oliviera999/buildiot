@@ -49,7 +49,7 @@ const barre = (p) => p.locator('.barre-prog').innerText();
 const poserTout = async (p, max = 300) => {
   for (let i = 0; i < max; i++) {
     const b = p.locator('.lots .lot button.btn.grand').first();
-    const visible = await b.waitFor({ state: 'visible', timeout: 2000 }).then(() => true, () => false);
+    const visible = await b.waitFor({ state: 'visible', timeout: 5000 }).then(() => true, () => false);
     if (!visible) return;
     await b.click();
   }
@@ -68,11 +68,14 @@ for (const profil of PROFILS) {
     await p.locator('.barre-prog').waitFor();
     const avant = await barre(p);
     assert.match(avant, /^0\//);
-    // poser toute l'étape 1
+    // poser toute l'étape 1 : attendre chaque bouton (machines de CI lentes), s'arrêter
+    // quand l'étape affichée n'est plus la 1 ou qu'aucun bouton n'apparaît en 5 s
+    const etapeVisible = () => p.locator('.etape-tete:visible .etape-num').first().innerText();
     for (let i = 0; i < 80; i++) {
-      if ((await p.locator('.etape-num').first().innerText()) !== '1' && i > 0) break;
+      if ((await etapeVisible()) !== '1') break;
       const b = p.locator('.lots .lot button.btn.grand').first();
-      if (!(await b.isVisible())) break;
+      const visible = await b.waitFor({ state: 'visible', timeout: 5000 }).then(() => true, () => false);
+      if (!visible) break;
       await b.click();
     }
     const apres = await barre(p);
