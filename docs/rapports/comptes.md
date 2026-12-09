@@ -93,12 +93,12 @@ ForêtMap » en haut à droite.
 
 ## Pour l'orchestrateur (fichiers hors de mon périmètre)
 
-1. **`tests/souder.test.mjs` est fragile, indépendamment de ce chantier.** Sans aucun de mes
-   changements (`git stash -u`), il a échoué 2 fois sur 4 ici (`ffp5cs-230v`, étape 1) : la
-   boucle teste `isVisible()` sans attendre juste après « C'est parti ». Correctif proposé,
-   ligne « `if (!(await b.isVisible())) break;` » :
-   `if (!(await b.waitFor({ state: 'visible', timeout: 2000 }).then(() => true, () => false))) break;`
-   (même garde que `poserTout`). Avec mes changements : même fragilité (2 passages sur 4 avec un échec, même cause). Sans le report des appels réseau après le chargement de la page, elle empirait nettement (2 à 3 tests sur 5 en échec à chaque passage) : c’est ce qui a motivé la décision 5.
+1. **`tests/souder.test.mjs`** : la fragilité relevée ici (boucle de pose qui teste
+   `isVisible()` sans attendre le rendu d'Alpine ; 2 échecs sur 4 passages sans aucun de mes
+   changements) est corrigée par l'orchestrateur sur le socle (`d1b1b0d`), fusionné dans cette
+   branche. Mes propres tests attendent chaque élément (`waitFor`). Indépendamment, les appels à
+   l'API de ForêtMap partent après le chargement de la page (décision 5) : lancés plus tôt, ils
+   aggravaient nettement cette fragilité.
 2. **`src/assets/js/souder.js` (chantier H)** : quand `avancement:maj` apporte un état avec
    `depart: true` alors que la page est sur l'écran de départ, l'écran reste affiché (l'équipe
    doit toucher « C'est parti »). Suggestion : dans l'écouteur, `if (e.depart && this.vue === 'depart') this.vue = 'souder';`.

@@ -178,7 +178,7 @@ test('synchronisation : état plus récent récupéré à l’ouverture, chaque 
   assert.deepEqual(await p.evaluate(() => JSON.parse(localStorage.getItem('buildiot:v1:msp1:7')).posees), ['D5', 'D11', 'D12']);
   // souder.js reste sur l'écran de départ quand l'état arrive par « avancement:maj ».
   const parti = p.getByRole('button', { name: "C'est parti" });
-  if (await parti.isVisible()) await parti.click();
+  if (await parti.waitFor({ state: 'visible', timeout: 3000 }).then(() => true, () => false)) await parti.click();
   await p.locator('.lots .lot button.btn.grand').first().click();
   assert.ok(await attendre(() => api.puts.length > 0), 'état envoyé après le délai');
   const envoye = api.puts.at(-1);
