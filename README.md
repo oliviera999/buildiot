@@ -12,7 +12,12 @@ Trois modes :
   mises de côté, verrou de mise sous tension levé seulement quand les pièces d'alimentation et
   les contrôles C1 à C7 sont faits.
 - **Imprimer** : les cinq guides en page web et en PDF A4 (cases à cocher au stylo).
-- **Explorer** : vue 3D de la carte (jalon J3, pas encore en ligne).
+- **Explorer** (`/explorer/`) : la carte en 3D pour chaque profil ; toucher une pièce donne sa
+  référence, son rôle, son étape et son sens.
+
+Chaque pièce a aussi sa fiche (`/piece/<profil>/<ref>/`), à deux niveaux : un texte court, puis
+« Pour aller plus loin ». Une connexion facultative par ForêtMap synchronise l'avancement entre
+appareils ; sans compte, tout reste dans le navigateur.
 
 ## Construire
 
@@ -39,6 +44,10 @@ npm run verifier   # contrôles bloquants de la CI
 ```
 
 ```bash
+npm test           # tests navigateur (Playwright, après build)
+```
+
+```bash
 npm run chrono     # nombre de touches du mode Souder, par profil
 ```
 
@@ -49,6 +58,8 @@ npm run chrono     # nombre de touches du mode Souder, par profil
 | Quoi | Où | Règle |
 |---|---|---|
 | Pièces, étapes, images d'étape | `source/n3u/<profil>/` | Copie **intacte** des sorties de `n3_firmwires` (`hardware/n3-universal/exports/guide-soudure/`), empreintes dans `PROVENANCE.json`. Se met à jour avec `node scripts/importer-n3u.mjs ../n3_firmwires`, jamais à la main. |
+| Modèles 3D | `source/n3u/<profil>/n3u-<profil>.glb` et `*.boites.json` | GLB de `n3_firmwires` compressés en meshopt (sans simplification), empreintes dans `PROVENANCE.json`. `--glb-seulement` ne refait que les modèles. |
+| Fiches pièces | `data/fiches/<famille>.yml` | Schéma dans `data/fiches/LISEZMOI.md`. Valeur, brochage, sens et étape ne sont pas recopiés : ils viennent de `source/n3u/`. |
 | Textes des guides | `data/guides/<id>.md` | Importés une fois des Docs (avec leur révision), puis modifiés ici. Encadrés d'Olu : `:::olu <portrait>`. |
 | Profils, couleurs, choix d'entrée | `data/profils.yml` | |
 | Points à trancher ou à vérifier | `data/a-trancher.yml` | Restent affichés tant qu'ils ne sont pas tranchés. |
@@ -61,7 +72,9 @@ s'affichent « à venir » ; `[RELIRE …]` est retiré du site et des PDF (et c
 
 ## Publication
 
-- Chaque PR passe `.github/workflows/verifier.yml` : build, PDF, contrôles.
+- Chaque PR passe `.github/workflows/verifier.yml` : build, PDF, contrôles, tests navigateur.
+  Les contrôles propres à un chantier s'ajoutent dans `scripts/controles/*.mjs` (chargés par
+  `verifier`).
 - Chaque fusion dans `main` lance `.github/workflows/publier.yml`, qui remplace la branche
   **`site`** par le contenu de `_site/`. Personne n'écrit sur `site` à la main ; pas de push
   direct sur `main`.
