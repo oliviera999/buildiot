@@ -138,7 +138,7 @@ carte la choisit et un glisser ne choisit rien ; repli sans WebGL ; cibles ≥ 4
 - **`README.md` et `ETAT.md`** : Explorer est en ligne (`/explorer/`) ; le tableau « D'où viennent les
   données » doit mentionner les GLB compressés et les `*.boites.json` ; la commande de réimport devient
   `node scripts/importer-n3u.mjs ../n3_firmwires [--glb-seulement]`. Le dépôt grossit d'environ 13 Mo.
-- **`tests/souder.test.mjs`** : test fragile, **déjà rouge sur le commit `be420be`** dans mon bac à sable
-  (n3pp et les deux ffp5cs, une fois sur deux). La boucle de pose s'arrête dès que le premier bouton n'est
-  pas encore visible (`if (!(await b.isVisible())) break;`) : Alpine n'a pas fini de dessiner et la barre
-  reste à « 0/… ». Remède : attendre le bouton (`waitFor`) avant la boucle. Ce n'est pas lié à Explorer.
+- **`tests/souder.test.mjs`** : rien à faire. Le test était fragile (déjà rouge sur `be420be` dans mon bac
+  à sable : la boucle de pose s'arrêtait avant qu'Alpine ait dessiné le premier bouton) ; le correctif
+  `d1b1b0d` de la branche socle l'a réglé. Je l'ai **fusionné dans ma branche** (fusion sans conflit, aucun
+  fichier de l'orchestrateur modifié par moi) pour que ma CI soit verte.
