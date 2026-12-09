@@ -10,7 +10,7 @@ mode: imprimer
   <div class="tuile" data-guide="{{ g.id }}">
     <img src="/img/logos/n3-{{ g.id }}.png" alt="" width="48" height="52">
     <span><b>{{ g.nom }}</b>
-      <a href="/pdf/guide-{{ g.id }}.pdf">PDF</a> · <a href="/guide/{{ g.id }}/">lire en ligne</a></span>
+      <span class="actions-tuile"><a class="lien-pastille" href="/pdf/guide-{{ g.id }}.pdf">PDF<span class="sr"> : {{ g.nom }}</span></a><a class="lien-pastille" href="/guide/{{ g.id }}/">Lire en ligne<span class="sr"> : {{ g.nom }}</span></a></span></span>
   </div>
 {% endfor %}
 </div>

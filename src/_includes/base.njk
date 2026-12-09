@@ -17,9 +17,13 @@
       <img src="/img/logos/n3-{{ guide or 'commun' }}.png" alt="Logo n³" width="36" height="39">
       <span><b>buildiot</b><span>Guides de soudure n3-universal</span></span>
     </a>
+    {# Accroche Explorer (chantier X) : lien actif seulement si une page d'URL /explorer/ existe, sinon « bientôt » sans lien. #}
+    {% set _explorer = [] %}{% for p in collections.all %}{% if p.url == '/explorer/' %}{% set _ = _explorer.push(1) %}{% endif %}{% endfor %}
     <nav aria-label="Modes">
       <a href="/souder/" {% if mode == 'souder' %}aria-current="page"{% endif %}>Souder</a>
       <a href="/imprimer/" {% if mode == 'imprimer' %}aria-current="page"{% endif %}>Imprimer</a>
+      {% if _explorer.length %}<a href="/explorer/" {% if mode == 'explorer' %}aria-current="page"{% endif %}>Explorer</a>
+      {% else %}<span class="nav-bientot" aria-disabled="true">Explorer <small>bientôt</small></span>{% endif %}
     </nav>
     {# Accroche J4 : bouton de connexion ForêtMap, fourni par src/_includes/connexion.njk quand il existe. #}
     {% include "connexion.njk" ignore missing %}
@@ -36,6 +40,7 @@
     Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
   </div>
 </footer>
+<script src="/js/habillage.js" defer></script>
 {% if souder %}<script src="/js/avancement.js"></script><script src="/js/souder.js"></script><script defer src="/js/alpine.min.js"></script>{% endif %}
 </body>
 </html>

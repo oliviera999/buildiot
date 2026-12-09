@@ -79,7 +79,7 @@ souder: true
           <h4>Étape {{ e.n }} · {{ e.titre }}</h4>
           {% for l in e.lots %}
           <div class="depart-ligne">
-            {% for r in l.refs %}<button type="button" class="ref-bascule" :class="estPasRecue('{{ r }}') ? 'manque' : ''" :aria-pressed="estPasRecue('{{ r }}')" @click="basculerPasRecue('{{ r }}')">{{ r }}</button>{% endfor %}
+            {% for r in l.refs %}<button type="button" class="ref-bascule" :class="estPasRecue('{{ r }}') ? 'manque' : (estPosee('{{ r }}') ? 'posee' : '')" :aria-pressed="estPasRecue('{{ r }}')" @click="basculerPasRecue('{{ r }}')">{{ r }}</button>{% endfor %}
             <span class="valeur">{{ l.valeur }}</span>
           </div>
           {% endfor %}
@@ -97,6 +97,13 @@ souder: true
 
     <!-- ===== Souder : une étape, ses lots ===== -->
     <section x-show="vue === 'souder'">
+      <div class="sr" role="status" aria-live="polite" x-text="oluPermis ? etapeFinie : ''"></div>
+      <template x-if="etapeFinie && oluPermis">
+        <div class="olu-fin">
+          <img class="olu-montre" src="/img/olu/montre.png" alt="Olu montre du doigt" width="72" height="89">
+          <p class="bulle-olu"><b class="olu-nom">Olu</b><span x-text="etapeFinie"></span></p>
+        </div>
+      </template>
       <template x-for="e in d.etapes" :key="e.n">
         <div x-show="etape === e.n">
           <div class="etape-tete">
@@ -106,8 +113,9 @@ souder: true
           <template x-for="pt in pointsDe(e.lots.flatMap(l => l.refs))" :key="pt.id">
             <div class="bandeau-jaune" role="note"><b x-text="pt.statut === 'a-verifier' ? 'À vérifier' : 'À trancher'"></b> <span x-html="pt.question"></span> <span x-show="pt.provisoire" x-html="pt.provisoire"></span></div>
           </template>
-          <a class="image-etape" :href="`/img/${d.id}/${(e.image || '').replace('.png', '')}-1600.webp`" x-show="e.image">
+          <a class="image-etape photo" :href="`/img/${d.id}/${(e.image || '').replace('.png', '')}-1600.webp`" x-show="e.image">
             <img :src="`/img/${d.id}/${(e.image || '').replace('.png', '')}-800.webp`" :alt="`Étape ${e.n} : pièces de l'étape en couleur, le reste de la carte en gris`" width="800" height="309" loading="lazy">
+            <span class="photo-legende" aria-hidden="true" x-text="`Étape ${e.n} : pièces de l'étape en couleur, le reste de la carte en gris`"></span>
           </a>
         </div>
       </template>
@@ -126,10 +134,19 @@ souder: true
               <b class="lot-refs" x-text="plage(attente(lot))"></b>
               <span class="lot-valeur" x-text="lot.valeur + (attente(lot).length > 1 ? ` × ${attente(lot).length}` : '')"></span>
             </div>
-            <p class="lot-alim" x-show="lot.refs.some(r => estAlim(r))">Touche à l'alimentation</p>
+            <p class="pastilles" x-show="d.pieces[lot.refs[0]].p || lot.refs.some(r => estAlim(r))">
+              <span class="pastille sens" x-show="d.pieces[lot.refs[0]].p">Sens à respecter</span>
+              <span class="pastille lot-alim" x-show="lot.refs.some(r => estAlim(r))"><span class="eclair" aria-hidden="true"></span>Touche à l'alimentation</span>
+            </p>
+            <p class="lot-posees" x-show="lot.refs.some(r => estPosee(r))">
+              <template x-for="r in lot.refs.filter(r => estPosee(r))" :key="r">
+                <span class="etiquette-posee"><span class="coche-v" aria-hidden="true"></span><b x-text="r"></b><span class="sr"> posée</span></span>
+              </template>
+            </p>
             <template x-if="lot.unitaire">
               <div>
-                <p class="lot-role" x-html="d.pieces[lot.refs[0]].r"></p>
+                <p class="lot-role"><span x-html="d.pieces[lot.refs[0]].r"></span>
+                  <template x-if="d.pieces[lot.refs[0]].f"><a class="lien-fiche" :href="d.pieces[lot.refs[0]].f">Fiche<span class="sr" x-text="` de ${lot.refs[0]}`"></span></a></template></p>
                 <p class="lot-sens" x-show="d.pieces[lot.refs[0]].p"><b>Sens :</b> <span x-text="d.pieces[lot.refs[0]].s"></span></p>
                 <template x-for="pt in pointsDe(lot.refs)" :key="pt.id">
                   <p class="bandeau-jaune petit" x-html="`<b>À vérifier</b> ${pt.provisoire || pt.question}`"></p>
@@ -142,6 +159,7 @@ souder: true
                 <ul class="lot-detail" x-show="detail[lot.cle]">
                   <template x-for="r in attente(lot)" :key="r">
                     <li><b x-text="r"></b> <span x-html="d.pieces[r].r"></span>
+                      <template x-if="d.pieces[r].f"><a class="lien-fiche" :href="d.pieces[r].f">Fiche<span class="sr" x-text="` de ${r}`"></span></a></template>
                       <button class="lien" @click="poser([r])" x-show="attente(lot).length > 1" x-text="`Poser ${r} seule`"></button></li>
                   </template>
                 </ul>
@@ -161,7 +179,7 @@ souder: true
       <details class="carnet lots-faits" x-show="lotsFaits(etape).length">
         <summary x-text="`Déjà posées dans cette étape (${lotsFaits(etape).flatMap(l => l.refs).filter(r => estPosee(r)).length})`"></summary>
         <p class="note">Pour défaire la dernière action, utilise « Annuler ».</p>
-        <ul class="faits"><template x-for="l in lotsFaits(etape)" :key="l.cle"><li><b x-text="plage(l.refs.filter(r => estPosee(r)))"></b> <span x-text="l.valeur"></span></li></template></ul>
+        <ul class="faits"><template x-for="l in lotsFaits(etape)" :key="l.cle"><li class="etiquette-posee"><span class="coche-v" aria-hidden="true"></span><b x-text="plage(l.refs.filter(r => estPosee(r)))"></b> <span x-text="l.valeur"></span><span class="sr"> : posée</span></li></template></ul>
       </details>
 
       {% for e in p.etapes %}
@@ -177,13 +195,13 @@ souder: true
     </section>
 
     <!-- ===== Contrôles et verrou ===== -->
-    <section x-show="vue === 'controles'">
+    <section x-show="vue === 'controles'" class="vue-sobre">
       <h1>Contrôles avant mise sous tension</h1>
       <div class="verrou-panneau" :class="verrouOuvert ? 'ouvert' : ''" role="status">
         <h2 x-text="verrouOuvert ? 'Première mise sous tension autorisée' : 'Mise sous tension verrouillée'"></h2>
         <p x-show="!verrouOuvert">La carte reste débranchée : ni source, ni DevKit, ni USB. Le verrou se lève tout seul quand ces lignes disparaissent.</p>
         <ul x-show="!verrouOuvert"><template x-for="b in blocages" :key="b.id"><li><span x-text="b.texte"></span><small x-show="b.detail" x-text="b.detail"></small></li></template></ul>
-        <p x-show="verrouOuvert">Fais maintenant C8 (sans DevKit), puis C9 (avec le DevKit), dans l'ordre.</p>
+        <p x-show="verrouOuvert">Fais maintenant C8 (sans DevKit), puis C9 (avec le DevKit), dans l'ordre : carte branchée, sous la surveillance d'un adulte.</p>
       </div>
       <template x-for="c in d.controles" :key="c.id">
         <article class="controle" :class="{ fait: controleFait(c), bloque: c.sousTension && !verrouOuvert }">
@@ -226,6 +244,14 @@ souder: true
       <a href="/guide/{{ p.id }}/">Guide complet</a> ·
       <a href="/souder/">Changer de carte</a>
     </p>
+
+    <!-- Petite bulle d'Olu : 2 s, jamais sur les contrôles ni quand une alerte est affichée -->
+    <template x-if="bulle && oluPermis">
+      <div class="olu-bulle" aria-hidden="true">
+        <img src="/img/olu/content.png" alt="" width="40" height="50">
+        <span x-text="bulle"></span>
+      </div>
+    </template>
 
     <!-- Annulation : toujours à portée de pouce, jamais de confirmation -->
     <div class="annonce" aria-live="polite">
