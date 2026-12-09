@@ -1,0 +1,36 @@
+# buildiot.olution.info : site statique publié par la CI sur la branche « site ».
+# Le serveur ne construit rien ; ce fichier règle le cache et quelques en-têtes de sécurité.
+Options -Indexes
+AddDefaultCharset utf-8
+AddType image/webp .webp
+AddType font/woff2 .woff2
+AddType model/gltf-binary .glb
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  # Alpine.js (version standard) évalue les expressions des gabarits : 'unsafe-eval' est requis.
+  # connect-src s'ouvrira à l'API ForêtMap au jalon J4.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+
+  # Pages : toujours revalidées (une publication se voit tout de suite).
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Styles et scripts : noms fixes, donc cache court.
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=3600, must-revalidate"
+  </FilesMatch>
+  # Images, PDF : une journée.
+  <FilesMatch "\.(webp|png|svg|pdf)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+  # Polices : ne changent jamais.
+  <FilesMatch "\.woff2$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+# Le dépôt git de la branche « site » est cloné dans le dossier publié : ne jamais le servir.
+RedirectMatch 404 /\.git

@@ -1,0 +1,237 @@
+---
+layout: base.njk
+pagination:
+  data: modele.profils
+  size: 1
+  alias: p
+permalink: "/souder/{{ p.id }}/"
+eleventyComputed:
+  titre: "Souder {{ p.nom }}"
+  guide: "{{ p.id }}"
+mode: souder
+souder: true
+---
+<script type="application/json" id="donnees-souder">{{ p.souder | json | safe }}</script>
+<div x-data="souder" x-cloak class="souder">
+
+  <noscript><p class="carnet">Le mode Souder a besoin de JavaScript. Le <a href="/guide/{{ p.id }}/">guide complet</a> et son <a href="/pdf/guide-{{ p.id }}.pdf">PDF</a> marchent sans.</p></noscript>
+  <p class="alerte-stockage" x-show="!stockageOk">Ce navigateur ne garde rien (navigation privée ?) : l'avancement sera perdu en fermant la page.</p>
+
+  <!-- ===== Choix de la carte ===== -->
+  <section x-show="vue === 'carte'" class="carnet">
+    <h1>{{ p.nom }} : quelle carte ?</h1>
+    <p>Chaque carte a son numéro (étiquette ou QR collé sur la carte). L'avancement est rangé sous ce numéro, dans ce navigateur.</p>
+    <form @submit.prevent="ouvrirCarte(saisieCarte)" class="form-carte">
+      <label for="num-carte">Numéro de la carte</label>
+      <input id="num-carte" x-model="saisieCarte" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="par exemple 7" required>
+      <button class="btn plein grand" type="submit">Ouvrir la carte</button>
+    </form>
+  </section>
+
+  <template x-if="etat">
+  <div>
+    <!-- ===== Barre toujours visible ===== -->
+    <div class="barre" role="region" aria-label="Avancement">
+      <div class="barre-ligne">
+        <button class="barre-prog" @click="aller('souder')" :aria-label="`Avancement : ${fait} sur ${d.quantite}`">
+          <b x-text="`${fait}/${d.quantite}`"></b>
+          <span x-show="prochaine">· prochaine : <b x-text="prochaine"></b></span>
+          <span x-show="!prochaine && pasRecuesTriees.length">· reste « à reprendre »</span>
+          <span x-show="!prochaine && !pasRecuesTriees.length">· tout est posé</span>
+        </button>
+        <button class="verrou" :class="verrouOuvert ? 'ouvert' : ''" @click="aller('controles')">
+          <span x-text="verrouOuvert ? 'Mise sous tension : prête' : `Verrou · ${blocages.length}`"></span>
+        </button>
+      </div>
+      <div class="jauge" aria-hidden="true"><i :style="`width:${(100 * fait / d.quantite).toFixed(1)}%`"></i></div>
+      <nav class="etapes-puces" aria-label="Étapes">
+        <template x-for="e in d.etapes" :key="e.n">
+          <button class="puce" @click="changerEtape(e.n)"
+            :class="{ 'courante': vue === 'souder' && etape === e.n, 'finie': resteEtape(e.n) === 0 }"
+            :aria-label="`Étape ${e.n}${resteEtape(e.n) === 0 ? ', finie' : ''}`" x-text="e.n"></button>
+        </template>
+        <button class="puce texte" :class="vue === 'controles' ? 'courante' : ''" @click="aller('controles')">Contrôles</button>
+        <button class="puce texte" :class="vue === 'reprendre' ? 'courante' : ''" @click="aller('reprendre')">
+          À reprendre <span x-show="pasRecuesTriees.length" x-text="`(${pasRecuesTriees.length})`"></span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ===== Départ : réglé une seule fois ===== -->
+    <section x-show="vue === 'depart'">
+      <h1>{{ p.nom }} · carte <span x-text="carte"></span></h1>
+      <div class="carnet">
+        <h2>Avant de commencer</h2>
+        <p>{% if p.entree.question %}Deux réglages{% else %}Un réglage{% endif %}, une seule fois. Tu pourras {% if p.entree.question %}les{% else %}le{% endif %} changer plus tard (« Départ », en bas de page).</p>
+        {% if p.entree.question %}
+        <fieldset class="choix">
+          <legend>{{ p.entree.question }}</legend>
+          {% for o in p.entree.options %}
+          <label class="option"><input type="radio" name="entree" value="{{ o.id }}" x-model="etat.entree" @change="sauver()"> {{ o.libelle }}</label>
+          {% endfor %}
+          <p class="note">L'entrée qui sert compte comme pièce d'alimentation : elle doit être posée avant la première mise sous tension.</p>
+        </fieldset>
+        {% endif %}
+        <h3>Des pièces ne sont pas encore arrivées ?</h3>
+        <p>Touche les pièces qui manquent. Elles sortent de la liste à poser et attendent dans « À reprendre ». Si tout est là, ne touche rien.</p>
+        {% for e in p.etapes %}
+        <div class="depart-etape">
+          <h4>Étape {{ e.n }} · {{ e.titre }}</h4>
+          {% for l in e.lots %}
+          <div class="depart-ligne">
+            {% for r in l.refs %}<button type="button" class="ref-bascule" :class="estPasRecue('{{ r }}') ? 'manque' : ''" :aria-pressed="estPasRecue('{{ r }}')" @click="basculerPasRecue('{{ r }}')">{{ r }}</button>{% endfor %}
+            <span class="valeur">{{ l.valeur }}</span>
+          </div>
+          {% endfor %}
+        </div>
+        {% endfor %}
+        <button class="btn plein grand" @click="demarrer()">C'est parti</button>
+      </div>
+      {% if p.ouverture %}
+      <section class="section-guide">
+        <h2>{{ p.ouverture.titre }}</h2>
+        {{ p.ouverture.html | safe }}
+      </section>
+      {% endif %}
+    </section>
+
+    <!-- ===== Souder : une étape, ses lots ===== -->
+    <section x-show="vue === 'souder'">
+      <template x-for="e in d.etapes" :key="e.n">
+        <div x-show="etape === e.n">
+          <div class="etape-tete">
+            <h1><span class="etape-num" x-text="e.n"></span> <span x-text="e.titre"></span></h1>
+            <p class="etape-reste" x-text="resteEtape(e.n) ? `${resteEtape(e.n)} pièce${resteEtape(e.n) > 1 ? 's' : ''} à poser dans cette étape` : 'Étape finie.'"></p>
+          </div>
+          <template x-for="pt in pointsDe(e.lots.flatMap(l => l.refs))" :key="pt.id">
+            <div class="bandeau-jaune" role="note"><b x-text="pt.statut === 'a-verifier' ? 'À vérifier' : 'À trancher'"></b> <span x-html="pt.question"></span> <span x-show="pt.provisoire" x-html="pt.provisoire"></span></div>
+          </template>
+          <a class="image-etape" :href="`/img/${d.id}/${(e.image || '').replace('.png', '')}-1600.webp`" x-show="e.image">
+            <img :src="`/img/${d.id}/${(e.image || '').replace('.png', '')}-800.webp`" :alt="`Étape ${e.n} : pièces de l'étape en couleur, le reste de la carte en gris`" width="800" height="309" loading="lazy">
+          </a>
+        </div>
+      </template>
+
+      {# Les encadrés d'Olu de l'étape (consignes, sécurité) restent visibles sans rien déplier. #}
+      {% for e in p.etapes %}
+      <div class="olu-etape" x-show="etape === {{ e.n }}">
+        {% for s in p.sections %}{% if s.etape == e.n %}{{ s.html | olus | safe }}{% endif %}{% endfor %}
+      </div>
+      {% endfor %}
+
+      <div class="lots">
+        <template x-for="lot in lotsRestants(etape)" :key="lot.cle">
+          <article class="lot" :class="{ 'unitaire': lot.unitaire, 'polarise': d.pieces[lot.refs[0]].p, 'alim': lot.refs.some(r => estAlim(r)) }">
+            <div class="lot-tete">
+              <b class="lot-refs" x-text="plage(attente(lot))"></b>
+              <span class="lot-valeur" x-text="lot.valeur + (attente(lot).length > 1 ? ` × ${attente(lot).length}` : '')"></span>
+            </div>
+            <p class="lot-alim" x-show="lot.refs.some(r => estAlim(r))">Touche à l'alimentation</p>
+            <template x-if="lot.unitaire">
+              <div>
+                <p class="lot-role" x-html="d.pieces[lot.refs[0]].r"></p>
+                <p class="lot-sens" x-show="d.pieces[lot.refs[0]].p"><b>Sens :</b> <span x-text="d.pieces[lot.refs[0]].s"></span></p>
+                <template x-for="pt in pointsDe(lot.refs)" :key="pt.id">
+                  <p class="bandeau-jaune petit" x-html="`<b>À vérifier</b> ${pt.provisoire || pt.question}`"></p>
+                </template>
+              </div>
+            </template>
+            <template x-if="!lot.unitaire">
+              <div>
+                <button class="lien" @click="detail[lot.cle] = !detail[lot.cle]" :aria-expanded="!!detail[lot.cle]" x-text="detail[lot.cle] ? 'Masquer le rôle de chaque pièce' : 'Rôle de chaque pièce'"></button>
+                <ul class="lot-detail" x-show="detail[lot.cle]">
+                  <template x-for="r in attente(lot)" :key="r">
+                    <li><b x-text="r"></b> <span x-html="d.pieces[r].r"></span>
+                      <button class="lien" @click="poser([r])" x-show="attente(lot).length > 1" x-text="`Poser ${r} seule`"></button></li>
+                  </template>
+                </ul>
+              </div>
+            </template>
+            <button class="btn plein grand" @click="poser(attente(lot))"
+              x-text="lot.unitaire ? (d.pieces[lot.refs[0]].p ? 'Posée, dans le bon sens' : 'Posée') : (attente(lot).length === 1 ? 'Posée' : `Posées (${attente(lot).length})`)"></button>
+          </article>
+        </template>
+      </div>
+
+      <div class="carnet fin-etape" x-show="resteEtape(etape) === 0">
+        <p x-show="!toutPose">Étape finie. <button class="btn plein" @click="changerEtape(etapeCourante())">Étape suivante</button></p>
+        <p x-show="toutPose">Toutes les pièces reçues sont posées. Passe aux <button class="btn plein" @click="aller('controles')">contrôles</button></p>
+      </div>
+
+      <details class="carnet lots-faits" x-show="lotsFaits(etape).length">
+        <summary x-text="`Déjà posées dans cette étape (${lotsFaits(etape).flatMap(l => l.refs).filter(r => estPosee(r)).length})`"></summary>
+        <p class="note">Pour défaire la dernière action, utilise « Annuler ».</p>
+        <ul class="faits"><template x-for="l in lotsFaits(etape)" :key="l.cle"><li><b x-text="plage(l.refs.filter(r => estPosee(r)))"></b> <span x-text="l.valeur"></span></li></template></ul>
+      </details>
+
+      {% for e in p.etapes %}
+      <details class="carnet consignes" x-show="etape === {{ e.n }}">
+        <summary>Consignes de l'étape {{ e.n }} (texte du guide)</summary>
+        {% for s in p.sections %}{% if s.etape == e.n %}{{ s.html | safe }}{% endif %}{% endfor %}
+      </details>
+      {% endfor %}
+      <details class="carnet consignes">
+        <summary>Les six gestes de soudure (guide commun)</summary>
+        {% for s in modele.commun.sections %}{% if s.titre.startsWith('3.') %}{{ s.html | safe }}{% endif %}{% endfor %}
+      </details>
+    </section>
+
+    <!-- ===== Contrôles et verrou ===== -->
+    <section x-show="vue === 'controles'">
+      <h1>Contrôles avant mise sous tension</h1>
+      <div class="verrou-panneau" :class="verrouOuvert ? 'ouvert' : ''" role="status">
+        <h2 x-text="verrouOuvert ? 'Première mise sous tension autorisée' : 'Mise sous tension verrouillée'"></h2>
+        <p x-show="!verrouOuvert">La carte reste débranchée : ni source, ni DevKit, ni USB. Le verrou se lève tout seul quand ces lignes disparaissent.</p>
+        <ul x-show="!verrouOuvert"><template x-for="b in blocages" :key="b.id"><li><span x-text="b.texte"></span><small x-show="b.detail" x-text="b.detail"></small></li></template></ul>
+        <p x-show="verrouOuvert">Fais maintenant C8 (sans DevKit), puis C9 (avec le DevKit), dans l'ordre.</p>
+      </div>
+      <template x-for="c in d.controles" :key="c.id">
+        <article class="controle" :class="{ fait: controleFait(c), bloque: c.sousTension && !verrouOuvert }">
+          <h3><span x-text="c.id"></span>. <span x-text="c.titre"></span> <small class="groupe" x-text="c.groupe"></small></h3>
+          <p x-show="c.intro" x-html="c.intro"></p>
+          <p x-show="c.sousTension && !verrouOuvert" class="note">Verrouillé : à faire seulement quand le verrou est levé.</p>
+          <template x-for="(t, i) in c.cases" :key="i">
+            <label class="case-controle">
+              <input type="checkbox" :checked="caseCochee(c.id, i)" @change="cocher(c.id, i)" :disabled="c.sousTension && !verrouOuvert">
+              <span x-html="t"></span>
+            </label>
+          </template>
+          <p class="propre" x-show="c.propre"><b>Pour {{ p.nom }} :</b> <span x-html="c.propre"></span></p>
+        </article>
+      </template>
+      <section class="carnet regles">
+        <h2>Règles à connaître</h2>
+        {% for n in p.notesControles %}{{ n.md | ligne | safe }}{% if not loop.last %}<hr>{% endif %}{% endfor %}
+      </section>
+    </section>
+
+    <!-- ===== À reprendre ===== -->
+    <section x-show="vue === 'reprendre'">
+      <h1>À reprendre</h1>
+      <p x-show="!pasRecuesTriees.length">Aucune pièce en attente. Tout ce qui a été reçu est dans la liste à poser.</p>
+      <p x-show="pasRecuesTriees.length">Quand une pièce arrive, touche « Reçue » : elle revient dans son étape. Une pièce d'alimentation en attente bloque la mise sous tension.</p>
+      <ul class="reprendre">
+        <template x-for="r in pasRecuesTriees" :key="r">
+          <li :class="estAlim(r) ? 'alim' : ''">
+            <span><b x-text="r"></b> <span x-text="d.pieces[r].v"></span> · étape <span x-text="d.pieces[r].e"></span>
+              <small x-show="estAlim(r)">touche à l'alimentation</small></span>
+            <button class="btn" @click="recue(r)">Reçue</button>
+          </li>
+        </template>
+      </ul>
+    </section>
+
+    <p class="pied-souder">
+      <button class="lien" @click="aller('depart')">Départ (entrée, pièces pas reçues)</button> ·
+      <a href="/guide/{{ p.id }}/">Guide complet</a> ·
+      <a href="/souder/">Changer de carte</a>
+    </p>
+
+    <!-- Annulation : toujours à portée de pouce, jamais de confirmation -->
+    <div class="annonce" aria-live="polite">
+      <span x-text="message"></span>
+      <button class="btn" x-show="historique.length" @click="annuler()">Annuler</button>
+    </div>
+  </div>
+  </template>
+</div>

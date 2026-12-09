@@ -1,0 +1,133 @@
+/* buildiot — charte « carnet n³ ». Texte : Cabin ; titres : Raleway (hébergées ici, pas de CDN).
+   Une couleur par guide (--guide), posée par l'attribut data-guide du <body>.
+   Deux couleurs hors charte, réservées : jaune = « à vérifier / à trancher », rouge = verrou. */
+
+@font-face { font-family: Cabin; src: url(/polices/cabin-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Cabin; src: url(/polices/cabin-latin-400-italic.woff2) format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: Cabin; src: url(/polices/cabin-latin-600-normal.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: Cabin; src: url(/polices/cabin-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: Raleway; src: url(/polices/raleway-latin-500-normal.woff2) format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: Raleway; src: url(/polices/raleway-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: Raleway; src: url(/polices/raleway-latin-800-normal.woff2) format('woff2'); font-weight: 800; font-display: swap; }
+
+:root {
+  --papier: #f7f3ea;
+  --papier-2: #efe8d9;
+  --carte: #ffffff;
+  --encre: #1f1e1b;
+  --encre-2: #57524a;
+  --trait: #ddd5c4;
+  --marge: #e5a3a3;
+  --jaune: #ffe14d;
+  --jaune-fond: #fff6c2;
+  --rouge: #b71c1c;
+  --vert: #1b6e45;
+  --guide: #008b74;
+  --guide-fonce: #00695a;
+  --guide-encre: #ffffff;
+  --guide-pale: #e3f3ef;
+  --rayon: 12px;
+  --ombre: 0 1px 0 rgba(60, 40, 10, 0.08), 0 8px 22px -14px rgba(60, 40, 10, 0.35);
+}
+[data-guide='msp1'] { --guide: #2980b9; --guide-fonce: #1f6391; --guide-encre: #ffffff; --guide-pale: #e6f0f8; }
+[data-guide='n3pp'] { --guide: #f39c12; --guide-fonce: #8c5300; --guide-encre: #1f1e1b; --guide-pale: #fdf0dc; }
+[data-guide='ffp5cs-230v'] { --guide: #ff6300; --guide-fonce: #a84100; --guide-encre: #1f1e1b; --guide-pale: #ffeadc; }
+[data-guide='ffp5cs-12v'] { --guide: #8e44ad; --guide-fonce: #6f3487; --guide-encre: #ffffff; --guide-pale: #f2e8f6; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--encre);
+  font: 17px/1.55 Cabin, system-ui, sans-serif;
+  overflow-x: clip;
+}
+h1, h2, h3, h4 { font-family: Raleway, Cabin, sans-serif; line-height: 1.15; margin: 1.4em 0 0.5em; letter-spacing: -0.01em; }
+h1 { font-weight: 800; font-size: clamp(28px, 5vw, 42px); margin-top: 0.4em; }
+h2 { font-weight: 800; font-size: clamp(22px, 3.6vw, 30px); }
+h3 { font-weight: 700; font-size: 20px; }
+p { margin: 0 0 0.8em; }
+a { color: var(--guide-fonce); text-underline-offset: 2px; }
+img { max-width: 100%; height: auto; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--guide-fonce); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---------- en-tête et pied ---------- */
+.entete { background: var(--carte); border-bottom: 4px solid var(--guide); }
+.entete .in { max-width: 1100px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.entete .marque { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--encre); min-height: 44px; }
+.entete .marque img { width: 36px; height: auto; }
+.entete .marque b { font-family: Raleway; font-weight: 800; font-size: 18px; }
+.entete .marque span { display: block; font-size: 13px; color: var(--encre-2); line-height: 1.2; }
+.entete nav { margin-left: auto; display: flex; gap: 4px; }
+.entete nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; text-decoration: none; color: var(--encre); font-weight: 600; }
+.entete nav a[aria-current='page'] { background: var(--guide); color: var(--guide-encre); }
+.page { max-width: 1100px; margin: 0 auto; padding: 8px 16px 48px; }
+.pied { border-top: 1px solid var(--trait); color: var(--encre-2); font-size: 14px; }
+.pied .in { max-width: 1100px; margin: 0 auto; padding: 16px; }
+
+/* ---------- éléments « carnet » ---------- */
+.carnet { background: var(--carte); border-radius: var(--rayon); box-shadow: var(--ombre); padding: 18px clamp(16px, 3vw, 28px); margin: 16px 0; }
+.carnet > :is(h1, h2, h3):first-child { margin-top: 0; }
+.etiquette { display: inline-block; font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--guide-pale); color: var(--guide-fonce); }
+.olu { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; align-items: center; background: var(--guide-pale); border-radius: var(--rayon); padding: 10px 14px; margin: 14px 0; }
+.olu-portrait { width: 72px; height: auto; border-radius: 50%; background: #fff; border: 3px solid #fff; box-shadow: 0 3px 8px -4px rgba(0, 0, 0, 0.4); }
+.olu-texte p { margin: 0; font-family: Raleway; font-style: italic; font-weight: 500; font-size: 17px; }
+.olu-nom { display: block; font-family: Raleway; font-weight: 800; font-size: 14px; color: var(--guide-fonce); font-style: normal; }
+blockquote { margin: 14px 0; padding: 10px 16px; border-left: 4px solid var(--guide); background: var(--papier-2); border-radius: 0 var(--rayon) var(--rayon) 0; }
+blockquote p:last-child { margin: 0; }
+mark.a-verifier { background: var(--jaune); color: #1d1d1b; padding: 0 4px; border-radius: 4px; font-weight: 600; }
+.preuve { font-size: 0.82em; font-weight: 700; color: var(--encre-2); background: var(--papier-2); border: 1px solid var(--trait); padding: 0 6px; border-radius: 999px; white-space: nowrap; }
+.a-venir { display: inline-block; font-size: 0.9em; color: var(--encre-2); border: 1.5px dashed var(--trait); border-radius: 8px; padding: 1px 8px; background: var(--papier); }
+.a-venir.bloc { display: block; padding: 18px; text-align: center; margin: 14px 0; }
+.a-venir-t { font-weight: 700; }
+.case { display: inline-block; width: 0.95em; height: 0.95em; border: 2px solid currentColor; border-radius: 3px; vertical-align: -0.1em; margin-right: 0.35em; }
+li.a-cocher { list-style: none; margin-left: -1.2em; }
+.tableau { overflow-x: auto; margin: 12px 0; -webkit-overflow-scrolling: touch; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; background: var(--carte); }
+th, td { border: 1px solid var(--trait); padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: var(--papier-2); font-family: Raleway; font-weight: 700; }
+.image-etape { display: block; margin: 12px 0; background: #fff; padding: 6px; border-radius: 8px; box-shadow: var(--ombre); }
+.image-etape img { display: block; width: 100%; }
+
+/* ---------- boutons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 12px; border: 2px solid var(--guide-fonce); background: var(--carte); color: var(--guide-fonce); font-weight: 700; text-decoration: none; }
+.btn.plein { background: var(--guide); border-color: var(--guide); color: var(--guide-encre); }
+.btn.grand { min-height: 60px; font-size: 19px; width: 100%; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ---------- accueil et choix ---------- */
+.tuiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin: 16px 0; }
+.tuile { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; align-items: center; background: var(--carte); border-radius: var(--rayon); box-shadow: var(--ombre); padding: 14px; text-decoration: none; color: var(--encre); border-left: 8px solid var(--guide); min-height: 88px; }
+.tuile img { width: 48px; height: auto; }
+.tuile b { font-family: Raleway; font-weight: 800; font-size: 20px; display: block; }
+.tuile span { color: var(--encre-2); font-size: 15px; line-height: 1.35; }
+.modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.modes .carnet { margin: 0; }
+.modes h2 { margin-top: 0; font-size: 22px; }
+.bientot { color: var(--encre-2); font-style: italic; }
+
+/* ---------- guide complet (vue notice, base du PDF) ---------- */
+.guide-entete { display: flex; gap: 16px; align-items: center; margin-top: 12px; }
+.guide-entete img { width: 64px; height: auto; }
+.guide-entete h1 { margin: 0; }
+.provenance-pdf { display: none; }
+.sommaire { columns: 2 260px; padding-left: 20px; }
+.sommaire li { margin: 2px 0; break-inside: avoid; }
+.section-guide { background: var(--carte); border-radius: var(--rayon); box-shadow: var(--ombre); padding: 6px clamp(16px, 3vw, 28px) 16px; margin: 18px 0; border-top: 6px solid var(--guide); }
+.section-guide > h2 { color: var(--guide-fonce); }
+.section-guide ul { padding-left: 22px; }
+.section-guide li { margin: 3px 0; }
+
+@media (min-width: 900px) {
+  body { background-image: linear-gradient(90deg, transparent 31px, var(--marge) 31px, var(--marge) 33px, transparent 33px); }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .entete nav a { padding: 0 10px; }
+  .olu { grid-template-columns: 56px minmax(0, 1fr); }
+  .olu-portrait { width: 56px; }
+}

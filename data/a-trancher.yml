@@ -1,0 +1,54 @@
+# Points ouverts ou décidés. Rien n'est supprimé : un point décidé garde sa trace.
+# statut : a-trancher | a-verifier | decide
+- id: led5-etape
+  profils: [ffp5cs-230v, ffp5cs-12v]
+  refs: [LED5]
+  question: À quelle étape poser LED5 ?
+  statut: decide
+  decision: Étape 4, avec Q8 (petite pièce polarisée).
+  decide_le: 2026-12-08
+  decide_par: Oliv, d'après les guides du 07/12/2026
+- id: j2-etape
+  profils: [n3pp, ffp5cs-230v]
+  refs: [J2]
+  question: À quelle étape poser le jack J2 ?
+  statut: decide
+  decision: Étape 5, avec les borniers.
+  decide_le: 2026-12-08
+  decide_par: Oliv, d'après les guides du 07/12/2026
+- id: j1-alimentation
+  profils: [n3pp, ffp5cs-12v, ffp5cs-230v]
+  refs: [J1, J2]
+  question: J1 bloque-t-il la mise sous tension ?
+  statut: decide
+  decision: L'entrée choisie au départ compte comme pièce d'alimentation ; sans réponse, J1 et J2 comptent tous les deux.
+  decide_le: 2026-12-08
+  decide_par: Oliv
+- id: jp22-bloc-230v
+  profils: [ffp5cs-230v]
+  refs: [JP22]
+  question: JP22 posé ou ôté ? Il dépend de la tension du bloc 5 V mesurée sous charge.
+  statut: a-trancher
+  provisoire: Tant que la mesure manque, JP22 reste sans cavalier et l'USB du DevKit ne se branche jamais en même temps que le bloc.
+  bloque_mise_sous_tension: false
+- id: oled-j13-ordre
+  profils: [msp1, n3pp, ffp5cs-230v, ffp5cs-12v]
+  refs: [J13]
+  question: Ordre des broches du module OLED sur J13.
+  statut: a-verifier
+  provisoire: Masse, 3,3 V, SCL, SDA. L'ordre varie d'un fournisseur à l'autre ; compare avec ton module avant de le brancher.
+  bloque_mise_sous_tension: false
+- id: liste-pieces-alim
+  profils: [msp1, n3pp, ffp5cs-230v, ffp5cs-12v]
+  refs: []
+  question: La liste des pièces d'alimentation (guide commun, section 8) est une proposition à valider.
+  statut: a-trancher
+  provisoire: Le site applique la liste de etapes.json, complétée par l'entrée choisie au départ.
+  bloque_mise_sous_tension: false
+- id: ordre-mise-sous-tension-12v
+  profils: [ffp5cs-12v]
+  refs: [J26, J36, J37]
+  question: Ordre de mise sous tension du 12 V (proposé dans le guide, à valider).
+  statut: a-trancher
+  provisoire: Un adulte branche d'abord le 12 V sur J26, J37 débranché ; le buck est réglé à 5,2 V ; puis on relie J37 et on refait C8 et C9.
+  bloque_mise_sous_tension: false

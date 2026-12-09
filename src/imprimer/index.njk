@@ -1,0 +1,17 @@
+---
+layout: base.njk
+titre: Imprimer
+mode: imprimer
+---
+<h1>Imprimer un guide</h1>
+<p>Chaque guide existe en page à lire et en PDF A4 à imprimer. Le PDF est fabriqué à partir des mêmes données que le site : mêmes étapes, même ordre, mêmes avertissements. Les cases ☐ se cochent au crayon.</p>
+<div class="tuiles">
+{% for g in modele.guides %}
+  <div class="tuile" data-guide="{{ g.id }}">
+    <img src="/img/logos/n3-{{ g.id }}.png" alt="" width="48" height="52">
+    <span><b>{{ g.nom }}</b>
+      <a href="/pdf/guide-{{ g.id }}.pdf">PDF</a> · <a href="/guide/{{ g.id }}/">lire en ligne</a></span>
+  </div>
+{% endfor %}
+</div>
+<p>Commence toujours par le guide commun : les guides de chaque carte y renvoient pour les gestes et les contrôles.</p>

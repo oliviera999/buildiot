@@ -1,0 +1,239 @@
+/* Mode Souder : la prochaine pièce, un appui par lot, annulation, verrou automatique.
+ * Critère n° 1 : le moins de clics possible, aucune confirmation, reprise sans clic. */
+document.addEventListener('alpine:init', () => {
+  window.Alpine.data('souder', () => ({
+    d: JSON.parse(document.getElementById('donnees-souder').textContent),
+    vue: 'carte',
+    carte: '',
+    saisieCarte: '',
+    etat: null,
+    etape: 1,
+    historique: [],
+    message: '',
+    minuteur: null,
+    detail: {},
+    stockageOk: true,
+
+    init() {
+      this.stockageOk = window.Avancement.disponible();
+      const url = new URL(location.href);
+      let carte = (url.searchParams.get('carte') || '').trim();
+      if (!carte) {
+        const recente = window.Avancement.lister().find((e) => e.profil === this.d.id);
+        if (recente) carte = recente.carte;
+      }
+      if (carte) this.ouvrirCarte(carte);
+    },
+
+    ouvrirCarte(carte) {
+      carte = String(carte).trim().slice(0, 20);
+      if (!carte) return;
+      this.carte = carte;
+      this.etat = window.Avancement.charger(this.d.id, carte);
+      const url = new URL(location.href);
+      url.searchParams.set('carte', carte);
+      history.replaceState(null, '', url);
+      this.historique = [];
+      if (!this.etat.depart) {
+        this.vue = 'depart';
+      } else {
+        this.vue = 'souder';
+        this.etape = this.etapeCourante();
+      }
+    },
+
+    sauver() {
+      window.Avancement.enregistrer(this.etat);
+    },
+
+    // ---------- lecture de l'état ----------
+    estPosee(r) {
+      return this.etat.posees.includes(r);
+    },
+    estPasRecue(r) {
+      return this.etat.pasRecues.includes(r);
+    },
+    enAttente(r) {
+      return !this.estPosee(r) && !this.estPasRecue(r);
+    },
+    get toutesRefs() {
+      return this.d.etapes.flatMap((e) => e.lots.flatMap((l) => l.refs));
+    },
+    get fait() {
+      return this.etat ? this.etat.posees.length : 0;
+    },
+    get prochaine() {
+      return this.toutesRefs.find((r) => this.enAttente(r)) || null;
+    },
+    get alimRefs() {
+      const e = this.d.entree;
+      let entree = e.defaut_alim || [];
+      if (this.etat && this.etat.entree) {
+        const o = (e.options || []).find((x) => x.id === this.etat.entree);
+        if (o) entree = o.alim;
+      }
+      return [...this.d.alimFixe, ...entree.filter((r) => this.d.pieces[r])];
+    },
+    estAlim(r) {
+      return this.alimRefs.includes(r);
+    },
+    lotsRestants(n) {
+      const e = this.d.etapes.find((x) => x.n === n);
+      return e ? e.lots.filter((l) => l.refs.some((r) => this.enAttente(r))) : [];
+    },
+    lotsFaits(n) {
+      const e = this.d.etapes.find((x) => x.n === n);
+      return e ? e.lots.filter((l) => !l.refs.some((r) => this.enAttente(r)) && l.refs.some((r) => this.estPosee(r))) : [];
+    },
+    resteEtape(n) {
+      const e = this.d.etapes.find((x) => x.n === n);
+      return e ? e.lots.flatMap((l) => l.refs).filter((r) => this.enAttente(r)).length : 0;
+    },
+    etapeCourante() {
+      const e = this.d.etapes.find((x) => this.resteEtape(x.n) > 0);
+      return e ? e.n : this.d.etapes[this.d.etapes.length - 1].n;
+    },
+    get toutPose() {
+      return !this.prochaine;
+    },
+    attente(lot) {
+      return lot.refs.filter((r) => this.enAttente(r));
+    },
+    plage(refs) {
+      // « R43, R44, R45 » → « R43 à R45 » quand les numéros se suivent.
+      const out = [];
+      let i = 0;
+      while (i < refs.length) {
+        const m = refs[i].match(/^([A-Z]+)(\d+)$/);
+        let j = i;
+        if (m) {
+          while (j + 1 < refs.length) {
+            const n = refs[j + 1].match(/^([A-Z]+)(\d+)$/);
+            if (n && n[1] === m[1] && Number(n[2]) === Number(m[2]) + (j + 1 - i)) j++;
+            else break;
+          }
+        }
+        out.push(j - i >= 2 ? `${refs[i]} à ${refs[j]}` : refs.slice(i, j + 1).join(', '));
+        i = j + 1;
+      }
+      return out.join(', ');
+    },
+    pointsDe(refs) {
+      return this.d.points.filter((p) => p.statut !== 'decide' && p.refs.some((r) => refs.includes(r)));
+    },
+
+    // ---------- verrou de première mise sous tension ----------
+    caseCochee(id, i) {
+      return !!this.etat.controles[`${id}.${i}`];
+    },
+    controleFait(c) {
+      return c.cases.length > 0 && c.cases.every((_, i) => this.caseCochee(c.id, i));
+    },
+    get blocages() {
+      if (!this.etat) return [];
+      const b = [];
+      const manquantes = this.alimRefs.filter((r) => !this.estPosee(r));
+      if (manquantes.length) {
+        const pasRecues = manquantes.filter((r) => this.estPasRecue(r));
+        b.push({
+          id: 'pieces',
+          texte: `${manquantes.length} pièce${manquantes.length > 1 ? 's' : ''} d'alimentation pas encore posée${manquantes.length > 1 ? 's' : ''} : ${this.plage(manquantes)}`,
+          detail: pasRecues.length ? `Dont pas encore reçue${pasRecues.length > 1 ? 's' : ''} : ${this.plage(pasRecues)} (page « À reprendre »).` : '',
+        });
+      }
+      const avant = this.d.controles.filter((c) => !c.sousTension && !this.controleFait(c));
+      if (avant.length) {
+        b.push({ id: 'controles', texte: `Contrôles carte débranchée à faire : ${avant.map((c) => c.id).join(', ')}`, detail: '' });
+      }
+      for (const p of this.d.points.filter((x) => x.statut !== 'decide' && x.bloque_mise_sous_tension)) {
+        b.push({ id: p.id, texte: 'Point à trancher par l’enseignant', detail: p.question });
+      }
+      return b;
+    },
+    get verrouOuvert() {
+      return this.etat && this.blocages.length === 0;
+    },
+
+    // ---------- gestes ----------
+    noter(texte, annulation) {
+      this.historique.push(annulation);
+      if (this.historique.length > 50) this.historique.shift();
+      this.message = texte;
+      clearTimeout(this.minuteur);
+      this.minuteur = setTimeout(() => (this.message = ''), 6000);
+    },
+    poser(refs) {
+      const nouvelles = refs.filter((r) => this.enAttente(r));
+      if (!nouvelles.length) return;
+      this.etat.posees.push(...nouvelles);
+      this.sauver();
+      this.noter(`${this.plage(nouvelles)} : posée${nouvelles.length > 1 ? 's' : ''}`, { type: 'poser', refs: nouvelles, etape: this.etape });
+      if (this.resteEtape(this.etape) === 0 && !this.toutPose) {
+        this.etape = this.etapeCourante();
+        this.$nextTick(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      }
+    },
+    annuler() {
+      const a = this.historique.pop();
+      if (!a) return;
+      if (a.type === 'poser') {
+        this.etat.posees = this.etat.posees.filter((r) => !a.refs.includes(r));
+        this.etape = a.etape;
+        this.vue = 'souder';
+      } else if (a.type === 'recue') {
+        this.etat.pasRecues.push(...a.refs);
+      } else if (a.type === 'case') {
+        this.etat.controles[a.cle] = a.avant;
+      }
+      this.sauver();
+      this.message = 'Annulé.';
+      clearTimeout(this.minuteur);
+      this.minuteur = setTimeout(() => (this.message = ''), 3000);
+    },
+    basculerPasRecue(r) {
+      const i = this.etat.pasRecues.indexOf(r);
+      if (i >= 0) this.etat.pasRecues.splice(i, 1);
+      else if (!this.estPosee(r)) this.etat.pasRecues.push(r);
+      this.sauver();
+    },
+    basculerLigne(refs) {
+      const toutes = refs.every((r) => this.estPasRecue(r));
+      for (const r of refs) {
+        const i = this.etat.pasRecues.indexOf(r);
+        if (toutes && i >= 0) this.etat.pasRecues.splice(i, 1);
+        if (!toutes && i < 0 && !this.estPosee(r)) this.etat.pasRecues.push(r);
+      }
+      this.sauver();
+    },
+    recue(r) {
+      this.etat.pasRecues = this.etat.pasRecues.filter((x) => x !== r);
+      this.sauver();
+      this.noter(`${r} : reçue, elle revient dans la liste à poser`, { type: 'recue', refs: [r] });
+    },
+    cocher(id, i) {
+      const cle = `${id}.${i}`;
+      const avant = !!this.etat.controles[cle];
+      this.etat.controles[cle] = !avant;
+      this.sauver();
+      this.historique.push({ type: 'case', cle, avant });
+    },
+    demarrer() {
+      this.etat.depart = true;
+      this.sauver();
+      this.vue = 'souder';
+      this.etape = this.etapeCourante();
+      window.scrollTo({ top: 0 });
+    },
+    aller(vue) {
+      this.vue = vue;
+      window.scrollTo({ top: 0 });
+    },
+    changerEtape(n) {
+      this.etape = n;
+      this.vue = 'souder';
+    },
+    get pasRecuesTriees() {
+      return this.toutesRefs.filter((r) => this.estPasRecue(r));
+    },
+  }));
+});

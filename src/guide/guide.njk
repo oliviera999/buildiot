@@ -1,0 +1,33 @@
+---
+layout: base.njk
+pagination:
+  data: modele.guides
+  size: 1
+  alias: g
+permalink: "/guide/{{ g.id }}/"
+eleventyComputed:
+  titre: "{{ g.nom }}"
+  guide: "{{ g.id }}"
+mode: imprimer
+---
+<div class="guide-entete">
+  <img src="/img/logos/n3-{{ g.id }}.png" alt="Logo n³ {{ g.nom }}" width="64" height="69">
+  <div>
+    <h1>{{ g.titre }}</h1>
+    <p>Carte n3-universal rev 0.3{% if g.quantite %} · {{ g.quantite }} pièces à poser{% endif %}<span class="ecran-seul"> ·
+      <a href="/pdf/guide-{{ g.id }}.pdf">PDF à imprimer</a>{% if g.id != 'commun' %} · <a href="/souder/{{ g.id }}/">Souder cette carte</a>{% endif %}</span></p>
+    <p class="provenance-pdf">buildiot.olution.info · données {{ modele.provenance.depot }} @ {{ modele.provenance.commit | truncate(7, true, '') }} · texte : révision {{ g.source.revision }} du guide</p>
+  </div>
+</div>
+<nav class="carnet" aria-label="Sommaire">
+  <b>Sommaire</b>
+  <ol class="sommaire">
+  {% for s in g.sections %}<li><a href="#{{ s.id }}">{{ s.titre }}</a></li>{% endfor %}
+  </ol>
+</nav>
+{% for s in g.sections %}
+<section class="section-guide" id="{{ s.id }}">
+  <h2>{{ s.titre }}</h2>
+  {{ s.html | safe }}
+</section>
+{% endfor %}
