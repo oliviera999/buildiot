@@ -52,3 +52,10 @@
   statut: a-trancher
   provisoire: Un adulte branche d'abord le 12 V sur J26, J37 débranché ; le buck est réglé à 5,2 V ; puis on relie J37 et on refait C8 et C9.
   bloque_mise_sous_tension: false
+- id: d9-repere
+  profils: [ffp5cs-12v]
+  refs: [D9]
+  question: "Repère de sens de D9 sur la carte. Les données de la carte disent « repère K sérigraphié », mais l'empreinte de D9 (diode debout, « AnodeUp ») n'a pas de K : un cercle côté cathode, la lettre A côté anode (relecture du 09/12/2026)."
+  statut: a-verifier
+  provisoire: "Pas de K pour D9. Bague (cathode) dans le cercle sérigraphié, côté source de Q11 ; patte d'anode en haut, côté grille. Compare avec la carte avant de souder."
+  bloque_mise_sous_tension: false

@@ -21,6 +21,8 @@
       <a href="/souder/" {% if mode == 'souder' %}aria-current="page"{% endif %}>Souder</a>
       <a href="/imprimer/" {% if mode == 'imprimer' %}aria-current="page"{% endif %}>Imprimer</a>
     </nav>
+    {# Accroche J4 : bouton de connexion ForêtMap, fourni par src/_includes/connexion.njk quand il existe. #}
+    {% include "connexion.njk" ignore missing %}
   </div>
 </header>
 <main class="page" id="contenu">

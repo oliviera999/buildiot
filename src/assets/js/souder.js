@@ -23,6 +23,15 @@ document.addEventListener('alpine:init', () => {
         if (recente) carte = recente.carte;
       }
       if (carte) this.ouvrirCarte(carte);
+      // Accroche de synchronisation (J4) : avancement.js émet « avancement:maj » quand un état
+      // plus récent arrive d'ailleurs (serveur, autre onglet) pour la carte ouverte.
+      window.addEventListener('avancement:maj', (ev) => {
+        const e = ev.detail;
+        if (!e || !this.etat || e.profil !== this.d.id || e.carte !== this.carte) return;
+        if ((e.maj || '') <= (this.etat.maj || '')) return;
+        this.etat = e;
+        this.historique = [];
+      });
     },
 
     ouvrirCarte(carte) {

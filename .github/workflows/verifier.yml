@@ -38,3 +38,7 @@ jobs:
         run: npm run verifier
       - name: Touches du mode Souder
         run: npm run chrono
+      - name: Navigateur des tests
+        run: npx playwright install --with-deps chromium
+      - name: Tests navigateur (mode Souder et chantiers)
+        run: npm test
