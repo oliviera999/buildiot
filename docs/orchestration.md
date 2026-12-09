@@ -8,7 +8,7 @@ fichier a **un seul propriétaire**. Toutes les branches partent de `claude/gall
 
 | Chantier | Branche | Fichiers qu'il possède (seul à les modifier) |
 |---|---|---|
-| **H — Habillage « atelier n³ »** | `claude/habillage-atelier` | `src/assets/css/site.css`, `src/assets/css/souder.css`, `src/index.njk`, `src/_includes/base.njk`, `src/souder/profil.njk`, `src/souder/index.njk`, `src/assets/js/souder.js`, `src/imprimer/index.njk`, `src/guide/guide.njk` (habillage écran seulement), `src/assets/img/olu/` (nouvelle pose « montre »), `tests/habillage*.test.mjs` |
+| **H — Habillage « atelier n³ »** | `claude/habillage-atelier` | `src/assets/css/site.css`, `src/assets/css/souder.css`, `src/index.njk`, `src/_includes/base.njk`, `src/souder/profil.njk`, `src/souder/index.njk`, `src/assets/js/souder.js`, `src/assets/js/habillage.js`, `src/imprimer/index.njk`, `src/guide/guide.njk` (habillage écran seulement), `src/assets/img/olu/` (nouvelle pose « montre »), `tests/habillage*.test.mjs` |
 | **F — Fiches pièces (J2)** | `claude/j2-fiches` | `data/fiches/**`, `lib/fiches.mjs`, `src/_data/modele.js`, `src/piece/**`, `scripts/controles/fiches.mjs`, `tests/fiches*.test.mjs` |
 | **P — Relecture polarité + ordre C8/C9** | `claude/relecture-polarite` | `data/guides/*.md`, `docs/rapports/relecture-polarite.md` |
 | **X — Explorer 3D (J3)** | `claude/j3-explorer` | `scripts/importer-n3u.mjs`, `source/n3u/**`, `src/explorer/**`, `src/assets/js/explorer.js`, `src/assets/css/explorer.css`, `src/_data/explorer.js`, `lib/explorer.mjs`, `eleventy.config.js`, `package.json`, `package-lock.json`, `scripts/controles/explorer.mjs`, `tests/explorer*.test.mjs` |

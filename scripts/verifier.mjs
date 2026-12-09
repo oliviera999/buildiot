@@ -48,6 +48,12 @@ for (const [f, sha] of Object.entries(provenance.fichiers)) {
 }
 
 const modele = charger();
+// Fiches pièces (chantier J2) : une pièce qui a sa fiche n'est plus signalée « rôle repris des données ».
+let fiches = null;
+if (existsSync(join(RACINE, 'lib', 'fiches.mjs'))) {
+  const f = await import(pathToFileURL(join(RACINE, 'lib', 'fiches.mjs')).href);
+  fiches = f.indexer(f.lireFiches().variantes);
+}
 for (const p of Object.values(modele.profils)) {
   const brut = JSON.parse(lire(`source/n3u/${p.id}/etapes.json`));
   for (const cle of ['profil', 'revision_carte', 'quantite_totale', 'etapes', 'pieces']) {
@@ -75,7 +81,7 @@ for (const p of Object.values(modele.profils)) {
   const sansRoleGuide = [];
   for (const piece of Object.values(p.pieces)) {
     if (!piece.role && !piece.roleTechnique) err(`${p.id} ${piece.ref} : aucun rôle (ni guide ni données)`);
-    else if (!piece.role) sansRoleGuide.push(piece.ref);
+    else if (!piece.role && !fiches?.has(`${p.id}/${piece.ref}`)) sansRoleGuide.push(piece.ref);
   }
   if (sansRoleGuide.length) avert(`${p.id} : rôle repris des données faute de phrase dans le guide pour ${sansRoleGuide.join(', ')} (fiches J2)`);
   const texteGuide = p.sections.map((s) => s.md).join('\n');
