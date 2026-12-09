@@ -1,0 +1,619 @@
+# Fiches des borniers à vis et des embases de cavaliers (J… borniers, JP…). Schéma et règles : data/fiches/LISEZMOI.md.
+
+J1:
+  - profils: [msp1]
+    generique: |-
+      J1 est un bornier à vis à 2 bornes : un petit bloc où l'on glisse un fil nu (ou muni d'un embout) et qu'on serre avec une vis. Sur msp1, c'est l'entrée d'alimentation de la carte : on y branche la sortie du module boost, qui remonte la tension de la pile 18650 jusqu'à 5,2 V. La borne 1 est le plus, la borne 2 la masse. J1 touche à l'alimentation.
+    plus_loin: |-
+      **À quoi il est relié.** La borne 1 est sur `VIN_RAW`, la borne 2 sur `GND`. `VIN_RAW` est l'entrée « brute » de la carte, avant sa protection : elle arrive sur Q12, le transistor anti-inversion, qui la rend sur le rail `+5V`. Le jack J2, qui arriverait sur le même `VIN_RAW`, n'est pas posé sur msp1 : J1 est donc la seule entrée.
+
+      **Ce qui y arrive.** Seulement la sortie du boost, réglée au multimètre avant le branchement. Le guide : « Seule la sortie du boost réglé à 5,2 V va sur J1. » Le réglage à 5,2 V compense la chute de la diode D5, qui coûte 0,3 à 0,45 V [simulé] : le DevKit garde ainsi assez de tension pour fabriquer son 3,3 V.
+
+      **Pourquoi il compte comme pièce d'alimentation.** Toute l'énergie de la carte entre par lui : ce que consomment le DevKit, les capteurs et les servos passe d'abord par J1, puis par Q12.
+
+      **Sans lui.** La carte n'aurait plus d'entrée : le boost n'aurait nulle part où se brancher.
+    voir: [Q12, R57, D12, C1, D5, JP22]
+  - profils: [n3pp]
+    generique: |-
+      J1 est un bornier à vis à 2 bornes : un petit bloc où l'on glisse un fil nu (ou muni d'un embout) et qu'on serre avec une vis. Sur n3pp, c'est l'entrée de secours : la source normale est le chargeur 5 V sur le jack J2, et J1 attend une alimentation 5 V de secours. La borne 1 est le plus, la borne 2 la masse. J1 touche à l'alimentation.
+    plus_loin: |-
+      **À quoi il est relié.** La borne 1 est sur `VIN_RAW`, la borne 2 sur `GND`. Ce sont les mêmes points que ceux du jack J2 : les deux entrées sont en parallèle et arrivent sur Q12, le transistor anti-inversion, qui rend le courant sur le rail `+5V`.
+
+      **Une seule source.** Comme J1 et J2 sont reliés ensemble, la carte ne doit recevoir qu'une source à la fois. Le guide : « Une seule source à la fois. » J1 est un bornier ; le jack, c'est J2.
+
+      **Pourquoi il compte comme pièce d'alimentation.** Il est branché sur l'entrée brute de la carte, avant la protection : tout ce qu'on y relie alimente toute la carte.
+
+      **Sans lui.** La carte fonctionne avec le seul jack J2 ; J1 n'est que la seconde porte d'entrée, posée parce que la carte est la même pour tous les profils.
+    voir: [J2, Q12, R57, D12, C1, D5, JP22]
+  - profils: [ffp5cs-230v]
+    generique: |-
+      J1 est un bornier à vis à 2 bornes : un petit bloc où l'on glisse un fil nu (ou muni d'un embout) et qu'on serre avec une vis. Sur ffp5cs 230 V, il reçoit le bloc d'alimentation 5 V s'il n'est pas branché sur le jack J2. La borne 1 est le plus, la borne 2 la masse. J1 touche à l'alimentation.
+    plus_loin: |-
+      **À quoi il est relié.** La borne 1 est sur `VIN_RAW`, la borne 2 sur `GND`. Ce sont les mêmes points que ceux du jack J2 : les deux entrées arrivent ensemble sur Q12, le transistor anti-inversion, qui rend le courant sur le rail `+5V`.
+
+      **Une seule source.** Le guide : « Jamais deux sources 5 V en même temps (J1 et J2 ensemble, ou bloc et USB sans JP22 ôté). » Et : « Le bloc ne se branche qu'après les contrôles du Guide commun. »
+
+      **La tension du bloc.** D5 coûte 0,3 à 0,45 V [simulé], et JP22 la contourne si le bloc donne moins de 5,2 V. La tension réelle du bloc n'est pas encore mesurée [à vérifier : mesure du bloc par Oliv].
+
+      **Pourquoi il compte comme pièce d'alimentation.** Il est branché sur l'entrée brute de la carte, avant sa protection : ce qu'on y relie alimente toute la carte, y compris les 5 V des modules relais.
+
+      **Sans lui.** Le bloc se branche alors sur le jack J2 seul.
+    voir: [J2, Q12, R57, D12, C1, D5, JP22]
+  - profils: [ffp5cs-12v]
+    generique: |-
+      J1 est un bornier à vis à 2 bornes : un petit bloc où l'on glisse un fil nu (ou muni d'un embout) et qu'on serre avec une vis. Sur ffp5cs 12 V, il ne sert qu'aux essais sur table, buck débranché. En fonctionnement normal, l'énergie entre par J26 et le buck, pas par J1. J1 touche à l'alimentation.
+    plus_loin: |-
+      **À quoi il est relié.** La borne 1 est sur `VIN_RAW`, la borne 2 sur `GND`. C'est le même point que J37, où revient la sortie 5 V du buck : les deux arrivent sur Q12, le transistor anti-inversion, puis sur le rail `+5V`. Le jack J2 n'est pas posé sur cette version.
+
+      **Ce que dit le guide.** « Le 12 V entre par J26 seulement. Jamais sur J1, jamais sur J37, jamais sur le jack (il n'est pas posé sur cette version). » Pour les essais sur table, le guide ne précise pas quelle source on y branche [à vérifier]. ALIMENTATION.md place la sortie du buck sur J1, alors que le guide la place sur J37 : on suit le guide [à vérifier].
+
+      **Pourquoi il compte comme pièce d'alimentation.** Il est sur l'entrée brute du 5 V, avant la protection de Q12 : ce qu'on y relie alimente toute la carte. La diode D12 ne change rien à cela : « La diode D12 écrête une surtension brève, pas un 12 V permanent. »
+
+      **Sans lui.** Plus d'essai sur table avec une source seule ; le fonctionnement normal par J26, le buck et J37 ne change pas.
+    voir: [J37, J26, Q12, R57, D12, C1, D5, JP22]
+
+J7:
+  - profils: [ffp5cs-230v, ffp5cs-12v]
+    generique: |-
+      J7 est un bornier à vis à 4 bornes pour la sonde à ultrasons HC-SR04 « AQUA », qui mesure le niveau de leau de l'aquarium. Le capteur envoie un son que la surface de l'eau renvoie, et mesure le temps de l'écho. Les bornes se branchent dans l'ordre : 5 V, TRIG (le déclenchement), ECHO (la réponse), GND (la masse).
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `+5V`, le rail 5 V de la carte, pris après Q12 et alimenté en permanence. Borne 2 : `US1`, le TRIG, relié directement à une broche du DevKit. Borne 3 : `US_AQUA_ECHO`, l'ECHO, qui passe par R14 (1 kΩ) avant de rejoindre la même broche du DevKit : une seule broche fait donc le déclenchement et l'écoute. Borne 4 : `GND`.
+
+      **Pourquoi l'écho est abaissé.** Le HC-SR04 répond en 5 V, mais l'entrée du DevKit ne supporte que 3,3 V. R14 (1 kΩ) et R17 (2 kΩ) forment un pont diviseur, qui ne laisse passer que les deux tiers de la tension : 5 V donnent 3,33 V [calculé] ; la simulation, avec la sortie réelle du capteur, donne 3,23 V [simulé]. JP13 ferme R17 vers la masse : il est fermé sur ffp5cs. Avec JP13 ouvert et un capteur à 5 V, la broche du DevKit recevrait les 5 V.
+
+      **Un fil partagé.** Sur msp1, le même fil de la carte (`US1`) sert au module de pluie sur J29 ; sur ffp5cs, c'est cette sonde qui l'occupe.
+
+      **Sans lui.** La carte n'aurait plus de mesure pour cette sonde.
+    voir: [R14, R17, JP13]
+
+J8:
+  - profils: [ffp5cs-230v, ffp5cs-12v]
+    generique: |-
+      J8 est un bornier à vis à 4 bornes pour la sonde à ultrasons HC-SR04 « TANK », qui mesure le niveau de leau du réservoir. Le capteur envoie un son que la surface de l'eau renvoie, et mesure le temps de l'écho. Les bornes se branchent dans l'ordre : 5 V, TRIG (le déclenchement), ECHO (la réponse), GND (la masse).
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `+5V`, le rail 5 V de la carte, pris après Q12 et alimenté en permanence. Borne 2 : `US2`, le TRIG, relié directement à une broche du DevKit. Borne 3 : `US_TANK_ECHO`, l'ECHO, qui passe par R15 (1 kΩ) avant de rejoindre la même broche du DevKit : une seule broche fait donc le déclenchement et l'écoute. Borne 4 : `GND`.
+
+      **Pourquoi l'écho est abaissé.** Le HC-SR04 répond en 5 V, mais l'entrée du DevKit ne supporte que 3,3 V. R15 (1 kΩ) et R18 (2 kΩ) forment un pont diviseur, qui ne laisse passer que les deux tiers de la tension : 5 V donnent 3,33 V [calculé] ; la simulation, avec la sortie réelle du capteur, donne 3,23 V [simulé]. JP14 ferme R18 vers la masse : il est fermé sur ffp5cs. Avec JP14 ouvert et un capteur à 5 V, la broche du DevKit recevrait les 5 V.
+
+      **Un fil partagé.** Sur msp1, le même fil de la carte (`US2`) sert au DHT extérieur sur J30, avec JP21 fermé. Sur ffp5cs, JP21 reste sans cavalier : cette sonde occupe le fil.
+
+      **Sans lui.** La carte n'aurait plus de mesure pour cette sonde.
+    voir: [R15, R18, JP14, JP21]
+
+J9:
+  - profils: [ffp5cs-230v, ffp5cs-12v]
+    generique: |-
+      J9 est un bornier à vis à 4 bornes pour la sonde à ultrasons HC-SR04 « POTA », qui mesure un niveau d'eau, celui du potager d'après le dépôt [à vérifier]. Le capteur envoie un son que la surface de l'eau renvoie, et mesure le temps de l'écho. Les bornes se branchent dans l'ordre : 5 V, TRIG (le déclenchement), ECHO (la réponse), GND (la masse).
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `+5V`, le rail 5 V de la carte, pris après Q12 et alimenté en permanence. Borne 2 : `US3`, le TRIG, relié directement à une broche du DevKit. Borne 3 : `US_POTA_ECHO`, l'ECHO, qui passe par R16 (1 kΩ) avant de rejoindre la même broche du DevKit : une seule broche fait donc le déclenchement et l'écoute. Borne 4 : `GND`.
+
+      **Pourquoi l'écho est abaissé.** Le HC-SR04 répond en 5 V, mais l'entrée du DevKit ne supporte que 3,3 V. R16 (1 kΩ) et R19 (2 kΩ) forment un pont diviseur, qui ne laisse passer que les deux tiers de la tension : 5 V donnent 3,33 V [calculé] ; la simulation, avec la sortie réelle du capteur, donne 3,23 V [simulé]. JP15 ferme R19 vers la masse : il est fermé sur ffp5cs. Avec JP15 ouvert et un capteur à 5 V, la broche du DevKit recevrait les 5 V.
+
+      **Où elle se trouve.** C'est la troisième des trois sondes de niveau de ffp5cs (AQUA, TANK, POTA) : elle a son propre pont d'écho, R16 et R19.
+
+      **Sans lui.** La carte n'aurait plus de mesure pour cette sonde.
+    voir: [R16, R19, JP15]
+
+J10:
+  - profils: [msp1]
+    generique: |-
+      J10 est un bornier à vis à 3 bornes pour un capteur DHT11, qui mesure la température et l'humidité de l'air avec un seul fil de données. Sur msp1, c'est le DHT11 intérieur ; le DHT extérieur se branche sur J30. Les bornes sont : 3,3 V, DATA (les données), GND (la masse).
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `+3V3_SW`, le rail 3,3 V des capteurs. Borne 2 : `DHT_INT`, la ligne de données, reliée à une broche du DevKit. Borne 3 : `GND`. R23 (10 kΩ) relie la ligne de données au `+3V3_SW`, et C3 (100 nF) découple ce rail, c'est-à-dire qu'il fournit les petits à-coups de courant du capteur.
+
+      **Comment ça marche.** Le DHT parle sur un seul fil. Au repos, R23 tient la ligne à l'état haut. Le DevKit la tire vers le bas pour demander une mesure, puis le capteur répond en la tirant à son tour par impulsions. Après la mise sous tension, le capteur met environ 2 s à être prêt [estimé].
+
+      **Sur msp1.** Le rail `+3V3_SW` est coupé pendant le sommeil (JP1 parqué en 2-3) : le DHT n'est alimenté que pendant les réveils.
+
+      **Sans lui.** Plus de mesure de l'air intérieur. Sans R23, la ligne de données flotterait et les lectures échoueraient.
+    voir: [R23, C3, JP1, J30]
+  - profils: [n3pp, ffp5cs-230v, ffp5cs-12v]
+    generique: |-
+      J10 est un bornier à vis à 3 bornes pour un capteur DHT11 ou DHT22, qui mesure la température et l'humidité de l'air avec un seul fil de données. Les bornes sont : 3,3 V, DATA (les données), GND (la masse).
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `+3V3_SW`, le rail 3,3 V des capteurs. Borne 2 : `DHT_INT`, la ligne de données, reliée à une broche du DevKit. Borne 3 : `GND`. R23 (10 kΩ) relie la ligne de données au `+3V3_SW`, et C3 (100 nF) découple ce rail, c'est-à-dire qu'il fournit les petits à-coups de courant du capteur.
+
+      **Comment ça marche.** Le DHT parle sur un seul fil. Au repos, R23 tient la ligne à l'état haut. Le DevKit la tire vers le bas pour demander une mesure, puis le capteur répond en la tirant à son tour par impulsions. Après la mise sous tension, le capteur met environ 2 s à être prêt [estimé].
+
+      **Selon le profil.** Sur n3pp, le rail `+3V3_SW` est coupé pendant le sommeil (JP1 parqué en 2-3). Sur ffp5cs, JP1 est fermé : le rail reste alimenté en permanence.
+
+      **Sans lui.** Plus de mesure de l'air. Sans R23, la ligne de données flotterait et les lectures échoueraient.
+    voir: [R23, C3, JP1]
+
+J11:
+  - profils: [msp1]
+    generique: |-
+      J11 est un bornier à vis à 3 bornes pour la sonde de température du sol DS18B20, une sonde étanche au bout d'un câble. Elle envoie sa mesure sous forme de nombre sur un seul fil. Les bornes sont : 3,3 V, DATA (les données), GND (la masse).
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `+3V3_SW`, le rail 3,3 V des capteurs. Borne 2 : `ONEWIRE`, la ligne de données, reliée à une broche du DevKit. Borne 3 : `GND`. R24 (4,7 kΩ) relie la ligne de données au `+3V3_SW`.
+
+      **Comment ça marche.** Le bus « 1-Wire » n'utilise qu'un fil pour parler. R24 tient la ligne à l'état haut au repos ; le DevKit et la sonde la tirent vers le bas chacun leur tour pour s'envoyer des bits. Sans ce rappel, la ligne ne remonterait pas et la sonde ne répondrait jamais.
+
+      **Sur msp1.** Le rail `+3V3_SW` est coupé pendant le sommeil (JP1 parqué en 2-3) : la sonde n'est alimentée que pendant les réveils.
+
+      **Sans lui.** Plus de mesure de la température du sol.
+    voir: [R24, JP1]
+  - profils: [ffp5cs-230v, ffp5cs-12v]
+    generique: |-
+      J11 est un bornier à vis à 3 bornes pour une sonde de température DS18B20, une sonde étanche au bout d'un câble. Sur ffp5cs, elle mesure la température de l'eau [à vérifier avec la sonde réelle]. Les bornes sont : 3,3 V, DATA (les données), GND (la masse).
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `+3V3_SW`, le rail 3,3 V des capteurs. Borne 2 : `ONEWIRE`, la ligne de données, reliée à une broche du DevKit. Borne 3 : `GND`. R24 (4,7 kΩ) relie la ligne de données au `+3V3_SW`.
+
+      **Comment ça marche.** Le bus « 1-Wire » n'utilise qu'un fil pour parler. R24 tient la ligne à l'état haut au repos ; le DevKit et la sonde la tirent vers le bas chacun leur tour pour s'envoyer des bits.
+
+      **Ce que la mesure sert à faire.** Le dépôt la décrit comme la température de l'eau, utilisée pour le seuil du chauffage. Le guide ajoute [à vérifier avec la sonde réelle].
+
+      **Sur ffp5cs.** JP1 est fermé : le rail `+3V3_SW` reste alimenté en permanence.
+
+      **Sans lui.** Plus de mesure de température pour cette sonde.
+    voir: [R24, JP1]
+
+J12:
+  - profils: [msp1]
+    generique: |-
+      J12 est un bornier à vis à 2 bornes. Sur msp1, il reçoit le module d'humidité du sol, qui donne une tension qui change avec l'humidité du sol. D'après le guide, ce module n'a pas de borne GND : « prends la masse sur un bornier voisin » [à vérifier avec le module réel]. Les bornes sont : 3,3 V, ADC (la sortie analogique).
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `+3V3_SW`, le rail 3,3 V des capteurs, qui alimente le module. Borne 2 : `ADC_E_IN`, la sortie analogique du module. Ce signal passe par R54 (1 kΩ), puis rejoint une entrée analogique du DevKit ; C10 (100 nF) le filtre vers la masse, pour calmer les parasites des fils longs.
+
+      **Pourquoi R27 reste vide.** Sur n3pp et ffp5cs, la même place reçoit une cellule de lumière qui a besoin d'un bas de pont, R27, relié par JP20. Sur msp1, R27 n'est pas posée et JP20 reste sans cavalier : une résistance de 10 kΩ en parallèle de la sortie du module diviserait la mesure à peu près par deux [estimé].
+
+      **Sur msp1.** Le rail `+3V3_SW` est coupé pendant le sommeil : le module n'est alimenté que pendant les réveils.
+
+      **Sans lui.** Plus de mesure de l'humidité du sol.
+    voir: [R54, C10, JP20]
+  - profils: [n3pp, ffp5cs-230v, ffp5cs-12v]
+    generique: |-
+      J12 est un bornier à vis à 2 bornes pour une cellule de lumière (LDR) déportée. Une LDR est une résistance dont la valeur baisse quand la lumière augmente : la carte en tire une tension qui dit s'il fait clair. Les bornes sont : 3,3 V, ADC (l'entrée de mesure).
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `+3V3_SW`, le rail 3,3 V des capteurs. Borne 2 : `ADC_E_IN`, l'entrée de mesure. La LDR se branche entre les deux. De `ADC_E_IN`, R27 (10 kΩ) descend vers la masse à travers JP20 (fermé sur ces profils), et R54 (1 kΩ) envoie le signal vers une entrée analogique du DevKit ; C10 (100 nF) le filtre.
+
+      **Comment ça marche.** La LDR et R27 forment un pont diviseur : plus il y a de lumière, plus la LDR laisse passer de courant, et plus la tension de `ADC_E_IN` monte. Le DevKit lit cette tension.
+
+      **Selon le profil.** Sur n3pp, le rail `+3V3_SW` est coupé pendant le sommeil (JP1 parqué en 2-3). Sur ffp5cs, JP1 est fermé : le rail reste alimenté en permanence.
+
+      **Sans lui.** Plus de mesure de la lumière. Sans R27, la tension de mesure ne serait pas fixée par le pont.
+    voir: [R27, JP20, R54, C10, JP1]
+
+J18:
+  - profils: [msp1, ffp5cs-230v, ffp5cs-12v]
+    generique: |-
+      J18 est un bornier à vis à 2 bornes qui sert à distribuer le 5 V de la carte : on y branche un fil pour alimenter un appareil 5 V depuis la carte. La borne 1 est le plus (`+5V`), la borne 2 la masse.
+    plus_loin: |-
+      **À quoi il est relié.** La borne 1 est sur le rail `+5V`, la borne 2 sur `GND`. Le rail `+5V` est la sortie de Q12, après la protection d'entrée. C1, le gros condensateur du rail, sert de réservoir. Le même rail alimente aussi le DevKit (à travers D5 ou JP22) et, par Q7, le régulateur U1 des capteurs.
+
+      **Comment ça marche.** J18 n'a aucun composant autour de lui : ses deux bornes sont reliées directement au rail et à la masse. Ce qu'on y branche prend son courant sur la même source que le reste de la carte. Un point de test TP2 est sur le même rail.
+
+      **Sans lui.** Aucun circuit de la carte ne dépend de J18 : c'est un point de départ pour des fils, pas un étage du circuit.
+    voir: [Q12, C1, TP2]
+  - profils: [n3pp]
+    generique: |-
+      J18 est un bornier à vis à 2 bornes qui sert à distribuer le 5 V de la carte. Sur n3pp, il a un second rôle : c'est de là que part le fil qui fait croire à la carte qu'une batterie est branchée sur J25. La borne 1 est le plus (`+5V`), la borne 2 la masse.
+    plus_loin: |-
+      **À quoi il est relié.** La borne 1 est sur le rail `+5V`, la borne 2 sur `GND`. Le rail `+5V` est la sortie de Q12, après la protection d'entrée. C1, le gros condensateur du rail, sert de réservoir.
+
+      **Le fil vers J25.** n3pp n'a pas de batterie, mais le firmware mesure la tension de J25 et part en veille d'urgence si elle est trop basse. Le dépôt prévoit un fil qui relie J25-1 au `+5V` de J18-1. Le guide : « Tu poses le fil après les contrôles, pas avant. » Que ce fil suffise à garder le firmware éveillé reste à confirmer [à vérifier au premier allumage].
+
+      **Sans lui.** Il resterait d'autres points pour prendre le 5 V, mais plus ce point d'attache du fil de J25 prévu par le guide.
+    voir: [J25, Q12, C1, TP2]
+
+J19:
+  - profils: [msp1, n3pp, ffp5cs-230v, ffp5cs-12v]
+    generique: |-
+      J19 est un bornier à vis à 2 bornes qui sert à distribuer le 3,3 V des capteurs : on y branche un fil pour alimenter un petit capteur depuis la carte. La borne 1 est le plus (`+3V3_SW`), la borne 2 la masse. « SW » veut dire « commuté » : ce rail peut être coupé.
+    plus_loin: |-
+      **À quoi il est relié.** La borne 1 est sur `+3V3_SW`, la sortie du régulateur U1 (un LD1117V33), qui fabrique le 3,3 V des capteurs à partir du 5 V commuté par Q7. La borne 2 est sur `GND`. C12 filtre la sortie de U1. Un point de test TP3 est sur le même rail.
+
+      **Comment ça marche.** Ce rail n'est pas celui qui alimente le DevKit : c'est le rail des capteurs, que la carte peut éteindre pour économiser l'énergie. Sur msp1 et n3pp, JP1 est parqué en 2-3 : Q7 coupe le rail pendant le sommeil. Sur ffp5cs, JP1 est fermé en 1-2 : le rail reste alimenté en permanence.
+
+      **Sans lui.** Aucun circuit de la carte ne dépend de J19 : c'est un point de départ pour des fils. Ce qu'on y branche prend son courant sur U1, comme les autres capteurs.
+    voir: [U1, Q7, JP1, TP3, C12]
+
+J25:
+  - profils: [msp1]
+    generique: |-
+      J25 est un bornier à vis à 2 bornes qui sert à mesurer la tension de la pile 18650, pas à la charger : on y relie le plus de la pile (borne 1) et la masse (borne 2). La carte en déduit l'état de charge de la pile.
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `VBAT_SENSE`. Borne 2 : `GND`. De là, R38 (100 kΩ) descend vers un pont avec R58 (100 kΩ), choisi par JP12 en 2-3 : la tension est divisée par deux. R49 (1 kΩ) et C13 (100 nF) filtrent ce signal avant l'entrée analogique du DevKit, et D11 le protège en le limitant au +3V3.
+
+      **Comment ça marche.** Une pile 18650 pleine fait 4,2 V, qui donnent 2,10 V sur l'entrée analogique [simulé] : sous les 3,3 V que cette entrée supporte. R39 (18 kΩ) est posée mais inactive : JP12 en 2-3 l'ignore.
+
+      **À ne jamais faire.** Le guide : « Le panneau ne se branche jamais sur J25 : J25 lit la tension de la pile, il ne la charge pas. La diode D11 limite les dégâts d'une erreur, elle ne l'autorise pas. »
+
+      **Sans lui.** La carte ne saurait plus mesurer la pile. Le pont reste branché en permanence et ne prend qu'un courant minuscule, de l'ordre de 0,02 à 0,05 mA [estimé].
+    voir: [R38, R58, R39, R49, C13, D11, JP12]
+  - profils: [n3pp]
+    generique: |-
+      J25 est un bornier à vis à 2 bornes prévu pour mesurer la tension d'une batterie. n3pp n'a pas de batterie, mais le firmware lit tout de même cette mesure : sans rien sur J25, il croit que la batterie est vide. Le guide prévoit donc un fil qui relie J25 au 5 V de J18.
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `VBAT_SENSE`. Borne 2 : `GND`. De là, R38 (100 kΩ) descend vers un pont avec R58 (100 kΩ), choisi par JP12 en 2-3 : la tension est divisée par deux. R49 (1 kΩ) et C13 (100 nF) filtrent ce signal avant l'entrée analogique du DevKit, et D11 le protège en le limitant au +3V3.
+
+      **Pourquoi un fil.** Sur chargeur, J25 ne reçoit rien : la lecture serait proche de zéro et le firmware partirait en veille d'urgence. Avec un fil de J25-1 vers le `+5V` de J18-1, le pont ramène 5 V à 2,5 V [calculé] sur l'entrée analogique. L'autre solution du dépôt est de désactiver la veille infinie côté serveur (clé 112). Le guide : « Tu poses le fil après les contrôles, pas avant. » [à vérifier au premier allumage]
+
+      **Sur n3pp.** R39 (18 kΩ) est posée mais inactive : JP12 en 2-3 l'ignore.
+
+      **Sans lui.** Le firmware n'aurait aucune mesure et croirait la batterie vide.
+    voir: [J18, R38, R58, R39, R49, C13, D11, JP12]
+  - profils: [ffp5cs-12v]
+    generique: |-
+      J25 est un bornier à vis à 2 bornes qui sert à mesurer une tension, pas à charger quoi que ce soit. Sur ffp5cs 12 V, il est facultatif : c'est la sonde du bus 12 V, qui permet à la carte de lire la tension de la batterie. La borne 1 est le plus mesuré, la borne 2 la masse.
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `VBAT_SENSE`. Borne 2 : `GND`. De là, R38 (100 kΩ) descend vers un pont avec R39 (18 kΩ), choisi par JP12 en 1-2 : le rapport est 118 / 18. R49 (1 kΩ) et C13 (100 nF) filtrent ce signal avant l'entrée analogique du DevKit, et D11 le protège en le limitant au +3V3. R58 (100 kΩ) est posée mais inactive : JP12 en 1-2 l'ignore.
+
+      **Pourquoi R39 (18 kΩ).** Une batterie AGM en absorption monte vers 14,7 V [estimé]. Avec ce pont, cela donne 2,24 V sur l'entrée [calculé], dans la zone où l'entrée analogique du DevKit reste linéaire (jusqu'à environ 2,45 V [simulé]). Un ancien bas de pont de 22 kΩ comprimait la mesure à cette tension [simulé].
+
+      **Où on en est.** Le guide ne dit pas où se prend le fil de J25 [à vérifier]. Selon ALIMENTATION.md, aucun firmware ne lit cette mesure aujourd'hui sur ce profil : la batterie est mesurée par l'INA226 [à vérifier].
+
+      **Sans lui.** La sonde facultative du bus 12 V serait absente ; le reste de la carte fonctionne.
+    voir: [R38, R58, R39, R49, C13, D11, JP12, J26]
+
+J26:
+  - profils: [ffp5cs-12v]
+    generique: |-
+      J26 est un bornier à vis à 2 bornes : c'est l'entrée du bus 12 V de la batterie AGM, après un fusible qui reste hors de la carte. La borne 1 est le +12 V, la borne 2 la masse. J26 touche à l'alimentation.
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `VBAT12_IN`, la borne 2 : `GND`. `VBAT12_IN` arrive sur Q11, un transistor MOSFET qui bloque le courant si la batterie est branchée à l'envers. Derrière Q11, le 12 V protégé (`VBAT12_PROT`) est surveillé par D8, qui écrête les pointes de tension, et stocké dans C5, un réservoir. D9 et R40 (100 kΩ) protègent la grille de Q11. Ce 12 V protégé ressort par J36.
+
+      **Pourquoi il compte comme pièce d'alimentation.** C'est par lui que l'énergie de la batterie entre sur la carte : le 12 V de tout le bus passe d'abord par J26.
+
+      **Ce que dit le guide.** « Le 12 V entre par J26 seulement. » « Le fusible lame est placé avant J26, jamais après la carte. » « Tu ne branches jamais la batterie toi-même. Un adulte le fait, une fois la carte contrôlée. » Et : « Q11 protège la carte si la batterie est branchée à l'envers. Elle ne remplace pas ton contrôle de polarité. »
+
+      **Sans lui.** La carte n'aurait plus d'entrée 12 V : le buck ne recevrait rien.
+    voir: [Q11, D8, D9, R40, C5, J36]
+
+J29:
+  - profils: [msp1]
+    generique: |-
+      J29 est un bornier à vis à 3 bornes pour le module de pluie. Le module a une sortie « tout ou rien » (DO) : elle dit s'il y a de l'eau sur sa plaque ou non. Les bornes sont : 3,3 V, DO (la sortie), GND (la masse).
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `+3V3_SW`, le rail 3,3 V des capteurs. Borne 2 : `US1`, une broche du DevKit. Borne 3 : `GND`. Le module est alimenté en 3,3 V : sa sortie ne dépasse pas 3,3 V, l'entrée du DevKit n'a donc pas besoin d'un pont de protection.
+
+      **Un fil partagé.** Le fil `US1` sert, sur ffp5cs, à la sonde à ultrasons de J7, avec un pont d'écho (R14 et R17, JP13). Sur msp1, R14 et R17 ne sont pas posées et JP13 reste sans cavalier : le signal arrive tel quel. Le dépôt dit de poser J29 et pas J7 sur msp1.
+
+      **Sur msp1.** Le rail `+3V3_SW` est coupé pendant le sommeil (JP1 parqué en 2-3) : le module n'est alimenté que pendant les réveils.
+
+      **Sans lui.** Plus de détection de pluie.
+    voir: [JP13, JP1]
+
+J30:
+  - profils: [msp1]
+    generique: |-
+      J30 est un bornier à vis à 3 bornes pour le capteur DHT extérieur, qui mesure la température et l'humidité de l'air dehors avec un seul fil de données. Les bornes sont : 3,3 V, DATA (les données), GND (la masse).
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `+3V3_SW`, le rail 3,3 V des capteurs. Borne 2 : `US2`, la ligne de données, reliée à une broche du DevKit. Borne 3 : `GND`. R47 (10 kΩ) relie la ligne de données au `+3V3_SW` à travers JP21, qui est fermé sur msp1.
+
+      **Comment ça marche.** Comme pour le DHT de J10, R47 tient la ligne de données à l'état haut au repos ; le DevKit et le capteur la tirent vers le bas pour parler. JP21 ferme ce rappel pour msp1 ; sur ffp5cs, JP21 reste ouvert pour laisser la sonde à ultrasons de J8 occuper le même fil.
+
+      **Un capteur ancien.** Le dépôt note que ce DHT extérieur est « legacy » : il préfère un BME280.
+
+      **Sur msp1.** Le rail `+3V3_SW` est coupé pendant le sommeil (JP1 parqué en 2-3).
+
+      **Sans lui.** Plus de mesure de l'air extérieur.
+    voir: [R47, JP21, J10, JP1]
+
+J31:
+  - profils: [msp1]
+    generique: |-
+      J31 est un bornier à vis à 3 bornes pour l'une des quatre LDR du tracker solaire. Une LDR est une résistance dont la valeur baisse quand la lumière augmente ; avec quatre LDR, la carte compare les lumières reçues et le tracker oriente le panneau vers le soleil. Les bornes sont : 3,3 V, SIG (le signal), GND (la masse).
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `+3V3_SW`, le rail 3,3 V des capteurs. Borne 2 : `ADC_A_IN`, le signal. Borne 3 : `GND`. La LDR se branche entre le 3,3 V et le signal ; le guide ne dit pas ce que devient la borne 3 avec une LDR seule [à vérifier]. De `ADC_A_IN`, R43 (10 kΩ) descend vers la masse à travers JP16 (fermé sur msp1), et R50 (1 kΩ) envoie le signal vers l'entrée analogique A du DevKit ; C6 (100 nF) le filtre.
+
+      **Comment ça marche.** La LDR et R43 forment un pont diviseur : plus il y a de lumière, plus la tension de `ADC_A_IN` monte. Cette LDR fait partie de l'axe « GD » du tracker, que pilote le servo J15. Le sens exact de « GD » (gauche-droite, haut-bas) n'est pas précisé [à vérifier].
+
+      **Sur msp1.** Le rail `+3V3_SW` est coupé pendant le sommeil (JP1 parqué en 2-3) : les LDR ne sont alimentées que pendant les réveils.
+
+      **Sans lui.** Cette LDR ne serait plus lue : le tracker perdrait l'une de ses quatre mesures de lumière.
+    voir: [R43, JP16, R50, C6, JP1]
+  - profils: [n3pp]
+    generique: |-
+      J31 est un bornier à vis à 3 bornes pour l'une des quatre sondes d'humidité du sol de la serre [à vérifier avec les sondes réelles]. Une sonde de sol donne une tension qui change avec l'humidité de la terre. Les bornes sont : 3,3 V, SIG (le signal), GND (la masse).
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `+3V3_SW`, le rail 3,3 V des capteurs, qui alimente la sonde. Borne 2 : `ADC_A_IN`, le signal de la sonde. Borne 3 : `GND`. Le signal passe par R50 (1 kΩ), puis rejoint l'entrée analogique A du DevKit ; C6 (100 nF) le filtre vers la masse, pour calmer les parasites des fils longs. Le firmware l'appelle `humidite1`.
+
+      **Pourquoi JP16 reste ouvert.** Le même emplacement reçoit, sur msp1, une LDR qui a besoin d'un bas de pont (R43), relié par JP16. Sur n3pp, JP16 est sans cavalier et R43 n'est pas posée : la sonde envoie son signal sans résistance qui le tire vers la masse.
+
+      **Sur n3pp.** Le rail `+3V3_SW` est coupé pendant le sommeil (JP1 parqué en 2-3) : la sonde n'est alimentée que pendant les réveils.
+
+      **Sans lui.** Cette sonde ne serait plus lue.
+    voir: [R50, C6, JP16, JP1]
+
+J32:
+  - profils: [msp1]
+    generique: |-
+      J32 est un bornier à vis à 3 bornes pour l'une des quatre LDR du tracker solaire. Une LDR est une résistance dont la valeur baisse quand la lumière augmente ; avec quatre LDR, la carte compare les lumières reçues et le tracker oriente le panneau vers le soleil. Les bornes sont : 3,3 V, SIG (le signal), GND (la masse).
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `+3V3_SW`, le rail 3,3 V des capteurs. Borne 2 : `ADC_B_IN`, le signal. Borne 3 : `GND`. La LDR se branche entre le 3,3 V et le signal ; le guide ne dit pas ce que devient la borne 3 avec une LDR seule [à vérifier]. De `ADC_B_IN`, R44 (10 kΩ) descend vers la masse à travers JP17 (fermé sur msp1), et R51 (1 kΩ) envoie le signal vers l'entrée analogique B du DevKit ; C7 (100 nF) le filtre.
+
+      **Comment ça marche.** La LDR et R44 forment un pont diviseur : plus il y a de lumière, plus la tension de `ADC_B_IN` monte. Cette LDR fait partie de l'axe « GD » du tracker, que pilote le servo J15. Le sens exact de « GD » (gauche-droite, haut-bas) n'est pas précisé [à vérifier].
+
+      **Sur msp1.** Le rail `+3V3_SW` est coupé pendant le sommeil (JP1 parqué en 2-3) : les LDR ne sont alimentées que pendant les réveils.
+
+      **Sans lui.** Cette LDR ne serait plus lue : le tracker perdrait l'une de ses quatre mesures de lumière.
+    voir: [R44, JP17, R51, C7, JP1]
+  - profils: [n3pp]
+    generique: |-
+      J32 est un bornier à vis à 3 bornes pour l'une des quatre sondes d'humidité du sol de la serre [à vérifier avec les sondes réelles]. Une sonde de sol donne une tension qui change avec l'humidité de la terre. Les bornes sont : 3,3 V, SIG (le signal), GND (la masse).
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `+3V3_SW`, le rail 3,3 V des capteurs, qui alimente la sonde. Borne 2 : `ADC_B_IN`, le signal de la sonde. Borne 3 : `GND`. Le signal passe par R51 (1 kΩ), puis rejoint l'entrée analogique B du DevKit ; C7 (100 nF) le filtre vers la masse, pour calmer les parasites des fils longs. Le firmware l'appelle `humidite2`.
+
+      **Pourquoi JP17 reste ouvert.** Le même emplacement reçoit, sur msp1, une LDR qui a besoin d'un bas de pont (R44), relié par JP17. Sur n3pp, JP17 est sans cavalier et R44 n'est pas posée : la sonde envoie son signal sans résistance qui le tire vers la masse.
+
+      **Sur n3pp.** Le rail `+3V3_SW` est coupé pendant le sommeil (JP1 parqué en 2-3) : la sonde n'est alimentée que pendant les réveils.
+
+      **Sans lui.** Cette sonde ne serait plus lue.
+    voir: [R51, C7, JP17, JP1]
+
+J33:
+  - profils: [msp1]
+    generique: |-
+      J33 est un bornier à vis à 3 bornes pour l'une des quatre LDR du tracker solaire. Une LDR est une résistance dont la valeur baisse quand la lumière augmente ; avec quatre LDR, la carte compare les lumières reçues et le tracker oriente le panneau vers le soleil. Les bornes sont : 3,3 V, SIG (le signal), GND (la masse).
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `+3V3_SW`, le rail 3,3 V des capteurs. Borne 2 : `ADC_C_IN`, le signal. Borne 3 : `GND`. La LDR se branche entre le 3,3 V et le signal ; le guide ne dit pas ce que devient la borne 3 avec une LDR seule [à vérifier]. De `ADC_C_IN`, R45 (10 kΩ) descend vers la masse à travers JP18 (fermé sur msp1), et R52 (1 kΩ) envoie le signal vers l'entrée analogique C du DevKit ; C8 (100 nF) le filtre.
+
+      **Comment ça marche.** La LDR et R45 forment un pont diviseur : plus il y a de lumière, plus la tension de `ADC_C_IN` monte. Cette LDR fait partie de l'axe « HB » du tracker, que pilote le servo J16. Le sens exact de « HB » (gauche-droite, haut-bas) n'est pas précisé [à vérifier].
+
+      **Sur msp1.** Le rail `+3V3_SW` est coupé pendant le sommeil (JP1 parqué en 2-3) : les LDR ne sont alimentées que pendant les réveils.
+
+      **Sans lui.** Cette LDR ne serait plus lue : le tracker perdrait l'une de ses quatre mesures de lumière.
+    voir: [R45, JP18, R52, C8, JP1]
+  - profils: [n3pp]
+    generique: |-
+      J33 est un bornier à vis à 3 bornes pour l'une des quatre sondes d'humidité du sol de la serre [à vérifier avec les sondes réelles]. Une sonde de sol donne une tension qui change avec l'humidité de la terre. Les bornes sont : 3,3 V, SIG (le signal), GND (la masse).
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `+3V3_SW`, le rail 3,3 V des capteurs, qui alimente la sonde. Borne 2 : `ADC_C_IN`, le signal de la sonde. Borne 3 : `GND`. Le signal passe par R52 (1 kΩ), puis rejoint l'entrée analogique C du DevKit ; C8 (100 nF) le filtre vers la masse, pour calmer les parasites des fils longs. Le firmware l'appelle `humidite3`.
+
+      **Pourquoi JP18 reste ouvert.** Le même emplacement reçoit, sur msp1, une LDR qui a besoin d'un bas de pont (R45), relié par JP18. Sur n3pp, JP18 est sans cavalier et R45 n'est pas posée : la sonde envoie son signal sans résistance qui le tire vers la masse.
+
+      **Sur n3pp.** Le rail `+3V3_SW` est coupé pendant le sommeil (JP1 parqué en 2-3) : la sonde n'est alimentée que pendant les réveils.
+
+      **Sans lui.** Cette sonde ne serait plus lue.
+    voir: [R52, C8, JP18, JP1]
+
+J34:
+  - profils: [msp1]
+    generique: |-
+      J34 est un bornier à vis à 3 bornes pour l'une des quatre LDR du tracker solaire. Une LDR est une résistance dont la valeur baisse quand la lumière augmente ; avec quatre LDR, la carte compare les lumières reçues et le tracker oriente le panneau vers le soleil. Les bornes sont : 3,3 V, SIG (le signal), GND (la masse).
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `+3V3_SW`, le rail 3,3 V des capteurs. Borne 2 : `ADC_D_IN`, le signal. Borne 3 : `GND`. La LDR se branche entre le 3,3 V et le signal ; le guide ne dit pas ce que devient la borne 3 avec une LDR seule [à vérifier]. De `ADC_D_IN`, R46 (10 kΩ) descend vers la masse à travers JP19 (fermé sur msp1), et R53 (1 kΩ) envoie le signal vers l'entrée analogique D du DevKit ; C9 (100 nF) le filtre.
+
+      **Comment ça marche.** La LDR et R46 forment un pont diviseur : plus il y a de lumière, plus la tension de `ADC_D_IN` monte. Cette LDR fait partie de l'axe « HB » du tracker, que pilote le servo J16. Le sens exact de « HB » (gauche-droite, haut-bas) n'est pas précisé [à vérifier].
+
+      **Sur msp1.** Le rail `+3V3_SW` est coupé pendant le sommeil (JP1 parqué en 2-3) : les LDR ne sont alimentées que pendant les réveils.
+
+      **Sans lui.** Cette LDR ne serait plus lue : le tracker perdrait l'une de ses quatre mesures de lumière.
+    voir: [R46, JP19, R53, C9, JP1]
+  - profils: [n3pp]
+    generique: |-
+      J34 est un bornier à vis à 3 bornes pour l'une des quatre sondes d'humidité du sol de la serre [à vérifier avec les sondes réelles]. Une sonde de sol donne une tension qui change avec l'humidité de la terre. Les bornes sont : 3,3 V, SIG (le signal), GND (la masse).
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `+3V3_SW`, le rail 3,3 V des capteurs, qui alimente la sonde. Borne 2 : `ADC_D_IN`, le signal de la sonde. Borne 3 : `GND`. Le signal passe par R53 (1 kΩ), puis rejoint l'entrée analogique D du DevKit ; C9 (100 nF) le filtre vers la masse, pour calmer les parasites des fils longs. Le firmware l'appelle `humidite4`.
+
+      **Pourquoi JP19 reste ouvert.** Le même emplacement reçoit, sur msp1, une LDR qui a besoin d'un bas de pont (R46), relié par JP19. Sur n3pp, JP19 est sans cavalier et R46 n'est pas posée : la sonde envoie son signal sans résistance qui le tire vers la masse.
+
+      **Sur n3pp.** Le rail `+3V3_SW` est coupé pendant le sommeil (JP1 parqué en 2-3) : la sonde n'est alimentée que pendant les réveils.
+
+      **Sans lui.** Cette sonde ne serait plus lue.
+    voir: [R53, C9, JP19, JP1]
+
+J36:
+  - profils: [ffp5cs-12v]
+    generique: |-
+      J36 est un bornier à vis à 2 bornes qui sort le 12 V protégé de la carte vers l'entrée du module buck, un petit module qui abaisse le 12 V de la batterie en 5 V. La borne 1 est le +12 V, la borne 2 la masse. J36 touche à l'alimentation.
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `VBAT12_PROT`, la borne 2 : `GND`. `VBAT12_PROT` est le 12 V après Q11, le transistor anti-inversion. D8 écrête les pointes de tension, C5 sert de réservoir. Le guide : le 12 V « entre par J26, traverse Q11 et ressort par J36 vers l'entrée du buck » [à vérifier sur le schéma].
+
+      **Le buck.** Il reste hors de la carte, fixé sur entretoises près de J36 et J37 [à vérifier : emplacement réel]. Son réglage à 5,2 V se fait avant d'être relié à J37 ; la mise sous tension proposée est : « Le buck reçoit son 12 V par J36 : règle-le à 5,2 V et mesure sa sortie. » [à vérifier]
+
+      **Pourquoi il compte comme pièce d'alimentation.** Dès que la batterie est branchée sur J26, cette borne porte le 12 V protégé de la batterie : le buck, donc toute la carte en 5 V, vit de lui.
+
+      **Sans lui.** Le buck ne serait plus alimenté et la carte n'aurait pas de 5 V sur ce profil.
+    voir: [J26, J37, Q11, C5, D8]
+
+J37:
+  - profils: [ffp5cs-12v]
+    generique: |-
+      J37 est un bornier à vis à 2 bornes qui reçoit la sortie 5 V du module buck. C'est l'entrée du 5 V de la carte sur ce profil. La borne 1 est le plus, la borne 2 la masse. J37 touche à l'alimentation.
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `VIN_RAW`, la borne 2 : `GND`. C'est la même entrée brute que J1 : elle arrive sur Q12, le transistor anti-inversion, qui la rend sur le rail `+5V`. Le buck est réglé à 5,2 V pour compenser la chute de D5, qui coûte 0,3 à 0,45 V [simulé].
+
+      **Ce que dit le guide.** « Le buck n'est relié à J37 qu'après le réglage à 5,2 V et après les contrôles du Guide commun. » Et : « Le 12 V entre par J26 seulement. Jamais sur J1, jamais sur J37, jamais sur le jack (il n'est pas posé sur cette version). » La diode D12 n'y change rien : « La diode D12 écrête une surtension brève, pas un 12 V permanent. »
+
+      **Pourquoi il compte comme pièce d'alimentation.** Tout le 5 V de la carte entre par J37, avant la protection de Q12.
+
+      **Un désaccord à noter.** ALIMENTATION.md place la sortie du buck sur J1 ; le guide et les données la placent sur J37 : on suit le guide [à vérifier].
+
+      **Sans lui.** Le buck n'aurait nulle part où se brancher sur la carte.
+    voir: [J36, J26, J1, Q12, R57, D12, C1, D5]
+
+J39:
+  - profils: [n3pp]
+    generique: |-
+      J39 est un bornier à vis à 3 bornes : GND, +5V et S (le signal de commande). On y branche un module relais du commerce, qui est l'interrupteur de la pompe d'arrosage. La carte ne commute rien elle-même : elle envoie le 5 V du module et un petit signal de commande. Le module doit être « actif à l'état haut ».
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `GND`. Borne 2 : `+5V`, le rail 5 V de la carte, pris après Q12, qui alimente la bobine du module. Borne 3 : `CMD1`, le signal de commande, appelé « S » sur la carte. `CMD1` vient d'une broche du DevKit (GPIO 16 sur la version WROOM, GPIO 15 sur la version S3), à travers R1 (470 Ω). R5 (10 kΩ) la relie à la masse, et JP5 permet de forcer le relais (sans cavalier : AUTO, le firmware commande).
+
+      **Comment ça marche.** Le module est un module du commerce, « actif à l'état haut » : le relais colle quand `CMD1` est à l'état haut. R5 garde le relais au repos tant que le DevKit n'a pas démarré, pendant un téléversement, ou si le fil de commande est coupé. Un module collé prend environ 75 mA sous 5 V [estimé].
+
+      **Le 230 V.** Le guide : « Aucun 230 V sur la carte. Si la pompe fonctionne en 230 V, un adulte câble le module relais. Tu ne touches jamais à un fil 230 V. »
+
+      **Ce que la carte ne fait pas.** La carte ne porte ni relais ni transistor de commande : le courant de la pompe passe par les contacts du module, hors de la carte. Une charge à bobine (pompe, électrovanne) porte, selon le dépôt, une diode de roue libre aux bornes de la charge.
+
+      **Sans lui.** La carte n'aurait plus de sortie pour K1.
+    voir: [R1, R5, JP5, Q12]
+  - profils: [ffp5cs-230v]
+    generique: |-
+      J39 est un bornier à vis à 3 bornes : GND, +5V et S (le signal de commande). On y branche le module relais K1 du commerce, qui est l'interrupteur de la pompe de l'aquarium. La carte envoie seulement le 5 V du module et un petit signal de commande. Le module doit être « actif à l'état haut ».
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `GND`. Borne 2 : `+5V`, le rail 5 V de la carte, pris après Q12, qui alimente la bobine du module. Borne 3 : `CMD1`, le signal de commande, appelé « S » sur la carte. `CMD1` vient d'une broche du DevKit (GPIO 16 sur la version WROOM, GPIO 15 sur la version S3), à travers R1 (470 Ω). R5 (10 kΩ) la relie à la masse, et JP5 permet de forcer le relais (sans cavalier : AUTO, le firmware commande).
+
+      **Comment ça marche.** Le module est un module du commerce, « actif à l'état haut » : le relais colle quand `CMD1` est à l'état haut. R5 garde le relais au repos tant que le DevKit n'a pas démarré, pendant un téléversement, ou si le fil de commande est coupé. Un module collé prend environ 75 mA sous 5 V [estimé].
+
+      **Le 230 V.** Le guide : « Il n'y a aucun 230 V sur la carte. Le 230 V ne passe que par les contacts des modules relais, qui sont hors de la carte, dans un coffret isolant fermé. » Et : « Tu ne câbles jamais de 230 V. »
+
+      **Ce que la carte ne fait pas.** La pompe de l'aquarium est le support de vie de l'installation. La carte ne porte ni relais ni transistor de commande : la pompe se branche sur les contacts du module (COM et NO), hors de la carte. Avant de brancher un module, le guide demande l'essai sur table de MODULES_RELAIS §8 ; cet essai n'est pas encore fait [à vérifier].
+
+      **Sans lui.** La carte n'aurait plus de sortie pour K1.
+    voir: [R1, R5, JP5, Q12]
+  - profils: [ffp5cs-12v]
+    generique: |-
+      J39 est un bornier à vis à 3 bornes : GND, +5V et S (le signal de commande). On y branche le module relais K1 du commerce, qui est l'interrupteur de la pompe de l'aquarium. La carte envoie seulement le 5 V du module et un petit signal de commande. Le module doit être « actif à l'état haut ».
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `GND`. Borne 2 : `+5V`, le rail 5 V de la carte, pris après Q12, qui alimente la bobine du module. Borne 3 : `CMD1`, le signal de commande, appelé « S » sur la carte. `CMD1` vient d'une broche du DevKit (GPIO 16 sur la version WROOM, GPIO 15 sur la version S3), à travers R1 (470 Ω). R5 (10 kΩ) la relie à la masse, et JP5 permet de forcer le relais (sans cavalier : AUTO, le firmware commande).
+
+      **Comment ça marche.** Le module est un module du commerce, « actif à l'état haut » : le relais colle quand `CMD1` est à l'état haut. R5 garde le relais au repos tant que le DevKit n'a pas démarré, pendant un téléversement, ou si le fil de commande est coupé. Un module collé prend environ 75 mA sous 5 V [estimé].
+
+      **Pas de 230 V.** Le guide : « Aucun 230 V sur la carte. Si un chargeur secteur existe quelque part, il ne touche pas à ce travail. »
+
+      **Ce que la carte ne fait pas.** La pompe de l'aquarium est le support de vie de l'installation. La carte ne porte ni relais ni transistor de commande : les pompes 12 V se branchent sur les contacts du module (COM et NO), avec le 12 V du bus. Le guide : « Chaque pompe 12 V commandée par un relais porte sa diode de roue libre, côté pompe. Cette diode est hors de la carte et ne fait pas partie de ce guide ; un adulte la vérifie. » [à vérifier] Avant de brancher un module, le guide demande l'essai sur table de MODULES_RELAIS §8 ; cet essai n'est pas encore fait [à vérifier].
+
+      **Sans lui.** La carte n'aurait plus de sortie pour K1.
+    voir: [R1, R5, JP5, Q12]
+
+J40:
+  - profils: [ffp5cs-230v]
+    generique: |-
+      J40 est un bornier à vis à 3 bornes : GND, +5V et S (le signal de commande). On y branche le module relais K2 du commerce, qui commute la pompe du réservoir (le remplissage de l'aquarium). La carte envoie seulement le 5 V du module et un petit signal de commande. Le module doit être « actif à l'état haut ».
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `GND`. Borne 2 : `+5V`, le rail 5 V de la carte, pris après Q12, qui alimente la bobine du module. Borne 3 : `CMD2`, le signal de commande, appelé « S » sur la carte. `CMD2` vient d'une broche du DevKit (GPIO 17 sur la version WROOM, GPIO 16 sur la version S3), à travers R2 (470 Ω). R6 (10 kΩ) la relie à la masse, et JP6 permet de forcer le relais (sans cavalier : AUTO, le firmware commande).
+
+      **Comment ça marche.** Le module est un module du commerce, « actif à l'état haut » : le relais colle quand `CMD2` est à l'état haut. R6 garde le relais au repos tant que le DevKit n'a pas démarré, pendant un téléversement, ou si le fil de commande est coupé. Un module collé prend environ 75 mA sous 5 V [estimé].
+
+      **Le 230 V.** Le guide : « Il n'y a aucun 230 V sur la carte. Le 230 V ne passe que par les contacts des modules relais, qui sont hors de la carte, dans un coffret isolant fermé. » Et : « Tu ne câbles jamais de 230 V. »
+
+      **Ce que la carte ne fait pas.** La carte ne porte ni relais ni transistor de commande : la charge se branche sur les contacts du module (COM et NO), hors de la carte. Avant de brancher un module, le guide demande l'essai sur table de MODULES_RELAIS §8 ; cet essai n'est pas encore fait [à vérifier].
+
+      **Sans lui.** La carte n'aurait plus de sortie pour K2.
+    voir: [R2, R6, JP6, Q12]
+  - profils: [ffp5cs-12v]
+    generique: |-
+      J40 est un bornier à vis à 3 bornes : GND, +5V et S (le signal de commande). On y branche le module relais K2 du commerce, qui commute la pompe du réservoir (le remplissage de l'aquarium). La carte envoie seulement le 5 V du module et un petit signal de commande. Le module doit être « actif à l'état haut ».
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `GND`. Borne 2 : `+5V`, le rail 5 V de la carte, pris après Q12, qui alimente la bobine du module. Borne 3 : `CMD2`, le signal de commande, appelé « S » sur la carte. `CMD2` vient d'une broche du DevKit (GPIO 17 sur la version WROOM, GPIO 16 sur la version S3), à travers R2 (470 Ω). R6 (10 kΩ) la relie à la masse, et JP6 permet de forcer le relais (sans cavalier : AUTO, le firmware commande).
+
+      **Comment ça marche.** Le module est un module du commerce, « actif à l'état haut » : le relais colle quand `CMD2` est à l'état haut. R6 garde le relais au repos tant que le DevKit n'a pas démarré, pendant un téléversement, ou si le fil de commande est coupé. Un module collé prend environ 75 mA sous 5 V [estimé].
+
+      **Pas de 230 V.** Le guide : « Aucun 230 V sur la carte. Si un chargeur secteur existe quelque part, il ne touche pas à ce travail. »
+
+      **Ce que la carte ne fait pas.** La carte ne porte ni relais ni transistor de commande : la charge, du 12 V du bus, se branche sur les contacts du module (COM et NO), hors de la carte. Le guide : « Chaque pompe 12 V commandée par un relais porte sa diode de roue libre, côté pompe. Cette diode est hors de la carte et ne fait pas partie de ce guide ; un adulte la vérifie. » [à vérifier] Avant de brancher un module, le guide demande l'essai sur table de MODULES_RELAIS §8 ; cet essai n'est pas encore fait [à vérifier].
+
+      **Sans lui.** La carte n'aurait plus de sortie pour K2.
+    voir: [R2, R6, JP6, Q12]
+
+J41:
+  - profils: [ffp5cs-230v]
+    generique: |-
+      J41 est un bornier à vis à 3 bornes : GND, +5V et S (le signal de commande). On y branche le module relais K3 du commerce, qui commute le chauffage. La carte envoie seulement le 5 V du module et un petit signal de commande. Le module doit être « actif à l'état haut ».
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `GND`. Borne 2 : `+5V`, le rail 5 V de la carte, pris après Q12, qui alimente la bobine du module. Borne 3 : `CMD3`, le signal de commande, appelé « S » sur la carte. `CMD3` vient d'une broche du DevKit (GPIO 18 sur la version WROOM, GPIO 17 sur la version S3), à travers R3 (470 Ω). R7 (10 kΩ) la relie à la masse, et JP7 permet de forcer le relais (sans cavalier : AUTO, le firmware commande).
+
+      **Comment ça marche.** Le module est un module du commerce, « actif à l'état haut » : le relais colle quand `CMD3` est à l'état haut. R7 garde le relais au repos tant que le DevKit n'a pas démarré, pendant un téléversement, ou si le fil de commande est coupé. Un module collé prend environ 75 mA sous 5 V [estimé].
+
+      **Le 230 V.** Le guide : « Il n'y a aucun 230 V sur la carte. Le 230 V ne passe que par les contacts des modules relais, qui sont hors de la carte, dans un coffret isolant fermé. » Et : « Tu ne câbles jamais de 230 V. »
+
+      **Ce que la carte ne fait pas.** La carte ne porte ni relais ni transistor de commande : la charge se branche sur les contacts du module (COM et NO), hors de la carte. Le chauffage n'est jamais forcé : JP7 n'a pas de position ON, car un forçage court-circuiterait la régulation du firmware (le dépôt cite l'HeaterOrchestrator). Avant de brancher un module, le guide demande l'essai sur table de MODULES_RELAIS §8 ; cet essai n'est pas encore fait [à vérifier].
+
+      **Sans lui.** La carte n'aurait plus de sortie pour K3.
+    voir: [R3, R7, JP7, Q12]
+  - profils: [ffp5cs-12v]
+    generique: |-
+      J41 est un bornier à vis à 3 bornes : GND, +5V et S (le signal de commande). On y branche le module relais K3 du commerce, qui commute le chauffage. La carte envoie seulement le 5 V du module et un petit signal de commande. Le module doit être « actif à l'état haut ».
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `GND`. Borne 2 : `+5V`, le rail 5 V de la carte, pris après Q12, qui alimente la bobine du module. Borne 3 : `CMD3`, le signal de commande, appelé « S » sur la carte. `CMD3` vient d'une broche du DevKit (GPIO 18 sur la version WROOM, GPIO 17 sur la version S3), à travers R3 (470 Ω). R7 (10 kΩ) la relie à la masse, et JP7 permet de forcer le relais (sans cavalier : AUTO, le firmware commande).
+
+      **Comment ça marche.** Le module est un module du commerce, « actif à l'état haut » : le relais colle quand `CMD3` est à l'état haut. R7 garde le relais au repos tant que le DevKit n'a pas démarré, pendant un téléversement, ou si le fil de commande est coupé. Un module collé prend environ 75 mA sous 5 V [estimé].
+
+      **Pas de 230 V.** Le guide : « Aucun 230 V sur la carte. Si un chargeur secteur existe quelque part, il ne touche pas à ce travail. »
+
+      **Ce que la carte ne fait pas.** La carte ne porte ni relais ni transistor de commande : la charge, du 12 V du bus, se branche sur les contacts du module (COM et NO), hors de la carte. Le chauffage n'est jamais forcé : JP7 n'a pas de position ON, car un forçage court-circuiterait la régulation du firmware (le dépôt cite l'HeaterOrchestrator). Le README du dépôt interdit le chauffage sur batterie sauf en surplus solaire ; MODULES_RELAIS §4 le donne en option sur ffp5cs 12 V, alors que le guide l'inscrit parmi les canaux K1 à K6 [à vérifier]. Avant de brancher un module, le guide demande l'essai sur table de MODULES_RELAIS §8 ; cet essai n'est pas encore fait [à vérifier].
+
+      **Sans lui.** La carte n'aurait plus de sortie pour K3.
+    voir: [R3, R7, JP7, Q12]
+
+J42:
+  - profils: [ffp5cs-230v]
+    generique: |-
+      J42 est un bornier à vis à 3 bornes : GND, +5V et S (le signal de commande). On y branche le module relais K4 du commerce, qui commute la lumière. La carte envoie seulement le 5 V du module et un petit signal de commande. Le module doit être « actif à l'état haut ».
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `GND`. Borne 2 : `+5V`, le rail 5 V de la carte, pris après Q12, qui alimente la bobine du module. Borne 3 : `CMD4`, le signal de commande, appelé « S » sur la carte. `CMD4` vient d'une broche du DevKit (GPIO 19 sur la version WROOM, GPIO 18 sur la version S3), à travers R4 (470 Ω). R8 (10 kΩ) la relie à la masse, et JP8 permet de forcer le relais (sans cavalier : AUTO, le firmware commande).
+
+      **Comment ça marche.** Le module est un module du commerce, « actif à l'état haut » : le relais colle quand `CMD4` est à l'état haut. R8 garde le relais au repos tant que le DevKit n'a pas démarré, pendant un téléversement, ou si le fil de commande est coupé. Un module collé prend environ 75 mA sous 5 V [estimé].
+
+      **Le 230 V.** Le guide : « Il n'y a aucun 230 V sur la carte. Le 230 V ne passe que par les contacts des modules relais, qui sont hors de la carte, dans un coffret isolant fermé. » Et : « Tu ne câbles jamais de 230 V. »
+
+      **Ce que la carte ne fait pas.** La carte ne porte ni relais ni transistor de commande : la charge se branche sur les contacts du module (COM et NO), hors de la carte. Avant de brancher un module, le guide demande l'essai sur table de MODULES_RELAIS §8 ; cet essai n'est pas encore fait [à vérifier].
+
+      **Sans lui.** La carte n'aurait plus de sortie pour K4.
+    voir: [R4, R8, JP8, Q12]
+  - profils: [ffp5cs-12v]
+    generique: |-
+      J42 est un bornier à vis à 3 bornes : GND, +5V et S (le signal de commande). On y branche le module relais K4 du commerce, qui commute la lumière. La carte envoie seulement le 5 V du module et un petit signal de commande. Le module doit être « actif à l'état haut ».
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `GND`. Borne 2 : `+5V`, le rail 5 V de la carte, pris après Q12, qui alimente la bobine du module. Borne 3 : `CMD4`, le signal de commande, appelé « S » sur la carte. `CMD4` vient d'une broche du DevKit (GPIO 19 sur la version WROOM, GPIO 18 sur la version S3), à travers R4 (470 Ω). R8 (10 kΩ) la relie à la masse, et JP8 permet de forcer le relais (sans cavalier : AUTO, le firmware commande).
+
+      **Comment ça marche.** Le module est un module du commerce, « actif à l'état haut » : le relais colle quand `CMD4` est à l'état haut. R8 garde le relais au repos tant que le DevKit n'a pas démarré, pendant un téléversement, ou si le fil de commande est coupé. Un module collé prend environ 75 mA sous 5 V [estimé].
+
+      **Pas de 230 V.** Le guide : « Aucun 230 V sur la carte. Si un chargeur secteur existe quelque part, il ne touche pas à ce travail. »
+
+      **Ce que la carte ne fait pas.** La carte ne porte ni relais ni transistor de commande : la charge, du 12 V du bus, se branche sur les contacts du module (COM et NO), hors de la carte. Avant de brancher un module, le guide demande l'essai sur table de MODULES_RELAIS §8 ; cet essai n'est pas encore fait [à vérifier].
+
+      **Sans lui.** La carte n'aurait plus de sortie pour K4.
+    voir: [R4, R8, JP8, Q12]
+
+J43:
+  - profils: [ffp5cs-230v]
+    generique: |-
+      J43 est un bornier à vis à 3 bornes : GND, +5V et S (le signal de commande). On y branche le module relais K5 du commerce, qui commute un appareil auxiliaire, AUX1 (en option). La carte envoie seulement le 5 V du module et un petit signal de commande. Le module doit être « actif à l'état haut ».
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `GND`. Borne 2 : `+5V`, le rail 5 V de la carte, pris après Q12, qui alimente la bobine du module. Borne 3 : `CMD5`, le signal de commande, appelé « S » sur la carte. `CMD5` vient d'une broche du DevKit (GPIO 23 sur la version WROOM, GPIO 48 sur la version S3), à travers R28 (470 Ω). R29 (10 kΩ) la relie à la masse, et JP9 permet de forcer le relais (sans cavalier : AUTO, le firmware commande).
+
+      **Comment ça marche.** Le module est un module du commerce, « actif à l'état haut » : le relais colle quand `CMD5` est à l'état haut. R29 garde le relais au repos tant que le DevKit n'a pas démarré, pendant un téléversement, ou si le fil de commande est coupé. Un module collé prend environ 75 mA sous 5 V [estimé].
+
+      **Le 230 V.** Le guide : « Il n'y a aucun 230 V sur la carte. Le 230 V ne passe que par les contacts des modules relais, qui sont hors de la carte, dans un coffret isolant fermé. » Et : « Tu ne câbles jamais de 230 V. »
+
+      **Ce que la carte ne fait pas.** La carte ne porte ni relais ni transistor de commande : la charge se branche sur les contacts du module (COM et NO), hors de la carte. Dans l'environnement wroom-sd, le dépôt dit que ce canal partage son net avec SD_CLK [à vérifier]. Avant de brancher un module, le guide demande l'essai sur table de MODULES_RELAIS §8 ; cet essai n'est pas encore fait [à vérifier].
+
+      **Sans lui.** La carte n'aurait plus de sortie pour K5.
+    voir: [R28, R29, JP9, Q12]
+  - profils: [ffp5cs-12v]
+    generique: |-
+      J43 est un bornier à vis à 3 bornes : GND, +5V et S (le signal de commande). On y branche le module relais K5 du commerce, qui commute un appareil auxiliaire, AUX1 (en option). La carte envoie seulement le 5 V du module et un petit signal de commande. Le module doit être « actif à l'état haut ».
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `GND`. Borne 2 : `+5V`, le rail 5 V de la carte, pris après Q12, qui alimente la bobine du module. Borne 3 : `CMD5`, le signal de commande, appelé « S » sur la carte. `CMD5` vient d'une broche du DevKit (GPIO 23 sur la version WROOM, GPIO 48 sur la version S3), à travers R28 (470 Ω). R29 (10 kΩ) la relie à la masse, et JP9 permet de forcer le relais (sans cavalier : AUTO, le firmware commande).
+
+      **Comment ça marche.** Le module est un module du commerce, « actif à l'état haut » : le relais colle quand `CMD5` est à l'état haut. R29 garde le relais au repos tant que le DevKit n'a pas démarré, pendant un téléversement, ou si le fil de commande est coupé. Un module collé prend environ 75 mA sous 5 V [estimé].
+
+      **Pas de 230 V.** Le guide : « Aucun 230 V sur la carte. Si un chargeur secteur existe quelque part, il ne touche pas à ce travail. »
+
+      **Ce que la carte ne fait pas.** La carte ne porte ni relais ni transistor de commande : la charge, du 12 V du bus, se branche sur les contacts du module (COM et NO), hors de la carte. Dans l'environnement wroom-sd, le dépôt dit que ce canal partage son net avec SD_CLK [à vérifier]. Avant de brancher un module, le guide demande l'essai sur table de MODULES_RELAIS §8 ; cet essai n'est pas encore fait [à vérifier].
+
+      **Sans lui.** La carte n'aurait plus de sortie pour K5.
+    voir: [R28, R29, JP9, Q12]
+
+J44:
+  - profils: [ffp5cs-230v]
+    generique: |-
+      J44 est un bornier à vis à 3 bornes : GND, +5V et S (le signal de commande). On y branche le module relais K6 du commerce, qui commute un second appareil auxiliaire, AUX2 (en option). La carte envoie seulement le 5 V du module et un petit signal de commande. Le module doit être « actif à l'état haut ».
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `GND`. Borne 2 : `+5V`, le rail 5 V de la carte, pris après Q12, qui alimente la bobine du module. Borne 3 : `CMD6`, le signal de commande, appelé « S » sur la carte. `CMD6` vient d'une broche du DevKit (GPIO 25 sur la version WROOM, GPIO 45 sur la version S3), à travers R31 (470 Ω). R32 (10 kΩ) la relie à la masse, et JP10 permet de forcer le relais (sans cavalier : AUTO, le firmware commande).
+
+      **Comment ça marche.** Le module est un module du commerce, « actif à l'état haut » : le relais colle quand `CMD6` est à l'état haut. R32 garde le relais au repos tant que le DevKit n'a pas démarré, pendant un téléversement, ou si le fil de commande est coupé. Un module collé prend environ 75 mA sous 5 V [estimé].
+
+      **Le 230 V.** Le guide : « Il n'y a aucun 230 V sur la carte. Le 230 V ne passe que par les contacts des modules relais, qui sont hors de la carte, dans un coffret isolant fermé. » Et : « Tu ne câbles jamais de 230 V. »
+
+      **Ce que la carte ne fait pas.** La carte ne porte ni relais ni transistor de commande : la charge se branche sur les contacts du module (COM et NO), hors de la carte. JP10 n'a pas de position ON : tirer vers le haut la ligne du GPIO 45 au démarrage du S3 l'empêcherait de démarrer (commentaire du dépôt). Avant de brancher un module, le guide demande l'essai sur table de MODULES_RELAIS §8 ; cet essai n'est pas encore fait [à vérifier].
+
+      **Sans lui.** La carte n'aurait plus de sortie pour K6.
+    voir: [R31, R32, JP10, Q12]
+  - profils: [ffp5cs-12v]
+    generique: |-
+      J44 est un bornier à vis à 3 bornes : GND, +5V et S (le signal de commande). On y branche le module relais K6 du commerce, qui commute un second appareil auxiliaire, AUX2 (en option). La carte envoie seulement le 5 V du module et un petit signal de commande. Le module doit être « actif à l'état haut ».
+    plus_loin: |-
+      **À quoi il est relié.** Borne 1 : `GND`. Borne 2 : `+5V`, le rail 5 V de la carte, pris après Q12, qui alimente la bobine du module. Borne 3 : `CMD6`, le signal de commande, appelé « S » sur la carte. `CMD6` vient d'une broche du DevKit (GPIO 25 sur la version WROOM, GPIO 45 sur la version S3), à travers R31 (470 Ω). R32 (10 kΩ) la relie à la masse, et JP10 permet de forcer le relais (sans cavalier : AUTO, le firmware commande).
+
+      **Comment ça marche.** Le module est un module du commerce, « actif à l'état haut » : le relais colle quand `CMD6` est à l'état haut. R32 garde le relais au repos tant que le DevKit n'a pas démarré, pendant un téléversement, ou si le fil de commande est coupé. Un module collé prend environ 75 mA sous 5 V [estimé].
+
+      **Pas de 230 V.** Le guide : « Aucun 230 V sur la carte. Si un chargeur secteur existe quelque part, il ne touche pas à ce travail. »
+
+      **Ce que la carte ne fait pas.** La carte ne porte ni relais ni transistor de commande : la charge, du 12 V du bus, se branche sur les contacts du module (COM et NO), hors de la carte. JP10 n'a pas de position ON : tirer vers le haut la ligne du GPIO 45 au démarrage du S3 l'empêcherait de démarrer (commentaire du dépôt). Avant de brancher un module, le guide demande l'essai sur table de MODULES_RELAIS §8 ; cet essai n'est pas encore fait [à vérifier].
+
+      **Sans lui.** La carte n'aurait plus de sortie pour K6.
+    voir: [R31, R32, JP10, Q12]
