@@ -14,7 +14,12 @@
 (function () {
   const racine = document.getElementById('connexion');
   if (!racine) return;
-  const API = (racine.dataset.api || '').replace(/\/+$/, '');
+  // L'API n'est appelée que depuis le site publié : ailleurs (copie locale, tests des autres
+  // pages), aucune requête ne part. Les tests de ce module ouvrent une porte explicite en posant
+  // window.__buildiotApi avant le chargement de la page.
+  const ORIGINES_SITE = ['https://buildiot.olution.info'];
+  const forcee = typeof window.__buildiotApi === 'string' ? window.__buildiotApi : '';
+  const API = (forcee || (ORIGINES_SITE.includes(location.origin) ? racine.dataset.api || '' : '')).replace(/\/+$/, '');
   const CLE_RETOUR = 'buildiot:compte:retour'; // page à rouvrir après Google (pas un secret)
   const CLE_EVT = 'buildiot:compte:evenement'; // retour en attente (connecte, code, erreur)
   const $ = (sel) => racine.querySelector(sel);
@@ -209,6 +214,12 @@
   // Appels réseau : seulement une fois la page chargée, pour ne rien disputer à la page
   // (images d'étape, mode Souder). Le site reste entièrement utilisable pendant ce temps.
   async function demarrer(evt) {
+    if (!API) {
+      // Hors du site publié : pas de connexion proposée, aucune requête.
+      racine.hidden = true;
+      window.dispatchEvent(new CustomEvent('compte:indisponible'));
+      return;
+    }
     try {
       const r = await appel('/api/buildiot/etat', {}, 4000);
       const etat = r.ok ? await r.json() : null;

@@ -96,6 +96,8 @@ function simulerApi(ctx, options = {}) {
 async function page(t, options) {
   const ctx = await navigateur.newContext({ viewport: { width: 390, height: 844 } });
   const api = simulerApi(ctx, options);
+  // Porte d'entrée des tests : hors du site publié, compte.js n'appelle l'API que si on la lui donne.
+  if (options?.porte !== false) await ctx.addInitScript((api) => (window.__buildiotApi = api), API);
   const p = await ctx.newPage();
   const erreurs = [];
   p.on('pageerror', (e) => erreurs.push(e.message));
@@ -126,6 +128,22 @@ async function jetonNullePart(p) {
   assert.ok(!ranges.includes(JETON), 'jeton absent de localStorage, sessionStorage et des cookies');
 }
 const etatCarte = (extra = {}) => ({ v: 1, profil: 'msp1', carte: '7', depart: true, entree: null, posees: [], pasRecues: [], controles: {}, maj: new Date().toISOString(), ...extra });
+
+test('hors du site publié (copie locale) : aucune requête vers ForêtMap, bouton masqué', async (t) => {
+  const { p, api } = await page(t, { porte: false });
+  const vues = [];
+  p.on('request', (r) => {
+    if (r.url().startsWith(API)) vues.push(r.url());
+  });
+  await p.goto(`${base}/souder/msp1/?carte=7`);
+  await p.getByRole('button', { name: "C'est parti" }).click();
+  await p.locator('.lots .lot button.btn.grand').first().click();
+  await p.goto(`${base}/compte/cartes/`);
+  await p.getByText("Le service ForêtMap ne répond pas").waitFor();
+  assert.deepEqual(vues, [], 'aucune requête');
+  assert.equal(api.requetes.length, 0);
+  assert.equal(await p.locator('#connexion').isVisible(), false);
+});
 
 test('API injoignable : bouton masqué, mode Souder intact hors connexion', async (t) => {
   const { p } = await page(t, { enLigne: false });

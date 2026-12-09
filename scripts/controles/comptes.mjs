@@ -25,6 +25,7 @@ export default function ({ modele, RACINE, SITE, err, info }) {
     if (/document\.cookie\s*=/.test(src)) err(`${nom} : aucun cookie posé par le site`);
   }
   if (/location\.(hash|search)\s*=|[?&#](token|jeton)=/.test(compte)) err('compte.js : le jeton ne doit jamais passer dans l’adresse');
+  if (!/ORIGINES_SITE = \['https:\/\/buildiot\.olution\.info'\]/.test(compte)) err('compte.js : l’API ne doit être appelée que depuis le site publié (ORIGINES_SITE)');
   if (/localStorage\./.test(compte)) err('compte.js : n’utilise pas localStorage (seul avancement.js y range l’avancement)');
 
   // 2. Clé d'avancement inchangée (cahier des charges : buildiot:v1:<profil>:<carte>).
