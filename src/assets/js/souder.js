@@ -40,6 +40,7 @@ document.addEventListener('alpine:init', () => {
         if ((e.maj || '') <= (this.etat.maj || '')) return;
         this.etat = e;
         this.historique = [];
+        this.effacerOlu();
       });
     },
 
@@ -189,9 +190,24 @@ document.addEventListener('alpine:init', () => {
     },
     petiteBulle() {
       // 4 phrases fixes, tournantes (aucun texte généré) ; disparaît seule après 2 s.
-      this.bulle = this.BULLES[this.fait % this.BULLES.length];
-      clearTimeout(this.bulleMinuteur);
-      this.bulleMinuteur = setTimeout(() => (this.bulle = ''), 2000);
+      // Une fois l'écran remis à jour, on vérifie que la bulle ne recouvrirait aucun avertissement
+      // (touche à l'alimentation, sens à respecter, bandeau jaune) : sinon, pas de bulle.
+      this.$nextTick(() => {
+        if (!this.oluPermis || !this.zoneBulleLibre()) return;
+        this.bulle = this.BULLES[this.fait % this.BULLES.length];
+        clearTimeout(this.bulleMinuteur);
+        this.bulleMinuteur = setTimeout(() => (this.bulle = ''), 2000);
+      });
+    },
+    zoneBulleLibre() {
+      // Emplacement de la bulle (voir .olu-bulle) : en bas à gauche, au-dessus de la barre « Annuler ».
+      const bas = window.innerHeight - 84;
+      const zone = { g: 0, d: Math.min(window.innerWidth, 340), h: bas - 64, b: bas + 4 };
+      const gener = document.querySelectorAll('.lot .pastille, .lot .lot-sens, .bandeau-jaune, .lot .lot-alim');
+      return ![...gener].some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.width && r.height && r.left < zone.d && r.right > zone.g && r.top < zone.b && r.bottom > zone.h;
+      });
     },
 
     // ---------- gestes ----------

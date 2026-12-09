@@ -178,9 +178,10 @@ th { background: var(--papier-2); font-family: Raleway; font-weight: 700; }
   /* Point 0 : sur téléphone, une image d'étape de 1600 px réduite à 314 px est presque grise et
      illisible. On la garde à une taille lisible et on la fait défiler d'un doigt (un appui l'ouvre en grand). */
   @media (max-width: 700px) {
-    .image-etape { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+    .image-etape { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; padding-top: 24px; }
+    .image-etape::before { top: 4px; }
     .image-etape img { width: auto; max-width: none; min-width: 720px; }
-    .image-etape .photo-legende { position: sticky; left: 0; width: calc(100vw - 72px); }
+    .image-etape .photo-legende { position: sticky; left: 0; }
     .image-etape .photo-legende::after { content: ' · glisse pour voir tout, touche pour agrandir'; font-style: normal; font-size: 13px; }
   }
 
@@ -206,7 +207,7 @@ th { background: var(--papier-2); font-family: Raleway; font-weight: 700; }
   .tableau { border-radius: 8px; }
   @media (max-width: 700px) {
     .tableau { overflow-x: auto; max-width: 100%; box-shadow: inset -14px 0 10px -12px rgba(60, 40, 10, 0.25); }
-    .tableau table { min-width: 520px; }
+    .tableau table:has(th:nth-child(4)) { min-width: 520px; }
   }
 
   /* F. Sommaire : table des matières de carnet (numéros en Raleway, points de conduite). */
@@ -221,6 +222,7 @@ th { background: var(--papier-2); font-family: Raleway; font-weight: 700; }
   .sommaire a > * { order: 0; }
   .sommaire a:hover { color: var(--guide-fonce); }
   .sommaire a:hover .som-txt { text-decoration: underline; text-underline-offset: 3px; }
+  .som-txt::first-letter { text-transform: uppercase; }
   .som-num { flex: none; min-width: 2.2em; font-family: Raleway, Cabin, sans-serif; font-weight: 800; color: var(--guide-fonce); }
   nav.carnet > b { font-family: Raleway, Cabin, sans-serif; font-weight: 800; font-size: 20px; }
 

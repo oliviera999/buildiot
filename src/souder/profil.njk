@@ -97,8 +97,9 @@ souder: true
 
     <!-- ===== Souder : une étape, ses lots ===== -->
     <section x-show="vue === 'souder'">
+      <div class="sr" role="status" aria-live="polite" x-text="oluPermis ? etapeFinie : ''"></div>
       <template x-if="etapeFinie && oluPermis">
-        <div class="olu-fin" role="status">
+        <div class="olu-fin">
           <img class="olu-montre" src="/img/olu/montre.png" alt="Olu montre du doigt" width="72" height="89">
           <p class="bulle-olu"><b class="olu-nom">Olu</b><span x-text="etapeFinie"></span></p>
         </div>
@@ -114,7 +115,7 @@ souder: true
           </template>
           <a class="image-etape photo" :href="`/img/${d.id}/${(e.image || '').replace('.png', '')}-1600.webp`" x-show="e.image">
             <img :src="`/img/${d.id}/${(e.image || '').replace('.png', '')}-800.webp`" :alt="`Étape ${e.n} : pièces de l'étape en couleur, le reste de la carte en gris`" width="800" height="309" loading="lazy">
-            <span class="photo-legende" aria-hidden="true" x-text="`Étape ${e.n} : pièces de l'étape en couleur, le reste en gris`"></span>
+            <span class="photo-legende" aria-hidden="true" x-text="`Étape ${e.n} : pièces de l'étape en couleur, le reste de la carte en gris`"></span>
           </a>
         </div>
       </template>
@@ -200,7 +201,7 @@ souder: true
         <h2 x-text="verrouOuvert ? 'Première mise sous tension autorisée' : 'Mise sous tension verrouillée'"></h2>
         <p x-show="!verrouOuvert">La carte reste débranchée : ni source, ni DevKit, ni USB. Le verrou se lève tout seul quand ces lignes disparaissent.</p>
         <ul x-show="!verrouOuvert"><template x-for="b in blocages" :key="b.id"><li><span x-text="b.texte"></span><small x-show="b.detail" x-text="b.detail"></small></li></template></ul>
-        <p x-show="verrouOuvert">Fais maintenant C8 (sans DevKit), puis C9 (avec le DevKit), dans l'ordre.</p>
+        <p x-show="verrouOuvert">Fais maintenant C8 (sans DevKit), puis C9 (avec le DevKit), dans l'ordre : carte branchée, sous la surveillance d'un adulte.</p>
       </div>
       <template x-for="c in d.controles" :key="c.id">
         <article class="controle" :class="{ fait: controleFait(c), bloque: c.sousTension && !verrouOuvert }">

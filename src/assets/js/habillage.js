@@ -25,15 +25,20 @@
     racine.querySelectorAll('.sommaire a').forEach(function (a) {
       if (a.querySelector('.som-num')) return;
       var t = a.textContent.trim();
-      var m = t.match(/^(Étape\s+\d+|\d+\.)\s*:?\s*(.*)$/);
+      var m = t.match(/^(Étape\s+\d+|\d+\.)(\s*:)?\s*(.*)$/);
       var num = document.createElement('span');
       num.className = 'som-num';
       var txt = document.createElement('span');
       txt.className = 'som-txt';
-      if (m) { num.textContent = m[1]; txt.textContent = m[2].charAt(0).toUpperCase() + m[2].slice(1); }
+      var sep = null;
+      if (m) {
+        num.textContent = m[1]; txt.textContent = m[3];
+        if (m[2]) { sep = document.createElement('span'); sep.className = 'sr'; sep.textContent = ' :'; }
+      }
       else { num.textContent = '·'; num.setAttribute('aria-hidden', 'true'); txt.textContent = t; }
       a.textContent = '';
       a.appendChild(num);
+      if (sep) a.appendChild(sep); // le « : » du titre reste lu par les lecteurs d'écran
       a.appendChild(document.createTextNode(' ')); // garde l'espace pour les lecteurs d'écran
       a.appendChild(txt);
     });

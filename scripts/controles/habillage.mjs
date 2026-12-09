@@ -9,7 +9,8 @@ import { join } from 'node:path';
 /** Découpe un CSS en règles « à plat » avec leur contexte @media (analyse par profondeur d'accolades). */
 function regles(css) {
   const out = [];
-  const sansCommentaires = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  // sans commentaires ni chaînes (une accolade dans un « content: '{' » fausserait le compte)
+  const sansCommentaires = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/'[^'\n]*'|"[^"\n]*"/g, "''");
   const pile = [];
   let tampon = '';
   for (const c of sansCommentaires) {
@@ -28,7 +29,8 @@ function regles(css) {
 
 export default function ({ RACINE, SITE, err, info }) {
   // ---- 1. décor d'écran seulement ----
-  const DECOR = /rotate\(|repeating-linear-gradient|rotate:/;
+  const DECOR = /rotate\(|repeating-linear-gradient|rotate:|--ruban/;
+  const PSEUDO_DECOR = /^(body|\.image-etape|\.photo|\.couverture[\w-]*)\s*::(before|after)/; // marge rouge, ruban…
   let nbEcran = 0;
   // Le PDF est fait avec la page du guide : elle ne charge que site.css et imprimer.css. souder.css n'est
   // chargée que par les pages du mode Souder (contrôlé plus bas) : le décor y est libre.
@@ -36,7 +38,7 @@ export default function ({ RACINE, SITE, err, info }) {
     const css = readFileSync(join(RACINE, 'src', 'assets', 'css', f), 'utf8');
     for (const r of regles(css)) {
       if (r.selecteur.startsWith('@keyframes') || r.selecteur.startsWith('@font-face')) continue;
-      if (!DECOR.test(r.corps)) continue;
+      if (!DECOR.test(r.corps) && !PSEUDO_DECOR.test(r.selecteur)) continue;
       const surEcran = /\bscreen\b/.test(r.contexte);
       const surMouvement = /prefers-reduced-motion/.test(r.contexte); // règles qui annulent l'angle
       const annule = /transform:\s*none/.test(r.corps);
@@ -70,6 +72,13 @@ export default function ({ RACINE, SITE, err, info }) {
     if (lien && !explorer) err('habillage : l\'accueil lie /explorer/ alors que la page n\'existe pas (lien mort)');
     if (!lien && explorer) err('habillage : la page /explorer/ existe mais l\'accueil ne la propose pas');
     if (!lien && !/bientôt/.test(html)) err('habillage : Explorer devrait être marqué « bientôt » tant que /explorer/ n\'existe pas');
+    // le menu des autres pages (ici une page de guide) suit la même règle
+    const guide = join(SITE, 'guide', 'msp1', 'index.html');
+    if (existsSync(guide)) {
+      const menu = readFileSync(guide, 'utf8');
+      const lienMenu = /<nav aria-label="Modes">[\s\S]*?href="\/explorer\/"[\s\S]*?<\/nav>/.test(menu);
+      if (lienMenu !== explorer) err(`habillage : le menu d'une page de guide ${lienMenu ? 'lie' : 'ne lie pas'} /explorer/ alors que la page ${explorer ? 'existe' : 'n\'existe pas'}`);
+    }
     info(`habillage : Explorer ${explorer ? 'actif' : '« bientôt »'} (accueil et menu)`);
   }
 

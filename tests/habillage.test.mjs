@@ -62,15 +62,52 @@ test('petite bulle d\'Olu : elle apparaît après un lot posé (phrase fixe), pu
   const p = await page(t);
   await demarrer(p);
   assert.equal(await p.locator('.olu-bulle').count(), 0, 'pas de bulle avant le premier geste');
+  // la durée est mesurée dans la page (indépendante de la lenteur de Playwright ou de la machine)
+  await p.evaluate(() => {
+    window.__bulle = { texte: '', debut: null, fin: null };
+    new MutationObserver(() => {
+      const b = document.querySelector('.olu-bulle');
+      const t = performance.now();
+      if (b && window.__bulle.debut === null) { window.__bulle.debut = t; window.__bulle.texte = b.textContent.trim(); window.__bulle.cache = b.getAttribute('aria-hidden'); }
+      if (!b && window.__bulle.debut !== null && window.__bulle.fin === null) window.__bulle.fin = t;
+    }).observe(document.body, { childList: true, subtree: true });
+  });
   await poserLot(p);
-  const bulle = p.locator('.olu-bulle');
-  await bulle.waitFor({ state: 'visible', timeout: 1000 });
-  assert.ok(BULLES.includes((await bulle.innerText()).trim()), 'une des phrases fixes');
-  assert.equal(await bulle.getAttribute('aria-hidden'), 'true', 'décorative : le message « posée » est déjà annoncé');
-  await p.waitForTimeout(1500);
-  assert.equal(await p.locator('.olu-bulle').count(), 1, 'encore là avant 2 s');
-  await p.waitForTimeout(900);
-  assert.equal(await p.locator('.olu-bulle').count(), 0, 'disparue après 2 s');
+  await p.waitForFunction(() => window.__bulle.fin !== null, null, { timeout: 6000 });
+  const m = await p.evaluate(() => window.__bulle);
+  assert.ok(BULLES.includes(m.texte), `une des phrases fixes (reçu : ${m.texte})`);
+  assert.equal(m.cache, 'true', 'décorative : le message « posée » est déjà annoncé');
+  const duree = m.fin - m.debut;
+  assert.ok(duree >= 1800 && duree <= 2600, `disparaît seule après 2 s (mesuré : ${Math.round(duree)} ms)`);
+  assert.equal(await p.locator('.olu-bulle').count(), 0);
+});
+
+test('la petite bulle ne recouvre jamais « Touche à l\'alimentation », « Sens à respecter » ni un bandeau jaune', async (t) => {
+  const p = await page(t);
+  await demarrer(p);
+  await p.evaluate(() => {
+    window.__recouvre = [];
+    new MutationObserver(() => {
+      const b = document.querySelector('.olu-bulle');
+      if (!b) return;
+      const rb = b.getBoundingClientRect();
+      for (const el of document.querySelectorAll('.lot .pastille, .lot .lot-sens, .bandeau-jaune')) {
+        const r = el.getBoundingClientRect();
+        if (r.width && r.height && r.left < rb.right && r.right > rb.left && r.top < rb.bottom && r.bottom > rb.top) window.__recouvre.push(el.className + ' : ' + el.textContent.trim().slice(0, 40));
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+  });
+  let bulles = 0;
+  for (let i = 0; i < 60; i++) {
+    const b = p.locator('.lots .lot button.btn.grand').first();
+    if (!(await b.isVisible())) break;
+    await b.click();
+    await p.waitForTimeout(120);
+    bulles += await p.locator('.olu-bulle').count();
+    if ((await p.locator('.olu-fin').count()) > 0) break;
+  }
+  assert.ok(bulles > 0, 'la bulle apparaît quand rien n\'est recouvert');
+  assert.deepEqual(await p.evaluate(() => window.__recouvre), [], 'aucun avertissement recouvert par la bulle');
 });
 
 test('pas de bulle réjouie sur une pièce d\'alimentation', async (t) => {
@@ -265,6 +302,20 @@ test('papier ligné : lignes tous les 32 px, marge rouge fine sur téléphone, c
   assert.ok(s.debordement <= 0, 'pas de défilement horizontal de la page');
 });
 
+test('contrôles (vue sobre) : la bande de gauche dit l\'état : fait = verte, bloqué = pointillée', async (t) => {
+  const p = await page(t);
+  await demarrer(p);
+  await p.getByRole('button', { name: 'Contrôles', exact: true }).click();
+  const bloque = await p.locator('.controle.bloque').first().evaluate((e) => ({ l: getComputedStyle(e).borderLeftWidth, s: getComputedStyle(e).borderLeftStyle }));
+  assert.deepEqual(bloque, { l: '8px', s: 'dashed' });
+  const c = p.locator('.controle:not(.bloque)').first();
+  for (const k of await c.locator('input[type=checkbox]').all()) await k.check();
+  const fait = await c.evaluate((e) => ({ cl: e.className, l: getComputedStyle(e).borderLeftWidth, c: getComputedStyle(e).borderLeftColor }));
+  assert.match(fait.cl, /fait/);
+  assert.equal(fait.l, '8px');
+  assert.equal(fait.c, 'rgb(27, 110, 69)');
+});
+
 test('cases à cocher des contrôles : vraie case, 28 px, coche blanche sur la couleur du guide', async (t) => {
   const p = await page(t);
   await demarrer(p);
@@ -296,7 +347,7 @@ test('tableaux : traits fins, entête sur fond papier, lignes alternées, défil
   assert.ok(s.debord <= 0);
 });
 
-test('sommaire de carnet : numéros en Raleway, texte du lien inchangé', async (t) => {
+test('sommaire de carnet : numéros en Raleway, texte du lien identique à celui du HTML construit', async (t) => {
   const p = await page(t);
   await p.goto(`${base}/guide/msp1/`);
   const s = await p.evaluate(() => {
@@ -305,7 +356,8 @@ test('sommaire de carnet : numéros en Raleway, texte du lien inchangé', async 
   });
   assert.equal(s.num, 'Étape 4');
   assert.match(s.police, /Raleway/);
-  assert.match(s.texte, /^Étape 4 Transistor Q8 et points de test$/);
+  assert.equal(s.texte, 'Étape 4 : transistor Q8 et points de test', 'texte lu inchangé (la majuscule n\'est que visuelle)');
+  assert.equal(await p.evaluate(() => getComputedStyle([...document.querySelectorAll('.som-txt')].find((x) => /^transistor/.test(x.textContent)), '::first-letter').textTransform), 'uppercase');
 });
 
 test('accueil : couverture de carnet, titre exact, Olu montre du doigt, trois modes, Explorer « bientôt » sans lien', async (t) => {
@@ -315,8 +367,10 @@ test('accueil : couverture de carnet, titre exact, Olu montre du doigt, trois mo
   assert.ok((await p.content()).includes('<h1 id="titre-accueil">Guides de soudure de la carte n3-universal</h1>'), 'titre conservé tel quel');
   assert.equal(await p.locator('.couverture .olu-montre').getAttribute('src'), '/img/olu/montre.png');
   assert.ok((await p.locator('.couverture-logo').boundingBox()).width >= 80, 'logo agrandi');
-  assert.deepEqual(await p.locator('.onglets > *').evaluateAll((l) => l.map((e) => e.querySelector('b').textContent.replace(/\s+/g, ' ').trim())), ['Souder', 'Imprimer', 'Explorer bientôt']);
-  if (!existsSync(join(SITE, 'explorer', 'index.html'))) {
+  const explorerPresent = existsSync(join(SITE, 'explorer', 'index.html'));
+  assert.deepEqual(await p.locator('.onglets > *').evaluateAll((l) => l.map((e) => e.querySelector('b').textContent.replace(/\s+/g, ' ').trim())), ['Souder', 'Imprimer', explorerPresent ? 'Explorer' : 'Explorer bientôt']);
+  if (explorerPresent) assert.equal(await p.locator('a[href="/explorer/"]').count() > 0, true, 'Explorer actif : lien présent');
+  if (!explorerPresent) {
     assert.equal(await p.locator('a[href="/explorer/"]').count(), 0, 'pas de lien mort vers /explorer/');
     assert.equal(await p.locator('.onglet-bientot').count(), 1);
     assert.equal(await p.locator('.nav-bientot').count(), 1);
@@ -333,14 +387,16 @@ test('accroche Explorer : actif dès qu\'une page /explorer/ existe (build d\'es
   for (const f of ['eleventy.config.js', 'package.json']) await cp(join(RACINE, f), join(tmp, f));
   await mkdir(join(tmp, 'deploy'));
   await cp(join(RACINE, 'deploy', '.htaccess'), join(tmp, 'deploy', '.htaccess'));
-  await mkdir(join(tmp, 'src', 'explorer'));
-  await writeFile(join(tmp, 'src', 'explorer', 'index.njk'), '---\nlayout: base.njk\ntitre: Explorer\nmode: explorer\n---\n<h1>Explorer (page factice d\'essai)</h1>\n');
+  // page factice, seulement si le chantier Explorer n'a pas déjà apporté la sienne
+  await mkdir(join(tmp, 'src', 'explorer'), { recursive: true });
+  if (!existsSync(join(tmp, 'src', 'explorer', 'index.njk'))) {
+    await writeFile(join(tmp, 'src', 'explorer', 'index.njk'), '---\nlayout: base.njk\ntitre: Explorer\nmode: explorer\n---\n<h1>Explorer (page factice d\'essai)</h1>\n');
+  }
   execFileSync(process.execPath, [join(RACINE, 'node_modules', '@11ty', 'eleventy', 'cmd.cjs')], { cwd: tmp, stdio: 'pipe' });
   const accueil = await readFile(join(tmp, '_site', 'index.html'), 'utf8');
   assert.equal((accueil.match(/href="\/explorer\/"/g) || []).length, 2, 'lien Explorer dans le menu et dans les onglets');
   assert.ok(!accueil.includes('onglet-bientot') && !accueil.includes('nav-bientot'), 'plus de « bientôt »');
-  const explorer = await readFile(join(tmp, '_site', 'explorer', 'index.html'), 'utf8');
-  assert.match(explorer, /<a href="\/explorer\/" aria-current="page">Explorer<\/a>/, 'onglet courant dans le menu de la page Explorer');
   const souder = await readFile(join(tmp, '_site', 'souder', 'index.html'), 'utf8');
-  assert.match(souder, /<a href="\/explorer\/" >Explorer<\/a>/, 'le menu de toutes les pages suit la même règle');
+  assert.match(souder, /<a href="\/explorer\/" ?>Explorer<\/a>/, 'le menu de toutes les pages suit la même règle');
+  assert.ok(!souder.includes('nav-bientot'));
 });

@@ -148,6 +148,10 @@ body.sobre { background: #fff; background-image: none; }
 body.sobre::before { display: none; }
 .vue-sobre .case-controle input[type='checkbox'], .vue-sobre .controle, .vue-sobre .carnet { transform: none; }
 .vue-sobre .carnet, .vue-sobre .controle { box-shadow: none; border: 1px solid var(--trait); }
+/* la bande de gauche dit l'état du contrôle (fait = verte, bloqué = pointillée) : on la garde */
+.vue-sobre .controle { border-left: 8px solid var(--trait); }
+.vue-sobre .controle.fait { border-left-color: var(--vert); }
+.vue-sobre .controle.bloque { border-left-style: dashed; }
 .vue-sobre .verrou-panneau { box-shadow: none; }
 .vue-sobre .case-controle input[type='checkbox'] { border-color: var(--encre); }
 .vue-sobre .olu, .vue-sobre .olu-bulle, .vue-sobre .olu-fin, .vue-sobre .photo::before { display: none; }
