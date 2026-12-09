@@ -617,3 +617,480 @@ J44:
 
       **Sans lui.** La carte n'aurait plus de sortie pour K6.
     voir: [R31, R32, JP10, Q12]
+
+JP1:
+  - profils: [msp1, n3pp]
+    generique: |-
+      JP1 est une embase à trois broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie deux broches voisines. Ici, JP1 décide si le rail des capteurs est coupé pendant le sommeil du DevKit ou alimenté en permanence. Sur msp1 et n3pp, le guide « parque » le capuchon en 2-3 : il ne ferme rien, et c'est le DevKit qui coupe le rail pour économiser l'énergie. JP1 touche à l'alimentation.
+    plus_loin: |-
+      **À quoi il est relié.** La broche 1 est sur `+5V`, la broche 2 sur `LDO_IN` (le 5 V commuté, qui alimente le régulateur U1 et, sur msp1, les servos du tracker), la broche 3 sur rien : c'est le parking du capuchon. JP1 est branché en parallèle de Q7, l'interrupteur placé entre `+5V` et `LDO_IN`.
+
+      **Comment ça marche.** Capuchon en 1-2 : `+5V` et `LDO_IN` sont reliés directement, Q7 est court-circuité et le rail reste alimenté. Capuchon parqué en 2-3 : les broches 1 et 2 ne sont plus reliées, et seul Q7 décide. Pendant le sommeil, Q8 laisse Q7 bloqué : `LDO_IN` et U1 n'ont plus de courant, et `+3V3_SW` n'est plus alimenté. Au contrôle C8, le guide de msp1 annonce 0 V sur TP3 [simulé] ; pour n3pp, [à vérifier : seuls les chiffres de msp1 sont simulés].
+
+      **Parqué ou ôté.** Le dépôt de la carte écrit « cavalier ôté » pour ces profils, le guide écrit « parqué en 2-3 ». Pour le circuit, c'est pareil : la broche 3 n'est reliée à rien.
+
+      **Sans lui.** Sans l'embase, un profil ne pourrait pas rendre le rail permanent, comme le fait ffp5cs : la carte est la même pour tous. Un capuchon posé par erreur en 1-2 sur msp1 ou n3pp ferait perdre l'économie d'énergie.
+    voir: [Q7, Q8, U1]
+  - profils: [ffp5cs-230v, ffp5cs-12v]
+    generique: |-
+      JP1 est une embase à trois broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie deux broches voisines. Sur ffp5cs, le guide ferme JP1 en 1-2 : le capuchon relie directement le 5 V de la carte au rail des capteurs et des servos, qui reste ainsi alimenté en permanence. JP1 touche à l'alimentation.
+    plus_loin: |-
+      **À quoi il est relié.** La broche 1 est sur `+5V`, la broche 2 sur `LDO_IN` (le rail commuté, qui alimente le régulateur U1 et les servos), la broche 3 sur rien : c'est le parking. JP1 est branché en parallèle de Q7, l'interrupteur placé entre `+5V` et `LDO_IN`.
+
+      **Comment ça marche.** Capuchon en 1-2 : `LDO_IN` est relié à `+5V` quoi que fasse Q7. U1 fabrique donc le 3,3 V des capteurs (`+3V3_SW`) en permanence. Au contrôle C8, le guide demande de lire environ 3,3 V sur TP3 [à vérifier : non simulé pour ffp5cs].
+
+      **Pourquoi Q7 et Q8 sont posés quand même.** La carte est la même pour tous les profils. Si le capuchon est un jour ôté, Q7 et Q8 reprennent la commande du rail, comme sur msp1 et n3pp.
+
+      **Sans lui.** Sans l'embase, le rail dépendrait de Q8 et de Q7 : il serait coupé pendant le sommeil du DevKit, alors que le guide veut ce rail permanent sur ffp5cs. Le dépôt ajoute qu'il faut ôter ce capuchon avant de téléverser le programme, à cause du rappel R24 sur GPIO2 [à vérifier : le guide ne le dit pas, et les sources du dépôt parlent tantôt de l'USB, tantôt de la liaison série].
+    voir: [Q7, Q8, U1]
+
+JP5:
+  - profils: [n3pp]
+    generique: |-
+      JP5 est une embase à trois broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie deux broches voisines. Elle permet de forcer à la main le relais K1 (la pompe d'arrosage), sans passer par le firmware, le programme du DevKit. Sans capuchon, c'est le firmware qui commande le relais : c'est la position « AUTO », et c'est celle que le guide demande. Sur n3pp, un seul relais est commandé : le canal K1. Le guide laisse JP5 sans cavalier.
+    plus_loin: |-
+      **À quoi elle est reliée.** La broche 2 est la ligne `CMD1` : elle va du GPIO du canal K1, à travers R1 (470 Ω), à la borne S du bornier J39, où se branche le module relais. R5 (10 kΩ) la tient à la masse tant que rien ne la commande. La broche 3 est sur `GND`. La broche 1 est sur `+3V3`.
+
+      **Comment ça marche.** Sans cavalier, rien ne touche la ligne : le firmware commande le module relais (AUTO). Cavalier en 1-2 : la ligne est reliée au `+3V3`, le relais colle quoi que fasse le firmware (ON forcé). Cavalier en 2-3 : la ligne est reliée à la masse, le relais reste au repos (OFF forcé). Le cavalier relie la ligne directement, sans résistance : R1 protège alors le GPIO si le forçage contredit le firmware (6,5 mA [simulé]).
+
+      **Pourquoi elle reste sans cavalier.** Le guide de n3pp demande « sans cavalier » : la commande de la pompe est laissée au firmware (AUTO).
+
+      **Sans elle.** Tu ne pourrais plus forcer ce relais à la main pour dépanner sans ordinateur. Le firmware garderait la commande du canal.
+    voir: [J39, R1, R5]
+  - profils: [ffp5cs-230v, ffp5cs-12v]
+    generique: |-
+      JP5 est une embase à trois broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie deux broches voisines. Elle permet de forcer à la main le relais K1 (la pompe de l'aquarium), sans passer par le firmware, le programme du DevKit. Sans capuchon, c'est le firmware qui commande le relais : c'est la position « AUTO », et c'est celle que le guide demande. Sur ffp5cs, JP5 est l'un des six sélecteurs de forçage (JP5 à JP10), tous laissés sans cavalier par le guide.
+    plus_loin: |-
+      **À quoi elle est reliée.** La broche 2 est la ligne `CMD1` : elle va du GPIO du canal K1, à travers R1 (470 Ω), à la borne S du bornier J39, où se branche le module relais. R5 (10 kΩ) la tient à la masse tant que rien ne la commande. La broche 3 est sur `GND`. La broche 1 est sur `+3V3`.
+
+      **Comment ça marche.** Sans cavalier, rien ne touche la ligne : le firmware commande le module relais (AUTO). Cavalier en 1-2 : la ligne est reliée au `+3V3`, le relais colle quoi que fasse le firmware (ON forcé). Cavalier en 2-3 : la ligne est reliée à la masse, le relais reste au repos (OFF forcé). Le cavalier relie la ligne directement, sans résistance : R1 protège alors le GPIO si le forçage contredit le firmware (6,5 mA [simulé]).
+
+      **Pourquoi elle reste sans cavalier.** Le guide le dit ainsi : « un cavalier ici force un relais, donc une pompe, une lumière ou un chauffage. »
+
+      **Sans elle.** Tu ne pourrais plus forcer ce relais à la main pour dépanner sans ordinateur. Le firmware garderait la commande du canal.
+    voir: [J39, R1, R5]
+
+JP6:
+  - profils: [ffp5cs-230v, ffp5cs-12v]
+    generique: |-
+      JP6 est une embase à trois broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie deux broches voisines. Elle permet de forcer à la main le relais K2 (la pompe du réservoir), sans passer par le firmware, le programme du DevKit. Sans capuchon, c'est le firmware qui commande le relais : c'est la position « AUTO », et c'est celle que le guide demande. Sur ffp5cs, JP6 est l'un des six sélecteurs de forçage (JP5 à JP10), tous laissés sans cavalier par le guide.
+    plus_loin: |-
+      **À quoi elle est reliée.** La broche 2 est la ligne `CMD2` : elle va du GPIO du canal K2, à travers R2 (470 Ω), à la borne S du bornier J40, où se branche le module relais. R6 (10 kΩ) la tient à la masse tant que rien ne la commande. La broche 3 est sur `GND`. La broche 1 est sur `+3V3`.
+
+      **Comment ça marche.** Sans cavalier, rien ne touche la ligne : le firmware commande le module relais (AUTO). Cavalier en 1-2 : la ligne est reliée au `+3V3`, le relais colle quoi que fasse le firmware (ON forcé). Cavalier en 2-3 : la ligne est reliée à la masse, le relais reste au repos (OFF forcé). Le cavalier relie la ligne directement, sans résistance : R2 protège alors le GPIO si le forçage contredit le firmware (6,5 mA [simulé]).
+
+      **Pourquoi elle reste sans cavalier.** Le guide le dit ainsi : « un cavalier ici force un relais, donc une pompe, une lumière ou un chauffage. »
+
+      **Sans elle.** Tu ne pourrais plus forcer ce relais à la main pour dépanner sans ordinateur. Le firmware garderait la commande du canal.
+    voir: [J40, R2, R6]
+
+JP7:
+  - profils: [ffp5cs-230v, ffp5cs-12v]
+    generique: |-
+      JP7 est une embase à trois broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie deux broches voisines. Elle permet de forcer à la main le relais K3 (le chauffage), sans passer par le firmware, le programme du DevKit. Sans capuchon, c'est le firmware qui commande le relais : c'est la position « AUTO », et c'est celle que le guide demande. Sur ffp5cs, JP7 est le sélecteur du chauffage : on ne force jamais un chauffage, et ce canal n'a pas de position ON.
+    plus_loin: |-
+      **À quoi elle est reliée.** La broche 2 est la ligne `CMD3` : elle va du GPIO du canal K3, à travers R3 (470 Ω), à la borne S du bornier J41, où se branche le module relais. R7 (10 kΩ) la tient à la masse tant que rien ne la commande. La broche 3 est sur `GND`. La broche 1 n'est reliée à rien : le dépôt ne la câble pas.
+
+      **Comment ça marche.** Sans cavalier, rien ne touche la ligne : le firmware commande le module relais (AUTO). Cavalier en 2-3 : la ligne est reliée à la masse, le relais reste au repos (OFF forcé). La position ON n'existe pas sur ce canal. Le cavalier relie la ligne directement, sans résistance : R3 protège alors le GPIO si le forçage contredit le firmware (6,5 mA [simulé]).
+
+      **Pourquoi elle reste sans cavalier.** Le guide le dit ainsi : « un cavalier ici force un relais, donc une pompe, une lumière ou un chauffage. » Il ajoute : « JP7 et JP10 : jamais en 1-2. » La broche 1 n'est pas câblée, et on ne force pas un chauffage.
+
+      **Sans elle.** Tu ne pourrais plus forcer ce relais à la main pour dépanner sans ordinateur. Le firmware garderait la commande du canal.
+    voir: [J41, R3, R7]
+
+JP8:
+  - profils: [ffp5cs-230v, ffp5cs-12v]
+    generique: |-
+      JP8 est une embase à trois broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie deux broches voisines. Elle permet de forcer à la main le relais K4 (la lumière), sans passer par le firmware, le programme du DevKit. Sans capuchon, c'est le firmware qui commande le relais : c'est la position « AUTO », et c'est celle que le guide demande. Sur ffp5cs, JP8 est l'un des six sélecteurs de forçage (JP5 à JP10), tous laissés sans cavalier par le guide.
+    plus_loin: |-
+      **À quoi elle est reliée.** La broche 2 est la ligne `CMD4` : elle va du GPIO du canal K4, à travers R4 (470 Ω), à la borne S du bornier J42, où se branche le module relais. R8 (10 kΩ) la tient à la masse tant que rien ne la commande. La broche 3 est sur `GND`. La broche 1 est sur `+3V3`.
+
+      **Comment ça marche.** Sans cavalier, rien ne touche la ligne : le firmware commande le module relais (AUTO). Cavalier en 1-2 : la ligne est reliée au `+3V3`, le relais colle quoi que fasse le firmware (ON forcé). Cavalier en 2-3 : la ligne est reliée à la masse, le relais reste au repos (OFF forcé). Le cavalier relie la ligne directement, sans résistance : R4 protège alors le GPIO si le forçage contredit le firmware (6,5 mA [simulé]).
+
+      **Pourquoi elle reste sans cavalier.** Le guide le dit ainsi : « un cavalier ici force un relais, donc une pompe, une lumière ou un chauffage. »
+
+      **Sans elle.** Tu ne pourrais plus forcer ce relais à la main pour dépanner sans ordinateur. Le firmware garderait la commande du canal.
+    voir: [J42, R4, R8]
+
+JP9:
+  - profils: [ffp5cs-230v, ffp5cs-12v]
+    generique: |-
+      JP9 est une embase à trois broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie deux broches voisines. Elle permet de forcer à la main le relais K5 (la sortie AUX1, en option), sans passer par le firmware, le programme du DevKit. Sans capuchon, c'est le firmware qui commande le relais : c'est la position « AUTO », et c'est celle que le guide demande. Sur ffp5cs, JP9 est l'un des six sélecteurs de forçage (JP5 à JP10), tous laissés sans cavalier par le guide. Le canal K5 attend son module, qui est en option.
+    plus_loin: |-
+      **À quoi elle est reliée.** La broche 2 est la ligne `CMD5` : elle va du GPIO du canal K5, à travers R28 (470 Ω), à la borne S du bornier J43, où se branche le module relais. R29 (10 kΩ) la tient à la masse tant que rien ne la commande. La broche 3 est sur `GND`. La broche 1 est sur `+3V3`.
+
+      **Comment ça marche.** Sans cavalier, rien ne touche la ligne : le firmware commande le module relais (AUTO). Cavalier en 1-2 : la ligne est reliée au `+3V3`, le relais colle quoi que fasse le firmware (ON forcé). Cavalier en 2-3 : la ligne est reliée à la masse, le relais reste au repos (OFF forcé). Le cavalier relie la ligne directement, sans résistance : R28 protège alors le GPIO si le forçage contredit le firmware (6,5 mA [simulé]).
+
+      **Pourquoi elle reste sans cavalier.** Le guide le dit ainsi : « un cavalier ici force un relais, donc une pompe, une lumière ou un chauffage. »
+
+      **Sans elle.** Tu ne pourrais plus forcer ce relais à la main pour dépanner sans ordinateur. Le firmware garderait la commande du canal.
+    voir: [J43, R28, R29]
+
+JP10:
+  - profils: [ffp5cs-230v, ffp5cs-12v]
+    generique: |-
+      JP10 est une embase à trois broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie deux broches voisines. Elle permet de forcer à la main le relais K6 (la sortie AUX2, en option), sans passer par le firmware, le programme du DevKit. Sans capuchon, c'est le firmware qui commande le relais : c'est la position « AUTO », et c'est celle que le guide demande. Sur ffp5cs, JP10 est le sélecteur de la sortie AUX2 : ce canal n'a pas de position ON. Son module relais est en option.
+    plus_loin: |-
+      **À quoi elle est reliée.** La broche 2 est la ligne `CMD6` : elle va du GPIO du canal K6, à travers R31 (470 Ω), à la borne S du bornier J44, où se branche le module relais. R32 (10 kΩ) la tient à la masse tant que rien ne la commande. La broche 3 est sur `GND`. La broche 1 n'est reliée à rien : le dépôt ne la câble pas. Sur le DevKit à puce S3, le GPIO45 de ce canal fixe la tension de la mémoire au démarrage : le tirer vers le haut empêcherait le module de démarrer [simulé].
+
+      **Comment ça marche.** Sans cavalier, rien ne touche la ligne : le firmware commande le module relais (AUTO). Cavalier en 2-3 : la ligne est reliée à la masse, le relais reste au repos (OFF forcé). La position ON n'existe pas sur ce canal. Le cavalier relie la ligne directement, sans résistance : R31 protège alors le GPIO si le forçage contredit le firmware (6,5 mA [simulé]).
+
+      **Pourquoi elle reste sans cavalier.** Le guide le dit ainsi : « un cavalier ici force un relais, donc une pompe, une lumière ou un chauffage. » Il ajoute : « JP7 et JP10 : jamais en 1-2. »
+
+      **Sans elle.** Tu ne pourrais plus forcer ce relais à la main pour dépanner sans ordinateur. Le firmware garderait la commande du canal.
+    voir: [J44, R31, R32]
+
+JP12:
+  - profils: [msp1]
+    generique: |-
+      JP12 est une embase à trois broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie deux broches voisines. Elle choisit le diviseur qui réduit la tension de la cellule 18650 avant de la mesurer. Sur msp1, le guide place le capuchon en 2-3 : le diviseur est fait de R38 (100 kΩ) et R58 (100 kΩ), adapté à une cellule seule. Un diviseur est deux résistances en série qui donnent une fraction de la tension.
+    plus_loin: |-
+      **À quoi il est relié.** La broche 1 va en bas de R39 (18 kΩ) ; son signal garde un ancien nom, d'avant la rev 0.2.2, où R39 avait une autre valeur. La broche 3 va à `VBAT_100K`, en bas de R58 (100 kΩ). La broche 2 est `VBAT_DIV`, le point milieu : R38 (100 kΩ) arrive du `VBAT_SENSE` de J25, et la mesure repart vers l'entrée analogique `ADC_VBAT` par R49 (1 kΩ), avec C13 (100 nF) et la diode D11 qui protègent l'entrée.
+
+      **Comment ça marche.** Capuchon en 2-3 : R38 et R58 font moitié-moitié, et une cellule pleine à 4,2 V arrive à 2,10 V sur l'entrée [simulé]. Capuchon en 1-2 : R39 prendrait la place de R58, pour un rapport adapté à une batterie de 12 V. Sur msp1, R39 est posée mais inactive : JP12 en 2-3 l'ignore.
+
+      **Sans lui.** Sans cavalier du tout, le point milieu `VBAT_DIV` n'aurait plus de bas de pont : la lecture n'aurait plus de sens.
+
+      **Pourquoi 2-3.** L'entrée analogique du DevKit ne doit pas voir plus de 3,3 V. Une cellule 1S pleine dépasse 3,3 V : le diviseur par deux la ramène dans la plage de l'entrée. Le rapport avec R39 (18 kΩ) est réservé au bus 12 V de ffp5cs 12 V.
+    voir: [J25, R38, R58, R39, R49, C13, D11]
+  - profils: [n3pp]
+    generique: |-
+      JP12 est une embase à trois broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie deux broches voisines. Elle choisit le diviseur qui réduit la tension mesurée avant de l'envoyer au DevKit. Sur n3pp, le guide place le capuchon en 2-3 : le diviseur est fait de R38 (100 kΩ) et R58 (100 kΩ), celui du profil à cellule seule. n3pp n'a pas de batterie : la mesure de J25 est un cas particulier, expliqué plus bas.
+    plus_loin: |-
+      **À quoi il est relié.** La broche 1 va en bas de R39 (18 kΩ) ; son signal garde un ancien nom, d'avant la rev 0.2.2, où R39 avait une autre valeur. La broche 3 va à `VBAT_100K`, en bas de R58 (100 kΩ). La broche 2 est `VBAT_DIV`, le point milieu : R38 (100 kΩ) arrive du `VBAT_SENSE` de J25, et la mesure repart vers l'entrée analogique `ADC_VBAT` par R49 (1 kΩ), avec C13 (100 nF) et la diode D11 qui protègent l'entrée.
+
+      **Comment ça marche.** Capuchon en 2-3 : R38 et R58 font moitié-moitié, et l'entrée voit la moitié de la tension de J25. Capuchon en 1-2 : R39 prendrait la place de R58, pour le bus 12 V de ffp5cs 12 V. Sur n3pp, R39 est posée mais inactive.
+
+      **Le cas de n3pp.** n3pp n'a pas de batterie, mais le firmware lit la tension de J25 et croirait la batterie vide : il partirait en veille d'urgence. Le guide prévoit donc un fil de J25-1 vers le `+5V` de J18-1, posé après les contrôles. L'entrée lirait alors 2,5 V [calculé]. Ce fil reste à confirmer [à vérifier au premier allumage].
+
+      **Sans lui.** Sans cavalier, le point milieu n'aurait plus de bas de pont, et la lecture n'aurait plus de sens. Avec un fil sur le 5 V, le diviseur par deux garde l'entrée sous 3,3 V.
+    voir: [J25, R38, R58, R39, R49, C13, D11]
+  - profils: [ffp5cs-12v]
+    generique: |-
+      JP12 est une embase à trois broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie deux broches voisines. Elle choisit le diviseur qui réduit la tension du bus 12 V avant de la mesurer. Sur ffp5cs 12 V, le guide place le capuchon en 1-2 : le bas du diviseur est R39 (18 kΩ). La sonde du bus 12 V est facultative.
+    plus_loin: |-
+      **À quoi il est relié.** La broche 1 va en bas de R39 (18 kΩ) ; son signal garde un ancien nom, d'avant la rev 0.2.2, où R39 avait une autre valeur. La broche 3 va à `VBAT_100K`, en bas de R58 (100 kΩ). La broche 2 est `VBAT_DIV`, le point milieu : R38 (100 kΩ) arrive du `VBAT_SENSE` de J25, et la mesure repart vers l'entrée analogique `ADC_VBAT` par R49 (1 kΩ), avec C13 (100 nF) et la diode D11 qui protègent l'entrée.
+
+      **Comment ça marche.** Capuchon en 1-2 : R39 fait le bas du pont, et le guide donne le rapport 118 / 18. Un bus à 14,4 V, la charge d'une batterie AGM, arrive à environ 2,2 V sur l'entrée [calculé]. Capuchon en 2-3 : R58 prendrait la place de R39, pour une cellule seule ; ce n'est pas le cas ici.
+
+      **Sans lui.** Sans cavalier, le point milieu n'aurait plus de résistance vers la masse : la sonde ne lirait rien d'utile. La sonde étant facultative, la carte fonctionnerait quand même. Le guide dit qu'aucun firmware ne la lit aujourd'hui.
+
+      **Pourquoi 1-2 et R39.** Avec l'ancien bas de pont, plus grand, un bus de 14,5 V [mesuré] arrivait dans une zone de l'entrée analogique où la mesure est comprimée, d'après le dépôt. Avec R39 (18 kΩ), la mesure reste dans la zone linéaire : c'est pourquoi R39 a été changée en rev 0.2.2.
+    voir: [J25, R38, R58, R39, R49, C13, D11]
+
+JP13:
+  - profils: [msp1]
+    generique: |-
+      JP13 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle sert à mettre en circuit le pont d'écho de la sonde HC-SR04 de l'aquarium, ce qui ne concerne que ffp5cs. Sur msp1, le guide la laisse sans cavalier : « sans objet sur msp1 ». Elle est soudée quand même, car la carte est la même pour tous les profils.
+    plus_loin: |-
+      **À quoi elle est reliée.** La broche 1 est sur `US_AQUA_DIV`, le bas de R17 ; la broche 2 est sur `GND`. Sur msp1, la ligne `US1` ne porte pas une sonde à ultrasons : elle porte la sortie du module de pluie, sur J29.
+
+      **Pourquoi sans cavalier.** Sur msp1, R17 n'est pas posée, la sonde J7 non plus : fermer JP13 ne relierait rien. Le dépôt a gardé un cavalier plutôt qu'une résistance toujours en circuit, car un pont permanent écrasait le niveau haut des signaux de msp1 sur les lignes partagées.
+
+      **Sans elle.** Rien ne changerait pour msp1. L'embase est là pour que la carte reste la même sur les quatre profils : sur ffp5cs, elle met le pont d'écho en circuit.
+  - profils: [n3pp]
+    generique: |-
+      JP13 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle sert à mettre en circuit le pont d'écho de la sonde HC-SR04 de l'aquarium, ce qui ne concerne que ffp5cs. Sur n3pp, le guide la laisse sans cavalier : « sans objet sur n3pp ». Elle est soudée quand même, car la carte est la même pour tous les profils.
+    plus_loin: |-
+      **À quoi elle est reliée.** La broche 1 est sur `US_AQUA_DIV`, le bas de R17 ; la broche 2 est sur `GND`. Sur n3pp, ni R17 ni la sonde J7 ne sont posées : la sonde n'existe pas sur ce profil.
+
+      **Pourquoi sans cavalier.** Fermer JP13 ne relierait rien, puisque R17 n'est pas là. Le dépôt garde de toute façon cet emplacement ouvert pour msp et n3pp, d'après sa liste de profils.
+
+      **Sans elle.** Rien ne changerait pour n3pp. L'embase est là pour que la carte reste la même sur les quatre profils : sur ffp5cs, elle met le pont d'écho en circuit.
+  - profils: [ffp5cs-230v, ffp5cs-12v]
+    generique: |-
+      JP13 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle met en circuit le pont qui ramène l'écho de la sonde HC-SR04 (de l'aquarium) de 5 V à 3,3 V. Sur ffp5cs, le guide la ferme en 1-2. La sonde HC-SR04 est un capteur à ultrasons qui mesure une distance ; son signal d'écho sort à 5 V, trop haut pour le DevKit.
+    plus_loin: |-
+      **À quoi elle est reliée.** La broche 1 est sur `US_AQUA_DIV`, le bas de R17 (2 kΩ) ; la broche 2 est sur `GND`. R17 part de la ligne `ULTRASON_AQUA`, celle qui relie la sonde J7 (par R14, 1 kΩ) à une entrée du DevKit. Le déclenchement et l'écho passent par cette même ligne, en mode mono-broche.
+
+      **Comment ça marche.** Capuchon en 1-2 : R14 et R17 forment un diviseur, qui ramène l'écho de 5,0 V à 3,23 V [simulé]. Sans capuchon, R17 n'est reliée à rien et le diviseur n'existe plus.
+
+      **Sans elle.** Sans le capuchon en 1-2, l'écho de 5 V arriverait presque entier sur le DevKit, dont l'entrée est faite pour 3,3 V : au mieux la mesure est fausse, au pire l'entrée est abîmée. Le dépôt note qu'un cavalier ouvert avec un capteur 5 V met 5 V sur le GPIO.
+
+      **Pourquoi un cavalier.** Le cavalier met R17 en circuit seulement sur ffp5cs. Sur msp1, la même ligne `US1` porte la sortie du module de pluie : un pont toujours en circuit la chargerait.
+    voir: [J7, R14, R17]
+
+JP14:
+  - profils: [msp1]
+    generique: |-
+      JP14 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle sert à mettre en circuit le pont d'écho de la sonde HC-SR04 du réservoir, ce qui ne concerne que ffp5cs. Sur msp1, le guide la laisse sans cavalier : « sans objet sur msp1 ». Elle est soudée quand même, car la carte est la même pour tous les profils.
+    plus_loin: |-
+      **À quoi elle est reliée.** La broche 1 est sur `US_TANK_DIV`, le bas de R18 ; la broche 2 est sur `GND`. Sur msp1, la ligne `US2` ne porte pas une sonde à ultrasons : elle porte la ligne de données du DHT extérieur, sur J30.
+
+      **Pourquoi sans cavalier.** Sur msp1, R18 n'est pas posée, la sonde J8 non plus : fermer JP14 ne relierait rien. Le dépôt a gardé un cavalier plutôt qu'une résistance toujours en circuit, car un pont permanent écrasait le niveau haut des signaux de msp1 sur les lignes partagées.
+
+      **Sans elle.** Rien ne changerait pour msp1. L'embase est là pour que la carte reste la même sur les quatre profils : sur ffp5cs, elle met le pont d'écho en circuit.
+  - profils: [n3pp]
+    generique: |-
+      JP14 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle sert à mettre en circuit le pont d'écho de la sonde HC-SR04 du réservoir, ce qui ne concerne que ffp5cs. Sur n3pp, le guide la laisse sans cavalier : « sans objet sur n3pp ». Elle est soudée quand même, car la carte est la même pour tous les profils.
+    plus_loin: |-
+      **À quoi elle est reliée.** La broche 1 est sur `US_TANK_DIV`, le bas de R18 ; la broche 2 est sur `GND`. Sur n3pp, ni R18 ni la sonde J8 ne sont posées : la sonde n'existe pas sur ce profil.
+
+      **Pourquoi sans cavalier.** Fermer JP14 ne relierait rien, puisque R18 n'est pas là.
+
+      **Sans elle.** Rien ne changerait pour n3pp. L'embase est là pour que la carte reste la même sur les quatre profils : sur ffp5cs, elle met le pont d'écho en circuit.
+  - profils: [ffp5cs-230v, ffp5cs-12v]
+    generique: |-
+      JP14 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle met en circuit le pont qui ramène l'écho de la sonde HC-SR04 (du réservoir) de 5 V à 3,3 V. Sur ffp5cs, le guide la ferme en 1-2. La sonde HC-SR04 est un capteur à ultrasons qui mesure une distance ; son signal d'écho sort à 5 V, trop haut pour le DevKit.
+    plus_loin: |-
+      **À quoi elle est reliée.** La broche 1 est sur `US_TANK_DIV`, le bas de R18 (2 kΩ) ; la broche 2 est sur `GND`. R18 part de la ligne `ULTRASON_TANK`, celle qui relie la sonde J8 (par R15, 1 kΩ) à une entrée du DevKit. Le déclenchement et l'écho passent par cette même ligne, en mode mono-broche.
+
+      **Comment ça marche.** Capuchon en 1-2 : R15 et R18 forment un diviseur, qui ramène l'écho de 5,0 V à 3,23 V [simulé]. Sans capuchon, R18 n'est reliée à rien et le diviseur n'existe plus.
+
+      **Sans elle.** Sans le capuchon en 1-2, l'écho de 5 V arriverait presque entier sur le DevKit, dont l'entrée est faite pour 3,3 V : au mieux la mesure est fausse, au pire l'entrée est abîmée. Le dépôt note qu'un cavalier ouvert avec un capteur 5 V met 5 V sur le GPIO.
+
+      **Pourquoi un cavalier.** Le cavalier met R18 en circuit seulement sur ffp5cs. Sur msp1, la même ligne `US2` porte la ligne de données du DHT extérieur : un pont toujours en circuit la chargerait.
+    voir: [J8, R15, R18]
+
+JP15:
+  - profils: [msp1, n3pp]
+    generique: |-
+      JP15 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle sert à mettre en circuit le pont d'écho de la troisième sonde HC-SR04 (POTA, le niveau du potager d'après le dépôt), ce qui ne concerne que ffp5cs. Sur msp1 et n3pp, le guide la laisse sans cavalier : « sans objet ». Elle est soudée quand même, car la carte est la même pour tous les profils.
+    plus_loin: |-
+      **À quoi elle est reliée.** La broche 1 est sur `US_POTA_DIV`, le bas de R19 ; la broche 2 est sur `GND`. Sur msp1 et n3pp, ni R19 ni la sonde J9 ne sont posées.
+
+      **Pourquoi sans cavalier.** Fermer JP15 ne relierait rien, puisque R19 n'est pas là. Le dépôt garde cet emplacement ouvert pour msp et n3pp.
+
+      **Sans elle.** Rien ne changerait pour msp1 ni pour n3pp. L'embase est là pour que la carte reste la même sur les quatre profils : sur ffp5cs, elle met le pont d'écho en circuit.
+  - profils: [ffp5cs-230v, ffp5cs-12v]
+    generique: |-
+      JP15 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle met en circuit le pont qui ramène l'écho de la sonde HC-SR04 (du potager) de 5 V à 3,3 V. Sur ffp5cs, le guide la ferme en 1-2. La sonde HC-SR04 est un capteur à ultrasons qui mesure une distance ; son signal d'écho sort à 5 V, trop haut pour le DevKit.
+    plus_loin: |-
+      **À quoi elle est reliée.** La broche 1 est sur `US_POTA_DIV`, le bas de R19 (2 kΩ) ; la broche 2 est sur `GND`. R19 part de la ligne `ULTRASON_POTA`, celle qui relie la sonde J9 (par R16, 1 kΩ) à une entrée du DevKit. Le déclenchement et l'écho passent par cette même ligne, en mode mono-broche.
+
+      **Comment ça marche.** Capuchon en 1-2 : R16 et R19 forment un diviseur, qui ramène l'écho de 5,0 V à 3,23 V [simulé]. Sans capuchon, R19 n'est reliée à rien et le diviseur n'existe plus.
+
+      **Sans elle.** Sans le capuchon en 1-2, l'écho de 5 V arriverait presque entier sur le DevKit, dont l'entrée est faite pour 3,3 V : au mieux la mesure est fausse, au pire l'entrée est abîmée. Le dépôt note qu'un cavalier ouvert avec un capteur 5 V met 5 V sur le GPIO.
+
+      **Pourquoi un cavalier.** Le cavalier met R19 en circuit seulement sur ffp5cs.
+
+      **Option du dépôt.** Le dépôt prévoit d'ôter JP15 pour une option « wroom-sd » (une carte SD sur la même ligne). Le guide ne parle pas de cette option [à vérifier].
+    voir: [J9, R16, R19]
+
+JP16:
+  - profils: [msp1]
+    generique: |-
+      JP16 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle met en circuit le bas de pont de l'entrée analogique A : la résistance R43 qui complète le LDR du tracker branché sur J31. Un LDR est une résistance qui change avec la lumière ; pour lire sa valeur, le DevKit a besoin d'une seconde résistance en bas, formant un « pont ». Sur msp1, le guide ferme JP16 en 1-2.
+    plus_loin: |-
+      **À quoi elle est reliée.** La broche 1 est sur `ADC_A_DIV`, le bas de R43 (10 kΩ) ; la broche 2 est sur `GND`. Le LDR est sur J31, entre `+3V3_SW` et `ADC_A_IN`. De ce point, R50 (1 kΩ) et C6 (100 nF) filtrent le signal vers l'entrée `ADC_A` du DevKit.
+
+      **Comment ça marche.** Capuchon en 1-2 : le LDR et R43 sont en série entre `+3V3_SW` et la masse, et leur point milieu change de tension avec la lumière : c'est cette tension que le DevKit lit. Sans capuchon, R43 est en l'air.
+
+      **Sans lui.** Sans capuchon, le LDR ne verrait aucune résistance vers la masse : l'entrée flotterait et la lecture n'aurait plus de sens. Le tracker n'aurait pas sa mesure de lumière.
+
+      **Pourquoi un cavalier.** Il met R43 en circuit selon le profil. Fermé, le cavalier ajoute seulement R43 (10 kΩ) entre l'entrée et la masse, il ne divise pas une tension : ces entrées n'acceptent que des capteurs alimentés en 3,3 V.
+    voir: [J31, R43, R50, C6]
+  - profils: [n3pp]
+    generique: |-
+      JP16 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle servirait à mettre en circuit un bas de pont pour un capteur de lumière à LDR. Sur n3pp, l'entrée analogique A reçoit une sonde de sol sur J31, et le guide laisse JP16 sans cavalier. L'embase est soudée quand même, car la carte est la même pour tous les profils.
+    plus_loin: |-
+      **À quoi elle est reliée.** La broche 1 est sur `ADC_A_DIV`, le bas de R43 ; la broche 2 est sur `GND`. Sur n3pp, R43 n'est pas posée : fermer JP16 ne relierait donc rien. La sonde de sol est sur J31 (`+3V3_SW`, signal, `GND`) [à vérifier avec les sondes réelles]. R50 (1 kΩ) et C6 (100 nF) filtrent le signal vers l'entrée `ADC_A`.
+
+      **Pourquoi sans cavalier.** Une sonde de sol donne elle-même une tension, d'au plus 3,3 V d'après le dépôt. Avec un bas de pont fermé, on ajouterait seulement une résistance entre l'entrée et la masse, ce qui ne divise rien et fausserait la lecture. Le dépôt laisse donc ces cavaliers ouverts pour une sonde à sortie en tension.
+
+      **Sans elle.** Rien ne changerait pour n3pp. L'embase est là pour que la carte reste la même sur les quatre profils : sur msp1, elle met le bas de pont des LDR du tracker en circuit.
+    voir: [J31, R50, C6]
+  - profils: [ffp5cs-230v, ffp5cs-12v]
+    generique: |-
+      JP16 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle servirait à mettre en circuit un bas de pont pour un LDR du tracker de msp1, ce qui n'a pas de sens sur ffp5cs. Sur ffp5cs, le guide laisse JP16 sans cavalier : « sans objet sur ffp5cs ». L'embase est soudée quand même, car la carte est la même pour tous les profils.
+    plus_loin: |-
+      **À quoi elle est reliée.** La broche 1 est sur `ADC_A_DIV`, le bas de R43 ; la broche 2 est sur `GND`. Sur ffp5cs, ni R43 ni le bornier J31 ne sont posés : l'entrée analogique A n'est pas utilisée sur ce profil.
+
+      **Pourquoi sans cavalier.** Fermer JP16 ne relierait rien, puisque R43 n'est pas là.
+
+      **Sans elle.** Rien ne changerait pour ffp5cs. L'embase est là pour que la carte reste la même sur les quatre profils : sur msp1, elle met le bas de pont d'un LDR du tracker en circuit.
+
+JP17:
+  - profils: [msp1]
+    generique: |-
+      JP17 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle met en circuit le bas de pont de l'entrée analogique B : la résistance R44 qui complète le LDR du tracker branché sur J32. Un LDR est une résistance qui change avec la lumière ; pour lire sa valeur, le DevKit a besoin d'une seconde résistance en bas, formant un « pont ». Sur msp1, le guide ferme JP17 en 1-2.
+    plus_loin: |-
+      **À quoi elle est reliée.** La broche 1 est sur `ADC_B_DIV`, le bas de R44 (10 kΩ) ; la broche 2 est sur `GND`. Le LDR est sur J32, entre `+3V3_SW` et `ADC_B_IN`. De ce point, R51 (1 kΩ) et C7 (100 nF) filtrent le signal vers l'entrée `ADC_B` du DevKit.
+
+      **Comment ça marche.** Capuchon en 1-2 : le LDR et R44 sont en série entre `+3V3_SW` et la masse, et leur point milieu change de tension avec la lumière : c'est cette tension que le DevKit lit. Sans capuchon, R44 est en l'air.
+
+      **Sans lui.** Sans capuchon, le LDR ne verrait aucune résistance vers la masse : l'entrée flotterait et la lecture n'aurait plus de sens. Le tracker n'aurait pas sa mesure de lumière.
+
+      **Pourquoi un cavalier.** Il met R44 en circuit selon le profil. Fermé, le cavalier ajoute seulement R44 (10 kΩ) entre l'entrée et la masse, il ne divise pas une tension : ces entrées n'acceptent que des capteurs alimentés en 3,3 V.
+    voir: [J32, R44, R51, C7]
+  - profils: [n3pp]
+    generique: |-
+      JP17 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle servirait à mettre en circuit un bas de pont pour un capteur de lumière à LDR. Sur n3pp, l'entrée analogique B reçoit une sonde de sol sur J32, et le guide laisse JP17 sans cavalier. L'embase est soudée quand même, car la carte est la même pour tous les profils.
+    plus_loin: |-
+      **À quoi elle est reliée.** La broche 1 est sur `ADC_B_DIV`, le bas de R44 ; la broche 2 est sur `GND`. Sur n3pp, R44 n'est pas posée : fermer JP17 ne relierait donc rien. La sonde de sol est sur J32 (`+3V3_SW`, signal, `GND`) [à vérifier avec les sondes réelles]. R51 (1 kΩ) et C7 (100 nF) filtrent le signal vers l'entrée `ADC_B`.
+
+      **Pourquoi sans cavalier.** Une sonde de sol donne elle-même une tension, d'au plus 3,3 V d'après le dépôt. Avec un bas de pont fermé, on ajouterait seulement une résistance entre l'entrée et la masse, ce qui ne divise rien et fausserait la lecture. Le dépôt laisse donc ces cavaliers ouverts pour une sonde à sortie en tension.
+
+      **Sans elle.** Rien ne changerait pour n3pp. L'embase est là pour que la carte reste la même sur les quatre profils : sur msp1, elle met le bas de pont des LDR du tracker en circuit.
+    voir: [J32, R51, C7]
+  - profils: [ffp5cs-230v, ffp5cs-12v]
+    generique: |-
+      JP17 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle servirait à mettre en circuit un bas de pont pour un LDR du tracker de msp1, ce qui n'a pas de sens sur ffp5cs. Sur ffp5cs, le guide laisse JP17 sans cavalier : « sans objet sur ffp5cs ». L'embase est soudée quand même, car la carte est la même pour tous les profils.
+    plus_loin: |-
+      **À quoi elle est reliée.** La broche 1 est sur `ADC_B_DIV`, le bas de R44 ; la broche 2 est sur `GND`. Sur ffp5cs, ni R44 ni le bornier J32 ne sont posés : l'entrée analogique B n'est pas utilisée sur ce profil.
+
+      **Pourquoi sans cavalier.** Fermer JP17 ne relierait rien, puisque R44 n'est pas là.
+
+      **Sans elle.** Rien ne changerait pour ffp5cs. L'embase est là pour que la carte reste la même sur les quatre profils : sur msp1, elle met le bas de pont d'un LDR du tracker en circuit.
+
+JP18:
+  - profils: [msp1]
+    generique: |-
+      JP18 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle met en circuit le bas de pont de l'entrée analogique C : la résistance R45 qui complète le LDR du tracker branché sur J33. Un LDR est une résistance qui change avec la lumière ; pour lire sa valeur, le DevKit a besoin d'une seconde résistance en bas, formant un « pont ». Sur msp1, le guide ferme JP18 en 1-2.
+    plus_loin: |-
+      **À quoi elle est reliée.** La broche 1 est sur `ADC_C_DIV`, le bas de R45 (10 kΩ) ; la broche 2 est sur `GND`. Le LDR est sur J33, entre `+3V3_SW` et `ADC_C_IN`. De ce point, R52 (1 kΩ) et C8 (100 nF) filtrent le signal vers l'entrée `ADC_C` du DevKit.
+
+      **Comment ça marche.** Capuchon en 1-2 : le LDR et R45 sont en série entre `+3V3_SW` et la masse, et leur point milieu change de tension avec la lumière : c'est cette tension que le DevKit lit. Sans capuchon, R45 est en l'air.
+
+      **Sans lui.** Sans capuchon, le LDR ne verrait aucune résistance vers la masse : l'entrée flotterait et la lecture n'aurait plus de sens. Le tracker n'aurait pas sa mesure de lumière.
+
+      **Pourquoi un cavalier.** Il met R45 en circuit selon le profil. Fermé, le cavalier ajoute seulement R45 (10 kΩ) entre l'entrée et la masse, il ne divise pas une tension : ces entrées n'acceptent que des capteurs alimentés en 3,3 V.
+    voir: [J33, R45, R52, C8]
+  - profils: [n3pp]
+    generique: |-
+      JP18 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle servirait à mettre en circuit un bas de pont pour un capteur de lumière à LDR. Sur n3pp, l'entrée analogique C reçoit une sonde de sol sur J33, et le guide laisse JP18 sans cavalier. L'embase est soudée quand même, car la carte est la même pour tous les profils.
+    plus_loin: |-
+      **À quoi elle est reliée.** La broche 1 est sur `ADC_C_DIV`, le bas de R45 ; la broche 2 est sur `GND`. Sur n3pp, R45 n'est pas posée : fermer JP18 ne relierait donc rien. La sonde de sol est sur J33 (`+3V3_SW`, signal, `GND`) [à vérifier avec les sondes réelles]. R52 (1 kΩ) et C8 (100 nF) filtrent le signal vers l'entrée `ADC_C`.
+
+      **Pourquoi sans cavalier.** Une sonde de sol donne elle-même une tension, d'au plus 3,3 V d'après le dépôt. Avec un bas de pont fermé, on ajouterait seulement une résistance entre l'entrée et la masse, ce qui ne divise rien et fausserait la lecture. Le dépôt laisse donc ces cavaliers ouverts pour une sonde à sortie en tension.
+
+      **Sans elle.** Rien ne changerait pour n3pp. L'embase est là pour que la carte reste la même sur les quatre profils : sur msp1, elle met le bas de pont des LDR du tracker en circuit.
+    voir: [J33, R52, C8]
+  - profils: [ffp5cs-230v, ffp5cs-12v]
+    generique: |-
+      JP18 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle servirait à mettre en circuit un bas de pont pour un LDR du tracker de msp1, ce qui n'a pas de sens sur ffp5cs. Sur ffp5cs, le guide laisse JP18 sans cavalier : « sans objet sur ffp5cs ». L'embase est soudée quand même, car la carte est la même pour tous les profils.
+    plus_loin: |-
+      **À quoi elle est reliée.** La broche 1 est sur `ADC_C_DIV`, le bas de R45 ; la broche 2 est sur `GND`. Sur ffp5cs, ni R45 ni le bornier J33 ne sont posés : l'entrée analogique C n'est pas utilisée sur ce profil.
+
+      **Pourquoi sans cavalier.** Fermer JP18 ne relierait rien, puisque R45 n'est pas là.
+
+      **Sans elle.** Rien ne changerait pour ffp5cs. L'embase est là pour que la carte reste la même sur les quatre profils : sur msp1, elle met le bas de pont d'un LDR du tracker en circuit.
+
+JP19:
+  - profils: [msp1]
+    generique: |-
+      JP19 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle met en circuit le bas de pont de l'entrée analogique D : la résistance R46 qui complète le LDR du tracker branché sur J34. Un LDR est une résistance qui change avec la lumière ; pour lire sa valeur, le DevKit a besoin d'une seconde résistance en bas, formant un « pont ». Sur msp1, le guide ferme JP19 en 1-2.
+    plus_loin: |-
+      **À quoi elle est reliée.** La broche 1 est sur `ADC_D_DIV`, le bas de R46 (10 kΩ) ; la broche 2 est sur `GND`. Le LDR est sur J34, entre `+3V3_SW` et `ADC_D_IN`. De ce point, R53 (1 kΩ) et C9 (100 nF) filtrent le signal vers l'entrée `ADC_D` du DevKit.
+
+      **Comment ça marche.** Capuchon en 1-2 : le LDR et R46 sont en série entre `+3V3_SW` et la masse, et leur point milieu change de tension avec la lumière : c'est cette tension que le DevKit lit. Sans capuchon, R46 est en l'air.
+
+      **Sans lui.** Sans capuchon, le LDR ne verrait aucune résistance vers la masse : l'entrée flotterait et la lecture n'aurait plus de sens. Le tracker n'aurait pas sa mesure de lumière.
+
+      **Pourquoi un cavalier.** Il met R46 en circuit selon le profil. Fermé, le cavalier ajoute seulement R46 (10 kΩ) entre l'entrée et la masse, il ne divise pas une tension : ces entrées n'acceptent que des capteurs alimentés en 3,3 V.
+    voir: [J34, R46, R53, C9]
+  - profils: [n3pp]
+    generique: |-
+      JP19 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle servirait à mettre en circuit un bas de pont pour un capteur de lumière à LDR. Sur n3pp, l'entrée analogique D reçoit une sonde de sol sur J34, et le guide laisse JP19 sans cavalier. L'embase est soudée quand même, car la carte est la même pour tous les profils.
+    plus_loin: |-
+      **À quoi elle est reliée.** La broche 1 est sur `ADC_D_DIV`, le bas de R46 ; la broche 2 est sur `GND`. Sur n3pp, R46 n'est pas posée : fermer JP19 ne relierait donc rien. La sonde de sol est sur J34 (`+3V3_SW`, signal, `GND`) [à vérifier avec les sondes réelles]. R53 (1 kΩ) et C9 (100 nF) filtrent le signal vers l'entrée `ADC_D`.
+
+      **Pourquoi sans cavalier.** Une sonde de sol donne elle-même une tension, d'au plus 3,3 V d'après le dépôt. Avec un bas de pont fermé, on ajouterait seulement une résistance entre l'entrée et la masse, ce qui ne divise rien et fausserait la lecture. Le dépôt laisse donc ces cavaliers ouverts pour une sonde à sortie en tension.
+
+      **Sans elle.** Rien ne changerait pour n3pp. L'embase est là pour que la carte reste la même sur les quatre profils : sur msp1, elle met le bas de pont des LDR du tracker en circuit.
+    voir: [J34, R53, C9]
+  - profils: [ffp5cs-230v, ffp5cs-12v]
+    generique: |-
+      JP19 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle servirait à mettre en circuit un bas de pont pour un LDR du tracker de msp1, ce qui n'a pas de sens sur ffp5cs. Sur ffp5cs, le guide laisse JP19 sans cavalier : « sans objet sur ffp5cs ». L'embase est soudée quand même, car la carte est la même pour tous les profils.
+    plus_loin: |-
+      **À quoi elle est reliée.** La broche 1 est sur `ADC_D_DIV`, le bas de R46 ; la broche 2 est sur `GND`. Sur ffp5cs, ni R46 ni le bornier J34 ne sont posés : l'entrée analogique D n'est pas utilisée sur ce profil.
+
+      **Pourquoi sans cavalier.** Fermer JP19 ne relierait rien, puisque R46 n'est pas là.
+
+      **Sans elle.** Rien ne changerait pour ffp5cs. L'embase est là pour que la carte reste la même sur les quatre profils : sur msp1, elle met le bas de pont d'un LDR du tracker en circuit.
+
+JP20:
+  - profils: [msp1]
+    generique: |-
+      JP20 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle met en circuit le bas de pont R27 de l'entrée analogique E, utile pour un LDR (une résistance qui change avec la lumière). Sur msp1, le bornier J12 reçoit le module d'humidité du sol, qui fabrique lui-même sa tension : le guide laisse donc JP20 sans cavalier. R27 n'est d'ailleurs pas posée sur msp1.
+    plus_loin: |-
+      **À quoi il est relié.** La broche 1 est sur `ADC_E_DIV`, le bas de R27, qui n'est pas posée sur msp1 ; la broche 2 est sur `GND`. Le module d'humidité est sur J12, et son signal passe par R54 (1 kΩ) et C10 (100 nF) avant l'entrée analogique E du DevKit.
+
+      **Pourquoi sans cavalier.** Le module d'humidité a une sortie analogique d'au plus 3,3 V d'après le dépôt. Une résistance de 10 kΩ en parallèle de cette sortie divisait la mesure par environ deux [estimé]. C'est pour cela que le bas de pont est mis en circuit par un cavalier, et laissé ouvert ici.
+
+      **Sans lui.** Rien ne changerait pour msp1. L'embase est là pour que la carte reste la même sur les quatre profils : sur n3pp et ffp5cs, elle met en circuit le bas de pont du LDR de J12.
+    voir: [J12, R54, C10]
+  - profils: [n3pp, ffp5cs-230v, ffp5cs-12v]
+    generique: |-
+      JP20 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle met en circuit le bas de pont R27, la résistance qui complète la cellule de lumière (un LDR, dont la résistance change avec la lumière) branchée sur J12. Un LDR seul ne donne pas une tension : il faut une seconde résistance en bas, formant un « pont ». Sur n3pp et ffp5cs, le guide ferme JP20 en 1-2.
+    plus_loin: |-
+      **À quoi il est relié.** La broche 1 est sur `ADC_E_DIV`, le bas de R27 (10 kΩ) ; la broche 2 est sur `GND`. Le LDR est sur J12, entre `+3V3_SW` et `ADC_E_IN`. De ce point, R54 (1 kΩ) et C10 (100 nF) filtrent le signal vers l'entrée analogique E du DevKit.
+
+      **Comment ça marche.** Capuchon en 1-2 : le LDR et R27 sont en série entre `+3V3_SW` et la masse, et leur point milieu change de tension avec la lumière : c'est cette tension que le DevKit lit.
+
+      **Sans lui.** Sans capuchon, le LDR ne verrait aucune résistance vers la masse : l'entrée flotterait, et la lecture de la lumière n'aurait plus de sens.
+
+      **Pourquoi un cavalier.** Il met R27 en circuit selon le profil. Fermé, le cavalier ajoute seulement R27 (10 kΩ) entre l'entrée et la masse : il ne divise pas une tension, ce qui convient à un LDR mais pas à un module qui fabrique lui-même sa tension, comme sur msp1.
+    voir: [J12, R27, R54, C10]
+
+JP21:
+  - profils: [msp1]
+    generique: |-
+      JP21 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle met en circuit la résistance de rappel R47 sur la ligne de données du DHT extérieur (J30). Un DHT est un capteur de température et d'humidité ; sa ligne de données a besoin d'une résistance qui la tire vers le haut quand personne ne parle. Sur msp1, le guide ferme JP21 en 1-2.
+    plus_loin: |-
+      **À quoi il est relié.** La broche 1 est sur `DHT_EXT_PU`, l'extrémité de R47 (10 kΩ) dont l'autre bout est sur `+3V3_SW` ; la broche 2 est sur `US2`, la ligne de données du DHT extérieur sur J30.
+
+      **Comment ça marche.** Capuchon en 1-2 : R47 tire la ligne de données vers `+3V3_SW`. Le DHT la tire vers le bas pour envoyer ses bits, puis R47 la fait remonter : sans ce rappel, la ligne ne reviendrait jamais au niveau haut.
+
+      **Sans lui.** Sans capuchon, la ligne n'a pas de rappel vers le haut : le DHT extérieur ne répondrait pas.
+
+      **Pourquoi un cavalier.** La ligne `US2` sert à autre chose sur ffp5cs, où elle porte l'écho de la sonde du réservoir sur J8 : le dépôt met donc le rappel en circuit par un cavalier, seulement sur msp1. La carte reste ainsi la même.
+    voir: [J30, R47]
+  - profils: [n3pp]
+    generique: |-
+      JP21 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle servirait à mettre en circuit la résistance de rappel R47 d'un DHT extérieur, ce qui ne concerne que msp1. Sur n3pp, le guide laisse JP21 sans cavalier : « sans objet sur n3pp ». L'embase est soudée quand même, car la carte est la même pour tous les profils.
+    plus_loin: |-
+      **À quoi il est relié.** La broche 1 est sur `DHT_EXT_PU`, l'extrémité de R47 ; la broche 2 est sur `US2`. Sur n3pp, ni R47 ni le bornier J30 ne sont posés : fermer JP21 ne relierait rien.
+
+      **Pourquoi sans cavalier.** n3pp n'a pas de DHT extérieur. Son DHT est celui de J10, qui a son propre rappel R23.
+
+      **Sans lui.** Rien ne changerait pour n3pp. L'embase est là pour que la carte reste la même sur les quatre profils : sur msp1, elle met le rappel du DHT extérieur en circuit.
+    voir: [J10, R23]
+  - profils: [ffp5cs-230v, ffp5cs-12v]
+    generique: |-
+      JP21 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle servirait à mettre en circuit la résistance de rappel R47 d'un DHT extérieur, ce qui ne concerne que msp1. Sur ffp5cs, le guide laisse JP21 sans cavalier : « sans objet sur ffp5cs ». L'embase est soudée quand même, car la carte est la même pour tous les profils.
+    plus_loin: |-
+      **À quoi il est relié.** La broche 1 est sur `DHT_EXT_PU`, l'extrémité de R47 ; la broche 2 est sur `US2`. Sur ffp5cs, ni R47 ni le bornier J30 ne sont posés. La ligne `US2` est celle de la sonde HC-SR04 du réservoir (J8), et le dépôt note que J30 est sur le même signal que J8 et ne doit pas être posé sur ffp5cs.
+
+      **Pourquoi sans cavalier.** Fermer JP21 ne relierait rien, puisque R47 n'est pas posée. Le signal `US2` sert au DHT extérieur sur msp1 et à l'écho de la sonde du réservoir sur ffp5cs : les deux rôles ne vont jamais ensemble.
+
+      **Sans lui.** Rien ne changerait pour ffp5cs. L'embase est là pour que la carte reste la même sur les quatre profils : sur msp1, elle met le rappel du DHT extérieur en circuit.
+    voir: [J8, R15]
+
+JP22:
+  - profils: [msp1, ffp5cs-12v]
+    generique: |-
+      JP22 est une embase à deux broches, repérée « USB SEUL » : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle est branchée en parallèle de la diode D5, qui laisse passer le 5 V de la carte vers le DevKit mais empêche celui du câble USB du DevKit de remonter vers la source : posé, le cavalier court-circuite cette diode. Sur msp1 et sur ffp5cs 12 V, le guide laisse JP22 sans cavalier : D5 reste en service. JP22 touche à l'alimentation.
+    plus_loin: |-
+      **À quoi il est relié.** La broche 1 est sur `+5V` (l'anode de D5) et la broche 2 sur `VIN_5V` (la cathode de D5, c'est-à-dire la broche 5 V du DevKit, avec C14 juste derrière). JP22 est branché en parallèle de D5 : posé, il la court-circuite.
+
+      **Comment ça marche.** Sans cavalier, tout le courant du DevKit passe par D5, qui perd 0,3 à 0,45 V [simulé]. Cavalier posé : D5 est contournée et ce clapet disparaît. Le guide commun donne la règle USB pour chaque position ; elle n'est pas réécrite ici.
+
+      **Pourquoi sans cavalier ici.** La source (le boost de msp1, le buck de ffp5cs 12 V) est réglée à 5,2 V pour compenser la chute de D5. Le guide en tire que l'USB du DevKit est permis en même temps [simulé]. Avec un boost à 5,2 V, la marge du régulateur du DevKit est de +0,18 V dans le pire cas sur msp1 [simulé]. Pour ffp5cs 12 V, la simulation donne −0,04 V dans le pire cas avec un buck à 5,1 V [simulé] ; le chiffre à 5,2 V n'est pas simulé [à vérifier].
+
+      **Sans lui.** Sans l'embase, on ne pourrait pas contourner D5 : n3pp, avec un chargeur à 5,0 V, en a besoin. La carte est la même pour tous les profils, et JP22 touche à l'alimentation sur chacun d'eux.
+    voir: [D5, C14, Q12]
+  - profils: [n3pp]
+    generique: |-
+      JP22 est une embase à deux broches, repérée « USB SEUL » : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle est branchée en parallèle de la diode D5, qui laisse passer le 5 V de la carte vers le DevKit mais empêche celui du câble USB du DevKit de remonter vers la source : posé, le cavalier court-circuite cette diode. Sur n3pp, le guide pose le cavalier en 1-2 : D5 est contournée, parce que le chargeur ne donne que 5,0 V. JP22 touche à l'alimentation.
+    plus_loin: |-
+      **À quoi il est relié.** La broche 1 est sur `+5V` (l'anode de D5) et la broche 2 sur `VIN_5V` (la cathode de D5, c'est-à-dire la broche 5 V du DevKit, avec C14 juste derrière). JP22 est branché en parallèle de D5 : posé, il la court-circuite.
+
+      **Pourquoi il est posé sur n3pp.** D5 perd 0,3 à 0,45 V [simulé]. Avec un chargeur à 5,0 V, la marge du régulateur du DevKit tomberait à −0,15 V dans le pire cas [simulé]. Avec JP22 posé, elle vaut +0,32 V [simulé].
+
+      **Le prix à payer.** Sans D5 dans le circuit, il ne reste que la petite diode du DevKit, que la carte ne maîtrise pas, entre le câble USB et le chargeur. Le guide de n3pp l'écrit ainsi : « jamais le câble USB du DevKit en même temps que le chargeur. » Il propose aussi une étiquette « débrancher le chargeur avant l'USB » sur le boîtier [à vérifier : étiquette proposée dans le dépôt, pas encore faite].
+
+      **Sans lui.** Sans le cavalier, n3pp resterait derrière D5, avec une marge négative dans le pire cas. L'embase est soudée sur tous les profils, et posée ici seulement.
+    voir: [D5, C14, Q12]
+  - profils: [ffp5cs-230v]
+    generique: |-
+      JP22 est une embase à deux broches, repérée « USB SEUL » : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle est branchée en parallèle de la diode D5, qui laisse passer le 5 V de la carte vers le DevKit mais empêche celui du câble USB du DevKit de remonter vers la source : posé, le cavalier court-circuite cette diode. Sur ffp5cs 230 V, la position dépend de la tension du bloc 5 V sous charge, qui n'est pas encore mesurée. Tant que cette mesure manque, le guide laisse JP22 sans cavalier [à vérifier : mesure du bloc par Oliv]. JP22 touche à l'alimentation.
+    plus_loin: |-
+      **À quoi il est relié.** La broche 1 est sur `+5V` (l'anode de D5) et la broche 2 sur `VIN_5V` (la cathode de D5, c'est-à-dire la broche 5 V du DevKit, avec C14 juste derrière). JP22 est branché en parallèle de D5 : posé, il la court-circuite.
+
+      **Ce qui décide.** D5 perd 0,3 à 0,45 V [simulé]. Avec un bloc qui donne 5,2 V sous charge, la marge du régulateur du DevKit est de +0,02 V dans le pire cas JP22 ôté [simulé]. Avec un bloc à 5,0 V, elle tombe à −0,21 V JP22 ôté [simulé] et remonte à +0,29 V JP22 posé [simulé].
+
+      **Où on en est.** Le guide l'écrit ainsi : « Tant que cette mesure manque, JP22 reste sans cavalier et l'USB ne se branche jamais avec le bloc. [à vérifier : mesure du bloc par Oliv] » La règle USB complète est dans le guide commun ; elle n'est pas réécrite ici. Le guide ne dit pas quoi faire entre 5,0 V et 5,2 V [à vérifier]. Le dépôt, lui, écrit JP22 ôté pour ffp5cs : ce point diffère du guide.
+
+      **Sans lui.** Sans l'embase, un bloc à 5,0 V ne pourrait pas être compensé en contournant D5.
+    voir: [D5, C14, Q12]
