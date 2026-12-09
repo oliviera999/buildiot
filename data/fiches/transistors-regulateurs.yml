@@ -1,4 +1,36 @@
-# Fiches des transistors et du régulateur (Q…, U…). Schéma : data/fiches/LISEZMOI.md.
+# Fiches des transistors et du régulateur (Q…, U…). Schéma et règles : data/fiches/LISEZMOI.md.
+
+Q7:
+  - profils: [msp1, n3pp]
+    generique: |-
+      Q7 est un gros transistor de type MOSFET à canal P (IRF4905), dans un boîtier à trois pattes avec une languette métallique. Un MOSFET est un interrupteur commandé par une tension sur sa « grille », son entrée de commande. Ici, Q7 coupe ou rétablit le 5 V qui alimente le régulateur U1 des capteurs : pendant le sommeil du DevKit, les capteurs sont éteints pour économiser l'énergie. Il a un sens : ses pattes (G, D, S) ont chacune leur trou, et il ressemble à Q11, Q12 et U1 : lis le texte imprimé sur le boîtier.
+    plus_loin: |-
+      **À quoi il est relié.** La grille G (patte 1) est reliée au signal `GATE_G` : c'est le collecteur de Q8, et R35 la tire vers le `+5V`. La source S (patte 3) est sur le `+5V`. Le drain D (patte 2) est sur `LDO_IN`, l'entrée de U1. Le cavalier JP1 est parqué en 2-3 : il ne court-circuite pas Q7.
+
+      **Comment ça marche.** Un MOSFET à canal P conduit quand sa grille est nettement plus basse que sa source. Au repos, R35 tient la grille au même niveau que la source : Q7 est bloqué et `LDO_IN` n'est pas alimenté. Quand Q8 tire `GATE_G` vers la masse, Q7 s'ouvre et U1 reçoit le 5 V. Sur msp1, les servos sont aussi branchés derrière Q7 : ils sont coupés avec les capteurs.
+
+      **Pourquoi ce sens.** Dans une première version de la carte, le drain et la source étaient inversés : la diode interne de Q7 laissait passer le courant en permanence et le rail restait à 3,30 V même coupé [simulé]. Le montage actuel est corrigé : la diode interne bloque le sens `+5V` vers `LDO_IN`.
+
+      **Sans lui.** Sans Q7 (et JP1 parqué), U1 ne recevrait jamais de 5 V : plus de `+3V3_SW`. Q7 compte comme pièce d'alimentation : il porte le courant de tout le rail capteurs.
+
+      **Pourquoi un IRF4905.** C'est le même MOSFET que Q11 et Q12. Un appel de 0,65 A de servo à travers Q7 fait descendre `LDO_IN` à 4,96 V seulement [simulé] : U1 garde son 3,3 V.
+    voir: [Q8, R35, U1, JP1]
+    nominal: ['55 V', '±20 V']
+  - profils: [ffp5cs-230v, ffp5cs-12v]
+    generique: |-
+      Q7 est un gros transistor de type MOSFET à canal P (IRF4905), dans un boîtier à trois pattes avec une languette métallique. Un MOSFET est un interrupteur commandé par une tension sur sa « grille », son entrée de commande. Sur la carte, il peut couper le 5 V du régulateur U1 des capteurs. Sur ffp5cs, le cavalier JP1 est fermé : Q7 est court-circuité, donc le rail capteurs et servos reste alimenté en permanence. Q7 se pose quand même, car la carte est la même pour tous les profils. Il ressemble à Q11, Q12 et U1 : lis le texte imprimé sur le boîtier.
+    plus_loin: |-
+      **À quoi il est relié.** La grille G (patte 1) est reliée à `GATE_G` (collecteur de Q8, tiré vers le `+5V` par R35). La source S (patte 3) est sur le `+5V`, le drain D (patte 2) sur `LDO_IN`, l'entrée de U1.
+
+      **Sur ffp5cs.** JP1, fermé en 1-2, relie directement `+5V` à `LDO_IN` : Q7 est contourné, quoi que fasse Q8. La simulation conclut que, JP1 fermé, Q7 n'a aucun effet : le rail est permanent par construction [simulé].
+
+      **Pourquoi il compte quand même.** Q7 est relié au `+5V` et à l'entrée de U1 : il fait partie du circuit d'alimentation des capteurs, et le guide commun (section 8) le classe parmi les pièces d'alimentation sur les quatre profils. Si JP1 était un jour ôté, Q7 et Q8 reprendraient la commande du rail avec le GPIO13 : la carte est prête pour cela.
+
+      **Sans lui.** Tant que JP1 reste fermé, son absence ne changerait rien au rail. Mais la carte ne serait plus conforme au guide, et le rail ne pourrait plus être commuté.
+
+      **Pourquoi un IRF4905.** C'est le même MOSFET que Q11 et Q12 : un seul modèle à commander pour les trois.
+    voir: [Q8, R35, U1, JP1]
+    nominal: ['55 V', '±20 V']
 
 Q8:
   - profils: [msp1, n3pp]
@@ -29,3 +61,80 @@ Q8:
 
       **Pourquoi un BC337-40.** C'est un transistor NPN courant et robuste ; le suffixe « -40 » désigne la classe qui amplifie le plus. Le courant qu'il doit tirer est minuscule : celui de R35, environ 50 µA [calculé].
     voir: [Q7, R34, R35, R48, U1, JP1]
+
+Q11:
+  - profils: [ffp5cs-12v]
+    generique: |-
+      Q11 est un gros transistor de type MOSFET à canal P (IRF4905), dans un boîtier à trois pattes avec une languette métallique. Il est placé à l'entrée du bus 12 V : si la batterie est branchée à l'envers, rien ne passe. Il n'existe que sur ffp5cs 12 V. Il a un sens (G, D, S) et il ressemble à Q7, Q12 et U1 : lis le texte imprimé sur le boîtier avant de le poser.
+    plus_loin: |-
+      **À quoi il est relié.** Le drain D (patte 2) est sur `VBAT12_IN`, le 12 V qui arrive par J26 (après le fusible, hors carte). La source S (patte 3) est sur `VBAT12_PROT`, le bus protégé qui part vers J36 (entrée du buck), D8 et C5. La grille G (patte 1, signal `QP_G`) est tenue à la masse par R40 ; la zener D9 la borne par rapport à la source.
+
+      **Comment ça marche.** Un MOSFET à canal P conduit quand sa grille est nettement plus basse que sa source. Dans le bon sens, la diode interne de Q11 laisse monter `VBAT12_PROT`, puis le canal s'ouvre. À l'envers, la grille n'est jamais plus basse que la source : Q11 reste bloqué, avec moins de 1 µA pour une inversion de 12,8 V [simulé].
+
+      **Sans lui.** Une batterie inversée enverrait la tension à l'envers sur tout le bus. Q11 compte comme pièce d'alimentation. Le guide précise : « Q11 protège la carte si la batterie est branchée à l'envers. Elle ne remplace pas ton contrôle de polarité. »
+
+      **Pourquoi D9 et un IRF4905.** Le canal P supporte ±20 V de tension grille-source. Avec la batterie, la grille serait jusqu'à 15,5 V sous la source : D9 la limite, et la simulation donne −14,8 V [simulé]. La chute de Q11 sous 3 A est de 44 à 73 mV [simulé]. Aucun chiffre mesuré sur la carte : [à vérifier].
+    voir: [R40, D9, D8, C5]
+    nominal: ['55 V', '±20 V']
+
+Q12:
+  - profils: [msp1, n3pp, ffp5cs-230v]
+    generique: |-
+      Q12 est un gros transistor de type MOSFET à canal P (IRF4905), dans un boîtier à trois pattes avec une languette métallique. Il est placé juste après l'entrée 5 V et protège la carte : si la source 5 V est branchée à l'envers, rien ne passe [simulé]. Il a un sens (G, D, S) et il ressemble à Q7, à Q11 et à U1 : lis le texte imprimé sur le boîtier avant de le poser.
+    plus_loin: |-
+      **À quoi il est relié.** Le drain D (patte 2) est sur `VIN_RAW`, qui reçoit l'entrée 5 V (J1 ou J2). La source S (patte 3) est sur le rail `+5V` de la carte. La grille G (patte 1, signal `Q12_G`) est tenue à la masse par R57. La diode TVS D12 protège le `+5V` des surtensions.
+
+      **Comment ça marche.** Un MOSFET à canal P conduit quand sa grille est nettement plus basse que sa source. Source branchée dans le bon sens, le `+5V` monte d'abord par la diode interne de Q12, puis la grille (à la masse) est bien plus basse que la source : le canal s'ouvre. Branchée à l'envers, la grille n'est jamais plus basse que la source : le `+5V` reste à 0 V et le courant inverse reste sous 10 nA [simulé].
+
+      **Sans lui.** Un fil inversé enverrait la tension à l'envers dans toute la carte. Q12 compte comme pièce d'alimentation : tout le courant de la carte le traverse.
+
+      **Pourquoi un IRF4905.** Ce n'est pas un MOSFET « logic-level » : avec seulement 5 V de commande, sa chute dépend de la pièce, de 47 à 140 mV sous 1 A, et jusqu'à 0,41 V sous 2,5 A [simulé]. Cette chute compte dans la marge du régulateur du DevKit.
+    voir: [R57, D12, C1]
+    nominal: ['55 V', '±20 V']
+  - profils: [ffp5cs-12v]
+    generique: |-
+      Q12 est un gros transistor de type MOSFET à canal P (IRF4905), dans un boîtier à trois pattes avec une languette métallique. Il est placé après l'entrée 5 V de la carte : sur ffp5cs 12 V, ce 5 V vient du buck, hors carte, par J37. Si cette source est branchée à l'envers, rien ne passe [simulé]. Il a un sens (G, D, S) et il ressemble à Q7, à Q11 et à U1 : lis le texte imprimé sur le boîtier avant de le poser.
+    plus_loin: |-
+      **À quoi il est relié.** Le drain D (patte 2) est sur `VIN_RAW`, que J37 alimente depuis la sortie du buck (J1 reste réservé aux essais sur table). La source S (patte 3) est sur le rail `+5V`. La grille G (patte 1, signal `Q12_G`) est tenue à la masse par R57. D12 protège le `+5V` des surtensions.
+
+      **Comment ça marche.** Un MOSFET à canal P conduit quand sa grille est nettement plus basse que sa source. Dans le bon sens, la diode interne de Q12 fait monter le `+5V`, la grille (à la masse) devient bien plus basse que la source et le canal s'ouvre. À l'envers, Q12 reste bloqué : le `+5V` reste à 0 V et le courant inverse reste sous 10 nA [simulé].
+
+      **Deux protections différentes.** Q11 protège le bus 12 V, côté batterie. Q12 protège le 5 V, côté sortie du buck. L'une ne remplace pas l'autre.
+
+      **Sans lui.** Une erreur de polarité entre le buck et J37 atteindrait toute la carte. Q12 compte comme pièce d'alimentation.
+
+      **Pourquoi un IRF4905.** Même modèle que Q11 : avec 5 V de commande seulement, sa chute va de 47 à 140 mV sous 1 A selon la pièce [simulé].
+    voir: [R57, D12, C1, Q11]
+    nominal: ['55 V', '±20 V']
+
+U1:
+  - profils: [msp1, n3pp]
+    generique: |-
+      U1 est un régulateur de tension (LD1117V33) : un composant qui fabrique une tension stable de 3,3 V à partir d'une tension plus haute. Ici, il alimente les capteurs en 3,3 V (signal `+3V3_SW`) depuis le 5 V commuté par Q7. Il a un sens : ses trois pattes sont 1 = GND, 2 = OUT, 3 = IN. Ce n'est pas un 78xx. Il a la même forme que les IRF4905 (Q7, Q11, Q12) : lis le texte imprimé « LD1117 » avant de le poser.
+    plus_loin: |-
+      **À quoi il est relié.** La patte 3 (IN) reçoit `LDO_IN`, le 5 V qui passe par Q7 ; C11 (10 µF) filtre cette entrée. La patte 2 (OUT) donne `+3V3_SW`, avec C12 (100 µF) en sortie. La patte 1 (GND) va à la masse. Selon le guide, la languette métallique est reliée à OUT.
+
+      **Comment ça marche.** U1 ne laisse sortir que 3,3 V : il « chute » la tension en trop. Il lui faut une entrée un peu plus haute que 3,3 V (environ 1,0 V de plus, modèle simplifié [simulé]). Il ne dépend pas du 3,3 V du DevKit : c'est un rail à part.
+
+      **Sur ce profil.** Q7 est commandé par Q8 (GPIO13) : pendant le sommeil, `LDO_IN` n'est plus alimenté, U1 ne reçoit rien et `+3V3_SW` s'éteint. JP1 est parqué en 2-3 et ne le court-circuite pas.
+
+      **Sans lui.** Les capteurs n'auraient pas de 3,3 V. U1 compte comme pièce d'alimentation.
+
+      **Pourquoi C12.** Un LD1117 exige un condensateur électrolytique d'une capacité minimale en sortie pour rester stable : la carte pose C12 (100 µF).
+    voir: [Q7, C11, C12, JP1]
+    nominal: ['3,3 V', '800 mA']
+  - profils: [ffp5cs-230v, ffp5cs-12v]
+    generique: |-
+      U1 est un régulateur de tension (LD1117V33) : un composant qui fabrique une tension stable de 3,3 V à partir d'une tension plus haute. Ici, il alimente les capteurs en 3,3 V (signal `+3V3_SW`), en permanence sur ffp5cs. Il a un sens : ses trois pattes sont 1 = GND, 2 = OUT, 3 = IN. Ce n'est pas un 78xx. Il a la même forme que les IRF4905 : lis le texte imprimé « LD1117 » avant de le poser.
+    plus_loin: |-
+      **À quoi il est relié.** La patte 3 (IN) reçoit `LDO_IN`, qui est relié au `+5V` par JP1 fermé (Q7 est contourné) ; C11 (10 µF) filtre l'entrée. La patte 2 (OUT) donne `+3V3_SW`, avec C12 (100 µF) en sortie. La patte 1 (GND) va à la masse. Selon le guide, la languette métallique est reliée à OUT.
+
+      **Comment ça marche.** U1 ne laisse sortir que 3,3 V et « chute » le reste. Il lui faut une entrée un peu plus haute que 3,3 V (environ 1,0 V de plus, modèle simplifié [simulé]). Son 3,3 V est indépendant de celui du DevKit.
+
+      **Sur ffp5cs.** JP1 est fermé : U1 est alimenté tant que le `+5V` est présent. Sans DevKit, `+3V3_SW` (TP3) doit lire environ 3,3 V [à vérifier : non simulé pour ffp5cs]. Avec JP22 ôté, la source 5 V absente et seul l'USB branché, U1 reste éteint.
+
+      **Sans lui.** Les capteurs n'auraient pas de 3,3 V. U1 compte comme pièce d'alimentation.
+
+      **Pourquoi C12.** Un LD1117 exige un condensateur électrolytique d'une capacité minimale en sortie pour rester stable : la carte pose C12 (100 µF).
+    voir: [Q7, C11, C12, JP1]
+    nominal: ['3,3 V', '800 mA']
