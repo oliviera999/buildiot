@@ -23,14 +23,20 @@ AddType model/gltf-binary .glb
   <FilesMatch "\.(css|js)$">
     Header set Cache-Control "public, max-age=3600, must-revalidate"
   </FilesMatch>
-  # Images, PDF : une journée.
-  <FilesMatch "\.(webp|png|svg|pdf)$">
+  # Images, PDF, modèles 3D : une journée.
+  <FilesMatch "\.(webp|png|svg|pdf|glb)$">
     Header set Cache-Control "public, max-age=86400"
   </FilesMatch>
   # Polices : ne changent jamais.
   <FilesMatch "\.woff2$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
+</IfModule>
+
+# Compression à la volée : le modèle 3D compressé meshopt passe d'environ 3,2 Mo à 0,5 Mo
+# transférés [mesuré par le chantier Explorer] ; textes et scripts aussi.
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml model/gltf-binary application/wasm
 </IfModule>
 
 # Le dépôt git de la branche « site » est cloné dans le dossier publié : ne jamais le servir.
