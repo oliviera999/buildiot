@@ -1,9 +1,10 @@
 # Fiches des diodes et de la LED (D…, LED…). Schéma et règles : data/fiches/LISEZMOI.md.
 
 D5:
-  - profils: [msp1, ffp5cs-12v]
-    generique: |-
-      D5 est une diode Schottky (1N5822). Une diode laisse passer le courant dans un seul sens, comme un clapet. D5 laisse le 5 V de la carte aller vers le DevKit, mais empêche le 5 V du câble USB du DevKit de remonter vers la carte et vers sa source. Elle a un sens : la bague (la cathode, K) se place du côté de la marque K de la carte.
+  - profils:
+      - msp1
+      - ffp5cs-12v
+    generique: 'D5 est une diode Schottky (1N5822). Une diode laisse passer le courant dans un seul sens, comme un clapet. D5 laisse le 5 V de la carte aller vers le DevKit, mais empêche le 5 V du câble USB du DevKit de remonter vers la carte et vers sa source. Elle a un sens : la bague (la cathode, K) se place du côté de la marque K de la carte.'
     plus_loin: |-
       **À quoi elle est reliée.** Son anode est sur le rail `+5V` de la carte, sa cathode (la bague) sur `VIN_5V`, la broche 5 V du DevKit. Juste derrière elle, côté DevKit, le condensateur C14 sert de réservoir. Le cavalier JP22 est branché en parallèle de D5 : posé, il la court-circuite.
 
@@ -11,14 +12,19 @@ D5:
 
       **Ce qu'elle permet.** Sur ce profil, JP22 reste sans cavalier. Grâce à D5, on peut brancher le câble USB du DevKit (pour téléverser un programme ou lire le moniteur série) alors que la carte est alimentée : le DevKit prend son courant sur celle des deux sources qui donne la tension la plus haute, et rien ne remonte vers la source de la carte [simulé].
 
-      **Sans elle.** Le 5 V de l'USB et celui de la source seraient reliés à travers la seule petite diode du DevKit, que la carte ne maîtrise pas (certains modules n'en ont pas). Il faudrait alors interdire l'USB carte alimentée. C'est pour cela que D5 compte comme pièce d'alimentation.
+      **Sans elle.** Sans D5 et sans cavalier sur JP22, le DevKit ne serait plus alimenté par la carte. Si on la remplaçait par un fil (ou par le cavalier JP22), le 5 V de l'USB et celui de la source seraient reliés à travers la seule petite diode du DevKit, que la carte ne maîtrise pas (certains modules n'en ont pas). Il faudrait alors interdire l'USB carte alimentée. C'est pour cela que D5 compte comme pièce d'alimentation.
 
       **Pourquoi une 1N5822.** C'est une diode Schottky prévue pour 3 A : une faible chute de tension et assez de réserve pour le courant du DevKit en Wi-Fi. Son trou est plus large que celui des petites diodes, et sa patte plus épaisse demande de chauffer un peu plus longtemps.
-    nominal: ['3 A']
-    voir: [C14, JP22, Q12, D12]
-  - profils: [n3pp]
-    generique: |-
-      D5 est une diode Schottky (1N5822). Une diode laisse passer le courant dans un seul sens, comme un clapet. Sur la carte, D5 est placée entre le 5 V de la carte et le DevKit ; sur n3pp, le cavalier JP22 est posé et la contourne. Elle se soude quand même, car la carte est la même pour tous les profils. Elle a un sens : la bague (la cathode, K) se place du côté de la marque K de la carte.
+    nominal:
+      - 3 A
+    voir:
+      - C14
+      - JP22
+      - Q12
+      - D12
+  - profils:
+      - n3pp
+    generique: 'D5 est une diode Schottky (1N5822). Une diode laisse passer le courant dans un seul sens, comme un clapet. Sur la carte, D5 est placée entre le 5 V de la carte et le DevKit ; sur n3pp, le cavalier JP22 est posé et la contourne. Elle se soude quand même, car la carte est la même pour tous les profils. Elle a un sens : la bague (la cathode, K) se place du côté de la marque K de la carte.'
     plus_loin: |-
       **À quoi elle est reliée.** Son anode est sur le rail `+5V` de la carte, sa cathode (la bague) sur `VIN_5V`, la broche 5 V du DevKit. Le condensateur C14 est juste derrière elle, côté DevKit. Le cavalier JP22 est branché en parallèle de D5 : posé, il la court-circuite.
 
@@ -29,11 +35,16 @@ D5:
       **Pourquoi la poser quand même.** La carte est la même pour les quatre profils, et D5 reprend son rôle de clapet si JP22 est un jour ôté (par exemple avec une source réglée plus haut). Elle compte comme pièce d'alimentation : sans elle et sans JP22, le DevKit ne serait plus alimenté par la carte.
 
       **Pourquoi une 1N5822.** C'est une diode Schottky prévue pour 3 A : une faible chute de tension et assez de réserve pour le courant du DevKit. Sa patte épaisse demande de chauffer un peu plus longtemps.
-    nominal: ['3 A']
-    voir: [JP22, C14, Q12, D12]
-  - profils: [ffp5cs-230v]
-    generique: |-
-      D5 est une diode Schottky (1N5822). Une diode laisse passer le courant dans un seul sens, comme un clapet. D5 laisse le 5 V de la carte aller vers le DevKit, mais empêche le 5 V du câble USB du DevKit de remonter vers la carte et vers le bloc 5 V. Elle a un sens : la bague (la cathode, K) se place du côté de la marque K de la carte.
+    nominal:
+      - 3 A
+    voir:
+      - JP22
+      - C14
+      - Q12
+      - D12
+  - profils:
+      - ffp5cs-230v
+    generique: 'D5 est une diode Schottky (1N5822). Une diode laisse passer le courant dans un seul sens, comme un clapet. D5 laisse le 5 V de la carte aller vers le DevKit, mais empêche le 5 V du câble USB du DevKit de remonter vers la carte et vers le bloc 5 V. Elle a un sens : la bague (la cathode, K) se place du côté de la marque K de la carte.'
     plus_loin: |-
       **À quoi elle est reliée.** Son anode est sur le rail `+5V` de la carte, sa cathode (la bague) sur `VIN_5V`, la broche 5 V du DevKit. Le condensateur C14 est juste derrière elle, côté DevKit. Le cavalier JP22 est branché en parallèle de D5 : posé, il la court-circuite.
 
@@ -41,16 +52,21 @@ D5:
 
       **Où on en est.** La tension du bloc n'est pas encore mesurée [à vérifier : mesure du bloc par Oliv]. Tant que cette mesure manque, le guide demande de laisser JP22 sans cavalier et de ne jamais brancher l'USB avec le bloc.
 
-      **Sans elle.** Le 5 V de l'USB et celui du bloc seraient reliés à travers la seule petite diode du DevKit, que la carte ne maîtrise pas. C'est pour cela que D5 compte comme pièce d'alimentation.
+      **Sans elle.** Sans D5 et sans cavalier sur JP22, le DevKit ne serait plus alimenté par la carte. Si on la remplaçait par un fil (ou par le cavalier JP22), le 5 V de l'USB et celui du bloc seraient reliés à travers la seule petite diode du DevKit, que la carte ne maîtrise pas. C'est pour cela que D5 compte comme pièce d'alimentation.
 
       **Pourquoi une 1N5822.** C'est une diode Schottky prévue pour 3 A : une faible chute de tension et assez de réserve pour le courant du DevKit en Wi-Fi. Sa patte épaisse demande de chauffer un peu plus longtemps.
-    nominal: ['3 A']
-    voir: [JP22, C14, Q12, D12]
+    nominal:
+      - 3 A
+    voir:
+      - JP22
+      - C14
+      - Q12
+      - D12
 
 D8:
-  - profils: [ffp5cs-12v]
-    generique: |-
-      D8 est une diode TVS (1.5KE18A), une diode « parasurtenseur » : elle ne fait rien tant que la tension reste normale, puis laisse passer un gros courant d'un coup si une pointe de tension trop haute arrive. Ici, elle protège le bus 12 V de la batterie contre les pointes brusques. Elle a un sens : la bague (la cathode, K) se place du côté de la marque K de la carte.
+  - profils:
+      - ffp5cs-12v
+    generique: 'D8 est une diode TVS (1.5KE18A), une diode « parasurtenseur » : elle ne fait rien tant que la tension reste normale, puis laisse passer un gros courant d''un coup si une pointe de tension trop haute arrive. Ici, elle protège le bus 12 V de la batterie contre les pointes brusques. Elle a un sens : la bague (la cathode, K) se place du côté de la marque K de la carte.'
     plus_loin: |-
       **À quoi elle est reliée.** Sa cathode (la bague) est sur `VBAT12_PROT`, le bus 12 V après Q11, son anode sur `GND`. Elle est donc en parallèle de C5, le réservoir du bus, et du buck qui fabrique le 5,2 V. Elle compte comme pièce d'alimentation parce qu'elle est directement sur le bus 12 V de la batterie.
 
@@ -58,43 +74,56 @@ D8:
 
       **Sans elle.** Une pointe venue du régulateur solaire ou des pompes irait jusqu'à C5, Q11 et le buck, sans rien pour la limiter.
 
-      **Pourquoi une 1.5KE18A.** Une batterie AGM en charge monte à 14,5 V [mesuré] : la TVS doit rester muette à cette tension. Une TVS au seuil plus bas conduirait trop tôt, en pleine charge. Le guide demande de ne pas la substituer. Le boîtier est un DO-201 : une P6KE, plus fine, ne rentre pas dans l'empreinte.
-    nominal: ['18 V', '1500 W']
-    voir: [Q11, D9, C5]
+      **Pourquoi une 1.5KE18A.** En charge, une batterie AGM monte vers 14,4 à 14,7 V [estimé] ; Oliv a mesuré 14,5 V en sortie du régulateur PWM [mesuré]. La TVS doit rester muette à ces tensions : d'après ALIMENTATION.md, la 1.5KE18A ne conduit qu'à partir de 17,1 V [à vérifier sur la fiche technique]. Une TVS au seuil plus bas conduirait trop tôt, en pleine charge. Le guide demande de ne pas la substituer. Le boîtier est un DO-201, comme l'empreinte de la carte : une P6KE (boîtier DO-15) a des pattes trop fines pour ces trous, et sa soudure serait de mauvaise qualité, d'après le dépôt.
+    nominal:
+      - 18 V
+      - 1500 W
+    voir:
+      - Q11
+      - D9
+      - C5
 
 D9:
-  - profils: [ffp5cs-12v]
-    generique: |-
-      D9 est une diode zener (1N4744A). Une zener laisse passer le courant dans le sens normal comme une diode, mais dans le sens inverse elle « craque » à une tension précise et la garde. Ici, elle empêche la grille de Q11 (l'entrée de commande du transistor) de s'écarter trop de sa source. Elle a un sens, et elle se pose « debout » : lis la section 5.1 du Guide commun.
+  - profils:
+      - ffp5cs-12v
+    generique: 'D9 est une diode zener (1N4744A). Une zener laisse passer le courant dans le sens normal comme une diode, mais dans le sens inverse elle « craque » à une tension précise et la garde. Ici, elle empêche la grille de Q11 (l''entrée de commande du transistor) de s''écarter trop de sa source. Elle a un sens, et elle se pose « debout » : lis la section 5.1 du Guide commun.'
     plus_loin: |-
       **À quoi elle est reliée.** Sa cathode (la bague) est sur `VBAT12_PROT`, c'est-à-dire la source de Q11 ; son anode est sur `QP_G`, la grille de Q11. R40 (100 kΩ) relie cette grille à `GND`. Elle compte comme pièce d'alimentation parce qu'elle est sur le bus 12 V.
 
-      **Comment ça marche.** Q11 est le transistor qui bloque une batterie branchée à l'envers. R40 tire sa grille vers la masse, et c'est la tension entre grille et source qui le fait conduire. Cette tension suit celle du bus, jusqu'au moment où D9 craque : elle reste alors bornée à −14,8 V [simulé] entre 10,5 V et 15,5 V de bus.
+      **Comment ça marche.** Q11 est le transistor qui bloque une batterie branchée à l'envers. R40 tire sa grille vers la masse, et c'est la tension entre grille et source qui le fait conduire. Cette tension suit celle du bus (environ −10,5 V pour un bus à 10,5 V), jusqu'au moment où D9 craque : pour un bus à 15,5 V, elle est bornée à −14,8 V [simulé].
 
       **Sans elle.** Sur un bus plus haut, ou lors d'une pointe, la tension grille-source de Q11 dépasserait ce que supporte le transistor, et il serait abîmé.
 
       **Pourquoi R40.** D9 ne doit pas laisser passer un courant fort : R40 le limite.
 
       **Pourquoi une 1N4744A.** C'est une zener de 15 V, assez haute pour ne pas gêner Q11 quand il conduit, assez basse pour le protéger. Le sens est repris du guide : cathode côté source de Q11, anode côté grille [à vérifier sur la carte réelle].
-    nominal: ['15 V']
-    voir: [Q11, R40, D8]
+    nominal:
+      - 15 V
+    voir:
+      - Q11
+      - R40
+      - D8
 
 D11:
-  - profils: [msp1]
-    generique: |-
-      D11 est une diode Schottky (BAT85), une petite diode rapide qui perd peu de tension. Une diode laisse passer le courant dans un seul sens, comme un clapet. Ici, elle protège l'entrée de mesure de la carte si le panneau solaire est branché par erreur sur J25 : elle limite la tension qui arrive sur l'ADC, la broche qui mesure la tension de la pile. Elle a un sens : la bague (la cathode, K) se place du côté de la marque K de la carte.
+  - profils:
+      - msp1
+    generique: 'D11 est une diode Schottky (BAT85), une petite diode rapide qui perd peu de tension. Une diode laisse passer le courant dans un seul sens, comme un clapet. Ici, elle protège l''entrée de mesure de la carte si le panneau solaire est branché par erreur sur J25 : elle limite la tension qui arrive sur l''ADC, la broche qui mesure la tension de la pile. Elle a un sens : la bague (la cathode, K) se place du côté de la marque K de la carte.'
     plus_loin: |-
       **À quoi elle est reliée.** Sa cathode (la bague) est sur `+3V3`, son anode sur `ADC_VBAT`, la broche de mesure. La pile 18650, branchée sur J25, passe par le pont R38 / R58 (100 kΩ chacune, JP12 en 2-3) qui divise sa tension par deux, puis par R49 et C13, avant d'arriver sur cette broche.
 
       **Comment ça marche.** Tant que `ADC_VBAT` reste sous le 3,3 V de la carte, D11 est bloquée et ne change rien. Si la tension monte au-dessus, D11 conduit et renvoie le trop-plein vers `+3V3`, ce qui garde l'entrée de l'ESP32 dans sa plage permise.
 
-      **Sans elle.** Un panneau branché par erreur sur J25 pourrait envoyer sur la broche de mesure plus que ce qu'elle supporte. D11 limite les dégâts d'une erreur, elle ne l'autorise pas : le panneau ne se branche jamais sur J25.
+      **Sans elle.** Un panneau branché par erreur sur J25 pourrait envoyer sur la broche de mesure plus que ce qu'elle supporte. Le guide msp1 le dit ainsi : « Le panneau ne se branche jamais sur J25 : J25 lit la tension de la pile, il ne la charge pas. La diode D11 limite les dégâts d'une erreur, elle ne l'autorise pas. »
 
       **Pourquoi une BAT85.** Une Schottky conduit dès qu'on dépasse le 3,3 V de peu, et elle est petite : le courant qu'elle doit renvoyer est faible. La carte a deux empreintes pour D11 (une traversante, une CMS) : tu ne poses que la traversante.
-    voir: [R38, R58, R49, C13]
-  - profils: [n3pp]
-    generique: |-
-      D11 est une diode Schottky (BAT85), une petite diode rapide qui perd peu de tension. Une diode laisse passer le courant dans un seul sens, comme un clapet. Ici, elle protège l'entrée de mesure de tension de la carte contre une source trop haute branchée par erreur sur J25. Elle a un sens : la bague (la cathode, K) se place du côté de la marque K de la carte.
+    voir:
+      - R38
+      - R58
+      - R49
+      - C13
+  - profils:
+      - n3pp
+    generique: 'D11 est une diode Schottky (BAT85), une petite diode rapide qui perd peu de tension. Une diode laisse passer le courant dans un seul sens, comme un clapet. Ici, elle protège l''entrée de mesure de tension de la carte contre une source trop haute branchée par erreur sur J25. Elle a un sens : la bague (la cathode, K) se place du côté de la marque K de la carte.'
     plus_loin: |-
       **À quoi elle est reliée.** Sa cathode (la bague) est sur `+3V3`, son anode sur `ADC_VBAT`, la broche de mesure de l'ESP32. J25 passe par le pont R38 / R58 (100 kΩ chacune, JP12 en 2-3), puis par R49 et C13. Sur n3pp, il n'y a pas de batterie : un fil relie J25 au `+5V` de J18, et l'entrée lit alors 2,5 V [calculé].
 
@@ -103,10 +132,14 @@ D11:
       **Sans elle.** Une source trop haute branchée par erreur sur J25 irait jusqu'à la broche de mesure sans rien pour la limiter.
 
       **Pourquoi une BAT85.** C'est une Schottky : elle conduit dès qu'on dépasse le 3,3 V de peu, et elle est petite. La carte a deux empreintes pour D11 (une traversante, une CMS) : tu ne poses que la traversante [à vérifier : la variante achetée].
-    voir: [R38, R58, R49, C13]
-  - profils: [ffp5cs-12v]
-    generique: |-
-      D11 est une diode Schottky (BAT85), une petite diode rapide qui perd peu de tension. Une diode laisse passer le courant dans un seul sens, comme un clapet. Ici, elle protège l'entrée de la sonde du bus 12 V (facultative) contre une source trop haute branchée par erreur sur J25. Elle a un sens : la bague (la cathode, K) se place du côté de la marque K de la carte.
+    voir:
+      - R38
+      - R58
+      - R49
+      - C13
+  - profils:
+      - ffp5cs-12v
+    generique: 'D11 est une diode Schottky (BAT85), une petite diode rapide qui perd peu de tension. Une diode laisse passer le courant dans un seul sens, comme un clapet. Ici, elle protège l''entrée de la sonde du bus 12 V (facultative) contre une source trop haute branchée par erreur sur J25. Elle a un sens : la bague (la cathode, K) se place du côté de la marque K de la carte.'
     plus_loin: |-
       **À quoi elle est reliée.** Sa cathode (la bague) est sur `+3V3`, son anode sur `ADC_VBAT`, la broche de mesure de l'ESP32. Sur ffp5cs 12 V, JP12 est en 1-2 : le pont est R38 (100 kΩ) en haut et R39 (18 kΩ) en bas, suivi de R49 et C13. Un bus à 14,4 V donne environ 2,2 V sur l'entrée [calculé, d'après le guide].
 
@@ -115,12 +148,16 @@ D11:
       **Sans elle.** Une source trop haute branchée par erreur sur J25 irait jusqu'à la broche de mesure sans rien pour la limiter. La sonde est facultative, mais D11 se pose quand même avec elle.
 
       **Pourquoi une BAT85.** C'est une Schottky : elle conduit dès qu'on dépasse le 3,3 V de peu, et elle est petite. La carte a deux empreintes pour D11 (une traversante, une CMS) : tu ne poses que la traversante [à vérifier : la variante achetée].
-    voir: [R38, R39, R49, C13]
+    voir:
+      - R38
+      - R39
+      - R49
+      - C13
 
 D12:
-  - profils: [msp1]
-    generique: |-
-      D12 est une diode TVS (1.5KE6.8A), une diode « parasurtenseur » : elle ne fait rien tant que la tension reste normale, puis laisse passer un gros courant d'un coup si une pointe de tension trop haute arrive. Ici, elle protège le rail 5 V de la carte. Elle a un sens : la bague (la cathode, K) se place du côté de la marque K de la carte.
+  - profils:
+      - msp1
+    generique: 'D12 est une diode TVS (1.5KE6.8A), une diode « parasurtenseur » : elle ne fait rien tant que la tension reste normale, puis laisse passer un gros courant d''un coup si une pointe de tension trop haute arrive. Ici, elle protège le rail 5 V de la carte. Elle a un sens : la bague (la cathode, K) se place du côté de la marque K de la carte.'
     plus_loin: |-
       **À quoi elle est reliée.** Sa cathode (la bague) est sur le rail `+5V`, son anode sur `GND`. Elle est donc en parallèle de C1, juste après Q12 (l'anti-inversion), côté 5 V du boost entré par J1. Elle compte comme pièce d'alimentation parce qu'elle est directement sur le rail 5 V.
 
@@ -129,11 +166,17 @@ D12:
       **Sans elle.** Une surtension brève venue de la source irait jusqu'au DevKit et aux capteurs. D12 ne remplace pas Q12, qui bloque l'inversion de polarité.
 
       **Pourquoi une 1.5KE6.8A.** Son seuil est juste au-dessus du 5,2 V du boost, et sa tension de fonctionnement permanent est de 5,8 V : elle ne conduit pas en usage normal. Elle laisse une petite fuite permanente, à mesurer [à vérifier].
-    nominal: ['6,8 V', '5,8 V']
-    voir: [Q12, C1, R57, D5]
-  - profils: [n3pp]
-    generique: |-
-      D12 est une diode TVS (1.5KE6.8A), une diode « parasurtenseur » : elle ne fait rien tant que la tension reste normale, puis laisse passer un gros courant d'un coup si une pointe de tension trop haute arrive. Ici, elle protège le rail 5 V de la carte. Elle a un sens : la bague (la cathode, K) se place du côté de la marque K de la carte.
+    nominal:
+      - 6,8 V
+      - 5,8 V
+    voir:
+      - Q12
+      - C1
+      - R57
+      - D5
+  - profils:
+      - n3pp
+    generique: 'D12 est une diode TVS (1.5KE6.8A), une diode « parasurtenseur » : elle ne fait rien tant que la tension reste normale, puis laisse passer un gros courant d''un coup si une pointe de tension trop haute arrive. Ici, elle protège le rail 5 V de la carte. Elle a un sens : la bague (la cathode, K) se place du côté de la marque K de la carte.'
     plus_loin: |-
       **À quoi elle est reliée.** Sa cathode (la bague) est sur le rail `+5V`, son anode sur `GND`. Elle est en parallèle de C1, juste après Q12 (l'anti-inversion), côté chargeur 5 V entré par J2 (le jack) ou J1. Elle compte comme pièce d'alimentation parce qu'elle est directement sur le rail 5 V.
 
@@ -141,12 +184,20 @@ D12:
 
       **Sans elle.** Une surtension brève venue d'un chargeur de qualité moyenne irait jusqu'au DevKit et aux capteurs. D12 ne remplace pas Q12, qui bloque l'inversion de polarité.
 
+      **Ce qu'elle ne fait pas.** Elle écrase une surtension brève, mais elle ne retient pas un 12 V permanent. Le guide n3pp le rappelle : « Le jack J2 reçoit du **5 V** seulement. Un bloc 12 V a la même fiche : lis l'étiquette du bloc avant de le brancher. »
+
       **Pourquoi une 1.5KE6.8A.** Son seuil est juste au-dessus du 5 V du chargeur, et sa tension de fonctionnement permanent est de 5,8 V : elle ne conduit pas en usage normal. Elle laisse une petite fuite permanente, à mesurer [à vérifier].
-    nominal: ['6,8 V', '5,8 V']
-    voir: [Q12, C1, R57, D5]
-  - profils: [ffp5cs-230v]
-    generique: |-
-      D12 est une diode TVS (1.5KE6.8A), une diode « parasurtenseur » : elle ne fait rien tant que la tension reste normale, puis laisse passer un gros courant d'un coup si une pointe de tension trop haute arrive. Ici, elle protège le rail 5 V de la carte. Elle a un sens : la bague (la cathode, K) se place du côté de la marque K de la carte.
+    nominal:
+      - 6,8 V
+      - 5,8 V
+    voir:
+      - Q12
+      - C1
+      - R57
+      - D5
+  - profils:
+      - ffp5cs-230v
+    generique: 'D12 est une diode TVS (1.5KE6.8A), une diode « parasurtenseur » : elle ne fait rien tant que la tension reste normale, puis laisse passer un gros courant d''un coup si une pointe de tension trop haute arrive. Ici, elle protège le rail 5 V de la carte. Elle a un sens : la bague (la cathode, K) se place du côté de la marque K de la carte.'
     plus_loin: |-
       **À quoi elle est reliée.** Sa cathode (la bague) est sur le rail `+5V`, son anode sur `GND`. Elle est en parallèle de C1, juste après Q12 (l'anti-inversion), côté bloc 5 V externe entré par J2 (le jack) ou J1. Elle compte comme pièce d'alimentation parce qu'elle est directement sur le rail 5 V.
 
@@ -157,11 +208,17 @@ D12:
       **Ce qu'elle ne fait pas.** Elle écrase une surtension brève, mais elle ne retient pas un 12 V permanent : un bloc 12 V branché par erreur sur le jack n'est pas arrêté par elle.
 
       **Pourquoi une 1.5KE6.8A.** Son seuil est juste au-dessus du 5 V du bloc, et sa tension de fonctionnement permanent est de 5,8 V : elle ne conduit pas en usage normal. Elle laisse une petite fuite permanente, à mesurer [à vérifier].
-    nominal: ['6,8 V', '5,8 V']
-    voir: [Q12, C1, R57, D5]
-  - profils: [ffp5cs-12v]
-    generique: |-
-      D12 est une diode TVS (1.5KE6.8A), une diode « parasurtenseur » : elle ne fait rien tant que la tension reste normale, puis laisse passer un gros courant d'un coup si une pointe de tension trop haute arrive. Ici, elle protège le rail 5 V de la carte, derrière le buck. Elle a un sens : la bague (la cathode, K) se place du côté de la marque K de la carte.
+    nominal:
+      - 6,8 V
+      - 5,8 V
+    voir:
+      - Q12
+      - C1
+      - R57
+      - D5
+  - profils:
+      - ffp5cs-12v
+    generique: 'D12 est une diode TVS (1.5KE6.8A), une diode « parasurtenseur » : elle ne fait rien tant que la tension reste normale, puis laisse passer un gros courant d''un coup si une pointe de tension trop haute arrive. Ici, elle protège le rail 5 V de la carte, derrière le buck. Elle a un sens : la bague (la cathode, K) se place du côté de la marque K de la carte.'
     plus_loin: |-
       **À quoi elle est reliée.** Sa cathode (la bague) est sur le rail `+5V`, son anode sur `GND`. Elle est en parallèle de C1, juste après Q12. Sur ce profil, le 5,2 V vient du buck, qui se branche sur J37 ; J1 ne sert que pour des essais sur table. Elle compte comme pièce d'alimentation parce qu'elle est directement sur le rail 5 V.
 
@@ -172,13 +229,21 @@ D12:
       **Ce qu'elle ne fait pas.** Elle écrase une surtension brève, mais elle ne retient pas un 12 V permanent. Le 12 V entre par J26 seulement, jamais sur le rail 5 V.
 
       **Pourquoi une 1.5KE6.8A.** Son seuil est juste au-dessus du 5,2 V du buck, et sa tension de fonctionnement permanent est de 5,8 V : elle ne conduit pas en usage normal. La TVS du bus 12 V est une autre pièce, D8.
-    nominal: ['6,8 V', '5,8 V']
-    voir: [Q12, C1, R57, D5, D8]
+    nominal:
+      - 6,8 V
+      - 5,8 V
+    voir:
+      - Q12
+      - C1
+      - R57
+      - D5
+      - D8
 
 LED5:
-  - profils: [ffp5cs-230v, ffp5cs-12v]
-    generique: |-
-      LED5 est une LED verte de 5 mm, un petit voyant lumineux. Elle s'allume quand le rail 5 V est présent : tu vois d'un coup d'œil si la carte est alimentée. Une LED a un sens : la patte longue est le + (anode), la patte courte et le côté plat du bord sont le − (cathode). Elle se soude avec sa résistance R13.
+  - profils:
+      - ffp5cs-230v
+      - ffp5cs-12v
+    generique: 'LED5 est une LED verte de 5 mm, un petit voyant lumineux. Elle s''allume quand le rail 5 V est présent : tu vois d''un coup d''œil si la carte est alimentée. Une LED a un sens : la patte longue est le + (anode), la patte courte et le côté plat du bord sont le − (cathode). Elle se soude avec sa résistance R13.'
     plus_loin: |-
       **À quoi elle est reliée.** Sa cathode (patte courte, côté plat) est sur `GND`, son anode sur `PWR_LED`. Entre `PWR_LED` et le rail `+5V` se trouve R13 (1 kΩ). Quel côté de la carte correspond à la cathode reste à confirmer [à vérifier].
 
@@ -186,5 +251,6 @@ LED5:
 
       **Sans elle.** Rien ne change pour le fonctionnement de la carte : c'est un simple témoin. Sans R13, en revanche, la LED serait abîmée.
 
-      **Pourquoi elle est posée ici seulement.** Elle consomme en permanence, environ 0,4 Wh par jour [estimé] : c'est négligeable sur une carte à bloc ou à batterie de 12 V, mais pas sur une unité à pile. Elle n'est pas posée sur msp1 ni sur n3pp.
-    voir: [R13]
+      **Pourquoi elle est posée ici seulement.** Elle consomme en permanence, environ 0,4 Wh par jour [estimé] : c'est sans importance sur une carte à bloc secteur, mais pas sur une unité à pile. Elle n'est pas posée sur msp1 ni sur n3pp. Sur ffp5cs 12 V, qui vit sur batterie, ALIMENTATION.md propose de ne pas la poser pour gagner environ 0,5 Wh par jour [estimé] ; le guide la pose quand même [à vérifier par Oliv].
+    voir:
+      - R13

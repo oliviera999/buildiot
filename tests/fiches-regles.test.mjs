@@ -57,3 +57,9 @@ test('familles', () => {
   assert.equal(familleDe({ ref: 'LED5' }), 'diodes-led');
   assert.equal(familleDe({ ref: 'TP3' }), 'divers');
 });
+
+test('citations attribuées au guide : repérées pour être contrôlées mot pour mot', async () => {
+  const { citationsDuGuide } = await import('../scripts/controles/fiches.mjs');
+  const t = 'Le guide dit d’elle : « Elle ne retient pas un 12 V permanent. » Ailleurs, on parle « d’un module qui se branche ici ».';
+  assert.deepEqual(citationsDuGuide(t), ['Elle ne retient pas un 12 V permanent.']);
+});

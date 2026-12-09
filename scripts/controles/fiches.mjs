@@ -7,8 +7,8 @@
 //  - chaque fiche d'une pièce d'alimentation reprend l'avertissement du guide et y renvoie ;
 //  - chaque page de fiche existe, et le mode Souder porte son adresse (d.pieces[ref].f).
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { GUIDES, PROFILS } from '../../lib/modele.mjs';
 import { join } from 'node:path';
-import { PROFILS } from '../../lib/modele.mjs';
 import { marquer } from '../../lib/rendu.mjs';
 import { lireFiches, urlFiche, piecesAlim, chiffresSansEtiquette, nominauxPiece, nominauxDeValeur } from '../../lib/fiches.mjs';
 
@@ -24,8 +24,15 @@ const texteBrut = (html) =>
     .replace(/&#39;|&#x27;/g, "'");
 const normaliser = (t) => t.replace(/\*\*|__|`|\\/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().toLowerCase();
 
-export default function controleFiches({ modele, SITE, err, info }) {
+/** Citations « … » qu'une fiche attribue au guide (le mot « guide » juste avant) : elles doivent y être mot pour mot. */
+export function citationsDuGuide(texte) {
+  return [...texte.matchAll(/«\s*([^«»]{25,}?)\s*»/g)].filter((m) => /guide/i.test(texte.slice(Math.max(0, m.index - 80), m.index))).map((m) => m[1]);
+}
+
+export default function controleFiches({ modele, RACINE, SITE, err, info }) {
   const { variantes, problemes } = lireFiches();
+  const sansMarques = (t) => normaliser(t.replace(/\[RELIRE[^\]]*\]/g, ''));
+  const textesGuides = GUIDES.map((g) => sansMarques(readFileSync(join(RACINE, 'data', 'guides', `${g}.md`), 'utf8'))).join(' | ');
   for (const p of problemes) err(`fiches : ${p}`);
 
   const profils = Object.fromEntries(modele.profils.map((p) => [p.id, p]));
@@ -36,6 +43,9 @@ export default function controleFiches({ modele, SITE, err, info }) {
     const ou = `data/fiches/${v.fichier}.yml ${v.ref}`;
     for (const champ of ['generique', 'plus_loin']) {
       if (/\[RELIRE/.test(v[champ])) err(`${ou} : marque [RELIRE…] dans « ${champ} »`);
+      for (const c of citationsDuGuide(v[champ])) {
+        if (!textesGuides.includes(sansMarques(c))) err(`${ou} : citation attribuée au guide introuvable mot pour mot : « ${c.slice(0, 90)} »`);
+      }
     }
     for (const pid of v.profils) {
       if (!PROFILS.includes(pid)) { err(`${ou} : profil inconnu « ${pid} »`); continue; }

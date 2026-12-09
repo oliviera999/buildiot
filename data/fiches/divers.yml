@@ -1,23 +1,31 @@
 # Fiches du DevKit, des entretoises et des points de test (A1, H…, TP…). Schéma et règles : data/fiches/LISEZMOI.md.
 
 A1:
-  - profils: [msp1, n3pp, ffp5cs-230v, ffp5cs-12v]
-    generique: |-
-      A1 est la place du DevKit : une petite carte toute faite qui porte le module ESP32, le cerveau Wi-Fi de la station. Elle ne se soude pas sur la carte. On soude deux barrettes femelles de 19 broches (les supports), et le DevKit s'enfiche dedans, comme une puce dans son support. Il n'est jamais soudé : on peut l'ôter pour le changer ou le reprogrammer.
+  - profils:
+      - msp1
+      - n3pp
+      - ffp5cs-230v
+      - ffp5cs-12v
+    generique: 'A1 est la place du DevKit : une petite carte toute faite qui porte le module ESP32, le cerveau Wi-Fi de la station. Elle ne se soude pas sur la carte. On soude deux barrettes femelles de 19 broches (les supports), et le DevKit s''enfiche dedans, comme une puce dans son support. Il n''est jamais soudé : on peut l''ôter pour le changer ou le reprogrammer.'
     plus_loin: |-
-      **À quoi il est relié.** Les 38 broches du DevKit sont reliées une à une aux pastilles des deux supports. Le DevKit reçoit sa 5 V sur la broche `VIN_5V`, qui arrive du rail `+5V` à travers la diode D5. Sa sortie 3,3 V (`+3V3`, broche 1) alimente le point de test TP4. Les trois broches `GND` sont la masse. Le reste porte les signaux de la carte : `EN`, les entrées `ADC_*`, `I2C_SCL`, `I2C_SDA`, `ONEWIRE`, `GATE`, les sorties relais et servos. GPIO0 et les broches de la mémoire flash ne sont reliés à rien.
+      **À quoi il est relié.** Les 38 broches du DevKit sont reliées une à une aux pastilles des deux supports. Le DevKit reçoit son 5 V sur la broche `VIN_5V`, qui arrive du rail `+5V` à travers la diode D5 (ou à travers le cavalier JP22 quand il est posé, comme sur n3pp). Sa sortie 3,3 V (`+3V3`, broche 1) alimente le point de test TP4. Les trois broches `GND` sont la masse. Le reste porte les signaux de la carte : `EN`, les entrées `ADC_*`, `I2C_SCL`, `I2C_SDA`, `ONEWIRE`, `GATE`, les sorties relais et servos. GPIO0 et les broches de la mémoire flash ne sont reliés à rien.
 
       **Pourquoi des supports.** Le DevKit est la pièce la plus chère de la carte. Soudé, il serait impossible à changer sans dessouder 38 broches. Enfiché, il se retire en le tirant droit. Le guide ajoute de ne jamais chauffer le DevKit lui-même.
 
-      **La rangée de droite.** La carte prévoit deux positions pour la rangée de droite, à 25,4 mm ou à 22,86 mm de la rangée de gauche, car tous les DevKit n'ont pas la même largeur. On ne soude le support de droite qu'à la position qui correspond à ton module. La position à 25,4 mm est celle du DevKit d'Oliv [à vérifier : à confirmer par Oliv avec le DevKit réel]. Avant de souder, compare l'ordre des 38 étiquettes du module avec la carte. Le sens est donné par la sérigraphie : antenne vers le haut, USB vers le bas.
+      **La rangée de droite.** La carte prévoit deux positions pour la rangée de droite, à 25,4 mm ou à 22,86 mm de la rangée de gauche, car tous les DevKit n'ont pas la même largeur. On ne soude le support de droite qu'à la position qui correspond à ton module. La position à 25,4 mm est celle du DevKit d'Oliv : les guides de profil donnent cet écart [mesuré par Oliv, 07/12/2026], le guide commun attend encore cette confirmation. Avant de souder, compare l'ordre des 38 étiquettes du module avec la carte. Le sens est donné par la sérigraphie : antenne vers le haut, USB vers le bas.
 
       **Sans eux.** Sans supports, le DevKit devrait être soudé. Sans DevKit, la carte n'a ni cerveau ni Wi-Fi, et les contrôles C9 du guide commun ne peuvent pas se faire. Les supports ne touchent pas à l'alimentation : le DevKit n'est enfiché qu'après les contrôles de la section 7 du guide commun.
-    voir: [D5, TP4]
+    voir:
+      - D5
+      - TP4
 
 H1:
-  - profils: [msp1, n3pp, ffp5cs-230v, ffp5cs-12v]
-    generique: |-
-      H1 est un trou de fixation : un simple trou rond dans la carte, sans cuivre à souder. Il reçoit une vis M3 (3 mm de diamètre) et une entretoise, un petit cylindre qui écarte la carte de son support. Avec les cinq autres, il tient la carte dans le boîtier.
+  - profils:
+      - msp1
+      - n3pp
+      - ffp5cs-230v
+      - ffp5cs-12v
+    generique: 'H1 est un trou de fixation : un simple trou rond dans la carte, sans cuivre à souder. Il reçoit une vis M3 (3 mm de diamètre) et une entretoise, un petit cylindre qui écarte la carte de son support. Avec les cinq autres, il tient la carte dans le boîtier.'
     plus_loin: |-
       **Où il est.** H1 est l'un des deux trous du haut de la carte, dans un coin. H3 et H4 sont ses équivalents en bas, H6 et H7 sont plus au milieu. Le numéro H5 n'existe plus : le trou qui portait ce repère a disparu quand la carte a perdu sa zone du secteur (révision 0.3).
 
@@ -28,9 +36,12 @@ H1:
       **Pourquoi M3.** C'est le diamètre de vis prévu par la conception : l'empreinte est un trou de 3,2 mm pour une vis M3. Aucune vis en nylon n'est imposée depuis la révision 0.3. La vis et l'entretoise sont de la visserie à acheter à part, sans lien avec les autres pièces.
 
 H2:
-  - profils: [msp1, n3pp, ffp5cs-230v, ffp5cs-12v]
-    generique: |-
-      H2 est un trou de fixation : un simple trou rond dans la carte, sans cuivre à souder. Il reçoit une vis M3 (3 mm de diamètre) et une entretoise, un petit cylindre qui écarte la carte de son support. Avec les cinq autres, il tient la carte dans le boîtier.
+  - profils:
+      - msp1
+      - n3pp
+      - ffp5cs-230v
+      - ffp5cs-12v
+    generique: 'H2 est un trou de fixation : un simple trou rond dans la carte, sans cuivre à souder. Il reçoit une vis M3 (3 mm de diamètre) et une entretoise, un petit cylindre qui écarte la carte de son support. Avec les cinq autres, il tient la carte dans le boîtier.'
     plus_loin: |-
       **Où il est.** H2 est le deuxième trou du haut de la carte, dans le coin opposé à H1. H3 et H4 sont ses équivalents en bas, H6 et H7 sont plus au milieu. Le numéro H5 n'existe plus : le trou qui portait ce repère a disparu quand la carte a perdu sa zone du secteur (révision 0.3).
 
@@ -41,9 +52,12 @@ H2:
       **Pourquoi M3.** C'est le diamètre de vis prévu par la conception : l'empreinte est un trou de 3,2 mm pour une vis M3. Aucune vis en nylon n'est imposée depuis la révision 0.3. La vis et l'entretoise sont de la visserie à acheter à part, sans lien avec les autres pièces.
 
 H3:
-  - profils: [msp1, n3pp, ffp5cs-230v, ffp5cs-12v]
-    generique: |-
-      H3 est un trou de fixation : un simple trou rond dans la carte, sans cuivre à souder. Il reçoit une vis M3 (3 mm de diamètre) et une entretoise, un petit cylindre qui écarte la carte de son support. Avec les cinq autres, il tient la carte dans le boîtier.
+  - profils:
+      - msp1
+      - n3pp
+      - ffp5cs-230v
+      - ffp5cs-12v
+    generique: 'H3 est un trou de fixation : un simple trou rond dans la carte, sans cuivre à souder. Il reçoit une vis M3 (3 mm de diamètre) et une entretoise, un petit cylindre qui écarte la carte de son support. Avec les cinq autres, il tient la carte dans le boîtier.'
     plus_loin: |-
       **Où il est.** H3 est l'un des deux trous du bas de la carte, dans un coin. H1 et H2 sont ses équivalents en haut, H6 et H7 sont plus au milieu. Le numéro H5 n'existe plus : le trou qui portait ce repère a disparu quand la carte a perdu sa zone du secteur (révision 0.3).
 
@@ -54,9 +68,12 @@ H3:
       **Pourquoi M3.** C'est le diamètre de vis prévu par la conception : l'empreinte est un trou de 3,2 mm pour une vis M3. Aucune vis en nylon n'est imposée depuis la révision 0.3. La vis et l'entretoise sont de la visserie à acheter à part, sans lien avec les autres pièces.
 
 H4:
-  - profils: [msp1, n3pp, ffp5cs-230v, ffp5cs-12v]
-    generique: |-
-      H4 est un trou de fixation : un simple trou rond dans la carte, sans cuivre à souder. Il reçoit une vis M3 (3 mm de diamètre) et une entretoise, un petit cylindre qui écarte la carte de son support. Avec les cinq autres, il tient la carte dans le boîtier.
+  - profils:
+      - msp1
+      - n3pp
+      - ffp5cs-230v
+      - ffp5cs-12v
+    generique: 'H4 est un trou de fixation : un simple trou rond dans la carte, sans cuivre à souder. Il reçoit une vis M3 (3 mm de diamètre) et une entretoise, un petit cylindre qui écarte la carte de son support. Avec les cinq autres, il tient la carte dans le boîtier.'
     plus_loin: |-
       **Où il est.** H4 est le deuxième trou du bas de la carte, dans le coin opposé à H3. H1 et H2 sont ses équivalents en haut, H6 et H7 sont plus au milieu. Le numéro H5 n'existe plus : le trou qui portait ce repère a disparu quand la carte a perdu sa zone du secteur (révision 0.3).
 
@@ -67,9 +84,12 @@ H4:
       **Pourquoi M3.** C'est le diamètre de vis prévu par la conception : l'empreinte est un trou de 3,2 mm pour une vis M3. Aucune vis en nylon n'est imposée depuis la révision 0.3. La vis et l'entretoise sont de la visserie à acheter à part, sans lien avec les autres pièces.
 
 H6:
-  - profils: [msp1, n3pp, ffp5cs-230v, ffp5cs-12v]
-    generique: |-
-      H6 est un trou de fixation : un simple trou rond dans la carte, sans cuivre à souder. Il reçoit une vis M3 (3 mm de diamètre) et une entretoise, un petit cylindre qui écarte la carte de son support. Avec les cinq autres, il tient la carte dans le boîtier.
+  - profils:
+      - msp1
+      - n3pp
+      - ffp5cs-230v
+      - ffp5cs-12v
+    generique: 'H6 est un trou de fixation : un simple trou rond dans la carte, sans cuivre à souder. Il reçoit une vis M3 (3 mm de diamètre) et une entretoise, un petit cylindre qui écarte la carte de son support. Avec les cinq autres, il tient la carte dans le boîtier.'
     plus_loin: |-
       **Où il est.** H6 n'est pas dans un coin : il est vers le milieu de la carte, côté bas. Le fichier de conception le place « au milieu de la zone logique » [à vérifier : position exacte sur la carte réelle]. Il soutient la carte là où les coins ne suffisent pas, car la carte est longue. H7 en est le jumeau, plus loin sur la même ligne.
 
@@ -80,9 +100,12 @@ H6:
       **Pourquoi M3.** C'est le diamètre de vis prévu par la conception : l'empreinte est un trou de 3,2 mm pour une vis M3. Aucune vis en nylon n'est imposée depuis la révision 0.3.
 
 H7:
-  - profils: [msp1, n3pp, ffp5cs-230v, ffp5cs-12v]
-    generique: |-
-      H7 est un trou de fixation : un simple trou rond dans la carte, sans cuivre à souder. Il reçoit une vis M3 (3 mm de diamètre) et une entretoise, un petit cylindre qui écarte la carte de son support. Avec les cinq autres, il tient la carte dans le boîtier.
+  - profils:
+      - msp1
+      - n3pp
+      - ffp5cs-230v
+      - ffp5cs-12v
+    generique: 'H7 est un trou de fixation : un simple trou rond dans la carte, sans cuivre à souder. Il reçoit une vis M3 (3 mm de diamètre) et une entretoise, un petit cylindre qui écarte la carte de son support. Avec les cinq autres, il tient la carte dans le boîtier.'
     plus_loin: |-
       **Où il est.** H7 n'est pas dans un coin : il est vers le milieu de la carte, côté bas, plus loin que H6 sur la même ligne. Le fichier de conception le place « au milieu de la zone logique » [à vérifier : position exacte sur la carte réelle]. Il soutient la carte là où les coins ne suffisent pas, car la carte est longue.
 
@@ -93,105 +116,158 @@ H7:
       **Pourquoi M3.** C'est le diamètre de vis prévu par la conception : l'empreinte est un trou de 3,2 mm pour une vis M3. Aucune vis en nylon n'est imposée depuis la révision 0.3.
 
 TP1:
-  - profils: [msp1, n3pp, ffp5cs-230v, ffp5cs-12v]
-    generique: |-
-      TP1 est un point de test : un petit plot rond où l'on soude une boucle de fil ou un picot, pour y poser la pointe du multimètre. Il est relié à `GND`, la masse, le point de départ de toutes les tensions de la carte. C'est là que va la pointe noire pendant les contrôles.
+  - profils:
+      - msp1
+      - n3pp
+      - ffp5cs-230v
+      - ffp5cs-12v
+    generique: 'TP1 est un point de test : un petit plot rond où l''on soude une boucle de fil ou un picot, pour y poser la pointe du multimètre. Il est relié à `GND`, la masse, le point de départ de toutes les tensions de la carte. C''est là que va la pointe noire pendant les contrôles.'
     plus_loin: |-
       **À quoi il est relié.** TP1 est relié au réseau `GND`, comme les broches de masse du DevKit et tous les composants. Aucune pièce n'est entre le plot et la masse. Les quatre plots TP1 à TP4 sont côte à côte, dans l'ordre : masse, `+5V`, `+3V3_SW`, `+3V3`.
 
       **Comment on s'en sert.** Une tension se mesure toujours entre deux points. TP1 est le point de référence : on y pose la pointe noire, et la pointe rouge va sur TP2, TP3 ou TP4. Au contrôle C6 (carte non alimentée), on cherche un court-circuit entre TP2 et TP1, puis entre TP3 et TP1 : il ne doit pas y avoir de bip continu. Les valeurs en ohms à attendre restent à relever sur la première carte [à vérifier]. Aux contrôles C8 et C9, TP1 sert de référence aux lectures de tension.
 
       **Sans lui.** La carte fonctionnerait, mais tu devrais chercher une masse ailleurs (un bornier, une broche du DevKit) pour mesurer. C'est plus long et plus risqué avec une pointe qui glisse. Comme TP1 sert aux contrôles avant la première mise sous tension, le guide compte les quatre plots parmi les pièces d'alimentation : ils touchent aux rails de la carte.
-    voir: [TP2, TP3, TP4]
+    voir:
+      - TP2
+      - TP3
+      - TP4
 
 TP2:
-  - profils: [msp1, ffp5cs-12v]
-    generique: |-
-      TP2 est un point de test : un petit plot rond où l'on soude une boucle de fil ou un picot, pour y poser la pointe du multimètre. Il est relié au rail `+5V`, le fil qui distribue le 5 V à la carte. Tu le mesures pour vérifier que la source arrive bien.
+  - profils:
+      - msp1
+      - ffp5cs-12v
+    generique: 'TP2 est un point de test : un petit plot rond où l''on soude une boucle de fil ou un picot, pour y poser la pointe du multimètre. Il est relié au rail `+5V`, le fil qui distribue le 5 V à la carte. Tu le mesures pour vérifier que la source arrive bien.'
     plus_loin: |-
       **À quoi il est relié.** TP2 est sur le rail `+5V`, après la protection d'entrée (Q12). Le DevKit est alimenté depuis ce rail à travers D5, et le rail `+3V3_SW` des capteurs est fabriqué à partir de lui.
 
       **Ce que tu dois lire.** Au contrôle C6 (carte non alimentée), pas de bip continu entre TP2 et TP1. Au contrôle C8 (sans DevKit), TP2 est légèrement en dessous de 5,2 V : la chute dans Q12 est de quelques dixièmes de volt au plus [simulé]. Au contrôle C9 (avec DevKit), TP2 vaut environ 5,1 V [simulé, source à 5,2 V, JP22 ôté].
 
-      **L'USB.** Le guide de ton profil dit que l'USB en même temps que la source est permis quand JP22 est sans cavalier. Il garde un test à faire une fois, après C9 : source débranchée, USB laissé branché, le DevKit doit rester allumé et TP2 doit tomber à 0 V [à vérifier sur la première carte, MODULES_RELAIS.md].
+      **L'USB.** Le guide de ton profil dit que l'USB en même temps que la source est permis quand JP22 est sans cavalier. Sur msp1 seulement, le guide ajoute un test à faire une fois, après C9 : source débranchée, USB laissé branché, le DevKit doit rester allumé et TP2 doit tomber à 0 V [à vérifier sur la première carte, MODULES_RELAIS.md].
 
       **Sans lui.** Tu n'aurais aucun endroit pratique pour vérifier le 5 V avant d'enficher le DevKit. C'est pourquoi TP2 compte comme pièce d'alimentation : il touche au rail principal.
-    voir: [TP1, TP3, TP4, D5, JP22]
-  - profils: [n3pp]
-    generique: |-
-      TP2 est un point de test : un petit plot rond où l'on soude une boucle de fil ou un picot, pour y poser la pointe du multimètre. Il est relié au rail `+5V`, le fil qui distribue le 5 V à la carte. Tu le mesures pour vérifier que le chargeur arrive bien.
+    voir:
+      - TP1
+      - TP3
+      - TP4
+      - D5
+      - JP22
+  - profils:
+      - n3pp
+    generique: 'TP2 est un point de test : un petit plot rond où l''on soude une boucle de fil ou un picot, pour y poser la pointe du multimètre. Il est relié au rail `+5V`, le fil qui distribue le 5 V à la carte. Tu le mesures pour vérifier que le chargeur arrive bien.'
     plus_loin: |-
-      **À quoi il est relié.** TP2 est sur le rail `+5V`, après la protection d'entrée (Q12). Le DevKit est alimenté depuis ce rail à travers D5, et le rail `+3V3_SW` des capteurs est fabriqué à partir de lui. Sur n3pp, la source est le chargeur 5 V.
+      **À quoi il est relié.** TP2 est sur le rail `+5V`, après la protection d'entrée (Q12). Le DevKit est alimenté depuis ce rail à travers le cavalier JP22, posé sur n3pp (D5 est contournée), et le rail `+3V3_SW` des capteurs est fabriqué à partir de lui. Sur n3pp, la source est le chargeur 5 V.
 
       **Ce que tu dois lire.** Au contrôle C6 (carte non alimentée), pas de bip continu entre TP2 et TP1. Au contrôle C8 (sans DevKit), TP2 est légèrement en dessous de la tension du chargeur. Au contrôle C9 (avec DevKit), TP2 est proche de 5,0 V [estimé, non simulé pour n3pp].
 
       **L'USB.** Le guide de n3pp dit : « Pas de câble USB tant que le chargeur est branché : JP22 est posé. »
 
       **Sans lui.** Tu n'aurais aucun endroit pratique pour vérifier le 5 V avant d'enficher le DevKit. C'est pourquoi TP2 compte comme pièce d'alimentation : il touche au rail principal.
-    voir: [TP1, TP3, TP4, D5, JP22]
-  - profils: [ffp5cs-230v]
-    generique: |-
-      TP2 est un point de test : un petit plot rond où l'on soude une boucle de fil ou un picot, pour y poser la pointe du multimètre. Il est relié au rail `+5V`, le fil qui distribue le 5 V à la carte. Tu le mesures pour vérifier que le bloc 5 V arrive bien.
+    voir:
+      - TP1
+      - TP3
+      - TP4
+      - D5
+      - JP22
+  - profils:
+      - ffp5cs-230v
+    generique: 'TP2 est un point de test : un petit plot rond où l''on soude une boucle de fil ou un picot, pour y poser la pointe du multimètre. Il est relié au rail `+5V`, le fil qui distribue le 5 V à la carte. Tu le mesures pour vérifier que le bloc 5 V arrive bien.'
     plus_loin: |-
       **À quoi il est relié.** TP2 est sur le rail `+5V`, après la protection d'entrée (Q12). Le DevKit est alimenté depuis ce rail à travers D5, et le rail `+3V3_SW` des capteurs est fabriqué à partir de lui. Sur ffp5cs 230 V, la source est un bloc 5 V externe : le 230 V reste hors de la carte.
 
       **Ce que tu dois lire.** Au contrôle C6 (carte non alimentée), pas de bip continu entre TP2 et TP1. Au contrôle C8 (sans DevKit), TP2 est légèrement en dessous de la tension du bloc. Au contrôle C9 (avec DevKit), avec une source à 5,2 V et JP22 sans cavalier, TP2 vaut environ 5,1 V [simulé].
 
-      **La mesure qui décide de JP22.** Le guide demande de brancher le bloc avec le DevKit et quatre modules relais collés, puis de lire la tension sur TP2 [à vérifier : procédure à valider par Oliv avant usage]. Il note ensuite que 5,2 V ou plus veut dire JP22 ôté, et que 5,0 V ou moins veut dire JP22 posé, sans jamais d'USB [à vérifier : procédure à valider par Oliv avant usage]. L'USB en même temps n'est permis que si JP22 est sans cavalier.
+      **La mesure qui décide de JP22.** Le guide demande de brancher le bloc avec le DevKit et quatre modules relais collés, puis de lire la tension sur TP2 [à vérifier : procédure à valider par Oliv avant usage]. Il note ensuite que 5,2 V ou plus veut dire JP22 ôté, et que 5,0 V ou moins veut dire JP22 posé, sans jamais d'USB [à vérifier : procédure à valider par Oliv avant usage]. Le guide est formel : « Tant que cette mesure manque, JP22 reste sans cavalier et l'USB ne se branche jamais avec le bloc. » Une fois le bloc mesuré, l'USB en même temps ne sera permis que si JP22 est sans cavalier.
 
       **Sans lui.** Tu n'aurais aucun endroit pratique pour lire cette tension. C'est pourquoi TP2 compte comme pièce d'alimentation : il touche au rail principal.
-    voir: [TP1, TP3, TP4, D5, JP22]
+    voir:
+      - TP1
+      - TP3
+      - TP4
+      - D5
+      - JP22
 
 TP3:
-  - profils: [msp1]
-    generique: |-
-      TP3 est un point de test : un petit plot rond où l'on soude une boucle de fil ou un picot, pour y poser la pointe du multimètre. Il est relié au rail `+3V3_SW`, le 3,3 V réservé aux capteurs, que la carte peut couper.
+  - profils:
+      - msp1
+    generique: 'TP3 est un point de test : un petit plot rond où l''on soude une boucle de fil ou un picot, pour y poser la pointe du multimètre. Il est relié au rail `+3V3_SW`, le 3,3 V réservé aux capteurs, que la carte peut couper.'
     plus_loin: |-
       **À quoi il est relié.** TP3 est sur la sortie du régulateur U1, qui fabrique le 3,3 V des capteurs. U1 reçoit le 5 V à travers le transistor Q7, un interrupteur commandé par le DevKit (signal `GATE`, GPIO13). Quand Q7 est ouvert, le rail est coupé.
 
       **Ce que tu dois lire.** Au contrôle C6 (carte non alimentée), pas de bip continu entre TP3 et TP1. Au contrôle C8 (sans DevKit), TP3 lit 0 V : JP1 est parqué en 2-3 et le GPIO13 est absent, donc le rail capteurs est coupé [simulé]. Ce résultat est donc normal, pas une panne.
 
       **Sans lui.** Tu ne pourrais pas voir si l'interrupteur coupe bien le rail des capteurs. C'est pourquoi TP3 compte comme pièce d'alimentation : il touche à un rail de la carte.
-    voir: [TP1, TP2, TP4, JP1, Q7, U1]
-  - profils: [n3pp]
-    generique: |-
-      TP3 est un point de test : un petit plot rond où l'on soude une boucle de fil ou un picot, pour y poser la pointe du multimètre. Il est relié au rail `+3V3_SW`, le 3,3 V réservé aux capteurs, que la carte peut couper.
+    voir:
+      - TP1
+      - TP2
+      - TP4
+      - JP1
+      - Q7
+      - U1
+  - profils:
+      - n3pp
+    generique: 'TP3 est un point de test : un petit plot rond où l''on soude une boucle de fil ou un picot, pour y poser la pointe du multimètre. Il est relié au rail `+3V3_SW`, le 3,3 V réservé aux capteurs, que la carte peut couper.'
     plus_loin: |-
       **À quoi il est relié.** TP3 est sur la sortie du régulateur U1, qui fabrique le 3,3 V des capteurs. U1 reçoit le 5 V à travers le transistor Q7, un interrupteur commandé par le DevKit (signal `GATE`, GPIO13). Quand Q7 est ouvert, le rail est coupé.
 
       **Ce que tu dois lire.** Au contrôle C6 (carte non alimentée), pas de bip continu entre TP3 et TP1. Au contrôle C8 (sans DevKit), TP3 lit 0 V : JP1 est parqué en 2-3 et le GPIO13 est absent, donc le rail capteurs est coupé [à vérifier : seuls les chiffres de msp1 sont simulés]. Ce résultat serait donc normal, pas une panne.
 
       **Sans lui.** Tu ne pourrais pas voir si l'interrupteur coupe bien le rail des capteurs. C'est pourquoi TP3 compte comme pièce d'alimentation : il touche à un rail de la carte.
-    voir: [TP1, TP2, TP4, JP1, Q7, U1]
-  - profils: [ffp5cs-230v, ffp5cs-12v]
-    generique: |-
-      TP3 est un point de test : un petit plot rond où l'on soude une boucle de fil ou un picot, pour y poser la pointe du multimètre. Il est relié au rail `+3V3_SW`, le 3,3 V réservé aux capteurs. Sur ffp5cs, ce rail n'est pas coupé.
+    voir:
+      - TP1
+      - TP2
+      - TP4
+      - JP1
+      - Q7
+      - U1
+  - profils:
+      - ffp5cs-230v
+      - ffp5cs-12v
+    generique: 'TP3 est un point de test : un petit plot rond où l''on soude une boucle de fil ou un picot, pour y poser la pointe du multimètre. Il est relié au rail `+3V3_SW`, le 3,3 V réservé aux capteurs. Sur ffp5cs, ce rail n''est pas coupé.'
     plus_loin: |-
       **À quoi il est relié.** TP3 est sur la sortie du régulateur U1, qui fabrique le 3,3 V des capteurs. Sur ffp5cs, JP1 est fermé : il court-circuite l'interrupteur Q7, donc U1 est alimenté en permanence.
 
       **Ce que tu dois lire.** Au contrôle C6 (carte non alimentée), pas de bip continu entre TP3 et TP1. Au contrôle C8 (sans DevKit), TP3 est alimenté par U1 et doit lire environ 3,3 V [à vérifier : non simulé pour ffp5cs]. Sur msp1 et n3pp, le rail est au contraire coupé en C8 : ne confonds pas les profils.
 
       **Sans lui.** Tu ne pourrais pas vérifier que les capteurs reçoivent bien leur 3,3 V avant d'enficher le DevKit. C'est pourquoi TP3 compte comme pièce d'alimentation : il touche à un rail de la carte.
-    voir: [TP1, TP2, TP4, JP1, Q7, U1]
+    voir:
+      - TP1
+      - TP2
+      - TP4
+      - JP1
+      - Q7
+      - U1
 
 TP4:
-  - profils: [msp1, ffp5cs-230v, ffp5cs-12v]
-    generique: |-
-      TP4 est un point de test : un petit plot rond où l'on soude une boucle de fil ou un picot, pour y poser la pointe du multimètre. Il est relié au `+3V3` du DevKit, le 3,3 V que fabrique la petite carte elle-même. Il n'a de tension que quand le DevKit est enfiché.
+  - profils:
+      - msp1
+      - ffp5cs-230v
+      - ffp5cs-12v
+    generique: 'TP4 est un point de test : un petit plot rond où l''on soude une boucle de fil ou un picot, pour y poser la pointe du multimètre. Il est relié au `+3V3` du DevKit, le 3,3 V que fabrique la petite carte elle-même. Il n''a de tension que quand le DevKit est enfiché.'
     plus_loin: |-
       **À quoi il est relié.** TP4 est sur la broche 1 de A1, la sortie `+3V3` du DevKit. Cette tension est fabriquée par le régulateur du DevKit à partir de `VIN_5V`, qui arrive du rail `+5V` à travers D5. Ce n'est pas le rail des capteurs, `+3V3_SW`, qui est celui de TP3.
 
       **Ce que tu dois lire.** Au contrôle C9 (avec DevKit), TP4 lit environ 3,30 V [simulé, source à 5,2 V, JP22 ôté]. Sans DevKit, il n'y a rien à lire, puisque la source de cette tension est le DevKit.
 
       **Sans lui.** Tu ne saurais pas si le DevKit est bien alimenté et bien enfiché dans ses supports. C'est pourquoi TP4 compte comme pièce d'alimentation : il touche à un rail de la carte.
-    voir: [TP1, TP2, TP3, A1, D5]
-  - profils: [n3pp]
-    generique: |-
-      TP4 est un point de test : un petit plot rond où l'on soude une boucle de fil ou un picot, pour y poser la pointe du multimètre. Il est relié au `+3V3` du DevKit, le 3,3 V que fabrique la petite carte elle-même. Il n'a de tension que quand le DevKit est enfiché.
+    voir:
+      - TP1
+      - TP2
+      - TP3
+      - A1
+      - D5
+  - profils:
+      - n3pp
+    generique: 'TP4 est un point de test : un petit plot rond où l''on soude une boucle de fil ou un picot, pour y poser la pointe du multimètre. Il est relié au `+3V3` du DevKit, le 3,3 V que fabrique la petite carte elle-même. Il n''a de tension que quand le DevKit est enfiché.'
     plus_loin: |-
-      **À quoi il est relié.** TP4 est sur la broche 1 de A1, la sortie `+3V3` du DevKit. Cette tension est fabriquée par le régulateur du DevKit à partir de `VIN_5V`, qui arrive du rail `+5V` à travers D5. Ce n'est pas le rail des capteurs, `+3V3_SW`, qui est celui de TP3.
+      **À quoi il est relié.** TP4 est sur la broche 1 de A1, la sortie `+3V3` du DevKit. Cette tension est fabriquée par le régulateur du DevKit à partir de `VIN_5V`, qui arrive du rail `+5V` à travers le cavalier JP22 (posé sur n3pp, il contourne D5). Ce n'est pas le rail des capteurs, `+3V3_SW`, qui est celui de TP3.
 
       **Ce que tu dois lire.** Au contrôle C9 (avec DevKit), TP4 lit environ 3,30 V [estimé, non simulé pour n3pp]. Sans DevKit, il n'y a rien à lire, puisque la source de cette tension est le DevKit.
 
       **Sans lui.** Tu ne saurais pas si le DevKit est bien alimenté et bien enfiché dans ses supports. C'est pourquoi TP4 compte comme pièce d'alimentation : il touche à un rail de la carte.
-    voir: [TP1, TP2, TP3, A1, D5]
+    voir:
+      - TP1
+      - TP2
+      - TP3
+      - A1
+      - D5
