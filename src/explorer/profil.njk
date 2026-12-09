@@ -1,0 +1,96 @@
+---
+layout: base.njk
+pagination:
+  data: explorer.profils
+  size: 1
+  alias: p
+permalink: "/explorer/{{ p.id }}/"
+eleventyComputed:
+  titre: "Explorer {{ p.nom }}"
+  guide: "{{ p.id }}"
+mode: explorer
+---
+<link rel="stylesheet" href="/css/explorer.css">
+<script type="application/json" id="donnees-explorer">{{ p | json | safe }}</script>
+<div class="explorer" id="explorer" data-profil="{{ p.id }}">
+  <h1>Explorer {{ p.nom }}</h1>
+  <p class="intro-explorer">Carte en 3D : tourne-la (glisser), zoome (pincer ou molette), touche une pièce pour la connaître. Rien à faire ici ne change ton avancement : pour souder, va dans <a href="/souder/{{ p.id }}/">Souder {{ p.nom }}</a>.</p>
+  <p class="note-explorer"><b>Explorer ne remplace pas le guide.</b> Les avertissements de sécurité{% if p.id == 'ffp5cs-230v' %} (dont la partie « Le 230 V »){% endif %} et les contrôles avant la mise sous tension sont dans le <a href="/guide/{{ p.id }}/">guide de {{ p.nom }}</a> : lis-les avant de souder.</p>
+
+  <noscript><p class="carnet">Le modèle 3D a besoin de JavaScript. La liste des pièces ci-dessous marche sans, et le <a href="/guide/{{ p.id }}/">guide complet</a> aussi.</p></noscript>
+
+  <div class="ex-grille">
+    <div class="ex-scene">
+      <div class="ex-viewer" id="ex-viewer" data-etat="attente">
+        <model-viewer id="ex-mv" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1.05"
+          camera-orbit="0deg 28deg 88%" min-camera-orbit="auto 0deg 4%" max-camera-orbit="auto 88deg auto"
+          alt="Carte n3-universal {{ p.nom }} en 3D, vue de dessus et de côté, avec ses {{ p.quantite }} pièces posées. La liste des pièces sous le modèle donne les mêmes informations en texte."><div slot="progress-bar"></div></model-viewer>
+        <div class="ex-chargement" id="ex-chargement" role="status">
+          <span id="ex-chargement-texte">Le modèle 3D se charge à l'ouverture de la page…</span>
+          <progress id="ex-progres" max="100" value="0" aria-label="Chargement du modèle 3D"></progress>
+        </div>
+      </div>
+      <div class="ex-repli carnet" id="ex-repli" hidden>
+        <h2>La 3D n'est pas disponible ici</h2>
+        <p id="ex-repli-motif">Ton navigateur ne peut pas afficher la 3D (WebGL absent ou modèle non chargé).</p>
+        <p>Tu peux quand même tout faire : la <a href="#ex-liste">liste des pièces</a> est juste en dessous, et pour souder, ouvre <a class="btn plein" href="/souder/{{ p.id }}/">Souder {{ p.nom }}</a> ou le <a href="/guide/{{ p.id }}/">guide complet</a>.</p>
+      </div>
+      <div class="ex-vues" id="ex-vues" role="group" aria-label="Point de vue" hidden>
+        <button type="button" data-vue="dessus">Vue de dessus</button>
+        <button type="button" data-vue="biais">Vue en biais</button>
+        <button type="button" data-vue="recentrer">Recentrer</button>
+      </div>
+    </div>
+
+    <aside class="ex-panneau carnet" aria-labelledby="ex-panneau-titre">
+      <h2 id="ex-panneau-titre">Pièce choisie</h2>
+      <div id="ex-panneau" aria-live="polite">
+        <p class="ex-vide">Touche une pièce sur la carte ou dans la liste.</p>
+      </div>
+      <h3>Repères</h3>
+      <ul class="ex-legende">
+        <li><span class="pastille choisie" aria-hidden="true"></span> Pièce choisie</li>
+        <li><span class="pastille etape" aria-hidden="true"></span> Pièces de l'étape</li>
+        <li><span class="pastille polarisee" aria-hidden="true"></span> <b>±</b> Polarisée : le sens compte</li>
+        <li><span class="pastille alim" aria-hidden="true"></span> <b>⚡</b> Touche à l'alimentation</li>
+      </ul>
+    </aside>
+  </div>
+
+  <section class="ex-reglages carnet" aria-labelledby="ex-reglages-titre">
+    <h2 id="ex-reglages-titre">Montrer</h2>
+    <p class="ex-aide" id="ex-aide-etape">Allume les pièces d'une étape (les autres s'estompent) :</p>
+    <div class="ex-etapes" role="group" aria-labelledby="ex-aide-etape">
+      <button type="button" class="ex-puce" data-etape="0" aria-pressed="true">Toutes</button>
+      {% for e in p.etapes %}
+      <button type="button" class="ex-puce" data-etape="{{ e.n }}" aria-pressed="false" title="{{ e.titre }}">Étape {{ e.n }} <small>{{ e.titre }}</small></button>
+      {% endfor %}
+    </div>
+    <p class="ex-aide">Repérer les pièces à ne pas rater :</p>
+    <div class="ex-filtres" role="group" aria-label="Pièces à repérer">
+      <button type="button" class="ex-filtre" data-filtre="p" aria-pressed="false"><b aria-hidden="true">±</b> Polarisées ({{ p.nbPolarisees }})</button>
+      <button type="button" class="ex-filtre" data-filtre="a" aria-pressed="false"><b aria-hidden="true">⚡</b> Alimentation ({{ p.nbAlim }})</button>
+    </div>
+    <p class="ex-compte" id="ex-compte" role="status"></p>
+  </section>
+
+  <section class="ex-liste" id="ex-liste" aria-labelledby="ex-liste-titre">
+    <h2 id="ex-liste-titre">Toutes les pièces, par étape</h2>
+    <p>Même contenu que la 3D, en texte. Touche une pièce pour la montrer dans le panneau et sur la carte.</p>
+    {% for e in p.etapes %}
+    <section class="ex-groupe" data-etape="{{ e.n }}">
+      <h3>Étape {{ e.n }} · {{ e.titre }}</h3>
+      <ul>
+        {% for r in e.refs %}{% set x = p.pieces[r] %}
+        <li class="ex-piece" data-ref="{{ r }}" data-pol="{{ 1 if x.p else 0 }}" data-alim="{{ 1 if x.a else 0 }}">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="{{ r }}, {{ x.v }}{% if x.p %}, polarisée{% endif %}{% if x.a %}, touche à l'alimentation{% endif %}"><b>{{ r }}</b> <span class="valeur">{{ x.v }}</span></button>
+          <span class="ex-marques">{% if x.p %}<span class="marque pol"><b aria-hidden="true">±</b> Polarisée</span>{% endif %}{% if x.a %}<span class="marque alim"><b aria-hidden="true">⚡</b> Alimentation</span>{% endif %}{% if not x.x %}<span class="marque hors">Pas dans le modèle 3D</span>{% endif %}</span>
+          <span class="ex-role">{{ x.r | safe }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </section>
+</div>
+<script type="module" src="/js/explorer.js"></script>

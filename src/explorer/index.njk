@@ -1,0 +1,18 @@
+---
+layout: base.njk
+titre: Explorer
+mode: explorer
+---
+<link rel="stylesheet" href="/css/explorer.css">
+<h1>Explorer la carte en 3D</h1>
+<p>Tourne la carte, zoome, touche une pièce : tu vois sa référence, sa valeur, à quoi elle sert et à quelle étape elle se pose. Tu peux aussi allumer toutes les pièces d'une étape, ou ne montrer que celles qui ont un sens ou qui touchent à l'alimentation.</p>
+<p class="note-explorer">Ce mode est facultatif : pour souder, le mode <a href="/souder/">Souder</a> et les <a href="/imprimer/">guides à imprimer</a> n'en ont pas besoin. Le modèle 3D (quelques Mo) ne se charge que lorsque tu ouvres la carte, et il faut un navigateur récent avec WebGL.</p>
+<h2>Choisis le modèle de ta carte</h2>
+<div class="tuiles">
+{% for g in explorer.profils %}
+  <a class="tuile" data-guide="{{ g.id }}" href="/explorer/{{ g.id }}/">
+    <img src="/img/logos/n3-{{ g.id }}.png" alt="" width="48" height="52">
+    <span><b>{{ g.nom }}</b>{{ g.resume }} {{ g.quantite }} pièces posées.</span>
+  </a>
+{% endfor %}
+</div>
