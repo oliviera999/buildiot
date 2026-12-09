@@ -224,7 +224,6 @@ Ajouts du chantier :
   sans K » pour qu'il s'affiche en bandeau jaune dans le mode Souder jusqu'à la vérification.
 - `src/souder/profil.njk` (chantier H) : la phrase « Fais maintenant C8 (sans DevKit), puis C9 (avec le
   DevKit), dans l'ordre. » pourrait ajouter « sous la surveillance d'un adulte », comme les guides.
-- `tests/souder.test.mjs` : sur trois passages complets de `npm test`, un échec isolé (ffp5cs 12 V,
-  « carte 7 », barre inchangée « 0/114 »), vert les deux autres fois et vert lancé seul. Cause probable : la boucle de pose
-  s'arrête à `i = 0` si le premier bouton n'est pas encore visible. Remède suggéré : attendre le bouton
-  (`await b.waitFor({ state: 'visible', timeout: 2000 })`) avant le test `isVisible()`.
+- `tests/souder.test.mjs` : un échec isolé vu en local (ffp5cs 12 V, « carte 7 », barre inchangée
+  « 0/114 ») : c'est la course corrigée par l'orchestrateur dans le socle (`d1b1b0d`, attente des boutons),
+  fusionnée dans cette branche. Mon test attend aussi le rendu des contrôles (5 s).

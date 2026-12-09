@@ -43,6 +43,8 @@ for (const profil of PROFILS) {
     await p.goto(`${base}/souder/${profil}/?carte=11`);
     await p.getByRole('button', { name: "C'est parti" }).click();
     await p.getByRole('button', { name: 'Contrôles', exact: true }).click();
+    // attendre le rendu d'Alpine (CI plus lente) avant de lire la liste
+    await p.locator('article.controle').nth(8).waitFor({ state: 'visible', timeout: 5000 });
     const ids = await p.locator('article.controle h3 span:first-child').allInnerTexts();
     assert.deepEqual(ids, ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9']);
     const c8 = p.locator('article.controle').nth(7);
