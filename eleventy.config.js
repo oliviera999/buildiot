@@ -10,6 +10,11 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ 'src/assets/js': 'js' });
   eleventyConfig.addPassthroughCopy({ 'deploy/.htaccess': '.htaccess' });
   eleventyConfig.addPassthroughCopy({ 'node_modules/alpinejs/dist/cdn.min.js': 'js/alpine.min.js' });
+  // Mode Explorer (3D) : model-viewer et son décodeur meshopt sont servis par le site (pas de CDN).
+  // meshopt_decoder.cjs est un script « classique » (UMD) : model-viewer le charge par balise <script>.
+  eleventyConfig.addPassthroughCopy({ 'node_modules/@google/model-viewer/dist/model-viewer.min.js': 'js/model-viewer.min.js' });
+  eleventyConfig.addPassthroughCopy({ 'node_modules/meshoptimizer/meshopt_decoder.cjs': 'js/meshopt_decoder.js' });
+  for (const p of PROFILS) eleventyConfig.addPassthroughCopy({ [`source/n3u/${p}/n3u-${p}.glb`]: `modeles/n3u-${p}.glb` });
   const polices = {
     cabin: ['400-normal', '400-italic', '600-normal', '700-normal'],
     raleway: ['500-normal', '700-normal', '800-normal'],

@@ -1,0 +1,282 @@
+// Mode Explorer : carte en 3D (model-viewer, servi par le site), panneau d'une pièce, surbrillance
+// par étape, repérage des pièces polarisées (±) et d'alimentation (⚡).
+// Tout marche aussi sans la 3D : la liste HTML des pièces, le panneau et les filtres restent actifs.
+// Le modèle ne se charge qu'à l'ouverture de cette page, jamais ailleurs sur le site.
+
+const racine = document.getElementById('explorer');
+if (racine) demarrer(racine);
+
+function demarrer(racine) {
+  const d = JSON.parse(document.getElementById('donnees-explorer').textContent);
+  const $ = (s, r = racine) => r.querySelector(s);
+  const $$ = (s, r = racine) => [...r.querySelectorAll(s)];
+  const mv = $('#ex-mv');
+  const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const etat = { etape: 0, filtres: { p: false, a: false }, choisie: null };
+  let scene3d = null; // accès à la scène three.js interne de model-viewer (voir acces3d)
+  let moteur = null; // surbrillance des pièces (null tant que le modèle n'est pas chargé)
+
+  // ---------- Panneau de la pièce choisie ----------
+  const echapper = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  function remplirPanneau() {
+    const cible = $('#ex-panneau');
+    const ref = etat.choisie;
+    if (!ref) {
+      cible.innerHTML = '<p class="ex-vide">Touche une pièce sur la carte ou dans la liste.</p>';
+      return;
+    }
+    const x = d.pieces[ref];
+    const e = d.etapes.find((s) => s.n === x.e);
+    const marques = [];
+    if (x.p) marques.push(`<p class="marque pol"><b aria-hidden="true">±</b> <b>Pièce polarisée :</b> le sens compte.</p><p class="ex-sens"><b>Sens :</b> ${echapper(x.s)}</p>`);
+    if (x.a) {
+      const entree = ref === 'J1' || ref === 'J2' ? ' Selon l\'entrée 5 V que tu utilises (réglage de départ du mode Souder).' : '';
+      marques.push(`<p class="marque alim"><b aria-hidden="true">⚡</b> <b>Touche à l'alimentation.</b>${entree}</p>`);
+    }
+    if (!x.x) marques.push('<p class="marque hors">Cette pièce n\'est pas dessinée dans le modèle 3D (elle se pose quand même, voir le guide).</p>');
+    cible.innerHTML = `
+      <p class="ex-ref-gros">${echapper(ref)}</p>
+      <p class="ex-valeur">${echapper(x.v)}</p>
+      <p class="ex-role-panneau">${x.r}</p>
+      ${marques.join('')}
+      <p class="ex-etape-panneau">Se pose à l'<b>étape ${x.e}</b>${e ? ` · ${echapper(e.titre)}` : ''}.</p>
+      <p class="ex-liens"><a class="btn" href="/souder/${d.id}/">Souder ${echapper(d.nom)}</a> <a class="btn" href="/guide/${d.id}/#etape-${x.e}">Voir l'étape dans le guide</a></p>`;
+  }
+
+  // ---------- Quelles pièces sont « allumées » ----------
+  const toutes = Object.keys(d.pieces);
+  const filtresActifs = () => etat.filtres.p || etat.filtres.a;
+  const dansPortee = (r) => !etat.etape || d.pieces[r].e === etat.etape;
+  const marquee = (r) => (etat.filtres.p && d.pieces[r].p) || (etat.filtres.a && d.pieces[r].a);
+  const actif = () => etat.etape > 0 || filtresActifs();
+  /** Aspect d'une pièce : 'choisie', 'alim', 'pol', 'etape', 'estompee' ou null (aspect normal). */
+  function aspect(r) {
+    if (r === etat.choisie) return 'choisie';
+    if (!actif()) return null;
+    if (!dansPortee(r)) return 'estompee';
+    if (marquee(r)) return etat.filtres.a && d.pieces[r].a ? 'alim' : 'pol';
+    return etat.etape ? 'etape' : 'estompee';
+  }
+  const visibleDansListe = (r) => dansPortee(r) && (!filtresActifs() || marquee(r) || r === etat.choisie);
+
+  // ---------- Liste HTML, boutons, compteur ----------
+  function majInterface() {
+    $$('.ex-puce').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.etape) === etat.etape)));
+    $$('.ex-filtre').forEach((b) => b.setAttribute('aria-pressed', String(etat.filtres[b.dataset.filtre])));
+    let visibles = 0;
+    $$('.ex-piece').forEach((li) => {
+      const v = visibleDansListe(li.dataset.ref);
+      li.hidden = !v;
+      if (v) visibles += 1;
+      const b = $('.ex-ref', li);
+      b.setAttribute('aria-pressed', String(li.dataset.ref === etat.choisie));
+      li.classList.toggle('choisie', li.dataset.ref === etat.choisie);
+    });
+    $$('.ex-groupe').forEach((g) => (g.hidden = !$$('.ex-piece:not([hidden])', g).length));
+    const morceaux = [];
+    if (etat.etape) morceaux.push(`étape ${etat.etape} (${d.etapes.find((s) => s.n === etat.etape).titre})`);
+    if (etat.filtres.p) morceaux.push('pièces polarisées');
+    if (etat.filtres.a) morceaux.push('pièces d\'alimentation');
+    $('#ex-compte').textContent = actif() ? `${visibles} pièce${visibles > 1 ? 's' : ''} : ${morceaux.join(', ')}.` : `Toutes les pièces (${toutes.length}).`;
+    remplirPanneau();
+    if (moteur) moteur.appliquer();
+  }
+
+  function choisir(ref, { depuisListe = false } = {}) {
+    etat.choisie = ref === etat.choisie ? null : ref;
+    majInterface();
+    if (moteur && etat.choisie) moteur.viser(etat.choisie);
+    if (depuisListe && etat.choisie && mv.offsetParent) $('#ex-viewer').scrollIntoView({ block: 'nearest', behavior: reduit ? 'auto' : 'smooth' });
+  }
+
+  $$('.ex-puce').forEach((b) => b.addEventListener('click', () => { etat.etape = Number(b.dataset.etape); majInterface(); }));
+  $$('.ex-filtre').forEach((b) => b.addEventListener('click', () => { etat.filtres[b.dataset.filtre] = !etat.filtres[b.dataset.filtre]; majInterface(); }));
+  $$('.ex-piece').forEach((li) => $('.ex-ref', li).addEventListener('click', () => choisir(li.dataset.ref, { depuisListe: true })));
+  majInterface();
+
+  // ---------- 3D ----------
+  const viewer = $('#ex-viewer');
+  const repli = (motif) => {
+    viewer.hidden = true;
+    $('#ex-vues').hidden = true;
+    $('#ex-repli').hidden = false;
+    if (motif) $('#ex-repli-motif').textContent = motif;
+  };
+  const webglOk = () => {
+    try {
+      const c = document.createElement('canvas');
+      return !!(c.getContext('webgl2') || c.getContext('webgl'));
+    } catch {
+      return false;
+    }
+  };
+  if (!webglOk()) return repli('Ton navigateur ne peut pas afficher la 3D (WebGL absent).');
+
+  charger3d().catch(() => repli('Le modèle 3D n\'a pas pu se charger.'));
+
+  async function charger3d() {
+    const texte = $('#ex-chargement-texte');
+    texte.textContent = 'Chargement du modèle 3D (quelques Mo)…';
+    const { ModelViewerElement } = await import('/js/model-viewer.min.js');
+    // Décodeur meshopt servi par le site (sans cela, model-viewer irait le chercher sur un CDN).
+    ModelViewerElement.meshoptDecoderLocation = '/js/meshopt_decoder.js';
+    const progres = $('#ex-progres');
+    mv.addEventListener('progress', (e) => {
+      const t = e.detail?.totalProgress ?? 0;
+      progres.value = Math.round(t * 100);
+      texte.textContent = `Chargement du modèle 3D… ${Math.round(t * 100)} %`;
+    });
+    mv.addEventListener('error', () => repli('Le modèle 3D n\'a pas pu se charger.'));
+    mv.addEventListener('load', () => {
+      viewer.dataset.etat = 'pret';
+      $('#ex-chargement').hidden = true;
+      $('#ex-vues').hidden = false;
+      scene3d = acces3d(mv);
+      moteur = scene3d ? creerMoteur(scene3d) : creerMoteurSansScene();
+      moteur.appliquer();
+      if (etat.choisie) moteur.viser(etat.choisie);
+    }, { once: true });
+    mv.src = d.glb;
+  }
+
+  /**
+   * model-viewer ne montre pas les nœuds nommés du modèle : on lit sa scène three.js interne
+   * (propriété « scene », version 4.4.0 épinglée). Si elle n'est plus là, la 3D reste utilisable
+   * (tourner, zoomer, étiquettes), seule la surbrillance des pièces est retirée.
+   */
+  function acces3d(el) {
+    const sym = Object.getOwnPropertySymbols(el).find((s) => s.description === 'scene');
+    const s = sym && el[sym];
+    return s && typeof s.traverse === 'function' && typeof s.hitFromPoint === 'function' && typeof s.getNDC === 'function' && typeof s.queueRender === 'function' ? s : null;
+  }
+
+  // Aspects : [couleur d'émission, intensité] ; l'estompée se mélange au gris.
+  const EMISSION = { choisie: ['#00e5ff', 1], alim: ['#ff3d2e', 0.75], pol: ['#ff9100', 0.65], etape: ['#2f80ed', 0.4] };
+
+  function creerMoteurSansScene() {
+    $('#ex-vues').hidden = false;
+    const f = creerEtiquettes();
+    return { appliquer: () => { f.maj(); }, viser: (r) => visee(r) };
+  }
+
+  function creerMoteur(scene) {
+    // Pièces = nœuds nommés par leur référence ; le reste (carte nue, etc.) sert de fond.
+    const meshes = new Map(toutes.map((r) => [r, []]));
+    const dansPiece = new Set();
+    scene.traverse((o) => {
+      if (o.name && meshes.has(o.name)) o.traverse((m) => { if (m.isMesh) { meshes.get(o.name).push(m); dansPiece.add(m); } });
+    });
+    const fond = [];
+    scene.traverse((m) => { if (m.isMesh && !dansPiece.has(m) && m.material && !Array.isArray(m.material) && m.material.emissive) fond.push(m); });
+    for (const [r, l] of meshes) meshes.set(r, l.filter((m) => m.material && !Array.isArray(m.material) && m.material.emissive));
+
+    // Une variante de matériau par (matériau d'origine, aspect) : jamais une copie par pièce.
+    const origine = new Map();
+    const variantes = new Map();
+    const variante = (m, asp) => {
+      if (!origine.has(m)) origine.set(m, m.material);
+      const o = origine.get(m);
+      if (!asp) return o;
+      let cache = variantes.get(o);
+      if (!cache) variantes.set(o, (cache = new Map()));
+      let v = cache.get(asp);
+      if (!v) {
+        v = o.clone();
+        if (asp === 'estompee' || asp === 'fond') {
+          const gris = o.color.clone().setRGB(0.62, 0.62, 0.6);
+          v.color.copy(o.color).lerp(gris, asp === 'fond' ? 0.35 : 0.72);
+        } else {
+          v.emissive.set(EMISSION[asp][0]);
+          v.emissiveIntensity = EMISSION[asp][1];
+        }
+        cache.set(asp, v);
+      }
+      return v;
+    };
+
+    const etiquettes = creerEtiquettes();
+    function appliquer() {
+      const a = actif();
+      for (const m of fond) m.material = variante(m, a ? 'fond' : null);
+      for (const [r, l] of meshes) {
+        const asp = aspect(r);
+        for (const m of l) m.material = variante(m, asp);
+      }
+      scene.queueRender();
+      etiquettes.maj();
+    }
+
+    // Toucher la carte : quelle pièce est sous le doigt ?
+    let appui = null;
+    mv.addEventListener('pointerdown', (e) => { appui = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+    mv.addEventListener('pointerup', (e) => {
+      if (!appui || e.target.closest?.('.ex-etiquette')) { appui = null; return; }
+      const court = Math.hypot(e.clientX - appui.x, e.clientY - appui.y) < 8 && performance.now() - appui.t < 700;
+      appui = null;
+      if (!court) return;
+      const impact = scene.hitFromPoint(scene.getNDC(e.clientX, e.clientY));
+      let o = impact && impact.object;
+      while (o && !(o.name && d.pieces[o.name])) o = o.parent;
+      if (o && o.name !== etat.choisie) choisir(o.name);
+    });
+
+    return { appliquer, viser: visee };
+  }
+
+  // ---------- Étiquettes sur la carte : ± ou ⚡ avec le mot, pas seulement une couleur ----------
+  function creerEtiquettes() {
+    const posees = new Map();
+    const ajouter = (ref, classe, html) => {
+      const x = d.pieces[ref].x;
+      if (!x) return;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `ex-etiquette ${classe}`;
+      b.slot = `hotspot-${ref}`;
+      b.dataset.position = `${x[0]}m ${d.pieces[ref].h + 0.002}m ${x[2]}m`;
+      b.dataset.normal = '0m 1m 0m';
+      b.innerHTML = html;
+      b.setAttribute('aria-label', `${ref} : voir la pièce`);
+      b.addEventListener('click', () => choisir(ref));
+      mv.appendChild(b);
+      posees.set(ref, b);
+    };
+    return {
+      maj() {
+        const voulues = new Map();
+        for (const r of toutes) {
+          const x = d.pieces[r];
+          if (r === etat.choisie) voulues.set(r, ['choisie', `<b>${echapper(r)}</b>`]);
+          else if (filtresActifs() && dansPortee(r) && marquee(r)) {
+            const alim = etat.filtres.a && x.a;
+            voulues.set(r, [alim ? 'alim' : 'pol', alim ? `<b aria-hidden="true">⚡</b> alim · ${echapper(r)}` : `<b aria-hidden="true">±</b> sens · ${echapper(r)}`]);
+          }
+        }
+        for (const [r, b] of posees) {
+          const v = voulues.get(r);
+          if (!v || b.className !== `ex-etiquette ${v[0]}` || b.innerHTML !== v[1]) { b.remove(); posees.delete(r); }
+        }
+        for (const [r, v] of voulues) if (!posees.has(r)) ajouter(r, v[0], v[1]);
+      },
+    };
+  }
+
+  // ---------- Caméra ----------
+  const sauter = () => { if (reduit && typeof mv.jumpCameraToGoal === 'function') mv.jumpCameraToGoal(); };
+  function visee(ref) {
+    const x = d.pieces[ref].x;
+    if (!x) return;
+    const o = mv.getCameraOrbit();
+    mv.cameraTarget = `${x[0]}m ${x[1]}m ${x[2]}m`;
+    mv.cameraOrbit = `${o.theta}rad ${o.phi}rad 0.07m`;
+    sauter();
+  }
+  const VUES = { dessus: '0deg 1deg auto', biais: '-25deg 55deg auto', recentrer: '0deg 28deg 88%' };
+  $$('#ex-vues button').forEach((b) => b.addEventListener('click', () => {
+    mv.cameraTarget = 'auto auto auto';
+    mv.cameraOrbit = VUES[b.dataset.vue];
+    mv.fieldOfView = 'auto';
+    sauter();
+  }));
+}
