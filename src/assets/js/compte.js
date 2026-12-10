@@ -334,8 +334,16 @@
           tr.appendChild(td);
           return td;
         };
-        cellule(p.nom);
-        cellule(c.carte, 'num');
+        // Chaque carte ouvre directement son guide Souder (profil + numéro), comme le QR de la carte.
+        const lien = (td) => {
+          const a = document.createElement('a');
+          a.href = `/souder/${encodeURIComponent(c.profil)}/?carte=${encodeURIComponent(c.carte)}`;
+          a.textContent = td.textContent;
+          td.textContent = '';
+          td.appendChild(a);
+        };
+        lien(cellule(p.nom));
+        lien(cellule(c.carte, 'num'));
         const tdFait = cellule(`${fait}/${p.quantite}`, 'num');
         const barre = document.createElement('span');
         barre.className = 'jauge';

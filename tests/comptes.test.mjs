@@ -258,6 +258,8 @@ test('vue enseignant : fait/total et verrou par carte ; refusée à un élève',
   assert.match(texte, new RegExp(`7\\s+${msp1.quantite}/${msp1.quantite}\\s+ouvert`));
   assert.match(texte, new RegExp(`12\\s+2/${msp1.quantite}\\s+fermé`));
   assert.ok(await p.getByRole('link', { name: 'Cartes' }).isVisible(), 'lien enseignant dans l’en-tête');
+  const hrefs = await p.locator('#cartes-enseignant tbody tr').first().locator('a').evaluateAll((l) => l.map((a) => a.getAttribute('href')));
+  assert.ok(hrefs.length > 0 && hrefs.every((h) => /^\/souder\/msp1\/\?carte=\d+$/.test(h)), 'chaque ligne ouvre sa carte dans Souder');
   await jetonNullePart(p);
 
   const eleve = await page(t, { connecte: true, enseignant: false });
