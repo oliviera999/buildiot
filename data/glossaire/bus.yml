@@ -48,6 +48,7 @@
 
 - id: signaux
   terme: DATA, SIG, TRIG, ECHO
+  lier: ["TRIG", "ECHO"]
   aussi: [DATA, SIG, TRIG, ECHO]
   prio: 3
   court: "Les noms des fils de signal sur les borniers de capteurs : DATA (donnée), SIG (signal), TRIG et ECHO (sondes ultrasons)."

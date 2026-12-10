@@ -30,6 +30,7 @@
 
 - id: sol-humidite
   terme: module d'humidité du sol, sonde de sol
+  lier: ["module d'humidité du sol", "sonde de sol"]
   aussi: [sonde de sol, humidité du sol]
   prio: 2
   court: "Un petit module qui mesure l'humidité de la terre ; sa sortie analogique se branche sur une entrée de mesure (J12 sur msp1). Il n'a pas de borne GND : on prend la masse sur un bornier voisin."
@@ -38,6 +39,7 @@
 
 - id: module-pluie
   terme: module de pluie
+  lier: ["module de pluie"]
   aussi: [DO]
   prio: 3
   court: "Un petit module qui détecte la pluie et envoie un signal tout-ou-rien (DO) sur J29 (msp1)."
@@ -56,6 +58,7 @@
   terme: servo (SG90)
   aussi: [servomoteur, SG90]
   lier: ["servo", "servos"]
+  une_fois: true
   prio: 2
   court: "Un petit moteur dont on commande l'angle par un signal. Sur msp1, deux servos orientent le panneau du tracker (haut-bas, gauche-droite). Chacun se branche sur un header de trois broches (J15, J16)."
   pourquoi: "Un servo consomme par à-coups : le réservoir C2 absorbe ces pics sur le rail 5 V."
@@ -111,6 +114,7 @@
 
 - id: contacts-de-relais
   terme: contacts de relais (COM, NO)
+  lier: ["contacts de relais"]
   aussi: [COM, NO, contacts]
   prio: 1
   court: "Les bornes de sortie d'un module relais : COM (commun) et NO (normalement ouvert). La charge (une pompe 12 V, par exemple) se branche entre COM et NO : le relais la ferme quand il est commandé."

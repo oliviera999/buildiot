@@ -3,6 +3,7 @@
   terme: rail (d'alimentation)
   aussi: [rails]
   lier: ["rail", "rails"]
+  une_fois: true
   prio: 1
   court: "Un fil ou une piste de cuivre qui distribue une tension à plusieurs pièces (le rail +5V, le rail +3V3_SW). Le nom du rail dit sa tension et son rôle."
   pourquoi: "Un rail qui reçoit la mauvaise tension ou un court-circuit touche toutes les pièces qu'il alimente. C'est pourquoi les points de test se mesurent rail par rail."
@@ -11,6 +12,7 @@
 
 - id: plus-5v
   terme: +5V, VIN_5V
+  lier: ["VIN_5V"]
   aussi: [+5V, VIN_5V, 5 V]
   prio: 1
   court: "+5V est le rail principal de la carte, qui reçoit la source. VIN_5V est la broche 5 V du DevKit : D5 sépare les deux (son anode côté +5V, sa cathode côté VIN_5V)."
@@ -21,6 +23,7 @@
 
 - id: v5-2
   terme: 5,2 V (réglage de la source)
+  lier: ["5,2 V"]
   aussi: [5,2 V]
   prio: 1
   court: "La tension à laquelle on règle le boost (msp1) ou le buck (ffp5cs 12 V) avant de le brancher : un peu plus que 5 V pour compenser la chute de la diode D5."
@@ -30,6 +33,7 @@
 
 - id: rail-3v3-sw
   terme: +3V3_SW, +3V3 (3,3 V)
+  lier: ["+3V3_SW", "+3V3"]
   aussi: [+3V3_SW, +3V3, 3V3, 3,3 V commuté]
   prio: 1
   court: "+3V3_SW est le 3,3 V « commuté » des capteurs, fabriqué par U1 : il peut être coupé pendant le sommeil. +3V3 (TP4) est le 3,3 V propre du DevKit, toujours présent quand il est enfiché."
@@ -41,6 +45,7 @@
   terme: GND (masse)
   aussi: [GND, masse, 0 V]
   lier: ["GND"]
+  une_fois: true
   prio: 1
   court: "Le zéro de la carte : le point de référence de toutes les tensions. TP1 est le point de test GND ; on mesure presque toujours « par rapport à TP1 »."
   pourquoi: "Toutes les mesures des contrôles C6 à C9 se font entre un point de test et TP1. Si la pince noire du multimètre n'est pas sur GND, le résultat est faux."
@@ -49,6 +54,7 @@
 
 - id: bus-12v
   terme: bus 12 V (bus batterie)
+  lier: ["bus 12 V", "bus batterie"]
   aussi: [bus batterie, 12 V]
   prio: 2
   court: "Sur ffp5cs 12 V seulement : le 12 V qui entre par J26, traverse Q11 et ressort par J36 vers l'entrée du buck. Il alimente aussi les pompes, par les relais."
@@ -58,6 +64,7 @@
 
 - id: bloc-5v
   terme: bloc 5 V externe (chargeur 5 V)
+  lier: ["bloc 5 V", "chargeur 5 V", "bloc d'alimentation"]
   aussi: [chargeur 5 V, bloc d'alimentation, alimentation 5 V]
   prio: 1
   court: "Le bloc d'alimentation secteur qui donne 5 V à la carte par le jack (n3pp et ffp5cs 230 V). Il fournit 2 A au moins (3 A de préférence) [à vérifier : valeurs du guide ffp5cs]."
@@ -77,6 +84,7 @@
 
 - id: boost
   terme: boost (module hors carte)
+  lier: ["boost"]
   aussi: [module boost]
   prio: 2
   court: "Un petit module qui élève la tension d'une pile (une cellule) en 5,2 V. Sur msp1, il est hors de la carte et se règle au multimètre avant d'être branché sur J1."
@@ -85,6 +93,7 @@
 
 - id: buck
   terme: buck (module hors carte)
+  lier: ["buck"]
   aussi: [module buck]
   prio: 2
   court: "Un petit module qui abaisse la tension du bus 12 V en 5,2 V pour la carte (ffp5cs 12 V). Il est hors de la carte, se règle au multimètre avant d'être relié à J37."
@@ -93,6 +102,7 @@
 
 - id: tp4056
   terme: TP4056 (chargeur de pile)
+  lier: ["TP4056"]
   aussi: [TP4056]
   prio: 3
   court: "Le petit module qui recharge la pile 18650 de msp1 à partir du panneau solaire. Il est hors de la carte."
@@ -101,6 +111,7 @@
 
 - id: pile-18650
   terme: pile 18650 (cellule 1S)
+  lier: ["pile 18650", "18650"]
   aussi: [18650, cellule 1S, cellule]
   prio: 2
   court: "L'accumulateur rechargeable de msp1 : une seule cellule lithium. Sa tension monte à 4,2 V quand elle est pleine : c'est pourquoi sa mesure passe par un diviseur."
@@ -111,6 +122,7 @@
 
 - id: vbat
   terme: VBAT, VBAT+, ADC_VBAT
+  lier: ["VBAT+", "VBAT", "ADC_VBAT"]
   aussi: [VBAT, VBAT+, ADC_VBAT]
   prio: 3
   court: "Les noms de la tension de la batterie sur la carte : VBAT+ est le + de la pile (sur J25) et ADC_VBAT est la version divisée qui arrive sur l'entrée de mesure."
@@ -119,6 +131,7 @@
 
 - id: batterie-agm
   terme: batterie AGM 12 V
+  lier: ["batterie AGM", "AGM"]
   aussi: [AGM, batterie]
   prio: 2
   court: "La batterie au plomb scellée du profil ffp5cs 12 V. Elle peut fournir un courant très fort : une erreur de fil fait chauffer. C'est un adulte qui la branche, après contrôle de la carte."
@@ -127,6 +140,7 @@
 
 - id: regulateur-solaire-pwm
   terme: régulateur solaire PWM
+  lier: ["régulateur solaire PWM"]
   aussi: [PWM, régulateur solaire]
   prio: 3
   court: "Le module hors carte qui charge la batterie AGM à partir du panneau solaire. Il ne fait pas partie de la carte."
@@ -142,6 +156,7 @@
 
 - id: fusible-lame
   terme: fusible lame
+  lier: ["fusible lame", "fusible"]
   aussi: [fusible]
   prio: 2
   court: "Un fusible plat, hors de la carte, posé au plus près de la batterie : il coupe le circuit en cas de courant trop fort. Le guide ffp5cs 12 V demande 7,5 à 10 A [à vérifier : calibre à confirmer par Oliv]."
@@ -151,6 +166,7 @@
 
 - id: diode-roue-libre
   terme: diode de roue libre
+  lier: ["diode de roue libre"]
   prio: 3
   court: "Une diode posée côté pompe, hors de la carte : elle absorbe la brusque tension que produit une pompe quand on la coupe, pour protéger le relais."
   voir: [module-relais, diode]
@@ -158,6 +174,7 @@
 
 - id: surtension
   terme: surtension
+  lier: ["surtension", "surtensions"]
   prio: 2
   court: "Une tension plus forte que prévue, brève (transitoire) ou durable. Une diode TVS écrête les surtensions brèves."
   voir: [tvs]
@@ -165,6 +182,7 @@
 
 - id: marge-regulateur
   terme: marge du régulateur
+  lier: ["marge du régulateur"]
   prio: 3
   court: "L'écart disponible entre la tension qui arrive au régulateur du DevKit et celle dont il a besoin. Une marge négative veut dire qu'il manque de tension. Les guides n3pp et ffp5cs donnent les marges [simulé]."
   voir: [ldo, schottky, jp22]
@@ -172,6 +190,7 @@
 
 - id: regle-usb
   terme: règle USB
+  lier: ["règle USB"]
   aussi: [USB]
   prio: 1
   court: "Le câble USB du DevKit ne se branche jamais en même temps que la source quand JP22 est posé : les deux sources se retrouveraient reliées à travers la seule diode du DevKit. Quand JP22 est ôté et la source à 5,2 V, l'USB est permis [simulé]."
@@ -181,6 +200,7 @@
 
 - id: piece-d-alimentation
   terme: pièce d'alimentation
+  lier: ["pièce d'alimentation", "pièces d'alimentation"]
   aussi: [pièces d'alimentation, touche à l'alimentation]
   prio: 1
   court: "Une pièce qui participe à l'alimentation de la carte (entrée 5 V, protections, régulateur, points de test, cavaliers JP1 et JP22…). La liste est donnée dans le guide commun, section 8."

@@ -3,6 +3,7 @@
   terme: résistance
   aussi: [résistor]
   lier: ["résistance", "résistances"]
+  une_fois: true
   prio: 1
   court: "Une pièce qui freine le courant. Elle n'a pas de sens : on peut l'enfiler dans les deux directions. Sa valeur, en ohms (Ω), se lit sur ses bagues de couleur."
   pourquoi: "Sur la carte, elle sert à limiter un courant, à fixer un niveau (rappel), ou à diviser une tension. Une 470 Ω et une 10 kΩ ne font pas le même travail : la valeur compte."
@@ -13,6 +14,7 @@
   terme: condensateur
   aussi: [capacité]
   lier: ["condensateur", "condensateurs"]
+  une_fois: true
   prio: 1
   court: "Une pièce qui stocke un peu d'énergie électrique et la rend vite. On le met près d'une pièce qui consomme par à-coups, ou pour lisser une tension. Sa capacité se mesure en farads (µF, nF)."
   pourquoi: "Sur cette carte, il y a deux sortes : les petits disques céramiques (100 nF), sans sens, et les électrolytiques, plus gros, qui ont un + et un −."
@@ -32,6 +34,7 @@
 
 - id: ceramique
   terme: condensateur céramique
+  lier: ["condensateur céramique", "condensateurs céramiques", "céramique", "céramiques"]
   aussi: [céramique, disque, 100 nF]
   prio: 1
   court: "Un petit disque, sans sens, de 100 nF sur cette carte (souvent marqué « 104 »). Il sert à filtrer ou à découpler."
@@ -43,6 +46,7 @@
   terme: condensateur électrolytique
   aussi: [électrolytique, électrolytiques]
   lier: ["électrolytique", "électrolytiques"]
+  une_fois: true
   prio: 1
   court: "Un condensateur de forte capacité, en forme de petit cylindre. Il a un + et un − : la bande claire du corps marque la patte négative, et la patte positive est la plus longue sur une pièce neuve."
   pourquoi: "Monté à l'envers, il peut chauffer et éclater. La tension inscrite sur son corps compte aussi : on ne la réduit jamais (pas de 16 V à la place d'un 25 V)."
@@ -51,6 +55,7 @@
 
 - id: reservoir
   terme: réservoir (condensateur)
+  lier: ["réservoir", "réservoirs"]
   aussi: [tampon]
   prio: 2
   court: "Un condensateur électrolytique qui garde de l'énergie à portée de main sur un rail et la rend lors des à-coups (démarrage d'un servo, d'un relais). Sur la carte, C1 est le réservoir du rail 5 V, C5 celui du bus 12 V."
@@ -68,6 +73,7 @@
 
 - id: filtre
   terme: filtre (filtrage analogique)
+  lier: ["filtrage", "filtre"]
   aussi: [filtrer, filtrage]
   prio: 2
   court: "Un condensateur monté sur une entrée de mesure pour lisser les parasites. Il « arrondit » le signal : la mesure est plus calme et plus fiable."
@@ -117,6 +123,7 @@
 
 - id: resistance-serie
   terme: résistance série
+  lier: ["résistance série", "résistances série"]
   aussi: [série]
   prio: 2
   court: "Une résistance placée en série sur un fil de signal pour limiter le courant qui y passerait en cas d'erreur (par exemple R20 et R21 sur les servos, R14 à R16 sur l'écho des sondes)."

@@ -1,6 +1,7 @@
 # Outillage, atelier et sécurité d'atelier.
 - id: outillage
   terme: outillage
+  lier: ["outillage"]
   aussi: [outils]
   prio: 2
   court: "Les outils de la soudure : fer, étain, pince, multimètre, loupe, lunettes. Le guide commun, section 2, en donne la liste et ce à quoi chacun sert."
@@ -9,6 +10,7 @@
 
 - id: fer-a-souder
   terme: fer à souder
+  lier: ["fer à souder"]
   aussi: [fer]
   prio: 1
   court: "L'outil qui chauffe la patte et la pastille assez pour que l'étain fonde et s'y accroche. Il se règle (réglage de départ 330 à 350 °C [estimé]) et se repose toujours sur son support."
@@ -25,6 +27,7 @@
 
 - id: panne
   terme: panne (du fer)
+  lier: ["panne chaude", "la panne"]
   aussi: [panne chaude]
   prio: 1
   court: "L'extrémité métallique du fer qui chauffe. On la nettoie sur l'éponge humide ou la laine de laiton entre deux soudures ; on ne la touche jamais."
@@ -34,6 +37,7 @@
 
 - id: etain
   terme: étain (fil d'apport)
+  lier: ["étain"]
   aussi: [étain 0,8 mm, fil d'étain]
   prio: 1
   court: "Le fil de métal qui fond pour faire la soudure. Il contient un flux, une substance qui nettoie le métal et aide l'étain à couler."
@@ -43,6 +47,7 @@
 
 - id: flux
   terme: flux (fumée de flux)
+  lier: ["flux"]
   aussi: [fumée]
   prio: 2
   court: "La substance qui nettoie le métal pendant la soudure. Elle dégage une fumée qu'on ne respire pas : la pièce reste ventilée."
@@ -58,6 +63,7 @@
 
 - id: eponge-laine
   terme: éponge humide, laine de laiton
+  lier: ["éponge humide", "laine de laiton"]
   aussi: [laine de laiton, éponge]
   prio: 2
   court: "Deux façons de nettoyer la panne entre deux soudures. La laine de laiton sert aussi à retirer l'excès d'étain quand on refait une soudure."
@@ -74,6 +80,7 @@
 
 - id: pince-coupante
   terme: pince coupante fine
+  lier: ["pince coupante"]
   aussi: [pince coupante]
   prio: 2
   court: "La pince qui coupe les pattes juste au-dessus de la soudure. On porte les lunettes : le bout coupé saute."
@@ -82,12 +89,14 @@
 
 - id: pince-plate
   terme: pince plate
+  lier: ["pince plate"]
   prio: 2
   court: "La pince qui plie les pattes des résistances et des diodes avant de les enfiler."
   source: "guide commun, section 2"
 
 - id: loupe
   terme: loupe, lampe
+  lier: ["loupe"]
   aussi: [loupe, lampe]
   prio: 2
   court: "Pour vérifier chaque soudure : sans elle, un pont d'étain ou une soudure terne se voit mal."
@@ -96,6 +105,7 @@
 
 - id: tournevis
   terme: tournevis plat, embout de câblage, pince à sertir
+  lier: ["tournevis", "embout", "embouts", "pince à sertir"]
   aussi: [embout, embout serti, pince à sertir]
   prio: 2
   court: "Le tournevis visse les fils dans les borniers. L'embout de câblage, serti à la pince sur un fil souple, l'empêche de s'effilocher quand on visse."
@@ -104,6 +114,7 @@
 
 - id: lunettes
   terme: lunettes de protection
+  lier: ["lunettes de protection", "lunettes"]
   aussi: [lunettes]
   prio: 1
   court: "Obligatoires quand on coupe des pattes : les bouts coupés sautent."
@@ -122,6 +133,7 @@
 
 - id: adulte-encadrant
   terme: adulte encadrant (présence obligatoire)
+  lier: ["adulte encadrant", "surveillance d'un adulte"]
   aussi: [adulte, surveillance d'un adulte]
   prio: 1
   court: "Une personne adulte présente dans la pièce quand tu soudes, et obligatoirement à côté de toi pour les contrôles C8 et C9, qui se font carte branchée."
@@ -142,6 +154,7 @@
 
 - id: pas-de-12v
   terme: « PAS DE 12V » (bloc 12 V interdit)
+  lier: ["PAS DE 12V", "bloc 12 V"]
   aussi: [bloc 12 V]
   prio: 1
   court: "Un bloc d'alimentation 12 V a la même prise (jack) qu'un bloc 5 V, mais il détruirait la carte sur le jack. La carte porte l'inscription « PAS DE 12V » près du jack."
@@ -159,6 +172,7 @@
 
 - id: source-unique
   terme: source unique
+  lier: ["source unique", "une seule source"]
   aussi: [une seule source à la fois]
   prio: 1
   court: "La carte reçoit son énergie d'une seule source à la fois : jack ou bornier, jamais les deux ; et pas l'USB du DevKit en même temps que la source quand JP22 est posé."
@@ -168,6 +182,7 @@
 
 - id: differentiel-30ma
   terme: différentiel 30 mA, fusible ou disjoncteur amont
+  lier: ["différentiel 30 mA", "différentiel"]
   aussi: [différentiel, disjoncteur, fusible amont]
   prio: 3
   court: "La protection de l'installation 230 V, placée avant le coffret des relais : elle coupe le courant en cas de fuite ou de surintensité. La carte ne protège aucune charge."

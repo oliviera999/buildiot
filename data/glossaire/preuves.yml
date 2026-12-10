@@ -1,6 +1,7 @@
 # Étiquettes de fiabilité : définies comme la règle du projet (chaque chiffre porte son étiquette).
 - id: etiquette-de-preuve
   terme: étiquette de preuve
+  lier: ["étiquette de preuve", "étiquettes de preuve"]
   aussi: [étiquettes, étiquette]
   prio: 1
   court: "Le petit mot entre crochets qui suit un chiffre et dit d'où il vient : [mesuré], [simulé], [estimé], [calculé] ou [à vérifier]. Sans étiquette, un chiffre n'est pas fiable."

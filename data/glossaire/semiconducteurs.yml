@@ -2,6 +2,7 @@
 - id: diode
   terme: diode
   lier: ["diode", "diodes"]
+  une_fois: true
   prio: 1
   court: "Une pièce qui laisse passer le courant dans un seul sens. Une bague sur le corps marque la cathode (K). Posée à l'envers, elle ne fait pas son travail, et peut être abîmée."
   pourquoi: "Sur la carte, les diodes protègent : D5 empêche l'USB de remonter dans la source, D12 écrête les surtensions, D11 protège une entrée de mesure. Elles ont toutes un sens à respecter (contrôle C2)."
@@ -12,6 +13,7 @@
   terme: anode, cathode (K)
   aussi: [anode, cathode, K]
   lier: ["cathode", "anode"]
+  une_fois: true
   prio: 1
   court: "Les deux bornes d'une diode : le courant entre par l'anode (A) et sort par la cathode (K). La bague du corps marque la cathode, et la sérigraphie de la carte porte un K de ce côté."
   pourquoi: "Les contrôles C2 et le guide parlent de « bague côté K » : la bague de la pièce doit se retrouver du côté du K de la carte. Une diode à l'envers ne protège plus ce qu'elle doit protéger."
@@ -21,6 +23,7 @@
 
 - id: schottky
   terme: diode Schottky (D5, 1N5822)
+  lier: ["Schottky", "1N5822"]
   aussi: [D5, 1N5822]
   prio: 2
   court: "Une diode à faible chute de tension. Sur la carte, D5 (1N5822) empêche l'USB du DevKit de remonter dans la source de la carte : elle coûte 0,3 à 0,45 V [simulé]."
@@ -30,6 +33,7 @@
 
 - id: tvs
   terme: diode TVS (D12, D8)
+  lier: ["TVS", "1.5KE6.8A", "1.5KE18A"]
   aussi: [TVS, 1.5KE6.8A, 1.5KE18A, D12, D8]
   prio: 2
   court: "Une diode de protection contre les surtensions brèves : normalement elle ne fait rien, mais elle conduit si la tension dépasse son seuil, et détourne l'énergie vers la masse. D12 protège le rail +5V ; D8, le bus 12 V (ffp5cs 12 V seulement)."
@@ -38,6 +42,7 @@
 
 - id: zener
   terme: diode zener (D9, 1N4744A)
+  lier: ["zener", "1N4744A"]
   aussi: [zener, D9, 1N4744A]
   prio: 3
   court: "Une diode qui laisse passer le courant à l'envers au-delà d'un seuil précis. D9 limite la tension entre la grille et la source de Q11 (15 V d'après le guide [à vérifier])."
@@ -46,6 +51,7 @@
 
 - id: bat85
   terme: BAT85 (D11)
+  lier: ["BAT85"]
   aussi: [D11]
   prio: 3
   court: "La petite diode en verre qui limite la tension qui arrive sur l'entrée de mesure de la pile si le panneau y est branché par erreur."
@@ -54,6 +60,8 @@
 
 - id: led
   terme: LED (LED5)
+  lier: ["LED", "LED5"]
+  une_fois: true
   aussi: [LED5, diode électroluminescente]
   prio: 2
   court: "Une diode qui s'allume. Elle a un + (anode, patte longue) et un − (cathode, côté plat du bord). Sur la carte, LED5 est le voyant de présence du 5 V (ffp5cs)."
@@ -63,6 +71,8 @@
 
 - id: transistor
   terme: transistor (Q8, BC337-40)
+  lier: ["transistor", "BC337-40", "BC337"]
+  une_fois: true
   aussi: [Q8, BC337-40, BC337]
   prio: 2
   court: "Un interrupteur commandé par un petit courant. Q8 (BC337-40), un petit boîtier noir à trois pattes, sert de pilote : le DevKit, par R34, le commande, et il commande à son tour Q7."
@@ -72,6 +82,7 @@
 
 - id: brochage-cbe
   terme: brochage C-B-E
+  lier: ["brochage C-B-E", "C-B-E"]
   aussi: [C-B-E, collecteur, base, émetteur]
   prio: 3
   court: "L'ordre des trois pattes d'un transistor (collecteur, base, émetteur). Il peut changer d'un fabricant à l'autre : on le vérifie sur la fiche du lot acheté."
@@ -91,6 +102,7 @@
 
 - id: grille-drain-source
   terme: grille, drain, source (G-D-S)
+  lier: ["G-D-S"]
   aussi: [G-D-S, grille, drain, source]
   prio: 3
   court: "Les trois pattes d'un MOSFET. La grille commande, le courant circule entre le drain et la source. Sur la carte, l'ordre est G, D, S (pattes 1, 2, 3)."
@@ -106,6 +118,7 @@
 
 - id: protection-inversion
   terme: protection contre l'inversion de polarité
+  lier: ["inversion de polarité", "anti-inversion"]
   aussi: [anti-inversion, inversion de polarité]
   prio: 2
   court: "Un montage qui empêche le courant de passer si la source est branchée à l'envers. Sur la carte, Q12 protège l'entrée 5 V, Q11 le bus 12 V."
@@ -133,6 +146,7 @@
 
 - id: to-92
   terme: boîtier TO-92
+  lier: ["TO-92"]
   aussi: [TO-92]
   prio: 3
   court: "Le petit boîtier noir en demi-cylindre de Q8."
@@ -141,6 +155,7 @@
 
 - id: to-220
   terme: boîtier TO-220
+  lier: ["TO-220"]
   aussi: [TO-220]
   prio: 1
   court: "Le gros boîtier en T à languette métallique de Q7, Q11, Q12 et U1. Il se pose debout, sans plier les pattes ; la languette indique le sens."
@@ -151,6 +166,7 @@
 
 - id: boitiers-diodes
   terme: DO-35, DO-201 (boîtiers de diodes)
+  lier: ["DO-35", "DO-201", "DO-41"]
   aussi: [DO-35, DO-201, DO-41]
   prio: 3
   court: "Les formes des diodes de la carte : DO-35 pour la petite diode en verre (D11), DO-201 pour les grosses (D5, D8, D12), DO-41 pour la zener D9."
@@ -159,6 +175,7 @@
 
 - id: cms
   terme: CMS (composant monté en surface)
+  lier: ["CMS"]
   aussi: [CMS]
   prio: 3
   court: "Une pièce sans pattes traversantes, soudée à plat. Les pièces de ces guides sont traversantes : les pastilles CMS (par exemple pour D11) restent vides."
@@ -167,6 +184,7 @@
 
 - id: empreinte
   terme: empreinte
+  lier: ["empreinte", "empreintes"]
   prio: 3
   court: "Le dessin sur la carte qui correspond au boîtier d'une pièce (nombre de pastilles, écartement). Certaines places ont deux empreintes pour deux boîtiers possibles."
   voir: [pastille, serigraphie]

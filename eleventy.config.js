@@ -3,6 +3,7 @@ import path from 'node:path';
 import Image from '@11ty/eleventy-img';
 import { PROFILS } from './lib/modele.mjs';
 import { rendreLigne } from './lib/rendu.mjs';
+import { lierTermes } from './lib/glossaire.mjs';
 
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ 'src/assets/img': 'img' });
@@ -43,6 +44,12 @@ export default function (eleventyConfig) {
     }
   });
 
+  // Glossaire : les mots définis sont liés dans tout le contenu des pages (<main>), pas seulement dans les textes des guides
+  // (accueil, Souder, Explorer, fiches, composants…). Pas sur /glossaire/ (les entrées se renvoient déjà entre elles).
+  eleventyConfig.addTransform('glossaire', (contenu, sortie) => {
+    if (!sortie || !sortie.endsWith('.html') || sortie.includes('/glossaire/')) return contenu;
+    return contenu.replace(/(<main\b[^>]*>)([\s\S]*?)(<\/main>)/, (_, a, b, c) => a + lierTermes(b) + c);
+  });
   eleventyConfig.addFilter('ligne', (t) => rendreLigne(t));
   // Encadrés d'Olu d'un texte rendu (consignes visibles en tête d'étape du mode Souder).
   eleventyConfig.addFilter('olus', (html) => (String(html).match(/<aside class="olu">[\s\S]*?<\/aside>/g) || []).join('\n'));

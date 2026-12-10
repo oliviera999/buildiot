@@ -11,6 +11,7 @@
 
 - id: n3-universal
   terme: n3-universal
+  lier: ["n3-universal"]
   aussi: [la carte n3-universal]
   prio: 1
   court: "Le nom de la carte électronique que tu soudes : une seule carte, la même pour tous les usages, dont on ne pose pas les mêmes pièces selon le profil choisi."
@@ -122,6 +123,8 @@
 
 - id: controles
   terme: contrôles (C1 à C9)
+  lier: ["contrôles", "contrôle"]
+  une_fois: true
   aussi: [contrôle]
   prio: 1
   court: "Neuf vérifications à faire avant et pendant la première mise sous tension. C1 à C7 se font carte débranchée, C8 et C9 carte branchée, sous la surveillance d'un adulte."
@@ -141,6 +144,7 @@
 
 - id: verrou
   terme: verrouillage de la mise sous tension
+  lier: ["verrou", "verrouillage"]
   aussi: [verrou]
   prio: 1
   court: "Un blocage du mode Souder : tant qu'une pièce d'alimentation reste à poser, ou qu'un contrôle de C1 à C7 n'est pas fait, le site ne te laisse pas passer à la mise sous tension."
@@ -159,6 +163,8 @@
 
 - id: pas-encore-recue
   terme: Pas encore reçue (pièce)
+  lier: ["Pas encore reçue", "pas encore reçues"]
+  une_fois: true
   prio: 2
   court: "Une case à cocher, à côté de chaque pièce, pour la mettre de côté quand elle n'est pas encore arrivée, et passer à la suivante."
   voir: [a-reprendre]
@@ -166,6 +172,7 @@
 
 - id: avancement
   terme: avancement
+  lier: ["avancement"]
   aussi: [barre d'avancement]
   prio: 1
   court: "Le compte des pièces déjà posées (par exemple « 18/86 ») avec la prochaine pièce à poser. Il se garde dans ton navigateur, rangé sous le numéro de ta carte."
@@ -202,6 +209,7 @@
 
 - id: pieces-posees
   terme: pièces posées
+  lier: ["pièces posées"]
   prio: 2
   court: "Les pièces à souder sur ton profil, par opposition aux pièces « laissées vides » (non posées) : certaines places de la carte ne servent pas selon l'usage."
   pourquoi: "Dans Explorer, les pièces posées apparaissent en couleur et les pièces vides en gris."
@@ -210,6 +218,7 @@
 
 - id: fiche-piece
   terme: fiche pièce
+  lier: ["fiche pièce", "fiches pièces"]
   aussi: [fiche]
   prio: 2
   court: "La page d'une pièce sur un profil : un texte court qui dit à quoi elle sert, puis « Pour aller plus loin » avec son rôle précis dans la carte."
@@ -218,6 +227,7 @@
 
 - id: depot
   terme: dépôt (n3_firmwires)
+  lier: ["dépôt"]
   aussi: [commit]
   prio: 3
   court: "L'endroit en ligne où sont rangés les fichiers de la carte (dessins, données, firmware). Le « commit » en pied de page est la version précise de ces fichiers utilisée par le site."
