@@ -73,7 +73,7 @@
 
 - id: filtre
   terme: filtre (filtrage analogique)
-  lier: ["filtrage", "filtre"]
+  lier: ["filtrage", "filtre", "lisse", "lissée", "lissage"]
   aussi: [filtrer, filtrage]
   prio: 2
   court: "Un condensateur monté sur une entrée de mesure pour lisser les parasites. Il « arrondit » le signal : la mesure est plus calme et plus fiable."
@@ -144,3 +144,21 @@
   court: "La quantité d'énergie qu'un condensateur peut stocker, en farads. On la lit sur son corps : par exemple 1000 µF pour C1."
   voir: [condensateur, unites]
   source: "guide commun, section 5.2"
+
+- id: bruit-parasites
+  terme: bruit, parasites
+  aussi: [parasite, bruitée]
+  lier: ["parasites", "bruit"]
+  une_fois: true
+  prio: 2
+  court: "De petites variations électriques indésirables sur un fil ou une tension. Un condensateur de filtrage ou de découplage les atténue."
+  voir: [filtre, decouplage, flottante]
+  source: "fiches pièces (C3 à C10)"
+
+- id: serie-parallele
+  terme: en série, en parallèle
+  lier: ["en parallèle", "en série"]
+  prio: 2
+  court: "Deux composants sont en série quand le courant passe par l'un puis par l'autre ; ils sont en parallèle quand ils sont branchés aux deux mêmes points et que le courant se partage."
+  voir: [resistance-serie, resistance]
+  source: "fiches pièces"

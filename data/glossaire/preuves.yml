@@ -18,6 +18,7 @@
 
 - id: simule
   terme: simulé
+  lier: ["simulation"]
   prio: 1
   court: "[simulé] : calculé par une simulation du circuit, pas mesuré sur une carte réelle."
   voir: [etiquette-de-preuve]
