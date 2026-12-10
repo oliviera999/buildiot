@@ -38,6 +38,7 @@ function demarrer(racine) {
     cible.innerHTML = `
       <p class="ex-ref-gros">${echapper(ref)}</p>
       <p class="ex-valeur">${echapper(x.v)}${x.t ? ` <span class="ex-tol ${x.tp ? 'tol-precis' : 'tol-tolerant'}">(${echapper(x.t)})</span>` : ''}</p>
+      ${x.al ? `<p class="ex-alt"><b>Alternatives :</b> ${echapper(x.al)}</p>` : ''}
       <p class="ex-role-panneau">${x.r}</p>
       ${marques.join('')}
       <p class="ex-etape-panneau">Se pose à l'<b>étape ${x.e}</b>${e ? ` · ${echapper(e.titre)}` : ''}.</p>

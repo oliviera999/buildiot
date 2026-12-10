@@ -78,6 +78,7 @@ export default function () {
         alim: alims.has(x.ref),
         remarque: x.remarque,
         tol: x.tol,
+        alt: x.alt,
         bagues: x.bagues ? x.bagues.replace(/-/g, ', ') : '',
         bagues1pc: x.bagues1pc ? x.bagues1pc.replace(/-/g, ', ') : '',
         roleGuide: x.role,
@@ -86,7 +87,7 @@ export default function () {
         plusLoin: rendre(v.plus_loin, p.id),
         voir: v.voir
           .filter((r) => p.pieces[r] && index.has(`${p.id}/${r}`))
-          .map((r) => ({ ref: r, url: urlFiche(p.id, r), valeur: p.pieces[r].valeur })),
+          .map((r) => ({ ref: r, url: urlFiche(p.id, r), valeur: p.pieces[r].valeur, tol: p.pieces[r].tol })),
         nets: Object.entries(netsDe[x.ref] || {}).map(([pad, net]) => ({ pad, net })),
         regle,
         securite,
@@ -124,6 +125,7 @@ export default function () {
           const role = x.role || fiche?.resume || x.roleTechnique;
           const d = { e: x.etape, v: x.valeur, r: rendreLigne(majuscule(role)), p: x.polarise, s: x.sens, a: x.alim };
           if (x.tol) d.t = x.tol.texte;
+          if (x.alt) d.al = x.alt.texte;
           if (fiche) d.f = fiche.url;
           return [x.ref, d];
         }),
