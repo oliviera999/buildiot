@@ -298,3 +298,9 @@ th { background: var(--papier-2); font-family: Raleway; font-weight: 700; }
 .reprendre .lot-tol { font-size: 13px; }
 .reprendre-piece { margin: 0 0 6px; }
 .reprendre-piece small { display: block; color: var(--encre-2); font-size: 13px; }
+
+/* Alternatives : repliées par défaut, dépliables au clic. */
+details.alt { margin: 4px 0; font-size: 13px; color: var(--encre-2); }
+details.alt > summary { cursor: pointer; font-weight: 700; min-height: 24px; }
+details.alt > p { margin: 4px 0 6px; }
+.depart-ligne details.alt { flex-basis: 100%; }

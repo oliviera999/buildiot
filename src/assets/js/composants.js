@@ -64,7 +64,7 @@
         }
         l.total += n;
         l.parCarte[p.id] = (l.parCarte[p.id] || 0) + n;
-        const tk = x.t ? `${x.t}|${x.al}` : '';
+        const tk = `${x.t || ''}|${x.al || ''}`;
         let t = l.tols.get(tk);
         if (!t) {
           t = { t: x.t || '', tp: !!x.tp, c: x.c || '', al: x.al || '', refs: [] };
@@ -118,8 +118,9 @@
             : `<p class="comp-refs">${echapper(compresser(t.refs))}</p>`,
         )
         .join('');
+      // Alternatives cachées par défaut : un « Alternatives » à déplier par groupe de repères.
       const cAlt = tols
-        .map((t) => (t.al ? `<p class="comp-alt"><span class="comp-refs">${echapper(compresser(t.refs))}</span> ${echapper(t.al)}</p>` : ''))
+        .map((t) => (t.al ? `<details class="alt comp-alt"><summary>Alternatives <span class="comp-refs">${echapper(compresser(t.refs))}</span></summary><p>${echapper(t.al)}</p></details>` : ''))
         .join('') || '<p class="comp-alt">—</p>';
       tr.innerHTML = `
         <td><span class="comp-valeur">${echapper(l.l)}</span><small>${echapper(l.e)}</small><small class="comp-profils">${echapper(parCarte)}</small></td>
@@ -160,6 +161,14 @@
     for (const [id, i] of Object.entries(champs)) { i.value = 0; cartes[id] = 0; }
     ecrire(CLE_CARTES, cartes);
     afficher();
+  });
+  // « Tout déplier / tout replier » les alternatives du tableau.
+  const bascule = racine.querySelector('[data-action="alternatives"]');
+  let toutOuvert = false;
+  if (bascule) bascule.addEventListener('click', () => {
+    toutOuvert = !toutOuvert;
+    for (const el of corps.querySelectorAll('details.alt')) el.open = toutOuvert;
+    bascule.textContent = toutOuvert ? 'Replier les alternatives' : 'Déplier les alternatives';
   });
   for (const nom of ['famille', 'classe', 'texte', 'manque']) filtre(nom).addEventListener('input', afficher);
 

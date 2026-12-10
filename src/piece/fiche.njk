@@ -30,10 +30,10 @@ mode: souder
       <p><span class="etiquette {{ 'tol-precis' if f.tol.precis else 'tol-tolerant' }}">{{ 'Valeur précise' if f.tol.precis else 'Valeur tolérante' }}</span>
         <span class="fiche-tol-legende">{% if f.tol.precis %}Respecte cette valeur : c'est elle, ou le rapport avec une autre résistance, qui fixe une mesure ou une tension.{% else %}Une valeur voisine, dans la plage ci-dessous, fait le même travail.{% endif %}</span></p>
       <p><b>{{ 'À respecter' if f.tol.precis else 'Plage acceptée' }} :</b> {{ f.tol.plage }}{% if f.tol.condition %}, {{ f.tol.condition }}{% endif %} <span class="preuve">{{ f.tol.tag | replace("[", "") | replace("]", "") }}</span></p>
-      {% if f.alt %}<p class="fiche-alt"><b>Alternatives :</b> {{ f.alt.texte }}{% if f.alt.liste.length %} <small>(bonne = voisine de la valeur posée ; correcte = dans la plage, plus éloignée ; limite = au bord de la plage)</small>{% endif %}</p>{% endif %}
-      {% if f.bagues %}<p><b>Bagues de la valeur posée</b> (4 bagues, 5 %) : {{ f.bagues }}.{% if f.bagues1pc %} <b>En 1 %</b> (5 bagues) : {{ f.bagues1pc }}.{% endif %}</p>{% endif %}
+            {% if f.bagues %}<p><b>Bagues de la valeur posée</b> (4 bagues, 5 %) : {{ f.bagues }}.{% if f.bagues1pc %} <b>En 1 %</b> (5 bagues) : {{ f.bagues1pc }}.{% endif %}</p>{% endif %}
     </div>
     {% endif %}
+    {% if f.alt %}<details class="alt fiche-alt"><summary>Alternatives</summary><p>{{ f.alt.texte }}</p>{% if f.alt.liste.length %}<p><small>bonne = équivalente ou voisine de la valeur posée ; correcte = convient, avec la réserve écrite ; limite = au bord de la plage ou à défaut ; à éviter = déconseillée.</small></p>{% endif %}</details>{% endif %}
   </header>
 
 

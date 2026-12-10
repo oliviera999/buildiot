@@ -25,6 +25,7 @@ mode: composants
   <p class="comp-actions">
     <button type="button" class="btn" data-action="toutes">Une de chaque</button>
     <button type="button" class="btn" data-action="aucune">Aucune</button>
+    <button type="button" class="btn" data-action="alternatives">Déplier les alternatives</button>
   </p>
 
   <h2>Filtrer</h2>
@@ -65,6 +66,6 @@ mode: composants
     <tbody id="comp-corps"></tbody>
   </table>
 </div>
-<p class="comp-legende"><b>Alternatives.</b> <i>bonne</i> : voisine de la valeur posée ; <i>correcte</i> : dans la plage, plus éloignée ; <i>limite</i> : au bord de la plage, à éviter si tu as mieux. Elles se déduisent de la plage, donc elles portent la même étiquette de preuve. Une valeur précise n'a pas d'alternative.</p>
+<p class="comp-legende"><b>Alternatives.</b> Clique sur « Alternatives » pour les voir. <i>bonne</i> : équivalente ou voisine de la valeur posée ; <i>correcte</i> : convient, avec la réserve écrite (résistances et condensateurs : dans la plage, plus éloignée) ; <i>limite</i> : au bord de la plage ou à défaut ; <i>à éviter</i> : déconseillée. Pour les résistances et les condensateurs, elles se déduisent de la plage ; pour les autres pièces, elles viennent de la liste d'achats de la carte. Chacune porte son étiquette de preuve. Une valeur précise n'a pas d'alternative.</p>
 <p><button type="button" class="btn" data-action="csv">Télécharger la liste (CSV)</button></p>
 <script src="/js/composants.js" defer></script>
