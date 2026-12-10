@@ -75,6 +75,17 @@ Après la fusion d'une PR, GitHub peut demander de mettre la suivante à jour av
   - côté ForêtMap : migration 408, routes `/api/buildiot/*`, jetons isolés du reste de l'API
     et de G&L.
 
+- **Précis ou tolérant** (rapport `docs/rapports/tolerances.md`) : suite de la PR n° 135 de
+  `n3_firmwires` (tolérances des résistances et condensateurs, tableau des bagues) :
+  - réimport des données de la carte (`etapes.json` + planche `couleurs-resistances.svg`) ;
+  - la plage et la classe (précis / tolérant, en texte et en couleur) s'affichent à côté de la valeur
+    dans les fiches, la liste des pièces, le mode Souder et l'Explorer ;
+  - 91 textes de fiches (résistances et condensateurs) : plage entre parenthèses et pourquoi la valeur
+    est précise ou tolérante ;
+  - tableaux des guides : plage entre parenthèses dans la colonne Valeur, paragraphe « Précise ou
+    tolérante ? » dans le guide commun et dans chaque guide de profil ;
+  - contrôle bloquant : la plage des données est dans la fiche et dans le guide du profil.
+
 ## À faire par Oliv
 
 1. **Fusionner** dans l'ordre ci-dessus.
@@ -126,8 +137,11 @@ Après la fusion d'une PR, GitHub peut demander de mettre la suivante à jour av
 - `poser_avant` des canaux de relais : R2 → JP6 (et non JP5), R31 → JP10 (et non JP9).
 - J12 sur msp1 : les données disent « LDR déportée », le guide et `generate.py` « humidité du
   sol ».
+- C2 sur msp1 : la note de `tolerances.py` dit « 3V3 à 2,9 V avec 470 µF », la fiche C2 dit 3,05 à
+  3,10 V (boost à 5,2 V) et 2,97 V (boost à 5,1 V) `[simulé]` : à aligner côté `n3_firmwires`.
 - Après correction : `node scripts/importer-n3u.mjs ../n3_firmwires` (ajouter `--glb-seulement`
-  pour ne refaire que les modèles 3D).
+  pour ne refaire que les modèles 3D, ou `--accepter-etapes` quand seuls des champs ont été ajoutés
+  aux `etapes.json` et que les guides n'ont pas à être relus).
 
 ## Laissé de côté
 

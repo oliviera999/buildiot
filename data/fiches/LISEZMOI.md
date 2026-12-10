@@ -50,6 +50,20 @@ R57:                                   # référence de la carte
   `[simulé]`, `[estimé]`, `[calculé]` ou `[à vérifier …]`. Ce qu'on ne peut pas établir s'écrit
   `[à vérifier]`.
 - Pas de marque `[RELIRE …]` dans les fiches.
+- **Résistances et condensateurs : précis ou tolérant.** Chaque fiche dit si la valeur est précise
+  (elle ou un rapport fixe une mesure : on ne la change pas) ou tolérante (une plage de valeurs
+  voisines fait le même travail). Les chiffres viennent des données de la carte (`classe`, `plage`,
+  `plage_condition`, `plage_tag` de `source/n3u/<profil>/etapes.json`, eux-mêmes issus de
+  `hardware/n3-universal/generator/tolerances.py`) et se recopient ainsi :
+  1. dans `generique`, entre parenthèses à côté de la valeur principale de la première phrase :
+     « R1 est une résistance de 470 Ω (tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé]), … » ;
+  2. dans `generique`, une dernière phrase « Valeur tolérante : … » ou « Valeur précise : … » qui
+     dit pourquoi ;
+  3. dans `plus_loin`, un paragraphe **Précise ou tolérante ?** (ou **Précis ou tolérant ?**) qui
+     développe la raison (limite physique, mesure, simulation) et rappelle l'étiquette de preuve.
+  Une variante ne couvre que des profils qui ont la même tolérance (sinon, la scinder : R39, R58,
+  C2). Le contrôle `scripts/controles/fiches.mjs` vérifie que la plage des données est dans la
+  fiche et dans le guide du profil.
 - Les avertissements des pièces d'alimentation ne se réécrivent pas dans les fiches : la page de
   chaque pièce d'alimentation reprend, mot pour mot, l'avertissement du guide commun (section 8,
   « Règle. ») et les encadrés de sécurité de l'ouverture du guide du profil, avec un lien vers eux.

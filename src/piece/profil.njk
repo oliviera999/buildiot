@@ -19,7 +19,7 @@ mode: souder
   <h2>Étape {{ e.n }} · {{ e.titre }}</h2>
   <ul class="fiches-liste">
   {% for f in e.fiches %}
-    <li><a href="{{ f.url }}"><b>{{ f.ref }}</b> <span class="fiches-valeur">{{ f.valeur }}</span>{% if f.polarise %} <span class="etiquette fiche-polarisee">polarisée</span>{% endif %}{% if f.alim %} <span class="etiquette fiche-alim">alimentation</span>{% endif %}</a></li>
+    <li><a href="{{ f.url }}"><b>{{ f.ref }}</b> <span class="fiches-valeur">{{ f.valeur }}</span>{% if f.tol %} <span class="fiches-tol {{ 'tol-precis' if f.tol.precis else 'tol-tolerant' }}">({{ f.tol.texte }})</span>{% endif %}{% if f.polarise %} <span class="etiquette fiche-polarisee">polarisée</span>{% endif %}{% if f.alim %} <span class="etiquette fiche-alim">alimentation</span>{% endif %}</a></li>
   {% endfor %}
   </ul>
 </section>

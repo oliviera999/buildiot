@@ -8,6 +8,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ 'src/assets/img': 'img' });
   eleventyConfig.addPassthroughCopy({ 'src/assets/css': 'css' });
   eleventyConfig.addPassthroughCopy({ 'src/assets/js': 'js' });
+  eleventyConfig.addPassthroughCopy({ 'source/n3u/couleurs-resistances.svg': 'img/couleurs-resistances.svg' });
   eleventyConfig.addPassthroughCopy({ 'deploy/.htaccess': '.htaccess' });
   eleventyConfig.addPassthroughCopy({ 'node_modules/alpinejs/dist/cdn.min.js': 'js/alpine.min.js' });
   // Mode Explorer (3D) : model-viewer et son décodeur meshopt sont servis par le site (pas de CDN).

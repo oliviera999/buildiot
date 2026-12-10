@@ -1,5 +1,5 @@
 // Copie figée des données de la carte depuis un clone de oliviera999/n3_firmwires.
-// Usage : node scripts/importer-n3u.mjs <chemin du clone n3_firmwires> [--glb-seulement]
+// Usage : node scripts/importer-n3u.mjs <chemin du clone n3_firmwires> [--glb-seulement | --accepter-etapes]
 // Le dossier source/n3u/ n'est jamais édité à la main : on relance ce script.
 //
 // Modèles 3D (mode Explorer) : les GLB d'origine (≈ 8 Mo) sont compressés en meshopt, sans
@@ -16,6 +16,9 @@ import { compresserGlb } from '../lib/explorer.mjs';
 
 const clone = process.argv[2];
 let glbSeulement = process.argv.includes('--glb-seulement');
+// --accepter-etapes : réimport complet malgré un etapes.json modifié, après avoir vérifié à la main
+// que le changement ne touche pas ce que les guides citent (ex. champs ajoutés par n3_firmwires).
+const accepterEtapes = process.argv.includes('--accepter-etapes');
 if (!clone) {
   console.error('Usage : node scripts/importer-n3u.mjs <clone n3_firmwires>');
   process.exit(1);
@@ -29,7 +32,7 @@ const git = (...a) => execFileSync('git', ['-C', clone, ...a], { encoding: 'utf8
 const ancienne = fs.existsSync(path.join(dest, 'PROVENANCE.json')) ? JSON.parse(fs.readFileSync(path.join(dest, 'PROVENANCE.json'), 'utf8')) : null;
 
 // Les etapes.json ont-ils changé depuis le dernier import ?
-if (ancienne && !glbSeulement) {
+if (ancienne && !glbSeulement && !accepterEtapes) {
   const changes = PROFILS.filter((p) => ancienne.fichiers[`${p}/etapes.json`] !== sha(path.join(base, p, 'etapes.json')));
   if (changes.length) {
     console.warn(`etapes.json différent pour ${changes.join(', ')} : import des GLB seulement (voir l'en-tête du script).`);
@@ -68,6 +71,8 @@ for (const p of PROFILS) {
     } else if (!glbSeulement && (f.endsWith('.json') || f.endsWith('.png'))) copier(src, `${p}/${f}`);
   }
 }
+// Planche des couleurs de bagues des résistances (générée par n3_firmwires, tools/couleurs_resistances.py).
+copier(path.join(clone, 'hardware/n3-universal/exports/couleurs-resistances.svg'), 'couleurs-resistances.svg');
 // Les portraits d'Olu viennent des Docs des guides (src/assets/img/olu/), pas des poses du dépôt.
 
 const provenance = glbSeulement && ancienne

@@ -82,24 +82,26 @@ Coche la case de chaque résistance dans les tableaux. Une résistance qui manqu
 
 | Valeur | Réf. | Quantité | Rôle en une phrase | Posée | Pas encore reçue |
 |---|---|---|---|---|---|
-| 470 Ω | R1 | 1 | Série sur la commande du relais K1 : protège le GPIO si on force le cavalier JP5 à l'envers du firmware | ☐ | ☐ |
-| 1 kΩ | R34 | 1 | Limite le courant du GPIO13 vers la base de Q8 | ☐ | ☐ |
-| 1 kΩ | R49 | 1 | Série sur la mesure de tension (ADC_VBAT) | ☐ | ☐ |
-| 1 kΩ | R50, R51, R52, R53 | 4 | Série sur les quatre entrées analogiques A à D (protection du GPIO, fils longs) | ☐ | ☐ |
-| 1 kΩ | R54 | 1 | Série sur l'entrée analogique E (protection du GPIO, fils longs) | ☐ | ☐ |
-| 4,7 kΩ | R25, R26 | 2 | Rappels du bus I2C (SDA et SCL) | ☐ | ☐ |
-| 10 kΩ | R5 | 1 | Rappel à la masse de la commande K1 : le relais reste au repos tant que l'ESP32 n'a pas démarré | ☐ | ☐ |
-| 10 kΩ | R23 | 1 | Rappel de la donnée du DHT | ☐ | ☐ |
-| 10 kΩ | R27 | 1 | Bas de pont de la cellule de lumière sur J12 (actif avec JP20 fermé) | ☐ | ☐ |
-| 10 kΩ | R48 | 1 | Garde Q8 éteint tant que le GPIO13 flotte : le rail capteurs reste coupé | ☐ | ☐ |
-| 18 kΩ | R39 | 1 | Bas de pont du profil 12 V : posée mais inactive sur n3pp, JP12 en 2-3 l'ignore | ☐ | ☐ |
-| 100 kΩ | R35 | 1 | Tire la grille de Q7 vers +5V : Q7 est ouvert par défaut, le rail capteurs est coupé | ☐ | ☐ |
-| 100 kΩ | R38, R58 | 2 | Diviseur 100 k / 100 k de la mesure de tension | ☐ | ☐ |
-| 100 kΩ | R57 | 1 | Tient la grille de Q12 (protection contre l'inversion) à la masse | ☐ | ☐ |
+| 470 Ω (tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé]) | R1 | 1 | Série sur la commande du relais K1 : protège le GPIO si on force le cavalier JP5 à l'envers du firmware | ☐ | ☐ |
+| 1 kΩ (tolérant : 470 Ω–4,7 kΩ [estimé]) | R34 | 1 | Limite le courant du GPIO13 vers la base de Q8 | ☐ | ☐ |
+| 1 kΩ (tolérant : 470 Ω–2,2 kΩ [estimé]) | R49 | 1 | Série sur la mesure de tension (ADC_VBAT) | ☐ | ☐ |
+| 1 kΩ (tolérant : 470 Ω–2,2 kΩ [estimé]) | R50, R51, R52, R53 | 4 | Série sur les quatre entrées analogiques A à D (protection du GPIO, fils longs) | ☐ | ☐ |
+| 1 kΩ (tolérant : 470 Ω–2,2 kΩ [estimé]) | R54 | 1 | Série sur l'entrée analogique E (protection du GPIO, fils longs) | ☐ | ☐ |
+| 4,7 kΩ (tolérant : 2,2–10 kΩ, ne pas descendre sous 2,2 kΩ [estimé]) | R25, R26 | 2 | Rappels du bus I2C (SDA et SCL) | ☐ | ☐ |
+| 10 kΩ (tolérant : 4,7–22 kΩ [estimé]) | R5 | 1 | Rappel à la masse de la commande K1 : le relais reste au repos tant que l'ESP32 n'a pas démarré | ☐ | ☐ |
+| 10 kΩ (tolérant : 4,7–10 kΩ [estimé]) | R23 | 1 | Rappel de la donnée du DHT | ☐ | ☐ |
+| 10 kΩ (précis : 10 kΩ, 5 % suffit [à vérifier]) | R27 | 1 | Bas de pont de la cellule de lumière sur J12 (actif avec JP20 fermé) | ☐ | ☐ |
+| 10 kΩ (tolérant : 4,7–47 kΩ [estimé]) | R48 | 1 | Garde Q8 éteint tant que le GPIO13 flotte : le rail capteurs reste coupé | ☐ | ☐ |
+| 18 kΩ (tolérant : toute valeur, hors circuit, quand JP12 est en 2-3 [calculé]) | R39 | 1 | Bas de pont du profil 12 V : posée mais inactive sur n3pp, JP12 en 2-3 l'ignore | ☐ | ☐ |
+| 100 kΩ (tolérant : 47–220 kΩ [estimé]) | R35 | 1 | Tire la grille de Q7 vers +5V : Q7 est ouvert par défaut, le rail capteurs est coupé | ☐ | ☐ |
+| 100 kΩ (précis : 100 kΩ ±1 % conseillé [calculé]) | R38, R58 | 2 | Diviseur 100 k / 100 k de la mesure de tension | ☐ | ☐ |
+| 100 kΩ (tolérant : 47–470 kΩ [estimé]) | R57 | 1 | Tient la grille de Q12 (protection contre l'inversion) à la masse | ☐ | ☐ |
 
 Total : 1 + 1 + 1 + 4 + 1 + 2 + 1 + 1 + 1 + 1 + 1 + 1 + 2 + 1 = 19 résistances. [RELIRE OLIV] pour les rôles.
 
 **Pourquoi ces valeurs ?** Les valeurs banales (1 kΩ en série, 4,7 kΩ et 10 kΩ en rappel) sont des usages courants. Le diviseur R38 / R58 compte vraiment : l'entrée analogique de l'ESP32 ne doit pas voir plus de 3,3 V, et il divise la tension par deux. Sur n3pp, J25 reçoit le 5 V par un fil (voir l'étape 5), donc l'entrée lit 2,5 V [calculé]. [RELIRE OLIV]
+
+**Précises ou tolérantes ?** Sur n3pp, les résistances précises sont R27 (10 kΩ, 5 % suffit [à vérifier]) et R38 et R58 (100 kΩ ±1 % conseillé [calculé]) : pour celles-là, on respecte la valeur (ou le rapport) indiquée, sans valeur voisine. Les 16 autres résistances sont tolérantes : la plage acceptée est écrite entre parenthèses derrière la valeur dans le tableau, et la fiche de chaque pièce explique pourquoi.
 
 ![Étape 1 : résistances et diodes](etape-1-resistances-diodes.png)
 
@@ -171,11 +173,11 @@ Pour chaque condensateur :
 
 | Réf. | Valeur | Rôle en une phrase | Posé | Pas encore reçu |
 |---|---|---|---|---|
-| C3 | 100 nF | Découplage du 3,3 V des capteurs | ☐ | ☐ |
-| C4 | 100 nF | Découplage du 3,3 V du bus I2C | ☐ | ☐ |
-| C6, C7, C8, C9 | 100 nF | Filtrent chacune l'une des quatre entrées analogiques A à D (les sondes de sol sur J31 à J34) | ☐ | ☐ |
-| C10 | 100 nF | Filtre l'entrée analogique E (la cellule de lumière sur J12) | ☐ | ☐ |
-| C13 | 100 nF | Filtre la mesure de tension (ADC_VBAT) | ☐ | ☐ |
+| C3 | 100 nF (tolérant : 47 nF–1 µF [estimé]) | Découplage du 3,3 V des capteurs | ☐ | ☐ |
+| C4 | 100 nF (tolérant : 47 nF–1 µF [estimé]) | Découplage du 3,3 V du bus I2C | ☐ | ☐ |
+| C6, C7, C8, C9 | 100 nF (tolérant : 100–470 nF [estimé]) | Filtrent chacune l'une des quatre entrées analogiques A à D (les sondes de sol sur J31 à J34) | ☐ | ☐ |
+| C10 | 100 nF (tolérant : 100–470 nF [estimé]) | Filtre l'entrée analogique E (la cellule de lumière sur J12) | ☐ | ☐ |
+| C13 | 100 nF (tolérant : 100–470 nF [estimé]) | Filtre la mesure de tension (ADC_VBAT) | ☐ | ☐ |
 
 Total : 1 + 1 + 4 + 1 + 1 = 8 condensateurs. [RELIRE OLIV] pour les rôles.
 
@@ -390,10 +392,10 @@ Pour chaque condensateur :
 
 | Réf. | Valeur et tension | Rôle en une phrase | Posé | Pas encore reçu |
 |---|---|---|---|---|
-| C11 | 10 µF / 25 V | Entrée du régulateur 3,3 V U1 | ☐ | ☐ |
-| C12 | 100 µF / 16 V | Sortie du régulateur U1 : un LD1117 exige au moins 10 µF en électrolytique pour rester stable | ☐ | ☐ |
-| C14 | 220 µF / 16 V | Tient le DevKit pendant les creux du rail 5 V, à la fermeture de Q7 [simulé] | ☐ | ☐ |
-| C1 | 1000 µF / 16 V | Réservoir du rail 5 V (le plus haut) | ☐ | ☐ |
+| C11 | 10 µF / 25 V (tolérant : 10–100 µF [estimé]) | Entrée du régulateur 3,3 V U1 | ☐ | ☐ |
+| C12 | 100 µF / 16 V (tolérant : 22–470 µF, ≥ 10 µF imposé [estimé]) | Sortie du régulateur U1 : un LD1117 exige au moins 10 µF en électrolytique pour rester stable | ☐ | ☐ |
+| C14 | 220 µF / 16 V (tolérant : 100–470 µF [estimé]) | Tient le DevKit pendant les creux du rail 5 V, à la fermeture de Q7 [simulé] | ☐ | ☐ |
+| C1 | 1000 µF / 16 V (tolérant : 470–1000 µF [estimé]) | Réservoir du rail 5 V (le plus haut) | ☐ | ☐ |
 
 C2 n'est pas posé sur n3pp : il alimente les servos du tracker, et n3pp n'en a pas.
 

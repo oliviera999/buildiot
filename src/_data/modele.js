@@ -77,6 +77,9 @@ export default function () {
         sens: x.sens,
         alim: alims.has(x.ref),
         remarque: x.remarque,
+        tol: x.tol,
+        bagues: x.bagues ? x.bagues.replace(/-/g, ', ') : '',
+        bagues1pc: x.bagues1pc ? x.bagues1pc.replace(/-/g, ', ') : '',
         roleGuide: x.role,
         etape: e ? { n: e.n, titre: e.titre, image: e.image, hauteur: hauteurVignette(p.id, e.image), sectionId: e.sectionId } : null,
         generique: rendre(v.generique, p.id),
@@ -120,6 +123,7 @@ export default function () {
           // en dernier recours seulement, le rôle technique des données.
           const role = x.role || fiche?.resume || x.roleTechnique;
           const d = { e: x.etape, v: x.valeur, r: rendreLigne(majuscule(role)), p: x.polarise, s: x.sens, a: x.alim };
+          if (x.tol) d.t = x.tol.texte;
           if (fiche) d.f = fiche.url;
           return [x.ref, d];
         }),

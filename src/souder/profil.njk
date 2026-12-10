@@ -133,7 +133,9 @@ souder: true
             <div class="lot-tete">
               <b class="lot-refs" x-text="plage(attente(lot))"></b>
               <span class="lot-valeur" x-text="lot.valeur + (attente(lot).length > 1 ? ` × ${attente(lot).length}` : '')"></span>
+              <span class="lot-tol" x-show="lot.tol" x-text="lot.tol ? `(${lot.tol})` : ''"></span>
             </div>
+            <p class="lot-tol-mixte" x-show="!lot.tol && attente(lot).some(r => d.pieces[r].t)">Précis ou tolérant selon la pièce : voir « Rôle de chaque pièce ».</p>
             <p class="pastilles" x-show="d.pieces[lot.refs[0]].p || lot.refs.some(r => estAlim(r))">
               <span class="pastille sens" x-show="d.pieces[lot.refs[0]].p">Sens à respecter</span>
               <span class="pastille lot-alim" x-show="lot.refs.some(r => estAlim(r))"><span class="eclair" aria-hidden="true"></span>Touche à l'alimentation</span>
@@ -159,6 +161,7 @@ souder: true
                 <ul class="lot-detail" x-show="detail[lot.cle]">
                   <template x-for="r in attente(lot)" :key="r">
                     <li><b x-text="r"></b> <span x-html="d.pieces[r].r"></span>
+                      <small class="lot-tol-ref" x-show="!lot.tol && d.pieces[r].t" x-text="d.pieces[r].t ? `(${d.pieces[r].t})` : ''"></small>
                       <template x-if="d.pieces[r].f"><a class="lien-fiche" :href="d.pieces[r].f">Fiche<span class="sr" x-text="` de ${r}`"></span></a></template>
                       <button class="lien" @click="poser([r])" x-show="attente(lot).length > 1" x-text="`Poser ${r} seule`"></button></li>
                   </template>

@@ -15,7 +15,7 @@ mode: souder
   <p class="fiche-fil"><a href="/souder/{{ f.profil }}/">← Revenir au mode Souder</a> · <a href="/piece/{{ f.profil }}/">Toutes les pièces {{ f.profilNom }}</a></p>
 
   <header class="carnet fiche-tete">
-    <h1><span class="fiche-ref">{{ f.ref }}</span> <span class="fiche-valeur">{{ f.valeur }}</span></h1>
+    <h1><span class="fiche-ref">{{ f.ref }}</span> <span class="fiche-valeur">{{ f.valeur }}</span>{% if f.tol %} <span class="fiche-valeur-tol {{ 'tol-precis' if f.tol.precis else 'tol-tolerant' }}">({{ f.tol.texte }})</span>{% endif %}</h1>
     <p class="fiche-infos">
       {{ f.profilNom }}{% if f.etape %} · <a href="/guide/{{ f.profil }}/#{{ f.etape.sectionId }}">étape {{ f.etape.n }} : {{ f.etape.titre }}</a>{% endif %}
     </p>
@@ -25,6 +25,14 @@ mode: souder
       {% if not f.polarise and not f.alim %}<span class="etiquette fiche-neutre">sans sens</span>{% endif %}
     </p>
     {% if f.polarise and f.sens %}<p class="fiche-sens"><b>Sens :</b> {{ f.sens | ligne | safe }}</p>{% endif %}
+    {% if f.tol %}
+    <div class="fiche-tolerance {{ 'tol-precis' if f.tol.precis else 'tol-tolerant' }}">
+      <p><span class="etiquette {{ 'tol-precis' if f.tol.precis else 'tol-tolerant' }}">{{ 'Valeur précise' if f.tol.precis else 'Valeur tolérante' }}</span>
+        <span class="fiche-tol-legende">{% if f.tol.precis %}Respecte cette valeur : c'est elle, ou le rapport avec une autre résistance, qui fixe une mesure ou une tension.{% else %}Une valeur voisine, dans la plage ci-dessous, fait le même travail.{% endif %}</span></p>
+      <p><b>{{ 'À respecter' if f.tol.precis else 'Plage acceptée' }} :</b> {{ f.tol.plage }}{% if f.tol.condition %}, {{ f.tol.condition }}{% endif %} <span class="preuve">{{ f.tol.tag | replace("[", "") | replace("]", "") }}</span></p>
+      {% if f.bagues %}<p><b>Bagues de la valeur posée</b> (4 bagues, 5 %) : {{ f.bagues }}.{% if f.bagues1pc %} <b>En 1 %</b> (5 bagues) : {{ f.bagues1pc }}.{% endif %}</p>{% endif %}
+    </div>
+    {% endif %}
   </header>
 
 

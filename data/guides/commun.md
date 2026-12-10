@@ -101,7 +101,9 @@ Les résistances n'ont pas de sens : tu peux les enfiler dans les deux direction
 
 **Pourquoi la valeur compte.** Une 470 Ω au lieu d'une 10 kΩ ne fait pas le même travail. Le guide de ton profil t'explique le rôle des valeurs importantes. Les valeurs banales sont regroupées en une phrase.
 
-**Condensateurs céramiques 100 nF** (C3, C4, C6 à C10, C13) : petits disques, aucun sens. Ils sont souvent marqués « 104 ». [à vérifier sur les pièces réelles]
+**Précise ou tolérante ?** Sur cette carte, chaque résistance et chaque condensateur est de l'une de ces deux sortes. Une valeur **précise** se respecte : c'est elle (ou le rapport entre deux résistances) qui fixe une mesure ou une tension, et une valeur voisine fausserait le résultat. Une valeur **tolérante** accepte une plage : toute valeur voisine, dans la plage écrite entre parenthèses à côté de la valeur principale, fait le même travail. Exemple : « 470 Ω (tolérant : 330–560 Ω [estimé]) » veut dire que 330, 390, 470 ou 560 Ω conviennent ; « 2 kΩ (précis : 2 kΩ, pas 2,2 kΩ [calculé]) » veut dire que la valeur voisine ne convient pas. Chaque plage porte son étiquette de preuve ([estimé], [simulé], [calculé], [à vérifier]). Pour une résistance précise « ±1 % », prends de préférence une résistance à 1 %, qui a cinq bagues au lieu de quatre. Le tableau des bagues de couleur est sur la [planche à imprimer](/img/couleurs-resistances.svg).
+
+**Condensateurs céramiques 100 nF** (C3, C4, C6 à C10, C13) : petits disques, aucun sens. Ils sont tolérants : 47 nF–1 µF pour C3 et C4, 100–470 nF pour C6 à C10 et C13 [estimé]. Ils sont souvent marqués « 104 ». [à vérifier sur les pièces réelles]
 
 **Condensateurs électrolytiques** : ils ont un sens. Voir la section 5.
 
@@ -147,12 +149,12 @@ La **tension** inscrite sur le corps compte aussi : ne remplace pas un 16 V par 
 
 | Réf. | Valeur | Profils | Rôle en une phrase | Photo |
 |---|---|---|---|---|
-| C1 | 1000 µF / 16 V | les quatre | réservoir du rail 5 V | [PHOTO C1 sur la carte] |
-| C2 | 470 µF / 16 V (100 µF / 16 V sur msp1, validé par Oliv le 07/12/2026) | msp1, ffp5cs | réservoir des servos | [PHOTO C2 sur la carte] |
-| C5 | 470 µF / 25 V | ffp5cs 12 V seulement | réservoir du bus 12 V | [PHOTO C5 sur la carte] |
-| C11 | 10 µF / 25 V | les quatre | entrée du régulateur 3,3 V (U1) | [PHOTO C11 sur la carte] |
-| C12 | 100 µF / 16 V | les quatre | sortie du régulateur 3,3 V (U1) | [PHOTO C12 sur la carte] |
-| C14 | 220 µF / 16 V | les quatre | tient le DevKit pendant les creux du rail 5 V [simulé] | [PHOTO C14 sur la carte] |
+| C1 | 1000 µF / 16 V (tolérant : 470–1000 µF [estimé]) | les quatre | réservoir du rail 5 V | [PHOTO C1 sur la carte] |
+| C2 | 470 µF / 16 V (tolérant : 220–680 µF [estimé]) ; sur msp1 : 100 µF / 16 V (précis : 100 µF, ne pas augmenter [simulé]), validé par Oliv le 07/12/2026 | msp1, ffp5cs | réservoir des servos | [PHOTO C2 sur la carte] |
+| C5 | 470 µF / 25 V (tolérant : 220–1000 µF, ≥ 25 V obligatoire [estimé]) | ffp5cs 12 V seulement | réservoir du bus 12 V | [PHOTO C5 sur la carte] |
+| C11 | 10 µF / 25 V (tolérant : 10–100 µF [estimé]) | les quatre | entrée du régulateur 3,3 V (U1) | [PHOTO C11 sur la carte] |
+| C12 | 100 µF / 16 V (tolérant : 22–470 µF, ≥ 10 µF imposé [estimé]) | les quatre | sortie du régulateur 3,3 V (U1) | [PHOTO C12 sur la carte] |
+| C14 | 220 µF / 16 V (tolérant : 100–470 µF [estimé]) | les quatre | tient le DevKit pendant les creux du rail 5 V [simulé] | [PHOTO C14 sur la carte] |
 
 [PHOTO à prendre par Oliv : un électrolytique avec sa bande − et ses pattes de longueurs différentes]
 

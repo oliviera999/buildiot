@@ -102,25 +102,27 @@ Coche la case de chaque résistance dans les tableaux. Une résistance qui manqu
 
 | Valeur | Réf. | Quantité | Rôle en une phrase | Posée | Pas encore reçue |
 |---|---|---|---|---|---|
-| 220 Ω | R20, R21 | 2 | Série sur le signal de chaque servo [RELIRE OLIV] | ☐ | ☐ |
-| 470 Ω | R1, R2, R3, R4, R28, R31 | 6 | Série sur la commande de chaque relais K1 à K6 : protège le GPIO si on force un cavalier à l'envers du firmware | ☐ | ☐ |
-| 1 kΩ | R34 | 1 | Limite le courant du GPIO13 vers la base de Q8 | ☐ | ☐ |
-| 1 kΩ | R13 | 1 | Limite le courant de la LED de présence 5 V | ☐ | ☐ |
-| 1 kΩ | R14, R15, R16 | 3 | Série sur l'écho de chaque sonde HC-SR04 | ☐ | ☐ |
-| 1 kΩ | R54 | 1 | Série sur l'entrée analogique E (protection du GPIO, fils longs) | ☐ | ☐ |
-| 2 kΩ | R17, R18, R19 | 3 | Pont diviseur de l'écho (5 V vers 3,3 V), en circuit si JP13, JP14, JP15 sont fermés | ☐ | ☐ |
-| 4,7 kΩ | R24 | 1 | Rappel du bus 1-Wire de la sonde de température | ☐ | ☐ |
-| 4,7 kΩ | R25, R26 | 2 | Rappels du bus I2C (SDA et SCL) | ☐ | ☐ |
-| 10 kΩ | R5, R6, R7, R8, R29, R32 | 6 | Rappel à la masse de chaque commande de relais : le relais reste au repos tant que l'ESP32 n'a pas démarré | ☐ | ☐ |
-| 10 kΩ | R23 | 1 | Rappel de la donnée du DHT | ☐ | ☐ |
-| 10 kΩ | R27 | 1 | Bas de pont de la cellule de lumière sur J12 (actif avec JP20 fermé) | ☐ | ☐ |
-| 10 kΩ | R48 | 1 | Garde Q8 éteint tant que le GPIO13 flotte | ☐ | ☐ |
-| 100 kΩ | R35 | 1 | Tire la grille de Q7 vers +5V (avec JP1 fermé, le rail reste alimenté) | ☐ | ☐ |
-| 100 kΩ | R57 | 1 | Tient la grille de Q12 (protection contre l'inversion) à la masse | ☐ | ☐ |
+| 220 Ω (tolérant : 100–470 Ω [estimé]) | R20, R21 | 2 | Série sur le signal de chaque servo [RELIRE OLIV] | ☐ | ☐ |
+| 470 Ω (tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé]) | R1, R2, R3, R4, R28, R31 | 6 | Série sur la commande de chaque relais K1 à K6 : protège le GPIO si on force un cavalier à l'envers du firmware | ☐ | ☐ |
+| 1 kΩ (tolérant : 470 Ω–4,7 kΩ [estimé]) | R34 | 1 | Limite le courant du GPIO13 vers la base de Q8 | ☐ | ☐ |
+| 1 kΩ (tolérant : 470 Ω–2,2 kΩ [estimé]) | R13 | 1 | Limite le courant de la LED de présence 5 V | ☐ | ☐ |
+| 1 kΩ (précis : rapport R17-19 / R14-16 entre 1,2 et 2,0 [calculé]) | R14, R15, R16 | 3 | Série sur l'écho de chaque sonde HC-SR04 | ☐ | ☐ |
+| 1 kΩ (tolérant : 470 Ω–2,2 kΩ [estimé]) | R54 | 1 | Série sur l'entrée analogique E (protection du GPIO, fils longs) | ☐ | ☐ |
+| 2 kΩ (précis : 2 kΩ, pas 2,2 kΩ [calculé]) | R17, R18, R19 | 3 | Pont diviseur de l'écho (5 V vers 3,3 V), en circuit si JP13, JP14, JP15 sont fermés | ☐ | ☐ |
+| 4,7 kΩ (tolérant : 2,2–4,7 kΩ [estimé]) | R24 | 1 | Rappel du bus 1-Wire de la sonde de température | ☐ | ☐ |
+| 4,7 kΩ (tolérant : 2,2–10 kΩ, ne pas descendre sous 2,2 kΩ [estimé]) | R25, R26 | 2 | Rappels du bus I2C (SDA et SCL) | ☐ | ☐ |
+| 10 kΩ (tolérant : 4,7–22 kΩ [estimé]) | R5, R6, R7, R8, R29, R32 | 6 | Rappel à la masse de chaque commande de relais : le relais reste au repos tant que l'ESP32 n'a pas démarré | ☐ | ☐ |
+| 10 kΩ (tolérant : 4,7–10 kΩ [estimé]) | R23 | 1 | Rappel de la donnée du DHT | ☐ | ☐ |
+| 10 kΩ (précis : 10 kΩ, 5 % suffit [à vérifier]) | R27 | 1 | Bas de pont de la cellule de lumière sur J12 (actif avec JP20 fermé) | ☐ | ☐ |
+| 10 kΩ (tolérant : 4,7–47 kΩ [estimé]) | R48 | 1 | Garde Q8 éteint tant que le GPIO13 flotte | ☐ | ☐ |
+| 100 kΩ (tolérant : 47–220 kΩ [estimé]) | R35 | 1 | Tire la grille de Q7 vers +5V (avec JP1 fermé, le rail reste alimenté) | ☐ | ☐ |
+| 100 kΩ (tolérant : 47–470 kΩ [estimé]) | R57 | 1 | Tient la grille de Q12 (protection contre l'inversion) à la masse | ☐ | ☐ |
 
 Total : 2 + 6 + 1 + 1 + 3 + 1 + 3 + 1 + 2 + 6 + 1 + 1 + 1 + 1 + 1 = 31 résistances. [RELIRE OLIV] pour les rôles.
 
 **Pourquoi ces valeurs ?** La 470 Ω en série de chaque relais compte : avec 470 Ω, le transistor du module relais est saturé au pire cas ; avec 1 kΩ, il ne l'est plus [simulé]. Un module dont l'entrée a 2,2 kΩ ne collerait pas au pire cas : l'essai sur table du module le contrôle. Les 2 kΩ des ponts d'écho ramènent le 5 V de la sonde vers un niveau que le GPIO accepte. [RELIRE OLIV]
+
+**Précises ou tolérantes ?** Sur ffp5cs 230 V, les résistances précises sont R14 à R16 (rapport R17-19 / R14-16 entre 1,2 et 2,0 [calculé]), R17 à R19 (2 kΩ, pas 2,2 kΩ [calculé]) et R27 (10 kΩ, 5 % suffit [à vérifier]) : pour celles-là, on respecte la valeur (ou le rapport) indiquée, sans valeur voisine. Les 24 autres résistances sont tolérantes : la plage acceptée est écrite entre parenthèses derrière la valeur dans le tableau, et la fiche de chaque pièce explique pourquoi.
 
 ![Étape 1 : résistances et diodes](etape-1-resistances-diodes.png)
 
@@ -180,9 +182,9 @@ Pour chaque condensateur :
 
 | Réf. | Valeur | Rôle en une phrase | Posé | Pas encore reçu |
 |---|---|---|---|---|
-| C3 | 100 nF | Découplage du 3,3 V des capteurs | ☐ | ☐ |
-| C4 | 100 nF | Découplage du 3,3 V du bus I2C | ☐ | ☐ |
-| C10 | 100 nF | Filtre l'entrée analogique E (la cellule de lumière sur J12) | ☐ | ☐ |
+| C3 | 100 nF (tolérant : 47 nF–1 µF [estimé]) | Découplage du 3,3 V des capteurs | ☐ | ☐ |
+| C4 | 100 nF (tolérant : 47 nF–1 µF [estimé]) | Découplage du 3,3 V du bus I2C | ☐ | ☐ |
+| C10 | 100 nF (tolérant : 100–470 nF [estimé]) | Filtre l'entrée analogique E (la cellule de lumière sur J12) | ☐ | ☐ |
 
 Total : 3 condensateurs. [RELIRE OLIV] pour les rôles. C6 à C9 et C13 ne sont pas posés sur ffp5cs 230 V.
 
@@ -419,11 +421,11 @@ Pour chaque condensateur :
 
 | Réf. | Valeur et tension | Rôle en une phrase | Posé | Pas encore reçu |
 |---|---|---|---|---|
-| C11 | 10 µF / 25 V | Entrée du régulateur 3,3 V U1 | ☐ | ☐ |
-| C12 | 100 µF / 16 V | Sortie du régulateur U1 : un LD1117 exige au moins 10 µF en électrolytique pour rester stable | ☐ | ☐ |
-| C2 | 470 µF / 16 V | Réservoir des servos (appels de courant des SG90) | ☐ | ☐ |
-| C14 | 220 µF / 16 V | Tient le DevKit pendant les creux du rail 5 V [simulé sur msp1] | ☐ | ☐ |
-| C1 | 1000 µF / 16 V | Réservoir du rail 5 V (le plus haut) : alimente aussi les modules relais, les servos et les sondes | ☐ | ☐ |
+| C11 | 10 µF / 25 V (tolérant : 10–100 µF [estimé]) | Entrée du régulateur 3,3 V U1 | ☐ | ☐ |
+| C12 | 100 µF / 16 V (tolérant : 22–470 µF, ≥ 10 µF imposé [estimé]) | Sortie du régulateur U1 : un LD1117 exige au moins 10 µF en électrolytique pour rester stable | ☐ | ☐ |
+| C2 | 470 µF / 16 V (tolérant : 220–680 µF [estimé]) | Réservoir des servos (appels de courant des SG90) | ☐ | ☐ |
+| C14 | 220 µF / 16 V (tolérant : 100–470 µF [estimé]) | Tient le DevKit pendant les creux du rail 5 V [simulé sur msp1] | ☐ | ☐ |
+| C1 | 1000 µF / 16 V (tolérant : 470–1000 µF [estimé]) | Réservoir du rail 5 V (le plus haut) : alimente aussi les modules relais, les servos et les sondes | ☐ | ☐ |
 
 **Pourquoi C2 vaut 470 µF ici.** Sur ffp5cs, JP1 est fermé : le rail reste alimenté, et Q7 ne se ferme pas à chaque réveil sur un C2 vide. Le creux du 3,3 V vu sur msp1 avec 470 µF n'a donc pas lieu ici. C'est une conséquence du montage, pas une mesure sur ffp5cs. [RELIRE OLIV] [à vérifier]
 
