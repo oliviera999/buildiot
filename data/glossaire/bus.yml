@@ -57,8 +57,99 @@
 
 - id: niveau-logique
   terme: niveau logique 3,3 V
+  lier: ["niveau logique"]
   aussi: [niveau logique]
   prio: 3
   court: "Le DevKit fonctionne en 3,3 V : une entrée qui reçoit 5 V peut être abîmée. C'est pourquoi la carte divise ou limite certains signaux."
   voir: [adc, pont-d-echo]
   source: "guides msp1 et ffp5cs"
+
+- id: signal
+  terme: signal
+  aussi: [fil de signal, signaux]
+  lier: ["signal", "signaux", "fil de signal"]
+  une_fois: true
+  prio: 2
+  court: "Un fil, ou la grandeur qu'il transporte, qui porte une information et non de l'énergie : une commande, une mesure, une horloge. Sur les borniers de capteurs, il s'appelle S, SIG, DATA…"
+  pourquoi: "Un fil de signal transporte très peu de courant : on le protège par une résistance en série, et on lui donne un niveau de repos par une résistance de rappel."
+  voir: [signaux, resistance-serie, rappel, etat-haut-bas, analogique-logique]
+  source: "guides et fiches pièces"
+
+- id: etat-haut-bas
+  terme: état haut, état bas
+  aussi: [niveau haut, niveau bas, au repos]
+  lier: ["état haut", "état bas"]
+  une_fois: true
+  prio: 1
+  court: "Les deux niveaux d'un signal tout-ou-rien : l'état haut est la tension d'alimentation du DevKit (3,3 V), l'état bas est la masse. « Actif à l'état haut » veut dire que la fonction s'active quand le signal est haut."
+  pourquoi: "La carte ne pilote que des modules relais actifs à l'état haut. Un module actif à l'état bas se comporterait à l'envers : il collerait pendant que le DevKit démarre."
+  voir: [module-relais, analogique-logique, flottante, rappel, niveau-logique]
+  source: "guides ffp5cs, étape 5 ; fiches des résistances de rappel"
+
+- id: flottante
+  terme: entrée flottante
+  aussi: [flotter, flotte]
+  lier: ["flotter", "flottante"]
+  une_fois: true
+  prio: 2
+  court: "Une broche qui n'est reliée à rien de défini : elle capte n'importe quel parasite et lit un niveau imprévisible. On la fixe par une résistance de rappel."
+  pourquoi: "C'est le cas d'une broche du DevKit avant que le programme démarre, ou pendant un téléversement : sans rappel, un relais pourrait coller tout seul."
+  voir: [rappel, etat-haut-bas, televersement, bruit-parasites]
+  source: "fiches des résistances (R5 à R8, R29, R32)"
+
+- id: analogique-logique
+  terme: analogique, logique (tout-ou-rien)
+  aussi: [signal analogique, signal logique, numérique]
+  lier: ["analogique", "logique"]
+  une_fois: true
+  prio: 2
+  court: "Un signal logique n'a que deux niveaux, haut ou bas. Un signal analogique varie de façon continue (la tension d'une cellule de lumière, d'une pile) et se mesure par une entrée analogique."
+  voir: [adc, etat-haut-bas, niveau-logique]
+  source: "guides, étape 5 et fiches des résistances"
+
+- id: commande
+  terme: commande
+  aussi: [commander, commandé, piloter]
+  lier: ["commande", "commandes", "commandé", "commandée"]
+  une_fois: true
+  prio: 2
+  court: "Le signal qui dit à un composant ou à un module quoi faire (coller, couper, tourner). Un fil de commande transporte très peu de courant ; c'est le composant commandé qui fournit la puissance."
+  pourquoi: "Sur la carte : le DevKit commande les relais par les canaux K1 à K6, et le MOSFET Q7 par Q8. Un cavalier peut forcer la commande d'un relais, sans passer par le firmware."
+  voir: [canal-relais, auto, signal, module-relais]
+  source: "guides, étapes 1 et 5"
+
+- id: televersement
+  terme: téléversement
+  aussi: [téléverser, programmation]
+  lier: ["téléversement"]
+  prio: 2
+  court: "L'envoi du programme (le firmware) dans le DevKit par le câble USB. Pendant un téléversement, les broches du DevKit ne sont pas pilotées : elles peuvent flotter."
+  voir: [usb, firmware, flottante]
+  source: "guides ffp5cs ; fiches des résistances de rappel"
+
+- id: bus
+  terme: bus
+  lier: ["bus"]
+  une_fois: true
+  prio: 2
+  court: "Une liaison partagée : plusieurs modules se branchent sur les mêmes fils et se parlent chacun à son tour. I2C et 1-Wire sont des bus de communication ; « bus 12 V » est un fil d'alimentation commun."
+  confondre: "« Bus 12 V » désigne un rail d'alimentation, pas une liaison de communication."
+  voir: [i2c, un-fil, bus-12v]
+  source: "guides et fiches pièces"
+
+- id: noms-de-signaux
+  terme: noms de signaux (LDO_IN, VIN_RAW…)
+  aussi: [LDO_IN, VIN_RAW, VBAT_DIV, ADC_E_IN, I2C_SDA, I2C_SCL]
+  lier: ["LDO_IN", "VIN_RAW", "VBAT_DIV", "ADC_E_IN", "I2C_SDA", "I2C_SCL"]
+  une_fois: true
+  prio: 2
+  court: "Les noms en capitales des fils de la carte, écrits dans les fiches : LDO_IN est le 5 V qui sort de Q7 (il alimente U1 et les servos) ; VIN_RAW est l'entrée brute, avant Q12 ; VBAT_DIV est le milieu du diviseur de JP12 ; ADC_E_IN est l'entrée analogique E ; I2C_SCL et I2C_SDA sont l'horloge et les données du bus I2C."
+  voir: [rail, pont-diviseur, adc, i2c, protection-inversion]
+  source: "fiches pièces (J2, C2, J12, J13, JP12) [à vérifier : intitulés repris des fiches]"
+
+- id: fiche-modules-relais
+  terme: fiche MODULES_RELAIS
+  lier: ["MODULES_RELAIS"]
+  prio: 3
+  court: "Le document du dépôt n3_firmwires sur les modules relais, dont le § 8 décrit l'essai sur table à faire avant de brancher un module."
+  source: "guides ffp5cs, étape 5 [à vérifier : essai pas encore fait]"

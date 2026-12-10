@@ -152,6 +152,8 @@
 
 - id: picot-boucle
   terme: picot, boucle de fil (point de test)
+  lier: ["picot", "picots"]
+  une_fois: true
   aussi: [picot, boucle]
   prio: 3
   court: "Un petit fil ou une broche soudée dans un point de test pour accrocher la pince du multimètre."
@@ -166,3 +168,32 @@
   court: "Un essai d'un module (relais, par exemple) sur la table, hors de la carte, pour vérifier son comportement avant de le brancher."
   voir: [module-relais]
   source: "guide ffp5cs 230 V, étape 5 (fiche MODULES_RELAIS) [à vérifier : essai pas encore fait]"
+
+- id: courant
+  terme: courant (électrique)
+  aussi: [intensité, ampère]
+  lier: ["courant"]
+  une_fois: true
+  prio: 1
+  court: "Le débit d'électricité qui traverse un composant ou un fil, en ampères (A). La tension pousse, le courant circule : un courant trop fort fait chauffer."
+  pourquoi: "Presque toutes les protections de la carte limitent un courant : résistances, diodes, fusible, relais. Un court-circuit est un courant très fort qui n'est limité par rien."
+  voir: [tension, resistance, court-circuit, fusible-lame, appel-de-courant]
+  source: "toutes les pages (mot du vocabulaire courant des fiches)"
+
+- id: valeur-nominale
+  terme: valeur nominale
+  aussi: [nominal, nominale]
+  lier: ["valeur nominale", "valeurs nominales"]
+  prio: 2
+  court: "La valeur annoncée pour une pièce (celle qui est inscrite dessus ou donnée par son fabricant), par opposition à la valeur réelle mesurée sur la pièce posée."
+  voir: [fiche-technique, tolerance-5pc, etiquette-de-preuve]
+  source: "fiches pièces (champ « nominal »)"
+
+- id: fiche-technique
+  terme: fiche technique (datasheet)
+  aussi: [datasheet]
+  lier: ["fiche technique"]
+  prio: 2
+  court: "Le document du fabricant d'une pièce : brochage, valeurs limites, courbes. Les valeurs de fiche technique sont les valeurs nominales de la pièce."
+  voir: [valeur-nominale, brochage-cbe]
+  source: "fiches pièces"

@@ -104,7 +104,7 @@
 - id: module-relais
   terme: module relais (KY-019)
   aussi: [module relais, relais, KY-019]
-  lier: ["module relais", "modules relais"]
+  lier: ["module relais", "modules relais", "relais"]
   prio: 1
   court: "Une petite carte avec un interrupteur commandé (le relais), qui permet au DevKit de commander une pompe, un chauffage ou une lampe. La carte ne pilote que des modules actifs à l'état haut (type KY-019)."
   pourquoi: "Le module reste hors de la carte. Sur ffp5cs 230 V, ses contacts commutent le 230 V : c'est un adulte compétent qui le câble, jamais toi. Avant de brancher un module, on l'essaie sur table."
@@ -121,3 +121,53 @@
   pourquoi: "Ces contacts sont isolés du circuit de commande. Sur le profil 230 V, ils commutent le secteur : un coffret isolant fermé est obligatoire."
   voir: [module-relais, secteur-230v, diode-roue-libre]
   source: "guide ffp5cs 12 V, étape 5"
+
+- id: capteur
+  terme: capteur
+  aussi: [capteurs]
+  lier: ["capteur", "capteurs"]
+  une_fois: true
+  prio: 2
+  court: "Un composant ou un module qui transforme une grandeur physique (température, lumière, distance, humidité) en signal électrique que le DevKit peut lire."
+  voir: [sonde, dht, ds18b20, ldr, hc-sr04, rail-3v3-sw]
+  source: "guides, étape 5"
+
+- id: sonde
+  terme: sonde
+  aussi: [sondes]
+  lier: ["sonde", "sondes"]
+  une_fois: true
+  prio: 2
+  court: "Un capteur au bout d'un câble, qu'on plonge ou qu'on place là où il faut mesurer (eau, sol, air) : sonde de température, sonde de niveau, sonde de sol."
+  voir: [capteur, ds18b20, hc-sr04, sol-humidite]
+  source: "guides ffp5cs et msp1, étape 5"
+
+- id: module
+  terme: module
+  aussi: [modules]
+  lier: ["module", "modules"]
+  une_fois: true
+  prio: 2
+  court: "Une petite carte déjà montée qui se branche sur la carte n3-universal : module relais, module boost, module d'humidité du sol. On ne la soude pas, on la câble ou on l'enfiche."
+  voir: [module-relais, boost, buck, sol-humidite, devkit]
+  source: "guides de profil"
+
+- id: bobine
+  terme: bobine (du relais)
+  aussi: [collage, coller]
+  lier: ["bobine"]
+  une_fois: true
+  prio: 2
+  court: "Le circuit de commande d'un relais : quand un courant suffisant la traverse, elle fait « coller » le contact (le relais bascule). Si la tension qu'elle reçoit est trop faible, le relais colle mal."
+  pourquoi: "C'est la raison des valeurs précises des résistances en série des canaux de relais : trop de résistance, et la bobine reçoit trop peu."
+  voir: [module-relais, contacts-de-relais, resistance-serie, conduit-bloque]
+  source: "guide ffp5cs, étape 1 (R1 à R4, R28, R31)"
+
+- id: coffret
+  terme: coffret isolant
+  aussi: [coffret]
+  lier: ["coffret isolant"]
+  prio: 2
+  court: "La boîte isolante fermée qui contient les modules relais et le câblage 230 V, hors de la carte. Elle reste fermée : on n'y touche pas."
+  voir: [secteur-230v, module-relais, differentiel-30ma]
+  source: "guide ffp5cs 230 V, ouverture"

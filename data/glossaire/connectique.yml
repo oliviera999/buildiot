@@ -91,7 +91,7 @@
 - id: bornier
   terme: bornier à vis (5,08 mm)
   aussi: [borne, borniers, bornier, plot]
-  lier: ["bornier", "borniers", "bornier à vis", "borniers à vis"]
+  lier: ["bornier", "borniers", "bornier à vis", "borniers à vis", "borne", "bornes"]
   une_fois: true
   prio: 1
   court: "Un connecteur à vis : on glisse un fil dans le trou, on le visse. Le trou de chaque fil est tourné vers le bord de la carte indiqué par la sérigraphie. Les fils souples reçoivent un embout serti avant d'être vissés."
@@ -124,3 +124,13 @@
   court: "Toute prise de la carte désignée par un J : jack, bornier, header ou support de module."
   voir: [notation-j]
   source: "données de la carte"
+
+- id: broche
+  terme: broche
+  aussi: [broches]
+  lier: ["broche", "broches"]
+  une_fois: true
+  prio: 2
+  court: "Un point de connexion d'une barrette ou du DevKit. Une barrette de trois broches est numérotée 1, 2, 3. On dit « broche » pour ces rangées et « patte » pour le fil d'une pièce soudée."
+  voir: [patte, embase, devkit, position-cavalier]
+  source: "guides de profil, étape 3"

@@ -44,7 +44,7 @@
 - id: masse-gnd
   terme: GND (masse)
   aussi: [GND, masse, 0 V]
-  lier: ["GND"]
+  lier: ["GND", "masse"]
   une_fois: true
   prio: 1
   court: "Le zéro de la carte : le point de référence de toutes les tensions. TP1 est le point de test GND ; on mesure presque toujours « par rapport à TP1 »."
@@ -64,7 +64,7 @@
 
 - id: bloc-5v
   terme: bloc 5 V externe (chargeur 5 V)
-  lier: ["bloc 5 V", "chargeur 5 V", "bloc d'alimentation"]
+  lier: ["bloc 5 V", "chargeur 5 V", "bloc d'alimentation", "chargeur"]
   aussi: [chargeur 5 V, bloc d'alimentation, alimentation 5 V]
   prio: 1
   court: "Le bloc d'alimentation secteur qui donne 5 V à la carte par le jack (n3pp et ffp5cs 230 V). Il fournit 2 A au moins (3 A de préférence) [à vérifier : valeurs du guide ffp5cs]."
@@ -149,6 +149,7 @@
 
 - id: panneau-solaire
   terme: panneau solaire
+  lier: ["panneau solaire", "panneau"]
   prio: 3
   court: "Le panneau qui recharge la pile (msp1) ou la batterie (ffp5cs 12 V). Il ne se branche jamais directement sur la carte."
   voir: [pile-18650, batterie-agm]
@@ -207,3 +208,58 @@
   pourquoi: "Tant qu'une de ces pièces reste « à reprendre », la mise sous tension est interdite : une carte à moitié protégée est plus dangereuse qu'une carte non alimentée."
   voir: [a-reprendre, verrou, mise-sous-tension]
   source: "guide commun, section 8"
+
+- id: usb
+  terme: USB (câble du DevKit)
+  aussi: [câble USB, prise USB]
+  lier: ["USB"]
+  une_fois: true
+  prio: 1
+  court: "Le câble qui relie le DevKit à un ordinateur : il sert à téléverser le programme et peut aussi alimenter le DevKit en 5 V. Il ne se branche pas n'importe quand : voir la règle USB."
+  pourquoi: "Le DevKit peut recevoir son 5 V de deux endroits, l'USB et la source de la carte. Les brancher ensemble sans la précaution du guide relie les deux sources l'une à l'autre à travers la seule diode du DevKit."
+  voir: [regle-usb, televersement, source-unique, jp22]
+  source: "guide commun, section 7 ; guides n3pp et ffp5cs"
+
+- id: alimentation
+  terme: alimentation
+  aussi: [alimenter, alimenté]
+  lier: ["alimentation"]
+  une_fois: true
+  prio: 2
+  court: "Ce qui fournit l'énergie à la carte (une source) ou à une pièce, et l'action de la fournir. « Alimenter » une pièce, c'est lui amener la tension et le courant dont elle a besoin."
+  voir: [bloc-5v, piece-d-alimentation, rail, source-unique]
+  source: "toutes les pages"
+
+- id: appel-de-courant
+  terme: appel de courant
+  aussi: [pic de courant, démarrage]
+  lier: ["appel de courant"]
+  prio: 2
+  court: "Le courant brusque que réclame un moteur, un servo ou un relais au démarrage. Il dure peu mais peut faire chuter la tension du rail : c'est le travail des condensateurs réservoirs."
+  voir: [reservoir, servo, courant]
+  source: "fiches pièces (C1, C2 : appel de courant d'un servo)"
+
+- id: charge
+  terme: charge
+  aussi: [charge d'une batterie]
+  prio: 2
+  court: "Deux sens à ne pas mélanger : une « charge » est ce que la carte ou un relais alimente (une pompe, une lampe) ; la « charge » d'une batterie est l'opération de la remplir d'énergie, par le panneau solaire ou le chargeur."
+  voir: [module-relais, batterie, pile-18650]
+  source: "guides msp1 et ffp5cs ; fiches pièces"
+
+- id: fuite
+  terme: fuite (courant permanent)
+  aussi: [fuites]
+  prio: 3
+  court: "Un petit courant qui s'écoule en permanence, même quand la carte « dort ». Les guides les additionnent pour estimer ce que la pile perd au repos."
+  source: "fiches pièces (« ALIMENTATION.md range cette branche parmi les fuites »)"
+
+- id: batterie
+  terme: batterie, accumulateur
+  aussi: [accumulateur, pile rechargeable]
+  lier: ["batterie"]
+  une_fois: true
+  prio: 2
+  court: "Un réservoir d'énergie rechargeable. msp1 utilise une pile 18650 (une cellule), ffp5cs 12 V une batterie AGM de 12 V."
+  voir: [pile-18650, batterie-agm, charge]
+  source: "guides msp1 et ffp5cs 12 V"

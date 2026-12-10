@@ -18,7 +18,7 @@ Exigence ajoutée par Oliv : **un clic sur un mot ouvre sa définition sur la pa
 
 ## Chiffres
 
-204 termes : priorité 1 : 92, priorité 2 : 72, priorité 3 : 40 (niveau 1 seulement). 147 termes sont liés automatiquement (formes sans ambiguïté, déclarées dans `lier`) dans **tout le contenu des pages** (`<main>`) : guides, fiches, Souder (rôles, cases, contrôles), Explorer, accueil. Les mots très fréquents (`une_fois: true`) ne sont liés qu'à la première occurrence d'une section ; les autres, à chaque occurrence. Restent volontairement sans lien : les mots trop généraux (carte, guide, étape, geste, profil, posé) et les étiquettes de preuve, déjà des marques.
+232 termes : priorité 1 : 95, priorité 2 : 95, priorité 3 : 42 (niveau 1 seulement). 177 termes sont liés automatiquement (formes sans ambiguïté, déclarées dans `lier`) dans **tout le contenu des pages** (`<main>`) : guides, fiches, Souder (rôles, cases, contrôles), Explorer, accueil. Les mots très fréquents (`une_fois: true`) ne sont liés qu'à la première occurrence d'une section ; les autres, à chaque occurrence. Restent volontairement sans lien : les mots trop généraux (carte, guide, étape, geste, profil, posé) et les étiquettes de preuve, déjà des marques.
 
 ## Arbitrages appliqués (à confirmer)
 
@@ -48,3 +48,7 @@ Exigence ajoutée par Oliv : **un clic sur un mot ouvre sa définition sur la pa
 1. Relire les 31 termes de priorité 1 qui n'ont pas encore de « Pourquoi ça compte » (avertissement de `verifier`, non bloquant).
 2. Droits d'usage d'Olu et des photos de pièces réelles avant toute diffusion hors lycée (passer par `n3-diffusion-check`).
 3. Choisir si le glossaire doit aussi être imprimé (annexe PDF) : non fait.
+
+## Complément : mots repérés dans les textes (10/12/2026, 2ᵉ passe)
+
+Relevé des mots techniques fréquents des guides et des fiches qui n'avaient pas d'entrée, puis 28 termes ajoutés : courant, état haut / état bas, entrée flottante, signal, analogique / logique, commande, téléversement, USB, alimentation, appel de courant, charge, fuite, batterie, MOSFET à canal P, conduire / bloquer / saturé, capteur, sonde, module, bobine du relais, coffret isolant, broche, bus, bruit / parasites, en série / en parallèle, valeur nominale, fiche technique, noms de signaux (LDO_IN, VIN_RAW, VBAT_DIV, ADC_E_IN, I2C_SDA, I2C_SCL) et la fiche MODULES_RELAIS. Plusieurs entrées existantes reçoivent de nouvelles formes liées (relais, masse, chargeur, secteur, bornes, languette, lisse…). Chaque nouvelle définition vient du vocabulaire des fiches ; l'intitulé des noms de signaux est à vérifier.

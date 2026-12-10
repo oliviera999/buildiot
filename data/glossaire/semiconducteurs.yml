@@ -155,7 +155,7 @@
 
 - id: to-220
   terme: boîtier TO-220
-  lier: ["TO-220"]
+  lier: ["TO-220", "languette"]
   aussi: [TO-220]
   prio: 1
   court: "Le gros boîtier en T à languette métallique de Q7, Q11, Q12 et U1. Il se pose debout, sans plier les pattes ; la languette indique le sens."
@@ -189,3 +189,22 @@
   court: "Le dessin sur la carte qui correspond au boîtier d'une pièce (nombre de pastilles, écartement). Certaines places ont deux empreintes pour deux boîtiers possibles."
   voir: [pastille, serigraphie]
   source: "guide commun, section 5.1"
+
+- id: canal-p
+  terme: MOSFET à canal P
+  aussi: [canal P, P-MOSFET]
+  lier: ["canal P", "P-MOSFET"]
+  prio: 2
+  court: "Un type de MOSFET placé du côté du plus (+) d'un circuit. Il conduit quand sa grille est nettement plus basse que sa source, et bloque quand elle est au même niveau. C'est le cas de Q7, Q11 et Q12."
+  pourquoi: "C'est pourquoi une résistance (R35, R57) tire la grille vers la source tant qu'on ne commande rien : le MOSFET reste bloqué. Pour le faire conduire, Q8 tire la grille vers la masse."
+  voir: [mosfet, grille-drain-source, interrupteur-de-rail, garde-tire]
+  source: "fiches pièces (Q7, Q8, R35)"
+
+- id: conduit-bloque
+  terme: conduire, bloquer (transistor)
+  aussi: [conduit, passant, bloqué, saturé, sature]
+  lier: ["conduit", "conduisent", "sature", "saturé"]
+  prio: 2
+  court: "Un transistor ou un MOSFET « conduit » quand il laisse passer le courant (interrupteur fermé), « bloque » quand il ne le laisse pas passer (interrupteur ouvert). « Saturé » veut dire complètement conducteur."
+  voir: [transistor, mosfet, canal-p, bobine]
+  source: "fiches pièces (Q7, Q8, R34, R48)"

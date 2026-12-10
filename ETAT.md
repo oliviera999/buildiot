@@ -102,6 +102,13 @@ Après la fusion d'une PR, GitHub peut demander de mettre la suivante à jour av
   `[à vérifier]`) ; partout, « Alternatives » est un bloc à déplier au clic (page Composants : bouton
   « Déplier les alternatives »). Pas d'alternative pour M3, points de test et jack.
 
+- **Glossaire** (rapport `docs/rapports/glossaire.md`) :
+  - 232 termes en 13 rubriques (`data/glossaire/*.yml`), 3 niveaux (une phrase, « Pourquoi ça compte », « Pour aller plus loin ») ;
+  - **clic sur un mot = définition sur la page en cours**, sans changement de page (volet bas sur téléphone, carte sous le mot
+    sur grand écran, Échap, renvois « Voir aussi » et « Retour ») ; repli vers `/glossaire/#mot` sans JavaScript ;
+  - 177 termes liés automatiquement dans tout le contenu des pages : guides, fiches, Souder, Explorer (texte inchangé, avertissements de sécurité à l'identique) ;
+  - index des références généré depuis les données de la carte ; contrôle bloquant (aucun chiffre sans étiquette) ; tests navigateur.
+
 ## À faire par Oliv
 
 1. **Fusionner** dans l'ordre ci-dessus.
@@ -154,7 +161,7 @@ Après la fusion d'une PR, GitHub peut demander de mettre la suivante à jour av
 - **réservoir ou tampon** : le glossaire retient « réservoir » (mot des guides).
 - **H5** : absent des trous de fixation (H1 à H4, H6, H7) dans les données de la carte : voulu ?
 - **Étiquette `[calculé]`** : à garder ? (déjà ouverte plus haut)
-- **31 termes de priorité 1** sans « Pourquoi ça compte » : à rédiger ou à valider tels quels.
+- **Noms de signaux** (LDO_IN, VIN_RAW, VBAT_DIV, ADC_E_IN…) : intitulés repris des fiches, à valider.
 - Interface réelle du mode Souder (lots, verrou, « Pas encore reçue ») : les définitions ont été écrites d'après les guides ;
   à relire sur téléphone.
 

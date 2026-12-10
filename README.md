@@ -15,7 +15,7 @@ Trois modes :
 - **Explorer** (`/explorer/`) : la carte en 3D pour chaque profil ; toucher une pièce donne sa
   référence, son rôle, son étape et son sens.
 
-Un **glossaire** (`/glossaire/`, 204 termes) explique les mots des guides. Dans les guides et les fiches, un mot souligné en
+Un **glossaire** (`/glossaire/`, 232 termes) explique les mots des guides. Dans les guides et les fiches, un mot souligné en
 pointillés s'explique **sur place** : un clic ouvre sa définition dans la page en cours, sans la quitter ; sans JavaScript, le
 lien mène à l'entrée du glossaire. Un index des références (R, C, D, Q, J, JP, TP…) est généré depuis les données de la carte.
 

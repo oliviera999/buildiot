@@ -144,7 +144,7 @@
 - id: secteur-230v
   terme: 230 V (secteur)
   aussi: [secteur, 230 V]
-  lier: ["230 V"]
+  lier: ["230 V", "secteur"]
   prio: 1
   court: "La tension de la prise murale. Elle est dangereuse : jamais sur la carte, jamais près du fer à souder. Seul un adulte compétent la câble, hors de la carte, dans un coffret fermé."
   pourquoi: "La carte n3-universal fonctionne en 5 V ou en 12 V, pas en 230 V. Les modules relais commutent le 230 V par leurs contacts, qui restent hors carte. Une erreur sur le 230 V n'est pas une panne de carte, c'est un risque pour les personnes."
