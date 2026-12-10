@@ -37,7 +37,7 @@ function demarrer(racine) {
     if (!x.x) marques.push('<p class="marque hors">Cette pièce n\'est pas dessinée dans le modèle 3D (elle se pose quand même, voir le guide).</p>');
     cible.innerHTML = `
       <p class="ex-ref-gros">${echapper(ref)}</p>
-      <p class="ex-valeur">${echapper(x.v)}</p>
+      <p class="ex-valeur">${echapper(x.v)}${x.t ? ` <span class="ex-tol ${x.tp ? 'tol-precis' : 'tol-tolerant'}">(${echapper(x.t)})</span>` : ''}</p>
       <p class="ex-role-panneau">${x.r}</p>
       ${marques.join('')}
       <p class="ex-etape-panneau">Se pose à l'<b>étape ${x.e}</b>${e ? ` · ${echapper(e.titre)}` : ''}.</p>

@@ -83,7 +83,7 @@ mode: explorer
       <ul>
         {% for r in e.refs %}{% set x = p.pieces[r] %}
         <li class="ex-piece" data-ref="{{ r }}" data-pol="{{ 1 if x.p else 0 }}" data-alim="{{ 1 if x.a else 0 }}">
-          <button type="button" class="ex-ref" aria-pressed="false" aria-label="{{ r }}, {{ x.v }}{% if x.p %}, polarisée{% endif %}{% if x.a %}, touche à l'alimentation{% endif %}"><b>{{ r }}</b> <span class="valeur">{{ x.v }}</span></button>
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="{{ r }}, {{ x.v }}{% if x.t %} ({{ x.t }}){% endif %}{% if x.p %}, polarisée{% endif %}{% if x.a %}, touche à l'alimentation{% endif %}"><b>{{ r }}</b> <span class="valeur">{{ x.v }}</span>{% if x.t %} <span class="ex-tol {{ 'tol-precis' if x.tp else 'tol-tolerant' }}">({{ x.t }})</span>{% endif %}</button>
           <span class="ex-marques">{% if x.p %}<span class="marque pol"><b aria-hidden="true">±</b> Polarisée</span>{% endif %}{% if x.a %}<span class="marque alim"><b aria-hidden="true">⚡</b> Alimentation</span>{% endif %}{% if not x.x %}<span class="marque hors">Pas dans le modèle 3D</span>{% endif %}</span>
           <span class="ex-role">{{ x.r | safe }}</span>
         </li>

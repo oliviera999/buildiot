@@ -3,7 +3,7 @@
 R1:
   - profils:
       - n3pp
-    generique: R1 est une résistance de 470 Ω, posée en série sur la commande du relais K1 (la pompe d'arrosage). Une résistance limite le courant qui la traverse. Ici, elle se place entre la broche du DevKit et la borne S du bornier J39, où l'on visse l'entrée d'un module relais du commerce. Elle protège la broche du DevKit si tu forces le relais avec le cavalier JP5 à l'inverse de ce que commande le programme. Une résistance n'a pas de sens.
+    generique: 'R1 est une résistance de 470 Ω (tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé]), posée en série sur la commande du relais K1 (la pompe d''arrosage). Une résistance limite le courant qui la traverse. Ici, elle se place entre la broche du DevKit et la borne S du bornier J39, où l''on visse l''entrée d''un module relais du commerce. Elle protège la broche du DevKit si tu forces le relais avec le cavalier JP5 à l''inverse de ce que commande le programme. Une résistance n''a pas de sens. Valeur tolérante : elle ne fixe aucune mesure, elle limite seulement un courant, donc une valeur voisine convient, tant qu''elle reste sous 1 kΩ (au-delà, le module relais ne colle plus au pire cas [simulé]).'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R1 va à la broche `K1` du DevKit, l'autre à la ligne `CMD1`. Sur `CMD1` se trouvent aussi la borne S du bornier J39, le rappel R5 (10 kΩ vers `GND`) et la broche centrale de JP5. Sur n3pp, c'est le seul canal de relais posé : les canaux K2 à K6 restent vides. Le module relais branché sur J39 est un module « actif à l'état haut » : broche à l'état haut, relais collé. La pompe se branche sur les contacts du module, hors de la carte.
 
@@ -12,13 +12,15 @@ R1:
       **Sans elle.** Un forçage contraire au programme relierait la broche du DevKit directement au `+3V3` ou à `GND`, sans rien pour limiter le courant. Comme la carte est la même pour tous les profils, R1 se soude même si tu ne poses jamais de cavalier sur JP5.
 
       **Pourquoi 470 Ω.** La simulation a comparé les valeurs : avec 1 kΩ, le transistor du module ne sature plus au pire cas et la bobine ne reçoit que 3,70 à 3,97 V, à la limite du collage [simulé] ; avec 470 Ω, 150 tirages au sort de tolérances donnent 0 échec et au moins 4,44 V sur la bobine [simulé]. Tout cela vaut pour le module supposé, pas encore contrôlé sur un exemplaire [à vérifier].
+
+      **Précise ou tolérante ?** Tolérante. Cette résistance ne fixe aucune mesure : elle limite un courant, et plusieurs valeurs voisines font le même travail. Toute valeur de 330–560 Ω convient [estimé]. La borne haute est la vraie limite : à partir de 1 kΩ, le transistor du module relais ne sature plus au pire cas [simulé]. La borne basse est une estimation : plus petite, la résistance protégerait moins la broche du DevKit si un cavalier force la ligne à l'inverse du programme [estimé]. Les valeurs courantes de cette plage (série E12) sont 330 Ω, 390 Ω, 470 Ω et 560 Ω [calculé].
     voir:
       - J39
       - R5
   - profils:
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: R1 est une résistance de 470 Ω, posée en série sur la commande du canal K1 (la pompe de l'aquarium). Une résistance limite le courant qui la traverse. Ici, elle se place entre la broche du DevKit et la borne S du bornier J39, où l'on visse l'entrée d'un module relais du commerce. Elle protège la broche du DevKit si tu forces le relais avec le cavalier JP5 à l'inverse de ce que commande le programme. Une résistance n'a pas de sens.
+    generique: 'R1 est une résistance de 470 Ω (tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé]), posée en série sur la commande du canal K1 (la pompe de l''aquarium). Une résistance limite le courant qui la traverse. Ici, elle se place entre la broche du DevKit et la borne S du bornier J39, où l''on visse l''entrée d''un module relais du commerce. Elle protège la broche du DevKit si tu forces le relais avec le cavalier JP5 à l''inverse de ce que commande le programme. Une résistance n''a pas de sens. Valeur tolérante : elle ne fixe aucune mesure, elle limite seulement un courant, donc une valeur voisine convient, tant qu''elle reste sous 1 kΩ (au-delà, le module relais ne colle plus au pire cas [simulé]).'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R1 va à la broche `K1` du DevKit, l'autre à la ligne `CMD1`. Sur `CMD1` se trouvent aussi la borne S du bornier J39, le rappel R5 (10 kΩ vers `GND`) et la broche centrale de JP5. Le module relais branché sur J39 est un module « actif à l'état haut » : broche à l'état haut, relais collé. Les contacts du module, et ce qu'ils commandent, restent hors de la carte.
 
@@ -27,6 +29,8 @@ R1:
       **Sans elle.** Un forçage contraire au programme relierait la broche du DevKit directement au `+3V3` ou à `GND`, sans rien pour limiter le courant. JP5 est un cavalier à trois broches : sans cavalier (AUTO), c'est le programme qui commande ; un cavalier d'un côté force la ligne directement au `+3V3` (relais collé), de l'autre côté directement à `GND` (relais au repos).
 
       **Pourquoi 470 Ω.** La simulation a comparé les valeurs : avec 1 kΩ, le transistor du module ne sature plus au pire cas et la bobine ne reçoit que 3,70 à 3,97 V, à la limite du collage [simulé] ; avec 470 Ω, 150 tirages au sort de tolérances donnent 0 échec et au moins 4,44 V sur la bobine [simulé]. Tout cela vaut pour le module supposé, pas encore contrôlé sur un exemplaire [à vérifier].
+
+      **Précise ou tolérante ?** Tolérante. Cette résistance ne fixe aucune mesure : elle limite un courant, et plusieurs valeurs voisines font le même travail. Toute valeur de 330–560 Ω convient [estimé]. La borne haute est la vraie limite : à partir de 1 kΩ, le transistor du module relais ne sature plus au pire cas [simulé]. La borne basse est une estimation : plus petite, la résistance protégerait moins la broche du DevKit si un cavalier force la ligne à l'inverse du programme [estimé]. Les valeurs courantes de cette plage (série E12) sont 330 Ω, 390 Ω, 470 Ω et 560 Ω [calculé].
     voir:
       - J39
       - R5
@@ -35,7 +39,7 @@ R2:
   - profils:
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: R2 est une résistance de 470 Ω, posée en série sur la commande du canal K2 (la pompe du réservoir). Une résistance limite le courant qui la traverse. Ici, elle se place entre la broche du DevKit et la borne S du bornier J40, où l'on visse l'entrée d'un module relais du commerce. Elle protège la broche du DevKit si tu forces le relais avec le cavalier JP6 à l'inverse de ce que commande le programme. Une résistance n'a pas de sens.
+    generique: 'R2 est une résistance de 470 Ω (tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé]), posée en série sur la commande du canal K2 (la pompe du réservoir). Une résistance limite le courant qui la traverse. Ici, elle se place entre la broche du DevKit et la borne S du bornier J40, où l''on visse l''entrée d''un module relais du commerce. Elle protège la broche du DevKit si tu forces le relais avec le cavalier JP6 à l''inverse de ce que commande le programme. Une résistance n''a pas de sens. Valeur tolérante : elle ne fixe aucune mesure, elle limite seulement un courant, donc une valeur voisine convient, tant qu''elle reste sous 1 kΩ (au-delà, le module relais ne colle plus au pire cas [simulé]).'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R2 va à la broche `K2` du DevKit, l'autre à la ligne `CMD2`. Sur `CMD2` se trouvent aussi la borne S du bornier J40, le rappel R6 (10 kΩ vers `GND`) et la broche centrale de JP6. Le module relais branché sur J40 est un module « actif à l'état haut » : broche à l'état haut, relais collé. Les contacts du module, et ce qu'ils commandent, restent hors de la carte.
 
@@ -44,6 +48,8 @@ R2:
       **Sans elle.** Un forçage contraire au programme relierait la broche du DevKit directement au `+3V3` ou à `GND`, sans rien pour limiter le courant. JP6 est un cavalier à trois broches : sans cavalier (AUTO), c'est le programme qui commande ; un cavalier d'un côté force la ligne directement au `+3V3` (relais collé), de l'autre côté directement à `GND` (relais au repos).
 
       **Pourquoi 470 Ω.** La simulation a comparé les valeurs : avec 1 kΩ, le transistor du module ne sature plus au pire cas et la bobine ne reçoit que 3,70 à 3,97 V, à la limite du collage [simulé] ; avec 470 Ω, 150 tirages au sort de tolérances donnent 0 échec et au moins 4,44 V sur la bobine [simulé]. Tout cela vaut pour le module supposé, pas encore contrôlé sur un exemplaire [à vérifier].
+
+      **Précise ou tolérante ?** Tolérante. Cette résistance ne fixe aucune mesure : elle limite un courant, et plusieurs valeurs voisines font le même travail. Toute valeur de 330–560 Ω convient [estimé]. La borne haute est la vraie limite : à partir de 1 kΩ, le transistor du module relais ne sature plus au pire cas [simulé]. La borne basse est une estimation : plus petite, la résistance protégerait moins la broche du DevKit si un cavalier force la ligne à l'inverse du programme [estimé]. Les valeurs courantes de cette plage (série E12) sont 330 Ω, 390 Ω, 470 Ω et 560 Ω [calculé].
     voir:
       - J40
       - R6
@@ -52,7 +58,7 @@ R3:
   - profils:
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: R3 est une résistance de 470 Ω, posée en série sur la commande du canal K3 (le chauffage). Une résistance limite le courant qui la traverse. Ici, elle se place entre la broche du DevKit et la borne S du bornier J41, où l'on visse l'entrée d'un module relais du commerce. Elle protège la broche du DevKit si tu forces le relais avec le cavalier JP7 à l'inverse de ce que commande le programme. Une résistance n'a pas de sens.
+    generique: 'R3 est une résistance de 470 Ω (tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé]), posée en série sur la commande du canal K3 (le chauffage). Une résistance limite le courant qui la traverse. Ici, elle se place entre la broche du DevKit et la borne S du bornier J41, où l''on visse l''entrée d''un module relais du commerce. Elle protège la broche du DevKit si tu forces le relais avec le cavalier JP7 à l''inverse de ce que commande le programme. Une résistance n''a pas de sens. Valeur tolérante : elle ne fixe aucune mesure, elle limite seulement un courant, donc une valeur voisine convient, tant qu''elle reste sous 1 kΩ (au-delà, le module relais ne colle plus au pire cas [simulé]).'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R3 va à la broche `K3` du DevKit, l'autre à la ligne `CMD3`. Sur `CMD3` se trouvent aussi la borne S du bornier J41, le rappel R7 (10 kΩ vers `GND`) et la broche centrale de JP7. Le module relais branché sur J41 est un module « actif à l'état haut » : broche à l'état haut, relais collé. Les contacts du module, et ce qu'ils commandent, restent hors de la carte.
 
@@ -63,6 +69,8 @@ R3:
       **Pourquoi 470 Ω.** La simulation a comparé les valeurs : avec 1 kΩ, le transistor du module ne sature plus au pire cas et la bobine ne reçoit que 3,70 à 3,97 V, à la limite du collage [simulé] ; avec 470 Ω, 150 tirages au sort de tolérances donnent 0 échec et au moins 4,44 V sur la bobine [simulé]. Tout cela vaut pour le module supposé, pas encore contrôlé sur un exemplaire [à vérifier].
 
       Sur ffp5cs 12 V, le module de ce canal est facultatif (MODULES_RELAIS.md le range parmi les modules « en option »). La résistance se soude quand même : le guide pose les six canaux sur les deux profils ffp5cs.
+
+      **Précise ou tolérante ?** Tolérante. Cette résistance ne fixe aucune mesure : elle limite un courant, et plusieurs valeurs voisines font le même travail. Toute valeur de 330–560 Ω convient [estimé]. La borne haute est la vraie limite : à partir de 1 kΩ, le transistor du module relais ne sature plus au pire cas [simulé]. La borne basse est une estimation : plus petite, la résistance protégerait moins la broche du DevKit si un cavalier force la ligne à l'inverse du programme [estimé]. Les valeurs courantes de cette plage (série E12) sont 330 Ω, 390 Ω, 470 Ω et 560 Ω [calculé].
     voir:
       - J41
       - R7
@@ -71,7 +79,7 @@ R4:
   - profils:
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: R4 est une résistance de 470 Ω, posée en série sur la commande du canal K4 (la lumière). Une résistance limite le courant qui la traverse. Ici, elle se place entre la broche du DevKit et la borne S du bornier J42, où l'on visse l'entrée d'un module relais du commerce. Elle protège la broche du DevKit si tu forces le relais avec le cavalier JP8 à l'inverse de ce que commande le programme. Une résistance n'a pas de sens.
+    generique: 'R4 est une résistance de 470 Ω (tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé]), posée en série sur la commande du canal K4 (la lumière). Une résistance limite le courant qui la traverse. Ici, elle se place entre la broche du DevKit et la borne S du bornier J42, où l''on visse l''entrée d''un module relais du commerce. Elle protège la broche du DevKit si tu forces le relais avec le cavalier JP8 à l''inverse de ce que commande le programme. Une résistance n''a pas de sens. Valeur tolérante : elle ne fixe aucune mesure, elle limite seulement un courant, donc une valeur voisine convient, tant qu''elle reste sous 1 kΩ (au-delà, le module relais ne colle plus au pire cas [simulé]).'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R4 va à la broche `K4` du DevKit, l'autre à la ligne `CMD4`. Sur `CMD4` se trouvent aussi la borne S du bornier J42, le rappel R8 (10 kΩ vers `GND`) et la broche centrale de JP8. Le module relais branché sur J42 est un module « actif à l'état haut » : broche à l'état haut, relais collé. Les contacts du module, et ce qu'ils commandent, restent hors de la carte.
 
@@ -80,6 +88,8 @@ R4:
       **Sans elle.** Un forçage contraire au programme relierait la broche du DevKit directement au `+3V3` ou à `GND`, sans rien pour limiter le courant. JP8 est un cavalier à trois broches : sans cavalier (AUTO), c'est le programme qui commande ; un cavalier d'un côté force la ligne directement au `+3V3` (relais collé), de l'autre côté directement à `GND` (relais au repos).
 
       **Pourquoi 470 Ω.** La simulation a comparé les valeurs : avec 1 kΩ, le transistor du module ne sature plus au pire cas et la bobine ne reçoit que 3,70 à 3,97 V, à la limite du collage [simulé] ; avec 470 Ω, 150 tirages au sort de tolérances donnent 0 échec et au moins 4,44 V sur la bobine [simulé]. Tout cela vaut pour le module supposé, pas encore contrôlé sur un exemplaire [à vérifier].
+
+      **Précise ou tolérante ?** Tolérante. Cette résistance ne fixe aucune mesure : elle limite un courant, et plusieurs valeurs voisines font le même travail. Toute valeur de 330–560 Ω convient [estimé]. La borne haute est la vraie limite : à partir de 1 kΩ, le transistor du module relais ne sature plus au pire cas [simulé]. La borne basse est une estimation : plus petite, la résistance protégerait moins la broche du DevKit si un cavalier force la ligne à l'inverse du programme [estimé]. Les valeurs courantes de cette plage (série E12) sont 330 Ω, 390 Ω, 470 Ω et 560 Ω [calculé].
     voir:
       - J42
       - R8
@@ -87,7 +97,7 @@ R4:
 R5:
   - profils:
       - n3pp
-    generique: 'R5 est une résistance de 10 kΩ, qui relie la commande du canal K1 (la pompe d''arrosage) à la masse. On l''appelle une résistance de rappel : elle tire la ligne vers le bas quand rien ne la pilote. Grâce à elle, le module relais reste au repos tant que l''ESP32 n''a pas démarré, pendant un téléversement, ou si le fil S est coupé côté carte. Une résistance n''a pas de sens.'
+    generique: 'R5 est une résistance de 10 kΩ (tolérant : 4,7–22 kΩ [estimé]), qui relie la commande du canal K1 (la pompe d''arrosage) à la masse. On l''appelle une résistance de rappel : elle tire la ligne vers le bas quand rien ne la pilote. Grâce à elle, le module relais reste au repos tant que l''ESP32 n''a pas démarré, pendant un téléversement, ou si le fil S est coupé côté carte. Une résistance n''a pas de sens. Valeur tolérante : un rappel à la masse doit seulement tenir la ligne à zéro quand rien ne la pilote, donc une valeur voisine convient, ni trop petite ni trop grande.'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R5 va à la ligne `CMD1`, l'autre à `GND`. Sur n3pp, c'est le seul canal de relais posé. Sur `CMD1` se trouvent aussi R1 (470 Ω, qui la relie à la broche `K1` du DevKit), la borne S du bornier J39 et la broche centrale de JP5.
 
@@ -96,13 +106,15 @@ R5:
       **Sans elle.** Avec la même broche tirée par 45 kΩ mais sans R5, la simulation donne 24 mA dans la bobine et 1,7 V dessus [simulé] : c'est ce que le rappel évite. Un fil S coupé laisserait aussi l'entrée du module flotter, et le relais pourrait coller au hasard.
 
       **Pourquoi 10 kΩ.** Assez petite pour dominer les résistances de tirage internes de l'ESP32 au démarrage, assez grande pour ne presque rien prendre à la broche en fonctionnement normal. Ces chiffres supposent le module décrit dans MODULES_RELAIS.md, pas encore contrôlé sur un exemplaire [à vérifier].
+
+      **Précise ou tolérante ?** Tolérante. Un rappel à la masse n'a pas de valeur exacte à respecter : il doit seulement tenir la ligne à zéro quand rien ne la pilote. Toute valeur de 4 convient [estimé]. Trop petite, la résistance laisse passer plus de courant et pèse sur la broche qui commande la ligne ; trop grande, elle tient mal la ligne face aux parasites et aux petites fuites [estimé].
     voir:
       - J39
       - R1
   - profils:
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: 'R5 est une résistance de 10 kΩ, qui relie la commande du canal K1 (la pompe de l''aquarium) à la masse. On l''appelle une résistance de rappel : elle tire la ligne vers le bas quand rien ne la pilote. Grâce à elle, le module relais reste au repos tant que l''ESP32 n''a pas démarré, pendant un téléversement, ou si le fil S est coupé côté carte. Une résistance n''a pas de sens.'
+    generique: 'R5 est une résistance de 10 kΩ (tolérant : 4,7–22 kΩ [estimé]), qui relie la commande du canal K1 (la pompe de l''aquarium) à la masse. On l''appelle une résistance de rappel : elle tire la ligne vers le bas quand rien ne la pilote. Grâce à elle, le module relais reste au repos tant que l''ESP32 n''a pas démarré, pendant un téléversement, ou si le fil S est coupé côté carte. Une résistance n''a pas de sens. Valeur tolérante : un rappel à la masse doit seulement tenir la ligne à zéro quand rien ne la pilote, donc une valeur voisine convient, ni trop petite ni trop grande.'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R5 va à la ligne `CMD1`, l'autre à `GND`. Sur `CMD1` se trouvent aussi R1 (470 Ω, qui la relie à la broche `K1` du DevKit), la borne S du bornier J39 et la broche centrale de JP5.
 
@@ -111,6 +123,8 @@ R5:
       **Sans elle.** Avec la même broche tirée par 45 kΩ mais sans R5, la simulation donne 24 mA dans la bobine et 1,7 V dessus [simulé] : c'est ce que le rappel évite. Un fil S coupé laisserait aussi l'entrée du module flotter, et le relais pourrait coller au hasard.
 
       **Pourquoi 10 kΩ.** Assez petite pour dominer les résistances de tirage internes de l'ESP32 au démarrage, assez grande pour ne presque rien prendre à la broche en fonctionnement normal. Ces chiffres supposent le module décrit dans MODULES_RELAIS.md, pas encore contrôlé sur un exemplaire [à vérifier].
+
+      **Précise ou tolérante ?** Tolérante. Un rappel à la masse n'a pas de valeur exacte à respecter : il doit seulement tenir la ligne à zéro quand rien ne la pilote. Toute valeur de 4 convient [estimé]. Trop petite, la résistance laisse passer plus de courant et pèse sur la broche qui commande la ligne ; trop grande, elle tient mal la ligne face aux parasites et aux petites fuites [estimé].
     voir:
       - J39
       - R1
@@ -119,7 +133,7 @@ R6:
   - profils:
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: 'R6 est une résistance de 10 kΩ, qui relie la commande du canal K2 (la pompe du réservoir) à la masse. On l''appelle une résistance de rappel : elle tire la ligne vers le bas quand rien ne la pilote. Grâce à elle, le module relais reste au repos tant que l''ESP32 n''a pas démarré, pendant un téléversement, ou si le fil S est coupé côté carte. Une résistance n''a pas de sens.'
+    generique: 'R6 est une résistance de 10 kΩ (tolérant : 4,7–22 kΩ [estimé]), qui relie la commande du canal K2 (la pompe du réservoir) à la masse. On l''appelle une résistance de rappel : elle tire la ligne vers le bas quand rien ne la pilote. Grâce à elle, le module relais reste au repos tant que l''ESP32 n''a pas démarré, pendant un téléversement, ou si le fil S est coupé côté carte. Une résistance n''a pas de sens. Valeur tolérante : un rappel à la masse doit seulement tenir la ligne à zéro quand rien ne la pilote, donc une valeur voisine convient, ni trop petite ni trop grande.'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R6 va à la ligne `CMD2`, l'autre à `GND`. Sur `CMD2` se trouvent aussi R2 (470 Ω, qui la relie à la broche `K2` du DevKit), la borne S du bornier J40 et la broche centrale de JP6.
 
@@ -128,6 +142,8 @@ R6:
       **Sans elle.** Avec la même broche tirée par 45 kΩ mais sans R6, la simulation donne 24 mA dans la bobine et 1,7 V dessus [simulé] : c'est ce que le rappel évite. Un fil S coupé laisserait aussi l'entrée du module flotter, et le relais pourrait coller au hasard.
 
       **Pourquoi 10 kΩ.** Assez petite pour dominer les résistances de tirage internes de l'ESP32 au démarrage, assez grande pour ne presque rien prendre à la broche en fonctionnement normal. Ces chiffres supposent le module décrit dans MODULES_RELAIS.md, pas encore contrôlé sur un exemplaire [à vérifier].
+
+      **Précise ou tolérante ?** Tolérante. Un rappel à la masse n'a pas de valeur exacte à respecter : il doit seulement tenir la ligne à zéro quand rien ne la pilote. Toute valeur de 4 convient [estimé]. Trop petite, la résistance laisse passer plus de courant et pèse sur la broche qui commande la ligne ; trop grande, elle tient mal la ligne face aux parasites et aux petites fuites [estimé].
     voir:
       - J40
       - R2
@@ -136,7 +152,7 @@ R7:
   - profils:
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: 'R7 est une résistance de 10 kΩ, qui relie la commande du canal K3 (le chauffage) à la masse. On l''appelle une résistance de rappel : elle tire la ligne vers le bas quand rien ne la pilote. Grâce à elle, le module relais reste au repos tant que l''ESP32 n''a pas démarré, pendant un téléversement, ou si le fil S est coupé côté carte. Une résistance n''a pas de sens.'
+    generique: 'R7 est une résistance de 10 kΩ (tolérant : 4,7–22 kΩ [estimé]), qui relie la commande du canal K3 (le chauffage) à la masse. On l''appelle une résistance de rappel : elle tire la ligne vers le bas quand rien ne la pilote. Grâce à elle, le module relais reste au repos tant que l''ESP32 n''a pas démarré, pendant un téléversement, ou si le fil S est coupé côté carte. Une résistance n''a pas de sens. Valeur tolérante : un rappel à la masse doit seulement tenir la ligne à zéro quand rien ne la pilote, donc une valeur voisine convient, ni trop petite ni trop grande.'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R7 va à la ligne `CMD3`, l'autre à `GND`. Sur `CMD3` se trouvent aussi R3 (470 Ω, qui la relie à la broche `K3` du DevKit), la borne S du bornier J41 et la broche centrale de JP7, qui n'a pas de position ON (on ne force pas un chauffage).
 
@@ -147,6 +163,8 @@ R7:
       **Pourquoi 10 kΩ.** Assez petite pour dominer les résistances de tirage internes de l'ESP32 au démarrage, assez grande pour ne presque rien prendre à la broche en fonctionnement normal. Ces chiffres supposent le module décrit dans MODULES_RELAIS.md, pas encore contrôlé sur un exemplaire [à vérifier].
 
       Sur ffp5cs 12 V, le module de ce canal est facultatif (MODULES_RELAIS.md le range parmi les modules « en option »). La résistance se soude quand même : le guide pose les six canaux sur les deux profils ffp5cs.
+
+      **Précise ou tolérante ?** Tolérante. Un rappel à la masse n'a pas de valeur exacte à respecter : il doit seulement tenir la ligne à zéro quand rien ne la pilote. Toute valeur de 4 convient [estimé]. Trop petite, la résistance laisse passer plus de courant et pèse sur la broche qui commande la ligne ; trop grande, elle tient mal la ligne face aux parasites et aux petites fuites [estimé].
     voir:
       - J41
       - R3
@@ -155,7 +173,7 @@ R8:
   - profils:
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: 'R8 est une résistance de 10 kΩ, qui relie la commande du canal K4 (la lumière) à la masse. On l''appelle une résistance de rappel : elle tire la ligne vers le bas quand rien ne la pilote. Grâce à elle, le module relais reste au repos tant que l''ESP32 n''a pas démarré, pendant un téléversement, ou si le fil S est coupé côté carte. Une résistance n''a pas de sens.'
+    generique: 'R8 est une résistance de 10 kΩ (tolérant : 4,7–22 kΩ [estimé]), qui relie la commande du canal K4 (la lumière) à la masse. On l''appelle une résistance de rappel : elle tire la ligne vers le bas quand rien ne la pilote. Grâce à elle, le module relais reste au repos tant que l''ESP32 n''a pas démarré, pendant un téléversement, ou si le fil S est coupé côté carte. Une résistance n''a pas de sens. Valeur tolérante : un rappel à la masse doit seulement tenir la ligne à zéro quand rien ne la pilote, donc une valeur voisine convient, ni trop petite ni trop grande.'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R8 va à la ligne `CMD4`, l'autre à `GND`. Sur `CMD4` se trouvent aussi R4 (470 Ω, qui la relie à la broche `K4` du DevKit), la borne S du bornier J42 et la broche centrale de JP8.
 
@@ -164,6 +182,8 @@ R8:
       **Sans elle.** Avec la même broche tirée par 45 kΩ mais sans R8, la simulation donne 24 mA dans la bobine et 1,7 V dessus [simulé] : c'est ce que le rappel évite. Un fil S coupé laisserait aussi l'entrée du module flotter, et le relais pourrait coller au hasard.
 
       **Pourquoi 10 kΩ.** Assez petite pour dominer les résistances de tirage internes de l'ESP32 au démarrage, assez grande pour ne presque rien prendre à la broche en fonctionnement normal. Ces chiffres supposent le module décrit dans MODULES_RELAIS.md, pas encore contrôlé sur un exemplaire [à vérifier].
+
+      **Précise ou tolérante ?** Tolérante. Un rappel à la masse n'a pas de valeur exacte à respecter : il doit seulement tenir la ligne à zéro quand rien ne la pilote. Toute valeur de 4 convient [estimé]. Trop petite, la résistance laisse passer plus de courant et pèse sur la broche qui commande la ligne ; trop grande, elle tient mal la ligne face aux parasites et aux petites fuites [estimé].
     voir:
       - J42
       - R4
@@ -172,7 +192,7 @@ R13:
   - profils:
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: R13 est une résistance de 1 kΩ. Elle limite le courant dans la LED verte LED5, qui s'allume quand le rail `+5V` de la carte est présent. Sans résistance, une LED prend trop de courant et grille. Cette LED n'est posée que sur ffp5cs. Une résistance n'a pas de sens.
+    generique: 'R13 est une résistance de 1 kΩ (tolérant : 470 Ω–2,2 kΩ [estimé]). Elle limite le courant dans la LED verte LED5, qui s''allume quand le rail `+5V` de la carte est présent. Sans résistance, une LED prend trop de courant et grille. Cette LED n''est posée que sur ffp5cs. Une résistance n''a pas de sens. Valeur tolérante : elle règle seulement la luminosité de la LED, donc une valeur voisine convient.'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R13 va au rail `+5V`, l'autre à la ligne `PWR_LED`. LED5 relie `PWR_LED` à `GND` : R13 et LED5 forment une petite branche posée entre le 5 V et la masse, qui ne commande rien d'autre.
 
@@ -181,6 +201,8 @@ R13:
       **Sans elle.** Rien ne limiterait le courant dans la LED, qui risquerait de griller. Le sens de LED5 compte ; celui de R13 non.
 
       **Pourquoi 1 kΩ.** Une LED témoin n'a pas besoin de beaucoup de courant pour se voir, et chaque milliampère s'ajoute à la consommation permanente de la carte. ALIMENTATION.md range cette branche parmi les fuites : 3 mA permanents, soit 0,4 Wh par jour [estimé]. C'est pour cela que LED5 et R13 ne sont pas posées sur msp1 et n3pp, et seulement sur ffp5cs.
+
+      **Précise ou tolérante ?** Tolérante. R13 limite le courant dans LED5 : plus la valeur monte, plus la LED est faible ; plus elle descend, plus elle est vive. Aucune mesure ne dépend d'elle. Toute valeur de 470 Ω–2 convient [estimé].
     voir:
       - LED5
 
@@ -188,7 +210,7 @@ R14:
   - profils:
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: 'R14 est une résistance de 1 kΩ, placée sur la broche d''écho de la sonde HC-SR04 AQUA (niveau de l''aquarium), sur le bornier J7. Une sonde HC-SR04 mesure une distance avec des ultrasons : elle reçoit une impulsion de déclenchement, puis sa broche ECHO reste à 5 V pendant un temps proportionnel à la distance. R14 est le seul lien entre cette broche ECHO et le DevKit. Avec R17 (2 kΩ) et le cavalier JP13 fermé, elle ramène ce signal de 5 V vers 3,3 V, ce que le DevKit peut lire. Une résistance n''a pas de sens.'
+    generique: 'R14 est une résistance de 1 kΩ (précis : rapport R17-19 / R14-16 entre 1,2 et 2,0 [calculé]), placée sur la broche d''écho de la sonde HC-SR04 AQUA (niveau de l''aquarium), sur le bornier J7. Une sonde HC-SR04 mesure une distance avec des ultrasons : elle reçoit une impulsion de déclenchement, puis sa broche ECHO reste à 5 V pendant un temps proportionnel à la distance. R14 est le seul lien entre cette broche ECHO et le DevKit. Avec R17 (2 kΩ) et le cavalier JP13 fermé, elle ramène ce signal de 5 V vers 3,3 V, ce que le DevKit peut lire. Une résistance n''a pas de sens. Valeur précise : ce qui compte est le rapport avec R17 (il doit rester entre 1,2 et 2,0 [calculé]), car il ramène l''écho de 5 V à environ 3,3 V.'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R14 va à la borne ECHO (3) de J7, signal `US_AQUA_ECHO`. L'autre patte va à `US1`, une broche du DevKit. Cette même broche est aussi reliée à la borne TRIG (2) de J7 : la carte n'utilise qu'une seule broche du DevKit pour envoyer l'impulsion et lire l'écho (sonde « mono-broche »). R17 part de `US1` vers `US_AQUA_DIV`, puis JP13 ferme le chemin vers `GND`.
 
@@ -197,6 +219,8 @@ R14:
       **Sans elle.** L'écho n'arriverait plus au DevKit : la sonde ne pourrait plus mesurer de distance. Si c'est plutôt le cavalier JP13 qui est ôté alors qu'une sonde 5 V est branchée, l'écho passe par R14 sans pont, et la broche reçoit 5 V [simulé].
 
       **Pourquoi 1 kΩ.** Avec R17 (2 kΩ), elle fixe le rapport de division : 2/3 de 5 V, un peu plus de 3,3 V, que le DevKit lit sans risque. Les sources ne disent pas pourquoi cette paire précise plutôt qu'une autre (par exemple 10 kΩ et 20 kΩ) [à vérifier].
+
+      **Précise ou tolérante ?** Précise, mais c'est le rapport qui compte, pas la valeur seule : R17 / R14 doit rester entre 1,2 et 2,0 [calculé]. Avec 1 kΩ et 2 kΩ, 5 V donnent 3,33 V à l'entrée du DevKit [calculé]. Si tu changes R14, change R17 dans la même proportion, sinon la tension d'écho sort de ce que le DevKit supporte.
     voir:
       - J7
       - R17
@@ -206,7 +230,7 @@ R15:
   - profils:
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: 'R15 est une résistance de 1 kΩ, placée sur la broche d''écho de la sonde HC-SR04 TANK, sur le bornier J8. Une sonde HC-SR04 mesure une distance avec des ultrasons : elle reçoit une impulsion de déclenchement, puis sa broche ECHO reste à 5 V pendant un temps proportionnel à la distance. R15 est le seul lien entre cette broche ECHO et le DevKit. Avec R18 (2 kΩ) et le cavalier JP14 fermé, elle ramène ce signal de 5 V vers 3,3 V, ce que le DevKit peut lire. Une résistance n''a pas de sens.'
+    generique: 'R15 est une résistance de 1 kΩ (précis : rapport R17-19 / R14-16 entre 1,2 et 2,0 [calculé]), placée sur la broche d''écho de la sonde HC-SR04 TANK, sur le bornier J8. Une sonde HC-SR04 mesure une distance avec des ultrasons : elle reçoit une impulsion de déclenchement, puis sa broche ECHO reste à 5 V pendant un temps proportionnel à la distance. R15 est le seul lien entre cette broche ECHO et le DevKit. Avec R18 (2 kΩ) et le cavalier JP14 fermé, elle ramène ce signal de 5 V vers 3,3 V, ce que le DevKit peut lire. Une résistance n''a pas de sens. Valeur précise : ce qui compte est le rapport avec R18 (il doit rester entre 1,2 et 2,0 [calculé]), car il ramène l''écho de 5 V à environ 3,3 V.'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R15 va à la borne ECHO (3) de J8, signal `US_TANK_ECHO`. L'autre patte va à `US2`, une broche du DevKit. Cette même broche est aussi reliée à la borne TRIG (2) de J8 : la carte n'utilise qu'une seule broche du DevKit pour envoyer l'impulsion et lire l'écho (sonde « mono-broche »). R18 part de `US2` vers `US_TANK_DIV`, puis JP14 ferme le chemin vers `GND`.
 
@@ -215,6 +239,8 @@ R15:
       **Sans elle.** L'écho n'arriverait plus au DevKit : la sonde ne pourrait plus mesurer de distance. Si c'est plutôt le cavalier JP14 qui est ôté alors qu'une sonde 5 V est branchée, l'écho passe par R15 sans pont, et la broche reçoit 5 V [simulé].
 
       **Pourquoi 1 kΩ.** Avec R18 (2 kΩ), elle fixe le rapport de division : 2/3 de 5 V, un peu plus de 3,3 V, que le DevKit lit sans risque. Les sources ne disent pas pourquoi cette paire précise plutôt qu'une autre (par exemple 10 kΩ et 20 kΩ) [à vérifier].
+
+      **Précise ou tolérante ?** Précise, mais c'est le rapport qui compte, pas la valeur seule : R18 / R15 doit rester entre 1,2 et 2,0 [calculé]. Avec 1 kΩ et 2 kΩ, 5 V donnent 3,33 V à l'entrée du DevKit [calculé]. Si tu changes R15, change R18 dans la même proportion, sinon la tension d'écho sort de ce que le DevKit supporte.
     voir:
       - J8
       - R18
@@ -224,7 +250,7 @@ R16:
   - profils:
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: 'R16 est une résistance de 1 kΩ, placée sur la broche d''écho de la sonde HC-SR04 POTA, sur le bornier J9. Une sonde HC-SR04 mesure une distance avec des ultrasons : elle reçoit une impulsion de déclenchement, puis sa broche ECHO reste à 5 V pendant un temps proportionnel à la distance. R16 est le seul lien entre cette broche ECHO et le DevKit. Avec R19 (2 kΩ) et le cavalier JP15 fermé, elle ramène ce signal de 5 V vers 3,3 V, ce que le DevKit peut lire. Une résistance n''a pas de sens.'
+    generique: 'R16 est une résistance de 1 kΩ (précis : rapport R17-19 / R14-16 entre 1,2 et 2,0 [calculé]), placée sur la broche d''écho de la sonde HC-SR04 POTA, sur le bornier J9. Une sonde HC-SR04 mesure une distance avec des ultrasons : elle reçoit une impulsion de déclenchement, puis sa broche ECHO reste à 5 V pendant un temps proportionnel à la distance. R16 est le seul lien entre cette broche ECHO et le DevKit. Avec R19 (2 kΩ) et le cavalier JP15 fermé, elle ramène ce signal de 5 V vers 3,3 V, ce que le DevKit peut lire. Une résistance n''a pas de sens. Valeur précise : ce qui compte est le rapport avec R19 (il doit rester entre 1,2 et 2,0 [calculé]), car il ramène l''écho de 5 V à environ 3,3 V.'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R16 va à la borne ECHO (3) de J9, signal `US_POTA_ECHO`. L'autre patte va à `US3`, une broche du DevKit. Cette même broche est aussi reliée à la borne TRIG (2) de J9 : la carte n'utilise qu'une seule broche du DevKit pour envoyer l'impulsion et lire l'écho (sonde « mono-broche »). R19 part de `US3` vers `US_POTA_DIV`, puis JP15 ferme le chemin vers `GND`.
 
@@ -235,6 +261,8 @@ R16:
       **Pourquoi 1 kΩ.** Avec R19 (2 kΩ), elle fixe le rapport de division : 2/3 de 5 V, un peu plus de 3,3 V, que le DevKit lit sans risque. Les sources ne disent pas pourquoi cette paire précise plutôt qu'une autre (par exemple 10 kΩ et 20 kΩ) [à vérifier].
 
       Le README de la carte écrit que R19 est absente sur l'option « wroom-sd », sinon la ligne SD_CS reste tirée bas pendant un reset ; le guide ffp5cs ne parle pas de cette option [à vérifier].
+
+      **Précise ou tolérante ?** Précise, mais c'est le rapport qui compte, pas la valeur seule : R19 / R16 doit rester entre 1,2 et 2,0 [calculé]. Avec 1 kΩ et 2 kΩ, 5 V donnent 3,33 V à l'entrée du DevKit [calculé]. Si tu changes R16, change R19 dans la même proportion, sinon la tension d'écho sort de ce que le DevKit supporte.
     voir:
       - J9
       - R19
@@ -244,7 +272,7 @@ R17:
   - profils:
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: 'R17 est une résistance de 2 kΩ. Avec R14 (1 kΩ), elle réduit le signal d''écho de la sonde HC-SR04 AQUA (J7) de 5 V à environ 3,3 V : c''est un pont diviseur de tension, deux résistances en série qui « partagent » la tension. Elle ne travaille que si le cavalier JP13 est fermé, ce qu''il est sur ffp5cs. Une résistance n''a pas de sens.'
+    generique: 'R17 est une résistance de 2 kΩ (précis : 2 kΩ, pas 2,2 kΩ [calculé]). Avec R14 (1 kΩ), elle réduit le signal d''écho de la sonde HC-SR04 AQUA (J7) de 5 V à environ 3,3 V : c''est un pont diviseur de tension, deux résistances en série qui « partagent » la tension. Elle ne travaille que si le cavalier JP13 est fermé, ce qu''il est sur ffp5cs. Une résistance n''a pas de sens. Valeur précise : 2 kΩ, pas 2,2 kΩ, car 2,2 kΩ donnerait environ 3,57 V à 5,2 V [calculé], au-dessus des 3,3 V du DevKit.'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R17 va à la broche `US1` du DevKit, l'autre à la ligne `US_AQUA_DIV`. Le cavalier JP13 relie `US_AQUA_DIV` à `GND`. R14 arrive sur la même broche `US1`, côté borne ECHO de J7.
 
@@ -255,6 +283,8 @@ R17:
       **Sans elle.** L'écho de 5 V arriverait sur le GPIO du DevKit, qui n'est pas prévu pour cela : avec le cavalier ouvert et une sonde 5 V, la simulation donne 5 V sur le GPIO [simulé].
 
       **Pourquoi 2 kΩ.** Avec R14 (1 kΩ), elle donne les 2/3 de 5 V, un peu plus de 3,3 V. Les sources ne disent pas pourquoi cette paire de valeurs a été préférée à une autre [à vérifier].
+
+      **Précise ou tolérante ?** Précise. Avec R14, R17 fixe le rapport qui ramène l'écho de 5 V à environ 3,3 V : R17 / R14 doit rester entre 1,2 et 2,0 [calculé]. Avec 2,2 kΩ au lieu de 2 kΩ, l'entrée recevrait environ 3,57 V à 5,2 V [calculé] : c'est pourquoi la valeur à poser est 2 kΩ et pas la valeur voisine de la série E12. Les bagues de 2 kΩ sont rouge-noir-rouge-or et celles de 2,2 kΩ rouge-rouge-rouge-or [calculé] : les deux se ressemblent, relis bien la liste.
     voir:
       - J7
       - R14
@@ -264,7 +294,7 @@ R18:
   - profils:
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: 'R18 est une résistance de 2 kΩ. Avec R15 (1 kΩ), elle réduit le signal d''écho de la sonde HC-SR04 TANK (J8) de 5 V à environ 3,3 V : c''est un pont diviseur de tension, deux résistances en série qui « partagent » la tension. Elle ne travaille que si le cavalier JP14 est fermé, ce qu''il est sur ffp5cs. Une résistance n''a pas de sens.'
+    generique: 'R18 est une résistance de 2 kΩ (précis : 2 kΩ, pas 2,2 kΩ [calculé]). Avec R15 (1 kΩ), elle réduit le signal d''écho de la sonde HC-SR04 TANK (J8) de 5 V à environ 3,3 V : c''est un pont diviseur de tension, deux résistances en série qui « partagent » la tension. Elle ne travaille que si le cavalier JP14 est fermé, ce qu''il est sur ffp5cs. Une résistance n''a pas de sens. Valeur précise : 2 kΩ, pas 2,2 kΩ, car 2,2 kΩ donnerait environ 3,57 V à 5,2 V [calculé], au-dessus des 3,3 V du DevKit.'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R18 va à la broche `US2` du DevKit, l'autre à la ligne `US_TANK_DIV`. Le cavalier JP14 relie `US_TANK_DIV` à `GND`. R15 arrive sur la même broche `US2`, côté borne ECHO de J8.
 
@@ -275,6 +305,8 @@ R18:
       **Sans elle.** L'écho de 5 V arriverait sur le GPIO du DevKit, qui n'est pas prévu pour cela : avec le cavalier ouvert et une sonde 5 V, la simulation donne 5 V sur le GPIO [simulé].
 
       **Pourquoi 2 kΩ.** Avec R15 (1 kΩ), elle donne les 2/3 de 5 V, un peu plus de 3,3 V. Les sources ne disent pas pourquoi cette paire de valeurs a été préférée à une autre [à vérifier].
+
+      **Précise ou tolérante ?** Précise. Avec R15, R18 fixe le rapport qui ramène l'écho de 5 V à environ 3,3 V : R18 / R15 doit rester entre 1,2 et 2,0 [calculé]. Avec 2,2 kΩ au lieu de 2 kΩ, l'entrée recevrait environ 3,57 V à 5,2 V [calculé] : c'est pourquoi la valeur à poser est 2 kΩ et pas la valeur voisine de la série E12. Les bagues de 2 kΩ sont rouge-noir-rouge-or et celles de 2,2 kΩ rouge-rouge-rouge-or [calculé] : les deux se ressemblent, relis bien la liste.
     voir:
       - J8
       - R15
@@ -284,7 +316,7 @@ R19:
   - profils:
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: 'R19 est une résistance de 2 kΩ. Avec R16 (1 kΩ), elle réduit le signal d''écho de la sonde HC-SR04 POTA (J9) de 5 V à environ 3,3 V : c''est un pont diviseur de tension, deux résistances en série qui « partagent » la tension. Elle ne travaille que si le cavalier JP15 est fermé, ce qu''il est sur ffp5cs. Une résistance n''a pas de sens.'
+    generique: 'R19 est une résistance de 2 kΩ (précis : 2 kΩ, pas 2,2 kΩ [calculé]). Avec R16 (1 kΩ), elle réduit le signal d''écho de la sonde HC-SR04 POTA (J9) de 5 V à environ 3,3 V : c''est un pont diviseur de tension, deux résistances en série qui « partagent » la tension. Elle ne travaille que si le cavalier JP15 est fermé, ce qu''il est sur ffp5cs. Une résistance n''a pas de sens. Valeur précise : 2 kΩ, pas 2,2 kΩ, car 2,2 kΩ donnerait environ 3,57 V à 5,2 V [calculé], au-dessus des 3,3 V du DevKit.'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R19 va à la broche `US3` du DevKit, l'autre à la ligne `US_POTA_DIV`. Le cavalier JP15 relie `US_POTA_DIV` à `GND`. R16 arrive sur la même broche `US3`, côté borne ECHO de J9.
 
@@ -295,6 +327,8 @@ R19:
       **Sans elle.** L'écho de 5 V arriverait sur le GPIO du DevKit, qui n'est pas prévu pour cela : avec le cavalier ouvert et une sonde 5 V, la simulation donne 5 V sur le GPIO [simulé].
 
       **Pourquoi 2 kΩ.** Avec R16 (1 kΩ), elle donne les 2/3 de 5 V, un peu plus de 3,3 V. Les sources ne disent pas pourquoi cette paire de valeurs a été préférée à une autre [à vérifier].
+
+      **Précise ou tolérante ?** Précise. Avec R16, R19 fixe le rapport qui ramène l'écho de 5 V à environ 3,3 V : R19 / R16 doit rester entre 1,2 et 2,0 [calculé]. Avec 2,2 kΩ au lieu de 2 kΩ, l'entrée recevrait environ 3,57 V à 5,2 V [calculé] : c'est pourquoi la valeur à poser est 2 kΩ et pas la valeur voisine de la série E12. Les bagues de 2 kΩ sont rouge-noir-rouge-or et celles de 2,2 kΩ rouge-rouge-rouge-or [calculé] : les deux se ressemblent, relis bien la liste.
     voir:
       - J9
       - R16
@@ -303,7 +337,7 @@ R19:
 R20:
   - profils:
       - msp1
-    generique: R20 est une résistance de 220 Ω, posée en série sur le signal du servo gauche-droite du tracker (barrette J15). Un servo est un petit moteur qui tourne à un angle précis, indiqué par un signal de commande envoyé par le DevKit. R20 se place entre la broche du DevKit et le signal du servo, pour limiter le courant dans ce fil. Une résistance n'a pas de sens.
+    generique: 'R20 est une résistance de 220 Ω (tolérant : 100–470 Ω [estimé]), posée en série sur le signal du servo gauche-droite du tracker (barrette J15). Un servo est un petit moteur qui tourne à un angle précis, indiqué par un signal de commande envoyé par le DevKit. R20 se place entre la broche du DevKit et le signal du servo, pour limiter le courant dans ce fil. Une résistance n''a pas de sens. Valeur tolérante : elle protège seulement le signal du servo, donc une valeur voisine convient.'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R20 va à la broche `SERVO1` du DevKit, l'autre à `SERVO_GROS_SIG`, qui arrive sur la broche 1 (signal) de J15. Le servo est alimenté à part : sa broche 2 est sur `LDO_IN`, le 5 V que Q7 coupe ou laisse passer, et sa broche 3 sur `GND`. C2 (100 µF) est le réservoir des servos.
 
@@ -312,13 +346,15 @@ R20:
       **Sans elle.** Le servo répondrait sans doute encore, mais la broche du DevKit serait reliée au servo sans aucune protection.
 
       **Pourquoi 220 Ω.** Les sources ne justifient pas cette valeur [à vérifier]. Une résistance de quelques centaines d'ohms est un choix courant pour protéger une sortie sans gêner un signal de commande.
+
+      **Précise ou tolérante ?** Tolérante. Cette résistance en série protège la broche du DevKit et n'impose aucune mesure. Toute valeur de 100–470 Ω convient [estimé]. Beaucoup plus grande, elle finirait par déformer les impulsions de commande du servo [estimé].
     voir:
       - J15
       - C2
   - profils:
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: R20 est une résistance de 220 Ω, posée en série sur le signal du servo « gros » (barrette J15). Un servo est un petit moteur qui tourne à un angle précis, indiqué par un signal de commande envoyé par le DevKit. R20 se place entre la broche du DevKit et le signal du servo, pour limiter le courant dans ce fil. Une résistance n'a pas de sens.
+    generique: 'R20 est une résistance de 220 Ω (tolérant : 100–470 Ω [estimé]), posée en série sur le signal du servo « gros » (barrette J15). Un servo est un petit moteur qui tourne à un angle précis, indiqué par un signal de commande envoyé par le DevKit. R20 se place entre la broche du DevKit et le signal du servo, pour limiter le courant dans ce fil. Une résistance n''a pas de sens. Valeur tolérante : elle protège seulement le signal du servo, donc une valeur voisine convient.'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R20 va à la broche `SERVO1` du DevKit, l'autre à `SERVO_GROS_SIG`, qui arrive sur la broche 1 (signal) de J15. Le servo est alimenté à part : sa broche 2 est sur `LDO_IN`, le 5 V que Q7 coupe ou laisse passer, et sa broche 3 sur `GND`. C2 (470 µF) est le réservoir des servos.
 
@@ -327,6 +363,8 @@ R20:
       **Sans elle.** Le servo répondrait sans doute encore, mais la broche du DevKit serait reliée au servo sans aucune protection.
 
       **Pourquoi 220 Ω.** Les sources ne justifient pas cette valeur [à vérifier]. Une résistance de quelques centaines d'ohms est un choix courant pour protéger une sortie sans gêner un signal de commande.
+
+      **Précise ou tolérante ?** Tolérante. Cette résistance en série protège la broche du DevKit et n'impose aucune mesure. Toute valeur de 100–470 Ω convient [estimé]. Beaucoup plus grande, elle finirait par déformer les impulsions de commande du servo [estimé].
     voir:
       - J15
       - C2
@@ -334,7 +372,7 @@ R20:
 R21:
   - profils:
       - msp1
-    generique: R21 est une résistance de 220 Ω, posée en série sur le signal du servo haut-bas du tracker (barrette J16). Un servo est un petit moteur qui tourne à un angle précis, indiqué par un signal de commande envoyé par le DevKit. R21 se place entre la broche du DevKit et le signal du servo, pour limiter le courant dans ce fil. Une résistance n'a pas de sens.
+    generique: 'R21 est une résistance de 220 Ω (tolérant : 100–470 Ω [estimé]), posée en série sur le signal du servo haut-bas du tracker (barrette J16). Un servo est un petit moteur qui tourne à un angle précis, indiqué par un signal de commande envoyé par le DevKit. R21 se place entre la broche du DevKit et le signal du servo, pour limiter le courant dans ce fil. Une résistance n''a pas de sens. Valeur tolérante : elle protège seulement le signal du servo, donc une valeur voisine convient.'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R21 va à la broche `SERVO2` du DevKit, l'autre à `SERVO_PETITS_SIG`, qui arrive sur la broche 1 (signal) de J16. Le servo est alimenté à part : sa broche 2 est sur `LDO_IN`, le 5 V que Q7 coupe ou laisse passer, et sa broche 3 sur `GND`. C2 (100 µF) est le réservoir des servos.
 
@@ -343,13 +381,15 @@ R21:
       **Sans elle.** Le servo répondrait sans doute encore, mais la broche du DevKit serait reliée au servo sans aucune protection.
 
       **Pourquoi 220 Ω.** Les sources ne justifient pas cette valeur [à vérifier]. Une résistance de quelques centaines d'ohms est un choix courant pour protéger une sortie sans gêner un signal de commande.
+
+      **Précise ou tolérante ?** Tolérante. Cette résistance en série protège la broche du DevKit et n'impose aucune mesure. Toute valeur de 100–470 Ω convient [estimé]. Beaucoup plus grande, elle finirait par déformer les impulsions de commande du servo [estimé].
     voir:
       - J16
       - C2
   - profils:
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: R21 est une résistance de 220 Ω, posée en série sur le signal du servo « petits » (barrette J16). Un servo est un petit moteur qui tourne à un angle précis, indiqué par un signal de commande envoyé par le DevKit. R21 se place entre la broche du DevKit et le signal du servo, pour limiter le courant dans ce fil. Une résistance n'a pas de sens.
+    generique: 'R21 est une résistance de 220 Ω (tolérant : 100–470 Ω [estimé]), posée en série sur le signal du servo « petits » (barrette J16). Un servo est un petit moteur qui tourne à un angle précis, indiqué par un signal de commande envoyé par le DevKit. R21 se place entre la broche du DevKit et le signal du servo, pour limiter le courant dans ce fil. Une résistance n''a pas de sens. Valeur tolérante : elle protège seulement le signal du servo, donc une valeur voisine convient.'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R21 va à la broche `SERVO2` du DevKit, l'autre à `SERVO_PETITS_SIG`, qui arrive sur la broche 1 (signal) de J16. Le servo est alimenté à part : sa broche 2 est sur `LDO_IN`, le 5 V que Q7 coupe ou laisse passer, et sa broche 3 sur `GND`. C2 (470 µF) est le réservoir des servos.
 
@@ -358,6 +398,8 @@ R21:
       **Sans elle.** Le servo répondrait sans doute encore, mais la broche du DevKit serait reliée au servo sans aucune protection.
 
       **Pourquoi 220 Ω.** Les sources ne justifient pas cette valeur [à vérifier]. Une résistance de quelques centaines d'ohms est un choix courant pour protéger une sortie sans gêner un signal de commande.
+
+      **Précise ou tolérante ?** Tolérante. Cette résistance en série protège la broche du DevKit et n'impose aucune mesure. Toute valeur de 100–470 Ω convient [estimé]. Beaucoup plus grande, elle finirait par déformer les impulsions de commande du servo [estimé].
     voir:
       - J16
       - C2
@@ -365,7 +407,7 @@ R21:
 R23:
   - profils:
       - msp1
-    generique: 'R23 est une résistance de 10 kΩ, qui relie le fil de données du DHT11 intérieur (bornier J10) au 3,3 V des capteurs. On l''appelle une résistance de rappel (pull-up en anglais) : elle tire la ligne vers le haut quand personne ne la tire vers le bas. Le DHT11 mesure la température et l''humidité de l''air. Une résistance n''a pas de sens.'
+    generique: 'R23 est une résistance de 10 kΩ (tolérant : 4,7–10 kΩ [estimé]), qui relie le fil de données du DHT11 intérieur (bornier J10) au 3,3 V des capteurs. On l''appelle une résistance de rappel (pull-up en anglais) : elle tire la ligne vers le haut quand personne ne la tire vers le bas. Le DHT11 mesure la température et l''humidité de l''air. Une résistance n''a pas de sens. Valeur tolérante : elle remonte la ligne de données entre deux messages, donc une valeur voisine convient.'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R23 va à `+3V3_SW`, le rail des capteurs, l'autre à la ligne `DHT_INT`. Cette ligne est la borne DATA (2) de J10 et une broche du DevKit. C3 (100 nF) découple le même rail juste à côté.
 
@@ -376,6 +418,8 @@ R23:
       **Sans elle.** La ligne resterait en l'air : le DHT11 ne pourrait plus la faire remonter, et la lecture échouerait.
 
       **Pourquoi 10 kΩ.** Les sources ne justifient pas la valeur [à vérifier]. Une valeur de quelques kilo-ohms à 10 kΩ est usuelle pour ce type de capteur [à vérifier : fiche technique du DHT11 non consultée].
+
+      **Précise ou tolérante ?** Tolérante. Le rappel du DHT doit seulement remonter la ligne au 3,3 V entre deux messages. Toute valeur de 4 convient [estimé]. Plus petite, elle fait passer plus de courant quand le capteur tire la ligne à zéro ; plus grande, la ligne remonte plus lentement [estimé]. Les valeurs courantes de cette plage (série E12) sont 4,7 kΩ, 5,6 kΩ, 6,8 kΩ, 8,2 kΩ et 10 kΩ [calculé].
     voir:
       - J10
       - C3
@@ -383,7 +427,7 @@ R23:
       - n3pp
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: 'R23 est une résistance de 10 kΩ, qui relie le fil de données du capteur DHT (bornier J10, un DHT11 ou un DHT22) au 3,3 V des capteurs. On l''appelle une résistance de rappel (pull-up en anglais) : elle tire la ligne vers le haut quand personne ne la tire vers le bas. Le DHT mesure la température et l''humidité de l''air. Une résistance n''a pas de sens.'
+    generique: 'R23 est une résistance de 10 kΩ (tolérant : 4,7–10 kΩ [estimé]), qui relie le fil de données du capteur DHT (bornier J10, un DHT11 ou un DHT22) au 3,3 V des capteurs. On l''appelle une résistance de rappel (pull-up en anglais) : elle tire la ligne vers le haut quand personne ne la tire vers le bas. Le DHT mesure la température et l''humidité de l''air. Une résistance n''a pas de sens. Valeur tolérante : elle remonte la ligne de données entre deux messages, donc une valeur voisine convient.'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R23 va à `+3V3_SW`, le rail des capteurs, l'autre à la ligne `DHT_INT`. Cette ligne est la borne DATA (2) de J10 et une broche du DevKit. C3 (100 nF) découple le même rail juste à côté.
 
@@ -392,6 +436,8 @@ R23:
       **Sans elle.** La ligne resterait en l'air : le DHT ne pourrait plus la faire remonter, et la lecture échouerait.
 
       **Pourquoi 10 kΩ.** Les sources ne justifient pas la valeur [à vérifier]. Une valeur de quelques kilo-ohms à 10 kΩ est usuelle pour ce type de capteur [à vérifier : fiche technique du DHT non consultée].
+
+      **Précise ou tolérante ?** Tolérante. Le rappel du DHT doit seulement remonter la ligne au 3,3 V entre deux messages. Toute valeur de 4 convient [estimé]. Plus petite, elle fait passer plus de courant quand le capteur tire la ligne à zéro ; plus grande, la ligne remonte plus lentement [estimé]. Les valeurs courantes de cette plage (série E12) sont 4,7 kΩ, 5,6 kΩ, 6,8 kΩ, 8,2 kΩ et 10 kΩ [calculé].
     voir:
       - J10
       - C3
@@ -399,7 +445,7 @@ R23:
 R24:
   - profils:
       - msp1
-    generique: 'R24 est une résistance de 4,7 kΩ, qui relie le fil de données de la sonde de température de sol DS18B20 (bornier J11) au 3,3 V des capteurs. On l''appelle une résistance de rappel (pull-up en anglais) : elle tire la ligne vers le haut quand personne ne la tire vers le bas. Une résistance n''a pas de sens.'
+    generique: 'R24 est une résistance de 4,7 kΩ (tolérant : 2,2–4,7 kΩ [estimé]), qui relie le fil de données de la sonde de température de sol DS18B20 (bornier J11) au 3,3 V des capteurs. On l''appelle une résistance de rappel (pull-up en anglais) : elle tire la ligne vers le haut quand personne ne la tire vers le bas. Une résistance n''a pas de sens. Valeur tolérante : elle remonte la ligne de la sonde DS18B20 entre deux messages, donc une valeur voisine convient.'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R24 va à `+3V3_SW`, le rail des capteurs, l'autre à la ligne `ONEWIRE`. Cette ligne est la borne DATA (2) de J11 et une broche du DevKit.
 
@@ -408,12 +454,14 @@ R24:
       **Sans elle.** Le fil resterait en l'air : le bus ne remonterait jamais et le DevKit ne trouverait aucune sonde.
 
       **Pourquoi 4,7 kΩ.** C'est la valeur habituelle pour un bus 1-Wire avec un DS18B20 ; les sources de la carte ne la justifient pas [à vérifier].
+
+      **Précise ou tolérante ?** Tolérante. Le rappel du bus 1-Wire doit seulement remonter la ligne entre deux messages. Toute valeur de 2 convient [estimé]. Plus petite, elle fait passer plus de courant quand la sonde tire la ligne à zéro ; plus grande, la ligne remonte plus lentement [estimé]. Les valeurs courantes de cette plage (série E12) sont 2,2 kΩ, 2,7 kΩ, 3,3 kΩ, 3,9 kΩ et 4,7 kΩ [calculé].
     voir:
       - J11
   - profils:
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: 'R24 est une résistance de 4,7 kΩ, qui relie le fil de données de la sonde de température DS18B20 (bornier J11) au 3,3 V des capteurs. On l''appelle une résistance de rappel (pull-up en anglais) : elle tire la ligne vers le haut quand personne ne la tire vers le bas. Une résistance n''a pas de sens.'
+    generique: 'R24 est une résistance de 4,7 kΩ (tolérant : 2,2–4,7 kΩ [estimé]), qui relie le fil de données de la sonde de température DS18B20 (bornier J11) au 3,3 V des capteurs. On l''appelle une résistance de rappel (pull-up en anglais) : elle tire la ligne vers le haut quand personne ne la tire vers le bas. Une résistance n''a pas de sens. Valeur tolérante : elle remonte la ligne de la sonde DS18B20 entre deux messages, donc une valeur voisine convient.'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R24 va à `+3V3_SW`, le rail des capteurs, l'autre à la ligne `ONEWIRE`. Cette ligne est la borne DATA (2) de J11 et une broche du DevKit.
 
@@ -422,6 +470,8 @@ R24:
       **Sans elle.** Le fil resterait en l'air : le bus ne remonterait jamais et le DevKit ne trouverait aucune sonde.
 
       **Pourquoi 4,7 kΩ.** C'est la valeur habituelle pour un bus 1-Wire avec un DS18B20 ; les sources de la carte ne la justifient pas [à vérifier].
+
+      **Précise ou tolérante ?** Tolérante. Le rappel du bus 1-Wire doit seulement remonter la ligne entre deux messages. Toute valeur de 2 convient [estimé]. Plus petite, elle fait passer plus de courant quand la sonde tire la ligne à zéro ; plus grande, la ligne remonte plus lentement [estimé]. Les valeurs courantes de cette plage (série E12) sont 2,2 kΩ, 2,7 kΩ, 3,3 kΩ, 3,9 kΩ et 4,7 kΩ [calculé].
     voir:
       - J11
 
@@ -431,7 +481,7 @@ R25:
       - n3pp
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: 'R25 est une résistance de 4,7 kΩ, qui relie la ligne SDA (les données) du bus I2C au 3,3 V des capteurs. Un bus I2C est une liaison à deux fils entre le DevKit et des petits modules, comme l''écran OLED. R25 est une résistance de rappel (pull-up en anglais) : elle tire la ligne vers le haut quand personne ne la tire vers le bas. Une résistance n''a pas de sens.'
+    generique: 'R25 est une résistance de 4,7 kΩ (tolérant : 2,2–10 kΩ, ne pas descendre sous 2,2 kΩ [estimé]), qui relie la ligne SDA (les données) du bus I2C au 3,3 V des capteurs. Un bus I2C est une liaison à deux fils entre le DevKit et des petits modules, comme l''écran OLED. R25 est une résistance de rappel (pull-up en anglais) : elle tire la ligne vers le haut quand personne ne la tire vers le bas. Une résistance n''a pas de sens. Valeur tolérante : une valeur voisine convient, mais il ne faut pas descendre sous 2,2 kΩ, car plusieurs modules I2C en parallèle chargent le bus [estimé].'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R25 va à `+3V3_SW`, le rail des capteurs, l'autre à la ligne `I2C_SDA`. Cette ligne arrive sur le support OLED J13, sur les autres supports I2C posés et sur une broche du DevKit. R26 fait le même travail pour l'autre fil du bus, et C4 (100 nF) découple le même rail.
 
@@ -440,6 +490,8 @@ R25:
       **Sans elle.** La ligne `I2C_SDA` resterait en l'air : l'écran et les autres modules ne répondraient pas, et le DevKit verrait des erreurs de bus.
 
       **Pourquoi 4,7 kΩ.** C'est une valeur courante pour un bus I2C avec quelques modules ; les sources ne justifient pas ce choix précis [à vérifier].
+
+      **Précise ou tolérante ?** Tolérante, avec une limite basse. Un rappel I2C doit remonter la ligne assez vite sans faire passer trop de courant. Toute valeur de 2 convient [estimé]. Ne descends pas sous 2,2 kΩ : plusieurs modules I2C en parallèle chargent le bus [estimé]. Plus grande, la ligne remonte plus lentement et le bus devient moins fiable avec des fils longs [estimé].
     voir:
       - J13
       - C4
@@ -450,7 +502,7 @@ R26:
       - n3pp
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: 'R26 est une résistance de 4,7 kΩ, qui relie la ligne SCL (l''horloge) du bus I2C au 3,3 V des capteurs. Un bus I2C est une liaison à deux fils entre le DevKit et des petits modules, comme l''écran OLED. R26 est une résistance de rappel (pull-up en anglais) : elle tire la ligne vers le haut quand personne ne la tire vers le bas. Une résistance n''a pas de sens.'
+    generique: 'R26 est une résistance de 4,7 kΩ (tolérant : 2,2–10 kΩ, ne pas descendre sous 2,2 kΩ [estimé]), qui relie la ligne SCL (l''horloge) du bus I2C au 3,3 V des capteurs. Un bus I2C est une liaison à deux fils entre le DevKit et des petits modules, comme l''écran OLED. R26 est une résistance de rappel (pull-up en anglais) : elle tire la ligne vers le haut quand personne ne la tire vers le bas. Une résistance n''a pas de sens. Valeur tolérante : une valeur voisine convient, mais il ne faut pas descendre sous 2,2 kΩ, car plusieurs modules I2C en parallèle chargent le bus [estimé].'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R26 va à `+3V3_SW`, le rail des capteurs, l'autre à la ligne `I2C_SCL`. Cette ligne arrive sur le support OLED J13, sur les autres supports I2C posés et sur une broche du DevKit. R25 fait le même travail pour l'autre fil du bus, et C4 (100 nF) découple le même rail.
 
@@ -459,6 +511,8 @@ R26:
       **Sans elle.** La ligne `I2C_SCL` resterait en l'air : l'écran et les autres modules ne répondraient pas, et le DevKit verrait des erreurs de bus.
 
       **Pourquoi 4,7 kΩ.** C'est une valeur courante pour un bus I2C avec quelques modules ; les sources ne justifient pas ce choix précis [à vérifier].
+
+      **Précise ou tolérante ?** Tolérante, avec une limite basse. Un rappel I2C doit remonter la ligne assez vite sans faire passer trop de courant. Toute valeur de 2 convient [estimé]. Ne descends pas sous 2,2 kΩ : plusieurs modules I2C en parallèle chargent le bus [estimé]. Plus grande, la ligne remonte plus lentement et le bus devient moins fiable avec des fils longs [estimé].
     voir:
       - J13
       - C4
@@ -468,7 +522,7 @@ R27:
       - n3pp
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: 'R27 est une résistance de 10 kΩ. Avec la cellule de lumière (une LDR, dont la résistance change avec l''éclairage) branchée sur J12, elle forme un pont diviseur de tension : deux résistances en série dont le point milieu donne une tension que le DevKit sait mesurer. Elle ne travaille que si le cavalier JP20 est fermé, ce qu''il est sur ce profil. Une résistance n''a pas de sens.'
+    generique: 'R27 est une résistance de 10 kΩ (précis : 10 kΩ, 5 % suffit [à vérifier]). Avec la cellule de lumière (une LDR, dont la résistance change avec l''éclairage) branchée sur J12, elle forme un pont diviseur de tension : deux résistances en série dont le point milieu donne une tension que le DevKit sait mesurer. Elle ne travaille que si le cavalier JP20 est fermé, ce qu''il est sur ce profil. Une résistance n''a pas de sens. Valeur précise : 10 kΩ, car la tension du pont avec la LDR est lue avec des seuils du firmware ; une résistance à 5 % suffit [à vérifier].'
     plus_loin: |-
       **À quoi elle est reliée.** La LDR est branchée sur J12 entre `+3V3_SW` (borne 1) et `ADC_E_IN` (borne 2). Une patte de R27 va à `ADC_E_IN`, l'autre à la ligne `ADC_E_DIV`. Le cavalier JP20 relie `ADC_E_DIV` à `GND`. Depuis `ADC_E_IN`, la tension passe par R54 (1 kΩ) et le filtre C10 avant d'arriver sur l'entrée analogique `ADC_E` du DevKit.
 
@@ -479,6 +533,8 @@ R27:
       **Sans elle.** Pas de pont : la tension sur `ADC_E_IN` ne suivrait pas la lumière de façon exploitable.
 
       **Pourquoi 10 kΩ.** Les sources ne justifient pas la valeur [à vérifier].
+
+      **Précise ou tolérante ?** Précise : on garde 10 kΩ, sans valeur voisine. La tension mesurée dépend du rapport entre la LDR et cette résistance, et le firmware compare cette tension à des seuils [à vérifier côté firmware]. En revanche, une résistance à 5 % (dernière bague or) suffit : pas besoin de 1 % [à vérifier]. Les bagues de 10 kΩ sont marron-noir-orange-or.
     voir:
       - J12
       - R54
@@ -488,7 +544,7 @@ R28:
   - profils:
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: R28 est une résistance de 470 Ω, posée en série sur la commande du canal K5 (la sortie auxiliaire AUX1). Une résistance limite le courant qui la traverse. Ici, elle se place entre la broche du DevKit et la borne S du bornier J43, où l'on visse l'entrée d'un module relais du commerce. Elle protège la broche du DevKit si tu forces le relais avec le cavalier JP9 à l'inverse de ce que commande le programme. Une résistance n'a pas de sens.
+    generique: 'R28 est une résistance de 470 Ω (tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé]), posée en série sur la commande du canal K5 (la sortie auxiliaire AUX1). Une résistance limite le courant qui la traverse. Ici, elle se place entre la broche du DevKit et la borne S du bornier J43, où l''on visse l''entrée d''un module relais du commerce. Elle protège la broche du DevKit si tu forces le relais avec le cavalier JP9 à l''inverse de ce que commande le programme. Une résistance n''a pas de sens. Valeur tolérante : elle ne fixe aucune mesure, elle limite seulement un courant, donc une valeur voisine convient, tant qu''elle reste sous 1 kΩ (au-delà, le module relais ne colle plus au pire cas [simulé]).'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R28 va à la broche `K5` du DevKit, l'autre à la ligne `CMD5`. Sur `CMD5` se trouvent aussi la borne S du bornier J43, le rappel R29 (10 kΩ vers `GND`) et la broche centrale de JP9. Le module relais branché sur J43 est un module « actif à l'état haut » : broche à l'état haut, relais collé. Les contacts du module, et ce qu'ils commandent, restent hors de la carte.
 
@@ -499,6 +555,8 @@ R28:
       **Pourquoi 470 Ω.** La simulation a comparé les valeurs : avec 1 kΩ, le transistor du module ne sature plus au pire cas et la bobine ne reçoit que 3,70 à 3,97 V, à la limite du collage [simulé] ; avec 470 Ω, 150 tirages au sort de tolérances donnent 0 échec et au moins 4,44 V sur la bobine [simulé]. Tout cela vaut pour le module supposé, pas encore contrôlé sur un exemplaire [à vérifier].
 
       Sur ffp5cs 12 V, le module de ce canal est facultatif (MODULES_RELAIS.md le range parmi les modules « en option »). La résistance se soude quand même : le guide pose les six canaux sur les deux profils ffp5cs.
+
+      **Précise ou tolérante ?** Tolérante. Cette résistance ne fixe aucune mesure : elle limite un courant, et plusieurs valeurs voisines font le même travail. Toute valeur de 330–560 Ω convient [estimé]. La borne haute est la vraie limite : à partir de 1 kΩ, le transistor du module relais ne sature plus au pire cas [simulé]. La borne basse est une estimation : plus petite, la résistance protégerait moins la broche du DevKit si un cavalier force la ligne à l'inverse du programme [estimé]. Les valeurs courantes de cette plage (série E12) sont 330 Ω, 390 Ω, 470 Ω et 560 Ω [calculé].
     voir:
       - J43
       - R29
@@ -507,7 +565,7 @@ R29:
   - profils:
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: 'R29 est une résistance de 10 kΩ, qui relie la commande du canal K5 (la sortie auxiliaire AUX1) à la masse. On l''appelle une résistance de rappel : elle tire la ligne vers le bas quand rien ne la pilote. Grâce à elle, le module relais reste au repos tant que l''ESP32 n''a pas démarré, pendant un téléversement, ou si le fil S est coupé côté carte. Une résistance n''a pas de sens.'
+    generique: 'R29 est une résistance de 10 kΩ (tolérant : 4,7–22 kΩ [estimé]), qui relie la commande du canal K5 (la sortie auxiliaire AUX1) à la masse. On l''appelle une résistance de rappel : elle tire la ligne vers le bas quand rien ne la pilote. Grâce à elle, le module relais reste au repos tant que l''ESP32 n''a pas démarré, pendant un téléversement, ou si le fil S est coupé côté carte. Une résistance n''a pas de sens. Valeur tolérante : un rappel à la masse doit seulement tenir la ligne à zéro quand rien ne la pilote, donc une valeur voisine convient, ni trop petite ni trop grande.'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R29 va à la ligne `CMD5`, l'autre à `GND`. Sur `CMD5` se trouvent aussi R28 (470 Ω, qui la relie à la broche `K5` du DevKit), la borne S du bornier J43 et la broche centrale de JP9.
 
@@ -518,6 +576,8 @@ R29:
       **Pourquoi 10 kΩ.** Assez petite pour dominer les résistances de tirage internes de l'ESP32 au démarrage, assez grande pour ne presque rien prendre à la broche en fonctionnement normal. Ces chiffres supposent le module décrit dans MODULES_RELAIS.md, pas encore contrôlé sur un exemplaire [à vérifier].
 
       Sur ffp5cs 12 V, le module de ce canal est facultatif (MODULES_RELAIS.md le range parmi les modules « en option »). La résistance se soude quand même : le guide pose les six canaux sur les deux profils ffp5cs.
+
+      **Précise ou tolérante ?** Tolérante. Un rappel à la masse n'a pas de valeur exacte à respecter : il doit seulement tenir la ligne à zéro quand rien ne la pilote. Toute valeur de 4 convient [estimé]. Trop petite, la résistance laisse passer plus de courant et pèse sur la broche qui commande la ligne ; trop grande, elle tient mal la ligne face aux parasites et aux petites fuites [estimé].
     voir:
       - J43
       - R28
@@ -526,7 +586,7 @@ R31:
   - profils:
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: 'R31 est une résistance de 470 Ω. Elle se place entre la broche du DevKit qui commande le canal K6 (la sortie « AUX2 ») et la borne S du bornier J44, où se branche un module relais du commerce. Elle limite le courant qui peut passer dans la broche du DevKit si quelque chose la contredit. Une résistance n''a pas de sens : elle se pose dans un sens ou dans l''autre.'
+    generique: 'R31 est une résistance de 470 Ω (tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé]). Elle se place entre la broche du DevKit qui commande le canal K6 (la sortie « AUX2 ») et la borne S du bornier J44, où se branche un module relais du commerce. Elle limite le courant qui peut passer dans la broche du DevKit si quelque chose la contredit. Une résistance n''a pas de sens : elle se pose dans un sens ou dans l''autre. Valeur tolérante : elle ne fixe aucune mesure, elle limite seulement un courant, donc une valeur voisine convient, tant qu''elle reste sous 1 kΩ (au-delà, le module relais ne colle plus au pire cas [simulé]).'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R31 va au signal `K6`, la broche du DevKit qui commande ce canal (GPIO25 sur le DevKit WROOM, GPIO45 sur le DevKit S3). L'autre patte va au signal `CMD6`, qui rejoint la borne S de J44 et le cavalier JP10. R32 (10 kΩ) relie aussi `CMD6` à la masse.
 
@@ -535,6 +595,8 @@ R31:
       **Sans elle.** Un cavalier posé à l'envers du firmware relierait la broche directement à la masse, sans rien pour limiter le courant : la broche du DevKit pourrait être abîmée.
 
       **Pourquoi 470 Ω.** Elle ne doit pas être trop grande : le module tire un petit courant sur S, et il faut que son transistor conduise franchement. La simulation du canal le montre : avec 470 Ω le transistor sature dans le cas défavorable, alors qu'avec 1 kΩ il n'est plus saturé dans ce même cas [simulé]. K6 n'a pas de position ON sur JP10, parce que GPIO45 du S3 ne doit pas être tiré vers le haut au démarrage.
+
+      **Précise ou tolérante ?** Tolérante. Cette résistance ne fixe aucune mesure : elle limite un courant, et plusieurs valeurs voisines font le même travail. Toute valeur de 330–560 Ω convient [estimé]. La borne haute est la vraie limite : à partir de 1 kΩ, le transistor du module relais ne sature plus au pire cas [simulé]. La borne basse est une estimation : plus petite, la résistance protégerait moins la broche du DevKit si un cavalier force la ligne à l'inverse du programme [estimé]. Les valeurs courantes de cette plage (série E12) sont 330 Ω, 390 Ω, 470 Ω et 560 Ω [calculé].
     voir:
       - R32
       - J44
@@ -544,7 +606,7 @@ R32:
   - profils:
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: 'R32 est une résistance de 10 kΩ. Elle relie la ligne de commande du canal K6 à la masse : on l''appelle un « rappel à la masse ». Elle garde le relais au repos tant que le DevKit n''a pas démarré. Une résistance n''a pas de sens : elle se pose dans un sens ou dans l''autre.'
+    generique: 'R32 est une résistance de 10 kΩ (tolérant : 4,7–22 kΩ [estimé]). Elle relie la ligne de commande du canal K6 à la masse : on l''appelle un « rappel à la masse ». Elle garde le relais au repos tant que le DevKit n''a pas démarré. Une résistance n''a pas de sens : elle se pose dans un sens ou dans l''autre. Valeur tolérante : un rappel à la masse doit seulement tenir la ligne à zéro quand rien ne la pilote, donc une valeur voisine convient, ni trop petite ni trop grande.'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R32 va au signal `CMD6`, juste après R31, là où la ligne rejoint la borne S de J44 et le cavalier JP10. L'autre patte va à la masse (`GND`).
 
@@ -553,6 +615,8 @@ R32:
       **Sans elle.** Au démarrage, la ligne pourrait flotter et prendre un niveau quelconque, le temps que le firmware prenne la main : le relais pourrait coller par hasard. La simulation montre que, sans ce rappel, un GPIO faiblement tiré vers le haut ferait passer jusqu'à 24 mA dans la bobine d'un module sensible [simulé].
 
       **Pourquoi 10 kΩ.** Elle est bien plus grande que R31 : le niveau haut du DevKit n'est presque pas abaissé, et le courant gaspillé reste minuscule, environ 0,33 mA à 3,3 V [calculé]. Elle est assez petite pour tenir la ligne au niveau bas face aux petites fuites.
+
+      **Précise ou tolérante ?** Tolérante. Un rappel à la masse n'a pas de valeur exacte à respecter : il doit seulement tenir la ligne à zéro quand rien ne la pilote. Toute valeur de 4 convient [estimé]. Trop petite, la résistance laisse passer plus de courant et pèse sur la broche qui commande la ligne ; trop grande, elle tient mal la ligne face aux parasites et aux petites fuites [estimé].
     voir:
       - R31
       - J44
@@ -562,7 +626,7 @@ R34:
   - profils:
       - msp1
       - n3pp
-    generique: 'R34 est une résistance de 1 kΩ. Elle se place entre la broche GPIO13 du DevKit et l''entrée de commande (la « base ») du petit transistor Q8. Elle limite le courant que la broche doit fournir pour allumer Q8, et protège ainsi la broche. Une résistance n''a pas de sens : elle se pose dans un sens ou dans l''autre.'
+    generique: 'R34 est une résistance de 1 kΩ (tolérant : 470 Ω–4,7 kΩ [estimé]). Elle se place entre la broche GPIO13 du DevKit et l''entrée de commande (la « base ») du petit transistor Q8. Elle limite le courant que la broche doit fournir pour allumer Q8, et protège ainsi la broche. Une résistance n''a pas de sens : elle se pose dans un sens ou dans l''autre. Valeur tolérante : elle doit seulement faire passer assez de courant dans la base de Q8 pour le saturer, donc une valeur voisine convient.'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R34 va au signal `GATE`, qui vient de la broche GPIO13 du DevKit. L'autre patte va à `GATE_B`, la base de Q8, que R48 tire vers la masse. Q8 commande à son tour la grille de Q7, le transistor qui coupe ou rétablit le rail des capteurs `+3V3_SW`.
 
@@ -573,6 +637,8 @@ R34:
       **Sans elle.** La base de Q8 serait reliée directement à la broche : le courant serait limité par la seule jonction de Q8, qui se comporte comme une diode. La broche et Q8 risqueraient d'être abîmés.
 
       **Pourquoi 1 kΩ.** Q8 n'a qu'un très faible courant à tirer, celui de R35, environ 50 µA [calculé] : 2,6 mA [calculé] le saturent largement. Et ce courant reste modeste pour la broche. La valeur exacte n'est pas critique.
+
+      **Précise ou tolérante ?** Tolérante. R34 règle le courant dans la base de Q8 : il suffit qu'il soit bien plus grand que ce que Q8 doit tirer. Toute valeur de 470 Ω–4 convient [estimé]. Avec 4,7 kΩ, le courant de base serait d'environ 0,55 mA, avec 470 Ω d'environ 5,5 mA [calculé] : dans les deux cas Q8 sature largement, mais la broche fournit dix fois plus de courant dans le second [calculé].
     voir:
       - Q8
       - Q7
@@ -582,7 +648,7 @@ R34:
   - profils:
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: R34 est une résistance de 1 kΩ. Elle se place entre la broche du DevKit qui commande le rail des capteurs et l'entrée de commande (la « base ») du petit transistor Q8. Elle limite le courant que la broche doit fournir pour allumer Q8. Sur ffp5cs, les capteurs restent toujours alimentés, mais R34 se pose quand même, car la carte est la même pour tous les profils. Une résistance n'a pas de sens.
+    generique: 'R34 est une résistance de 1 kΩ (tolérant : 470 Ω–4,7 kΩ [estimé]). Elle se place entre la broche du DevKit qui commande le rail des capteurs et l''entrée de commande (la « base ») du petit transistor Q8. Elle limite le courant que la broche doit fournir pour allumer Q8. Sur ffp5cs, les capteurs restent toujours alimentés, mais R34 se pose quand même, car la carte est la même pour tous les profils. Une résistance n''a pas de sens. Valeur tolérante : elle doit seulement faire passer assez de courant dans la base de Q8 pour le saturer, donc une valeur voisine convient.'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R34 va au signal `GATE` (GPIO13 sur le DevKit WROOM, GPIO3 sur le DevKit S3). L'autre patte va à `GATE_B`, la base de Q8, que R48 tire vers la masse. Q8 est relié à la grille de Q7, que R35 tire vers le `+5V`.
 
@@ -593,6 +659,8 @@ R34:
       **Sans elle.** Si GATE était un jour piloté, la base de Q8 serait reliée directement à la broche, sans limite de courant : la broche et Q8 risqueraient d'être abîmés.
 
       **Pourquoi 1 kΩ.** Q8 n'a qu'un très faible courant à tirer, celui de R35, environ 50 µA [calculé]. Avec 1 kΩ, la broche ne fournit que quelques milliampères.
+
+      **Précise ou tolérante ?** Tolérante. R34 règle le courant dans la base de Q8 : il suffit qu'il soit bien plus grand que ce que Q8 doit tirer. Toute valeur de 470 Ω–4 convient [estimé]. Avec 4,7 kΩ, le courant de base serait d'environ 0,55 mA, avec 470 Ω d'environ 5,5 mA [calculé] : dans les deux cas Q8 sature largement, mais la broche fournit dix fois plus de courant dans le second [calculé].
     voir:
       - Q8
       - Q7
@@ -604,7 +672,7 @@ R35:
   - profils:
       - msp1
       - n3pp
-    generique: 'R35 est une résistance de 100 kΩ. Elle relie la commande (la « grille ») du transistor Q7 au 5 V. Ainsi Q7 est bloqué par défaut (l''interrupteur est ouvert), et le rail des capteurs est coupé tant que rien ne demande de l''allumer. Une résistance n''a pas de sens : elle se pose dans un sens ou dans l''autre.'
+    generique: 'R35 est une résistance de 100 kΩ (tolérant : 47–220 kΩ [estimé]). Elle relie la commande (la « grille ») du transistor Q7 au 5 V. Ainsi Q7 est bloqué par défaut (l''interrupteur est ouvert), et le rail des capteurs est coupé tant que rien ne demande de l''allumer. Une résistance n''a pas de sens : elle se pose dans un sens ou dans l''autre. Valeur tolérante : elle tient la grille de Q7 au 5 V, donc une valeur voisine convient.'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R35 va au `+5V`, l'autre à `GATE_G`, la grille de Q7. Q7 est un MOSFET à canal P (IRF4905) qui coupe ou rétablit le 5 V vers U1, le régulateur qui fabrique le 3,3 V des capteurs (`+3V3_SW`). Q8 peut tirer cette grille à la masse.
 
@@ -613,6 +681,8 @@ R35:
       **Sans elle.** Quand Q8 est éteint, la grille de Q7 flotterait : Q7 pourrait rester à moitié ouvert, ou s'ouvrir au hasard au démarrage. Les capteurs seraient alimentés sans raison, et l'économie d'énergie en sommeil serait perdue. R35 compte comme pièce d'alimentation parce qu'elle fixe l'état par défaut de Q7.
 
       **Pourquoi 100 kΩ.** Plus la valeur est grande, moins elle gaspille de courant quand Q8 conduit. Elle reste assez petite pour rendre la grille à Q7 vite, en environ 0,3 ms [simulé]. La valeur exacte n'est pas critique.
+
+      **Précise ou tolérante ?** Tolérante. R35 tient la grille de Q7 au `+5V` : sa valeur exacte n'est pas critique. Toute valeur de 47–220 kΩ convient [estimé]. Plus grande, elle gaspille moins de courant quand Q8 conduit ; plus petite, elle rend la grille à Q7 plus vite [estimé].
     voir:
       - Q7
       - Q8
@@ -623,7 +693,7 @@ R35:
   - profils:
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: R35 est une résistance de 100 kΩ. Elle relie la commande (la « grille ») du transistor Q7 au 5 V. Sur ffp5cs, le cavalier JP1 court-circuite Q7 et les capteurs restent toujours alimentés, mais R35 se pose quand même, car la carte est la même pour tous les profils. Une résistance n'a pas de sens.
+    generique: 'R35 est une résistance de 100 kΩ (tolérant : 47–220 kΩ [estimé]). Elle relie la commande (la « grille ») du transistor Q7 au 5 V. Sur ffp5cs, le cavalier JP1 court-circuite Q7 et les capteurs restent toujours alimentés, mais R35 se pose quand même, car la carte est la même pour tous les profils. Une résistance n''a pas de sens. Valeur tolérante : elle tient la grille de Q7 au 5 V, donc une valeur voisine convient.'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R35 va au `+5V`, l'autre à `GATE_G`, la grille de Q7. Q7 est un MOSFET à canal P (IRF4905) qui peut couper le 5 V vers U1, le régulateur qui fabrique le 3,3 V des capteurs (`+3V3_SW`). Q8 peut tirer cette grille à la masse.
 
@@ -632,6 +702,8 @@ R35:
       **Pourquoi elle compte quand même.** Le guide commun la classe parmi les pièces d'alimentation sur les quatre profils. Si JP1 est un jour ôté, R35 redevient ce qui fixe l'état par défaut de Q7, comme sur msp1 et n3pp : le rail est alors coupé tant que Q8 ne le demande pas. Sans R35, la grille flotterait.
 
       **Pourquoi 100 kΩ.** Le courant dans R35 reste minuscule quand Q8 conduit, environ 50 µA [calculé]. La valeur exacte n'est pas critique.
+
+      **Précise ou tolérante ?** Tolérante. R35 tient la grille de Q7 au `+5V` : sa valeur exacte n'est pas critique. Toute valeur de 47–220 kΩ convient [estimé]. Plus grande, elle gaspille moins de courant quand Q8 conduit ; plus petite, elle rend la grille à Q7 plus vite [estimé].
     voir:
       - Q7
       - Q8
@@ -643,7 +715,7 @@ R35:
 R38:
   - profils:
       - msp1
-    generique: 'R38 est une résistance de 100 kΩ. Avec R58, elle forme un « diviseur de tension » : un pont de deux résistances qui ramène la tension de la cellule pleine (4,2 V [estimé]) à la moitié, pour que l''entrée analogique du DevKit puisse la mesurer. R38 est la résistance du haut. Une résistance n''a pas de sens.'
+    generique: 'R38 est une résistance de 100 kΩ (précis : 100 kΩ ±1 % conseillé [calculé]). Avec R58, elle forme un « diviseur de tension » : un pont de deux résistances qui ramène la tension de la cellule pleine (4,2 V [estimé]) à la moitié, pour que l''entrée analogique du DevKit puisse la mesurer. R38 est la résistance du haut. Une résistance n''a pas de sens. Valeur précise : le pont R38 / R58 doit diviser exactement par deux, donc on garde 100 kΩ, de préférence à 1 % ; à 5 %, le rapport peut être faussé de 5 %, soit environ 0,2 V sur une cellule à 4,2 V [calculé].'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R38 va à `VBAT_SENSE`, le plus de la cellule 18650 amené par le bornier J25. L'autre va à `VBAT_DIV`, la broche du milieu du cavalier JP12, d'où part R49 vers l'entrée `ADC_VBAT`.
 
@@ -654,6 +726,8 @@ R38:
       **Pourquoi 100 kΩ.** Le pont est le même sur les profils. Sa pleine échelle sur msp1 est d'environ 6,2 V [simulé], bien au-dessus des 4,2 V de la cellule. Une grande valeur limite le courant permanent. Le clamp D11 protège l'entrée si une tension trop haute arrive par erreur sur J25.
 
       **Attention.** Le panneau ne se branche jamais sur J25 : J25 lit la tension de la pile, il ne la charge pas. La diode D11 limite les dégâts d'une erreur, elle ne l'autorise pas.
+
+      **Précise ou tolérante ?** Précise. Le firmware suppose que le pont divise par deux : R38 doit rester égale à R58, donc on garde 100 kΩ, de préférence à 1 %. Avec des résistances à 5 %, le rapport peut être faussé de 5 % au pire ; avec du 1 %, de 1 % seulement [calculé]. Sur une cellule pleine à 4,2 V, 5 % représentent environ 0,2 V [calculé]. Une résistance à 1 % a cinq bagues, la dernière est marron : marron-noir-noir-orange-marron pour 100 kΩ.
     voir:
       - R58
       - R39
@@ -663,7 +737,7 @@ R38:
       - D11
   - profils:
       - n3pp
-    generique: 'R38 est une résistance de 100 kΩ. Avec R58, elle forme un « diviseur de tension » : un pont de deux résistances qui divise la tension par deux, pour que l''entrée analogique du DevKit puisse la mesurer. R38 est la résistance du haut. Une résistance n''a pas de sens.'
+    generique: 'R38 est une résistance de 100 kΩ (précis : 100 kΩ ±1 % conseillé [calculé]). Avec R58, elle forme un « diviseur de tension » : un pont de deux résistances qui divise la tension par deux, pour que l''entrée analogique du DevKit puisse la mesurer. R38 est la résistance du haut. Une résistance n''a pas de sens. Valeur précise : le pont R38 / R58 doit diviser exactement par deux, donc on garde 100 kΩ, de préférence à 1 % ; à 5 %, le rapport peut être faussé de 5 % [calculé].'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R38 va à `VBAT_SENSE`, le fil amené par le bornier J25. L'autre va à `VBAT_DIV`, la broche du milieu du cavalier JP12, d'où part R49 vers l'entrée `ADC_VBAT`.
 
@@ -674,6 +748,8 @@ R38:
       **Sans elle.** Le fil de J25 ne serait plus relié à l'entrée : R58 tirerait l'entrée à la masse, la lecture tomberait vers zéro et le firmware croirait la batterie vide (veille d'urgence). Et R38 ne se remplace pas par un simple fil : le 5 V arriverait alors entier sur une entrée qui ne doit pas voir plus de 3,3 V.
 
       **Pourquoi 100 kΩ.** C'est le pont commun aux profils de la carte. Une grande valeur limite le courant permanent.
+
+      **Précise ou tolérante ?** Précise. Le firmware suppose que le pont divise par deux : R38 doit rester égale à R58, donc on garde 100 kΩ, de préférence à 1 %. Avec des résistances à 5 %, le rapport peut être faussé de 5 % au pire ; avec du 1 %, de 1 % seulement [calculé]. Une résistance à 1 % a cinq bagues, la dernière est marron : marron-noir-noir-orange-marron pour 100 kΩ.
     voir:
       - R58
       - R39
@@ -683,7 +759,7 @@ R38:
       - D11
   - profils:
       - ffp5cs-12v
-    generique: 'R38 est une résistance de 100 kΩ. Avec R39, elle forme un « diviseur de tension » : un pont de deux résistances qui réduit la tension du bus 12 V pour que l''entrée analogique du DevKit puisse la mesurer. R38 est la résistance du haut. La sonde est facultative. Une résistance n''a pas de sens.'
+    generique: 'R38 est une résistance de 100 kΩ (précis : 100 kΩ ±1 % conseillé [calculé]). Avec R39, elle forme un « diviseur de tension » : un pont de deux résistances qui réduit la tension du bus 12 V pour que l''entrée analogique du DevKit puisse la mesurer. R38 est la résistance du haut. La sonde est facultative. Une résistance n''a pas de sens. Valeur précise : le pont R38 / R39 fixe le rapport 118 / 18 attendu du firmware, donc on garde 100 kΩ, de préférence à 1 % ; à 5 %, ce rapport peut être faussé de plus de 8 % [calculé].'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R38 va à `VBAT_SENSE`, le plus du bus 12 V amené par le bornier J25 (sonde facultative). L'autre va à `VBAT_DIV`, la broche du milieu du cavalier JP12, d'où part R49 vers l'entrée `ADC_VBAT`.
 
@@ -692,6 +768,8 @@ R38:
       **Sans elle.** La sonde ne serait plus reliée à l'entrée : R39 tirerait l'entrée à la masse et la lecture tomberait vers zéro. Et R38 ne se remplace pas par un simple fil : la tension du bus arriverait alors entière sur une entrée qui ne doit pas voir plus de 3,3 V.
 
       **Pourquoi 100 kΩ.** C'est le même haut de pont que sur les autres profils : seule la résistance du bas change, avec JP12. D'après les notes de conception, aucun firmware ne lit encore cette mesure sur ce profil : la batterie est mesurée ailleurs.
+
+      **Précise ou tolérante ?** Précise. Le pont R38 (100 kΩ) / R39 (18 kΩ) fixe le rapport 118 / 18 que le firmware devra connaître : on garde donc 100 kΩ, de préférence à 1 %. Avec des résistances à 5 %, ce rapport peut être faussé de plus de 8 % au pire ; avec du 1 %, de moins de 2 % [calculé]. Une résistance à 1 % a cinq bagues, la dernière est marron : marron-noir-noir-orange-marron pour 100 kΩ.
     voir:
       - R39
       - R58
@@ -704,7 +782,7 @@ R39:
   - profils:
       - msp1
       - n3pp
-    generique: 'R39 est une résistance de 18 kΩ. Elle sert au profil « bus 12 V » : bas de pont pour mesurer la tension d''une batterie 12 V. Sur msp1 et n3pp, elle est posée parce que la carte est la même pour tous les profils, mais le cavalier JP12 la laisse de côté : elle est inactive. Une résistance n''a pas de sens.'
+    generique: 'R39 est une résistance de 18 kΩ (tolérant : toute valeur, hors circuit, quand JP12 est en 2-3 [calculé]). Elle sert au profil « bus 12 V » : bas de pont pour mesurer la tension d''une batterie 12 V. Sur msp1 et n3pp, elle est posée parce que la carte est la même pour tous les profils, mais le cavalier JP12 la laisse de côté : elle est inactive. Une résistance n''a pas de sens. Valeur tolérante : sur ce profil, JP12 est en 2-3 et R39 n''est pas dans le pont, donc sa valeur n''a aucun effet [calculé] ; on pose quand même 18 kΩ pour que la carte reste prête pour le profil 12 V.'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R39 va à la broche 1 du cavalier JP12. L'autre va à la masse (`GND`).
 
@@ -715,13 +793,15 @@ R39:
       **Sans elle.** Sur ce profil, rien ne changerait.
 
       **Pourquoi 18 kΩ.** Cette valeur est choisie pour le profil 12 V, où elle est active : ce n'est pas elle qui compte ici.
+
+      **Précise ou tolérante ?** Tolérante ici, précise ailleurs. Sur ce profil, JP12 est en 2-3 : seul R58 compte, et R39 est hors circuit, donc n'importe quelle valeur ferait le même effet [calculé]. Si JP12 passait en 1-2, R39 deviendrait le bas du pont et la valeur 18 kΩ à 1 % deviendrait obligatoire [calculé].
     voir:
       - R38
       - R58
       - JP12
   - profils:
       - ffp5cs-12v
-    generique: R39 est une résistance de 18 kΩ. Avec R38, elle forme le pont qui réduit la tension du bus 12 V pour l'entrée analogique du DevKit. R39 est la résistance du bas, côté masse. La sonde est facultative. Une résistance n'a pas de sens.
+    generique: 'R39 est une résistance de 18 kΩ (précis : 18 kΩ ±1 %, jamais plus que 18 kΩ [calculé]). Avec R38, elle forme le pont qui réduit la tension du bus 12 V pour l''entrée analogique du DevKit. R39 est la résistance du bas, côté masse. La sonde est facultative. Une résistance n''a pas de sens. Valeur précise : 18 kΩ, à 1 % si possible, et jamais plus grande : avec 22 kΩ, 14,5 V donneraient environ 2,61 V à l''entrée, hors de la zone où elle mesure bien [calculé].'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R39 va à la broche 1 du cavalier JP12. L'autre va à la masse (`GND`). R38 (100 kΩ) amène la tension de J25 sur la broche du milieu.
 
@@ -730,6 +810,8 @@ R39:
       **Sans elle.** Le pont serait ouvert vers la masse : l'entrée ne lirait pas la tension du bus.
 
       **Pourquoi 18 kΩ.** Avec l'ancienne valeur de 22 kΩ, une batterie AGM en absorption, mesurée à 14,5 V, donnait environ 2,61 V à l'entrée [calculé] : dans la zone où l'entrée du DevKit se comprime et mesure moins bien. Avec 18 kΩ, elle donne environ 2,2 V [calculé], dans la zone où la mesure est plus régulière. D'après les notes de conception, le firmware ffp5cs doit alors recevoir le rapport 118 / 18 le jour où il lira cette mesure.
+
+      **Précise ou tolérante ?** Précise. R39 est le bas du pont R38 / R39 : le rapport du pont fixe la tension envoyée à l'entrée du DevKit, et une batterie à 14,5 V doit donner environ 2,2 V [calculé]. Avec 22 kΩ, la même batterie donnerait environ 2,61 V [calculé] : dans la zone où l'entrée du DevKit se comprime et mesure moins bien. On ne monte donc jamais au-dessus de 18 kΩ, et on prend de préférence du 1 %. Une résistance à 1 % a cinq bagues, la dernière est marron : marron-gris-noir-rouge-marron pour 18 kΩ.
     voir:
       - R38
       - R58
@@ -739,7 +821,7 @@ R39:
 R40:
   - profils:
       - ffp5cs-12v
-    generique: R40 est une résistance de 100 kΩ, posée seulement sur le profil ffp5cs 12 V. Elle relie la commande (la « grille ») du transistor Q11 à la masse. Q11 protège la carte si les fils du bus 12 V sont inversés. R40 limite aussi le courant dans la diode D9, qui protège cette grille. Une résistance n'a pas de sens.
+    generique: 'R40 est une résistance de 100 kΩ (tolérant : 47–220 kΩ [estimé]), posée seulement sur le profil ffp5cs 12 V. Elle relie la commande (la « grille ») du transistor Q11 à la masse. Q11 protège la carte si les fils du bus 12 V sont inversés. R40 limite aussi le courant dans la diode D9, qui protège cette grille. Une résistance n''a pas de sens. Valeur tolérante : elle tient la grille de Q11 à la masse sans rien consommer, donc une valeur voisine convient [estimé].'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R40 va à `QP_G`, la grille de Q11, l'autre à la masse (`GND`). Q11 est un MOSFET à canal P (IRF4905) placé juste après l'entrée du bus 12 V (J26). D9, une diode zener (une diode qui borne la tension), est branchée entre la grille et la sortie de Q11.
 
@@ -748,6 +830,8 @@ R40:
       **Sans elle.** La grille de Q11 serait « en l'air » : Q11 pourrait rester bloqué ou conduire à moitié en chauffant. Et D9 ne serait plus limitée en courant. C'est pour cela que R40 compte comme pièce d'alimentation.
 
       **Pourquoi 100 kΩ.** Une grille ne consomme presque rien : une grande valeur suffit pour la tenir à la masse. Elle limite aussi le courant dans D9 à une valeur minuscule, environ 6,6 µA à 15,5 V [simulé].
+
+      **Précise ou tolérante ?** Tolérante. Une grande valeur suffit pour tenir la grille à la masse. Toute valeur de 47–220 kΩ convient [estimé]. Plus petite, elle laisse passer plus de courant dans D9 quand la grille est limitée [estimé].
     voir:
       - Q11
       - D9
@@ -758,7 +842,7 @@ R40:
 R43:
   - profils:
       - msp1
-    generique: R43 est une résistance de 10 kΩ. Elle sert de « bas de pont » à l'une des quatre LDR du tracker, celle du bornier J31. Une LDR est une résistance qui change avec la lumière. R43 et la LDR forment un pont qui transforme cette variation en une tension que le DevKit sait mesurer. Elle ne marche que si le cavalier JP16 est fermé. Une résistance n'a pas de sens.
+    generique: 'R43 est une résistance de 10 kΩ (précis : 10 kΩ, 5 % suffit [à vérifier]). Elle sert de « bas de pont » à l''une des quatre LDR du tracker, celle du bornier J31. Une LDR est une résistance qui change avec la lumière. R43 et la LDR forment un pont qui transforme cette variation en une tension que le DevKit sait mesurer. Elle ne marche que si le cavalier JP16 est fermé. Une résistance n''a pas de sens. Valeur précise : 10 kΩ, car la tension du pont avec la LDR est lue avec des seuils du firmware ; une résistance à 5 % suffit [à vérifier].'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R43 va à `ADC_A_IN`, le point du milieu : le fil de signal du bornier J31 et l'entrée de R50. L'autre va à `ADC_A_DIV`, qui rejoint le cavalier JP16 vers la masse. La LDR se branche sur J31 entre le `+3V3_SW` et le signal. Dans les notes de conception, cette LDR est rangée sur l'axe « GD » du tracker.
 
@@ -767,6 +851,8 @@ R43:
       **Sans elle.** Le signal ne serait relié à la masse par rien : la tension ne suivrait pas la lumière de façon fiable.
 
       **Pourquoi 10 kΩ.** C'est une valeur courante pour un bas de pont de LDR ; la plage de résistance des LDR réellement achetées n'est pas donnée [à vérifier]. Le cavalier JP16 ne divise pas la tension : fermé, il ajoute seulement cette résistance de 10 kΩ. Ces entrées n'acceptent que des capteurs alimentés en 3,3 V.
+
+      **Précise ou tolérante ?** Précise : on garde 10 kΩ, sans valeur voisine. La tension mesurée dépend du rapport entre la LDR et cette résistance, et le firmware compare cette tension à des seuils [à vérifier côté firmware]. En revanche, une résistance à 5 % (dernière bague or) suffit : pas besoin de 1 % [à vérifier]. Les bagues de 10 kΩ sont marron-noir-orange-or.
     voir:
       - J31
       - JP16
@@ -776,7 +862,7 @@ R43:
 R44:
   - profils:
       - msp1
-    generique: R44 est une résistance de 10 kΩ. Elle sert de « bas de pont » à l'une des quatre LDR du tracker, celle du bornier J32. Une LDR est une résistance qui change avec la lumière. R44 et la LDR forment un pont qui transforme cette variation en une tension que le DevKit sait mesurer. Elle ne marche que si le cavalier JP17 est fermé. Une résistance n'a pas de sens.
+    generique: 'R44 est une résistance de 10 kΩ (précis : 10 kΩ, 5 % suffit [à vérifier]). Elle sert de « bas de pont » à l''une des quatre LDR du tracker, celle du bornier J32. Une LDR est une résistance qui change avec la lumière. R44 et la LDR forment un pont qui transforme cette variation en une tension que le DevKit sait mesurer. Elle ne marche que si le cavalier JP17 est fermé. Une résistance n''a pas de sens. Valeur précise : 10 kΩ, car la tension du pont avec la LDR est lue avec des seuils du firmware ; une résistance à 5 % suffit [à vérifier].'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R44 va à `ADC_B_IN`, le point du milieu : le fil de signal du bornier J32 et l'entrée de R51. L'autre va à `ADC_B_DIV`, qui rejoint le cavalier JP17 vers la masse. La LDR se branche sur J32 entre le `+3V3_SW` et le signal. Dans les notes de conception, cette LDR est rangée sur l'axe « GD » du tracker.
 
@@ -785,6 +871,8 @@ R44:
       **Sans elle.** Le signal ne serait relié à la masse par rien : la tension ne suivrait pas la lumière de façon fiable.
 
       **Pourquoi 10 kΩ.** C'est une valeur courante pour un bas de pont de LDR ; la plage de résistance des LDR réellement achetées n'est pas donnée [à vérifier]. Le cavalier JP17 ne divise pas la tension : fermé, il ajoute seulement cette résistance de 10 kΩ. Ces entrées n'acceptent que des capteurs alimentés en 3,3 V.
+
+      **Précise ou tolérante ?** Précise : on garde 10 kΩ, sans valeur voisine. La tension mesurée dépend du rapport entre la LDR et cette résistance, et le firmware compare cette tension à des seuils [à vérifier côté firmware]. En revanche, une résistance à 5 % (dernière bague or) suffit : pas besoin de 1 % [à vérifier]. Les bagues de 10 kΩ sont marron-noir-orange-or.
     voir:
       - J32
       - JP17
@@ -794,7 +882,7 @@ R44:
 R45:
   - profils:
       - msp1
-    generique: R45 est une résistance de 10 kΩ. Elle sert de « bas de pont » à l'une des quatre LDR du tracker, celle du bornier J33. Une LDR est une résistance qui change avec la lumière. R45 et la LDR forment un pont qui transforme cette variation en une tension que le DevKit sait mesurer. Elle ne marche que si le cavalier JP18 est fermé. Une résistance n'a pas de sens.
+    generique: 'R45 est une résistance de 10 kΩ (précis : 10 kΩ, 5 % suffit [à vérifier]). Elle sert de « bas de pont » à l''une des quatre LDR du tracker, celle du bornier J33. Une LDR est une résistance qui change avec la lumière. R45 et la LDR forment un pont qui transforme cette variation en une tension que le DevKit sait mesurer. Elle ne marche que si le cavalier JP18 est fermé. Une résistance n''a pas de sens. Valeur précise : 10 kΩ, car la tension du pont avec la LDR est lue avec des seuils du firmware ; une résistance à 5 % suffit [à vérifier].'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R45 va à `ADC_C_IN`, le point du milieu : le fil de signal du bornier J33 et l'entrée de R52. L'autre va à `ADC_C_DIV`, qui rejoint le cavalier JP18 vers la masse. La LDR se branche sur J33 entre le `+3V3_SW` et le signal. Dans les notes de conception, cette LDR est rangée sur l'axe « HB » du tracker.
 
@@ -803,6 +891,8 @@ R45:
       **Sans elle.** Le signal ne serait relié à la masse par rien : la tension ne suivrait pas la lumière de façon fiable.
 
       **Pourquoi 10 kΩ.** C'est une valeur courante pour un bas de pont de LDR ; la plage de résistance des LDR réellement achetées n'est pas donnée [à vérifier]. Le cavalier JP18 ne divise pas la tension : fermé, il ajoute seulement cette résistance de 10 kΩ. Ces entrées n'acceptent que des capteurs alimentés en 3,3 V.
+
+      **Précise ou tolérante ?** Précise : on garde 10 kΩ, sans valeur voisine. La tension mesurée dépend du rapport entre la LDR et cette résistance, et le firmware compare cette tension à des seuils [à vérifier côté firmware]. En revanche, une résistance à 5 % (dernière bague or) suffit : pas besoin de 1 % [à vérifier]. Les bagues de 10 kΩ sont marron-noir-orange-or.
     voir:
       - J33
       - JP18
@@ -812,7 +902,7 @@ R45:
 R46:
   - profils:
       - msp1
-    generique: R46 est une résistance de 10 kΩ. Elle sert de « bas de pont » à l'une des quatre LDR du tracker, celle du bornier J34. Une LDR est une résistance qui change avec la lumière. R46 et la LDR forment un pont qui transforme cette variation en une tension que le DevKit sait mesurer. Elle ne marche que si le cavalier JP19 est fermé. Une résistance n'a pas de sens.
+    generique: 'R46 est une résistance de 10 kΩ (précis : 10 kΩ, 5 % suffit [à vérifier]). Elle sert de « bas de pont » à l''une des quatre LDR du tracker, celle du bornier J34. Une LDR est une résistance qui change avec la lumière. R46 et la LDR forment un pont qui transforme cette variation en une tension que le DevKit sait mesurer. Elle ne marche que si le cavalier JP19 est fermé. Une résistance n''a pas de sens. Valeur précise : 10 kΩ, car la tension du pont avec la LDR est lue avec des seuils du firmware ; une résistance à 5 % suffit [à vérifier].'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R46 va à `ADC_D_IN`, le point du milieu : le fil de signal du bornier J34 et l'entrée de R53. L'autre va à `ADC_D_DIV`, qui rejoint le cavalier JP19 vers la masse. La LDR se branche sur J34 entre le `+3V3_SW` et le signal. Dans les notes de conception, cette LDR est rangée sur l'axe « HB » du tracker.
 
@@ -821,6 +911,8 @@ R46:
       **Sans elle.** Le signal ne serait relié à la masse par rien : la tension ne suivrait pas la lumière de façon fiable.
 
       **Pourquoi 10 kΩ.** C'est une valeur courante pour un bas de pont de LDR ; la plage de résistance des LDR réellement achetées n'est pas donnée [à vérifier]. Le cavalier JP19 ne divise pas la tension : fermé, il ajoute seulement cette résistance de 10 kΩ. Ces entrées n'acceptent que des capteurs alimentés en 3,3 V.
+
+      **Précise ou tolérante ?** Précise : on garde 10 kΩ, sans valeur voisine. La tension mesurée dépend du rapport entre la LDR et cette résistance, et le firmware compare cette tension à des seuils [à vérifier côté firmware]. En revanche, une résistance à 5 % (dernière bague or) suffit : pas besoin de 1 % [à vérifier]. Les bagues de 10 kΩ sont marron-noir-orange-or.
     voir:
       - J34
       - JP19
@@ -830,7 +922,7 @@ R46:
 R47:
   - profils:
       - msp1
-    generique: 'R47 est une résistance de 10 kΩ. C''est une résistance de rappel : elle tient la ligne de données du DHT extérieur à l''état haut quand personne ne parle. Elle ne marche que si le cavalier JP21 est fermé. Une résistance n''a pas de sens.'
+    generique: 'R47 est une résistance de 10 kΩ (tolérant : 4,7–10 kΩ [estimé]). C''est une résistance de rappel : elle tient la ligne de données du DHT extérieur à l''état haut quand personne ne parle. Elle ne marche que si le cavalier JP21 est fermé. Une résistance n''a pas de sens. Valeur tolérante : elle remonte la ligne de données entre deux messages, donc une valeur voisine convient.'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R47 va au `+3V3_SW`, le rail des capteurs. L'autre va à `DHT_EXT_PU`, qui rejoint la ligne de données du DHT extérieur (bornier J30) par le cavalier JP21.
 
@@ -839,6 +931,8 @@ R47:
       **Sans elle.** La ligne flotterait : le DHT extérieur ne répondrait pas, ou donnerait des lectures fausses.
 
       **Pourquoi 10 kΩ.** C'est une valeur courante pour un rappel de ligne de données. Le guide la range parmi les usages courants.
+
+      **Précise ou tolérante ?** Tolérante. Le rappel du DHT doit seulement remonter la ligne au 3,3 V entre deux messages. Toute valeur de 4 convient [estimé]. Plus petite, elle fait passer plus de courant quand le capteur tire la ligne à zéro ; plus grande, la ligne remonte plus lentement [estimé]. Les valeurs courantes de cette plage (série E12) sont 4,7 kΩ, 5,6 kΩ, 6,8 kΩ, 8,2 kΩ et 10 kΩ [calculé].
     voir:
       - J30
       - JP21
@@ -848,7 +942,7 @@ R48:
   - profils:
       - msp1
       - n3pp
-    generique: 'R48 est une résistance de 10 kΩ. Elle relie l''entrée de commande (la « base ») du petit transistor Q8 à la masse : c''est un rappel à la masse. Elle garde Q8 éteint tant que la broche GPIO13 du DevKit ne dit rien, et le rail des capteurs reste alors coupé. Une résistance n''a pas de sens.'
+    generique: 'R48 est une résistance de 10 kΩ (tolérant : 4,7–47 kΩ [estimé]). Elle relie l''entrée de commande (la « base ») du petit transistor Q8 à la masse : c''est un rappel à la masse. Elle garde Q8 éteint tant que la broche GPIO13 du DevKit ne dit rien, et le rail des capteurs reste alors coupé. Une résistance n''a pas de sens. Valeur tolérante : elle doit rester bien plus grande que R34 (1 kΩ) et tenir la base de Q8 à la masse, donc une valeur voisine convient [estimé].'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R48 va à `GATE_B`, la base de Q8, juste après R34. L'autre patte va à la masse (`GND`). Q8 commande la grille de Q7, qui coupe ou rétablit le rail des capteurs `+3V3_SW`.
 
@@ -857,6 +951,8 @@ R48:
       **Sans elle.** Une base laissée « en l'air » capte le bruit : Q8 pourrait conduire au hasard, et les capteurs seraient alimentés pendant le sommeil. R48 compte comme pièce d'alimentation parce qu'elle garantit l'état éteint par défaut. C'est la même idée que le rappel à la masse des canaux de relais.
 
       **Pourquoi 10 kΩ.** Elle est dix fois plus grande que R34, donc elle laisse presque tout le courant aller à la base de Q8. Et elle est assez petite pour tenir la base à la masse face aux petites fuites.
+
+      **Précise ou tolérante ?** Tolérante. R48 doit rester nettement plus grande que R34, pour ne pas détourner le courant de commande de Q8, tout en tenant sa base à la masse face aux petites fuites. Toute valeur de 4 convient [estimé].
     voir:
       - Q8
       - Q7
@@ -867,7 +963,7 @@ R48:
   - profils:
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: 'R48 est une résistance de 10 kΩ. Elle relie l''entrée de commande (la « base ») du petit transistor Q8 à la masse : c''est un rappel à la masse. Elle garde Q8 éteint tant que la broche de commande du DevKit ne dit rien. Sur ffp5cs, les capteurs restent toujours alimentés, mais R48 se pose quand même, car la carte est la même pour tous les profils.'
+    generique: 'R48 est une résistance de 10 kΩ (tolérant : 4,7–47 kΩ [estimé]). Elle relie l''entrée de commande (la « base ») du petit transistor Q8 à la masse : c''est un rappel à la masse. Elle garde Q8 éteint tant que la broche de commande du DevKit ne dit rien. Sur ffp5cs, les capteurs restent toujours alimentés, mais R48 se pose quand même, car la carte est la même pour tous les profils. Valeur tolérante : elle doit rester bien plus grande que R34 (1 kΩ) et tenir la base de Q8 à la masse, donc une valeur voisine convient [estimé].'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R48 va à `GATE_B`, la base de Q8, juste après R34. L'autre patte va à la masse (`GND`). Q8 est relié à la grille de Q7, que R35 tire vers le `+5V`.
 
@@ -876,6 +972,8 @@ R48:
       **Pourquoi elle compte quand même.** Le guide commun la classe parmi les pièces d'alimentation sur les quatre profils. Si JP1 est un jour ôté, R48 garantit que le rail est coupé tant que le firmware ne le demande pas, comme sur msp1 et n3pp.
 
       **Pourquoi 10 kΩ.** Elle est dix fois plus grande que R34 : elle ne détourne presque rien du courant de commande, et tient quand même la base à la masse face aux petites fuites.
+
+      **Précise ou tolérante ?** Tolérante. R48 doit rester nettement plus grande que R34, pour ne pas détourner le courant de commande de Q8, tout en tenant sa base à la masse face aux petites fuites. Toute valeur de 4 convient [estimé].
     voir:
       - Q8
       - Q7
@@ -887,7 +985,7 @@ R48:
 R49:
   - profils:
       - msp1
-    generique: R49 est une résistance de 1 kΩ. Elle se place entre le pont de mesure de la cellule et l'entrée analogique du DevKit. Avec le condensateur C13, elle forme un petit filtre qui calme la mesure. Elle protège aussi l'entrée. Une résistance n'a pas de sens.
+    generique: 'R49 est une résistance de 1 kΩ (tolérant : 470 Ω–2,2 kΩ [estimé]). Elle se place entre le pont de mesure de la cellule et l''entrée analogique du DevKit. Avec le condensateur C13, elle forme un petit filtre qui calme la mesure. Elle protège aussi l''entrée. Une résistance n''a pas de sens. Valeur tolérante : avec C13, elle forme un filtre dont la vitesse change un peu avec sa valeur, donc une valeur voisine convient (coupure d''environ 1,6 kHz avec 1 kΩ [calculé]).'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R49 va à `VBAT_DIV`, le milieu du pont R38 / R58. L'autre va à `ADC_VBAT`, l'entrée analogique du DevKit, où se trouvent aussi C13 (100 nF) vers la masse et la diode D11 vers `+3V3`.
 
@@ -896,6 +994,8 @@ R49:
       **Sans elle.** Le filtre serait moins efficace. Si un panneau est branché par erreur sur J25 et que D11 se met à conduire, c'est d'abord R38 (100 kΩ), avec R49 en série, qui limite le courant : moins de 0,2 mA pour un panneau à vide de 22 V [calculé].
 
       **Pourquoi 1 kΩ.** C'est la valeur courante des résistances en série sur les entrées analogiques de la carte. Elle est petite devant le pont, donc elle ne fausse presque pas la mesure.
+
+      **Précise ou tolérante ?** Tolérante. R49 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C13, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2 convient [estimé]. Avec C13 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
     voir:
       - R38
       - R58
@@ -904,7 +1004,7 @@ R49:
       - JP12
   - profils:
       - n3pp
-    generique: R49 est une résistance de 1 kΩ. Elle se place entre le pont de mesure de tension et l'entrée analogique du DevKit. Avec le condensateur C13, elle forme un petit filtre qui calme la mesure. Elle protège aussi l'entrée. Une résistance n'a pas de sens.
+    generique: 'R49 est une résistance de 1 kΩ (tolérant : 470 Ω–2,2 kΩ [estimé]). Elle se place entre le pont de mesure de tension et l''entrée analogique du DevKit. Avec le condensateur C13, elle forme un petit filtre qui calme la mesure. Elle protège aussi l''entrée. Une résistance n''a pas de sens. Valeur tolérante : avec C13, elle forme un filtre dont la vitesse change un peu avec sa valeur, donc une valeur voisine convient (coupure d''environ 1,6 kHz avec 1 kΩ [calculé]).'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R49 va à `VBAT_DIV`, le milieu du pont R38 / R58. L'autre va à `ADC_VBAT`, l'entrée analogique du DevKit, où se trouvent aussi C13 (100 nF) vers la masse et la diode D11 vers `+3V3`.
 
@@ -915,6 +1015,8 @@ R49:
       **Sans elle.** Le filtre serait moins efficace. Si une tension trop haute arrivait sur J25, c'est surtout R38 (100 kΩ) qui limiterait le courant dans D11 ; R49 s'ajoute à elle en série.
 
       **Pourquoi 1 kΩ.** C'est la valeur courante des résistances en série sur les entrées analogiques de la carte.
+
+      **Précise ou tolérante ?** Tolérante. R49 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C13, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2 convient [estimé]. Avec C13 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
     voir:
       - R38
       - R58
@@ -923,7 +1025,7 @@ R49:
       - JP12
   - profils:
       - ffp5cs-12v
-    generique: R49 est une résistance de 1 kΩ. Elle se place entre le pont de mesure du bus 12 V et l'entrée analogique du DevKit. Avec le condensateur C13, elle forme un petit filtre qui calme la mesure. Elle protège aussi l'entrée. La sonde est facultative. Une résistance n'a pas de sens.
+    generique: 'R49 est une résistance de 1 kΩ (tolérant : 470 Ω–2,2 kΩ [estimé]). Elle se place entre le pont de mesure du bus 12 V et l''entrée analogique du DevKit. Avec le condensateur C13, elle forme un petit filtre qui calme la mesure. Elle protège aussi l''entrée. La sonde est facultative. Une résistance n''a pas de sens. Valeur tolérante : avec C13, elle forme un filtre dont la vitesse change un peu avec sa valeur, donc une valeur voisine convient (coupure d''environ 1,6 kHz avec 1 kΩ [calculé]).'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R49 va à `VBAT_DIV`, le milieu du pont R38 / R39. L'autre va à `ADC_VBAT`, l'entrée analogique du DevKit, où se trouvent aussi C13 (100 nF) vers la masse et la diode D11 vers `+3V3`.
 
@@ -932,6 +1034,8 @@ R49:
       **Sans elle.** Le filtre serait moins efficace. Si une tension trop haute arrivait sur J25, c'est surtout R38 (100 kΩ) qui limiterait le courant dans D11 ; R49 s'ajoute à elle en série.
 
       **Pourquoi 1 kΩ.** C'est la valeur courante des résistances en série sur les entrées analogiques de la carte. Elle est petite devant le pont, donc elle ne fausse presque pas la mesure.
+
+      **Précise ou tolérante ?** Tolérante. R49 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C13, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2 convient [estimé]. Avec C13 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
     voir:
       - R38
       - R39
@@ -942,7 +1046,7 @@ R49:
 R50:
   - profils:
       - msp1
-    generique: R50 est une résistance de 1 kΩ. Elle se place entre le bornier J31 (une LDR du tracker) et l'entrée analogique du DevKit. Avec le condensateur C6, elle forme un petit filtre. Elle protège aussi l'entrée contre les parasites des fils longs. Une résistance n'a pas de sens.
+    generique: 'R50 est une résistance de 1 kΩ (tolérant : 470 Ω–2,2 kΩ [estimé]). Elle se place entre le bornier J31 (une LDR du tracker) et l''entrée analogique du DevKit. Avec le condensateur C6, elle forme un petit filtre. Elle protège aussi l''entrée contre les parasites des fils longs. Une résistance n''a pas de sens. Valeur tolérante : avec C6, elle forme un filtre dont la vitesse change un peu avec sa valeur, donc une valeur voisine convient (coupure d''environ 1,6 kHz avec 1 kΩ [calculé]).'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R50 va à `ADC_A_IN`, le fil de signal de J31, où se trouve aussi R43 (10 kΩ). L'autre va à `ADC_A`, l'entrée analogique du DevKit, avec C6 (100 nF) vers la masse.
 
@@ -951,6 +1055,8 @@ R50:
       **Sans elle.** Les fils longs capteraient du bruit qui se lirait tel quel, et une surtension sur le fil irait droit à la broche du DevKit.
 
       **Pourquoi 1 kΩ.** Assez grande pour limiter le courant, assez petite pour ne pas fausser la mesure d'une entrée qui consomme presque rien. Le guide la range parmi les usages courants.
+
+      **Précise ou tolérante ?** Tolérante. R50 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C6, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2 convient [estimé]. Avec C6 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
     voir:
       - J31
       - JP16
@@ -958,7 +1064,7 @@ R50:
       - C6
   - profils:
       - n3pp
-    generique: R50 est une résistance de 1 kΩ. Elle se place entre le bornier J31 (une sonde d'humidité du sol) et l'entrée analogique du DevKit. Avec le condensateur C6, elle forme un petit filtre. Elle protège aussi l'entrée contre les parasites des fils longs. Une résistance n'a pas de sens.
+    generique: 'R50 est une résistance de 1 kΩ (tolérant : 470 Ω–2,2 kΩ [estimé]). Elle se place entre le bornier J31 (une sonde d''humidité du sol) et l''entrée analogique du DevKit. Avec le condensateur C6, elle forme un petit filtre. Elle protège aussi l''entrée contre les parasites des fils longs. Une résistance n''a pas de sens. Valeur tolérante : avec C6, elle forme un filtre dont la vitesse change un peu avec sa valeur, donc une valeur voisine convient (coupure d''environ 1,6 kHz avec 1 kΩ [calculé]).'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R50 va à `ADC_A_IN`, le fil de signal de J31. L'autre va à `ADC_A`, l'entrée analogique du DevKit, avec C6 (100 nF) vers la masse.
 
@@ -969,6 +1075,8 @@ R50:
       **Sans elle.** Les fils longs capteraient du bruit qui se lirait tel quel, et une surtension sur le fil irait droit à la broche du DevKit.
 
       **Pourquoi 1 kΩ.** Assez grande pour limiter le courant, assez petite pour ne pas fausser la mesure d'une entrée qui consomme presque rien. Le guide la range parmi les usages courants.
+
+      **Précise ou tolérante ?** Tolérante. R50 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C6, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2 convient [estimé]. Avec C6 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
     voir:
       - J31
       - JP16
@@ -977,7 +1085,7 @@ R50:
 R51:
   - profils:
       - msp1
-    generique: R51 est une résistance de 1 kΩ. Elle se place entre le bornier J32 (une LDR du tracker) et l'entrée analogique du DevKit. Avec le condensateur C7, elle forme un petit filtre. Elle protège aussi l'entrée contre les parasites des fils longs. Une résistance n'a pas de sens.
+    generique: 'R51 est une résistance de 1 kΩ (tolérant : 470 Ω–2,2 kΩ [estimé]). Elle se place entre le bornier J32 (une LDR du tracker) et l''entrée analogique du DevKit. Avec le condensateur C7, elle forme un petit filtre. Elle protège aussi l''entrée contre les parasites des fils longs. Une résistance n''a pas de sens. Valeur tolérante : avec C7, elle forme un filtre dont la vitesse change un peu avec sa valeur, donc une valeur voisine convient (coupure d''environ 1,6 kHz avec 1 kΩ [calculé]).'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R51 va à `ADC_B_IN`, le fil de signal de J32, où se trouve aussi R44 (10 kΩ). L'autre va à `ADC_B`, l'entrée analogique du DevKit, avec C7 (100 nF) vers la masse.
 
@@ -986,6 +1094,8 @@ R51:
       **Sans elle.** Les fils longs capteraient du bruit qui se lirait tel quel, et une surtension sur le fil irait droit à la broche du DevKit.
 
       **Pourquoi 1 kΩ.** Assez grande pour limiter le courant, assez petite pour ne pas fausser la mesure d'une entrée qui consomme presque rien. Le guide la range parmi les usages courants.
+
+      **Précise ou tolérante ?** Tolérante. R51 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C7, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2 convient [estimé]. Avec C7 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
     voir:
       - J32
       - JP17
@@ -993,7 +1103,7 @@ R51:
       - C7
   - profils:
       - n3pp
-    generique: R51 est une résistance de 1 kΩ. Elle se place entre le bornier J32 (une sonde d'humidité du sol) et l'entrée analogique du DevKit. Avec le condensateur C7, elle forme un petit filtre. Elle protège aussi l'entrée contre les parasites des fils longs. Une résistance n'a pas de sens.
+    generique: 'R51 est une résistance de 1 kΩ (tolérant : 470 Ω–2,2 kΩ [estimé]). Elle se place entre le bornier J32 (une sonde d''humidité du sol) et l''entrée analogique du DevKit. Avec le condensateur C7, elle forme un petit filtre. Elle protège aussi l''entrée contre les parasites des fils longs. Une résistance n''a pas de sens. Valeur tolérante : avec C7, elle forme un filtre dont la vitesse change un peu avec sa valeur, donc une valeur voisine convient (coupure d''environ 1,6 kHz avec 1 kΩ [calculé]).'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R51 va à `ADC_B_IN`, le fil de signal de J32. L'autre va à `ADC_B`, l'entrée analogique du DevKit, avec C7 (100 nF) vers la masse.
 
@@ -1004,6 +1114,8 @@ R51:
       **Sans elle.** Les fils longs capteraient du bruit qui se lirait tel quel, et une surtension sur le fil irait droit à la broche du DevKit.
 
       **Pourquoi 1 kΩ.** Assez grande pour limiter le courant, assez petite pour ne pas fausser la mesure d'une entrée qui consomme presque rien. Le guide la range parmi les usages courants.
+
+      **Précise ou tolérante ?** Tolérante. R51 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C7, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2 convient [estimé]. Avec C7 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
     voir:
       - J32
       - JP17
@@ -1012,7 +1124,7 @@ R51:
 R52:
   - profils:
       - msp1
-    generique: R52 est une résistance de 1 kΩ. Elle se place entre le bornier J33 (une LDR du tracker) et l'entrée analogique du DevKit. Avec le condensateur C8, elle forme un petit filtre. Elle protège aussi l'entrée contre les parasites des fils longs. Une résistance n'a pas de sens.
+    generique: 'R52 est une résistance de 1 kΩ (tolérant : 470 Ω–2,2 kΩ [estimé]). Elle se place entre le bornier J33 (une LDR du tracker) et l''entrée analogique du DevKit. Avec le condensateur C8, elle forme un petit filtre. Elle protège aussi l''entrée contre les parasites des fils longs. Une résistance n''a pas de sens. Valeur tolérante : avec C8, elle forme un filtre dont la vitesse change un peu avec sa valeur, donc une valeur voisine convient (coupure d''environ 1,6 kHz avec 1 kΩ [calculé]).'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R52 va à `ADC_C_IN`, le fil de signal de J33, où se trouve aussi R45 (10 kΩ). L'autre va à `ADC_C`, l'entrée analogique du DevKit, avec C8 (100 nF) vers la masse.
 
@@ -1021,6 +1133,8 @@ R52:
       **Sans elle.** Les fils longs capteraient du bruit qui se lirait tel quel, et une surtension sur le fil irait droit à la broche du DevKit.
 
       **Pourquoi 1 kΩ.** Assez grande pour limiter le courant, assez petite pour ne pas fausser la mesure d'une entrée qui consomme presque rien. Le guide la range parmi les usages courants.
+
+      **Précise ou tolérante ?** Tolérante. R52 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C8, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2 convient [estimé]. Avec C8 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
     voir:
       - J33
       - JP18
@@ -1028,7 +1142,7 @@ R52:
       - C8
   - profils:
       - n3pp
-    generique: R52 est une résistance de 1 kΩ. Elle se place entre le bornier J33 (une sonde d'humidité du sol) et l'entrée analogique du DevKit. Avec le condensateur C8, elle forme un petit filtre. Elle protège aussi l'entrée contre les parasites des fils longs. Une résistance n'a pas de sens.
+    generique: 'R52 est une résistance de 1 kΩ (tolérant : 470 Ω–2,2 kΩ [estimé]). Elle se place entre le bornier J33 (une sonde d''humidité du sol) et l''entrée analogique du DevKit. Avec le condensateur C8, elle forme un petit filtre. Elle protège aussi l''entrée contre les parasites des fils longs. Une résistance n''a pas de sens. Valeur tolérante : avec C8, elle forme un filtre dont la vitesse change un peu avec sa valeur, donc une valeur voisine convient (coupure d''environ 1,6 kHz avec 1 kΩ [calculé]).'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R52 va à `ADC_C_IN`, le fil de signal de J33. L'autre va à `ADC_C`, l'entrée analogique du DevKit, avec C8 (100 nF) vers la masse.
 
@@ -1039,6 +1153,8 @@ R52:
       **Sans elle.** Les fils longs capteraient du bruit qui se lirait tel quel, et une surtension sur le fil irait droit à la broche du DevKit.
 
       **Pourquoi 1 kΩ.** Assez grande pour limiter le courant, assez petite pour ne pas fausser la mesure d'une entrée qui consomme presque rien. Le guide la range parmi les usages courants.
+
+      **Précise ou tolérante ?** Tolérante. R52 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C8, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2 convient [estimé]. Avec C8 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
     voir:
       - J33
       - JP18
@@ -1047,7 +1163,7 @@ R52:
 R53:
   - profils:
       - msp1
-    generique: R53 est une résistance de 1 kΩ. Elle se place entre le bornier J34 (une LDR du tracker) et l'entrée analogique du DevKit. Avec le condensateur C9, elle forme un petit filtre. Elle protège aussi l'entrée contre les parasites des fils longs. Une résistance n'a pas de sens.
+    generique: 'R53 est une résistance de 1 kΩ (tolérant : 470 Ω–2,2 kΩ [estimé]). Elle se place entre le bornier J34 (une LDR du tracker) et l''entrée analogique du DevKit. Avec le condensateur C9, elle forme un petit filtre. Elle protège aussi l''entrée contre les parasites des fils longs. Une résistance n''a pas de sens. Valeur tolérante : avec C9, elle forme un filtre dont la vitesse change un peu avec sa valeur, donc une valeur voisine convient (coupure d''environ 1,6 kHz avec 1 kΩ [calculé]).'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R53 va à `ADC_D_IN`, le fil de signal de J34, où se trouve aussi R46 (10 kΩ). L'autre va à `ADC_D`, l'entrée analogique du DevKit, avec C9 (100 nF) vers la masse.
 
@@ -1056,6 +1172,8 @@ R53:
       **Sans elle.** Les fils longs capteraient du bruit qui se lirait tel quel, et une surtension sur le fil irait droit à la broche du DevKit.
 
       **Pourquoi 1 kΩ.** Assez grande pour limiter le courant, assez petite pour ne pas fausser la mesure d'une entrée qui consomme presque rien. Le guide la range parmi les usages courants.
+
+      **Précise ou tolérante ?** Tolérante. R53 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C9, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2 convient [estimé]. Avec C9 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
     voir:
       - J34
       - JP19
@@ -1063,7 +1181,7 @@ R53:
       - C9
   - profils:
       - n3pp
-    generique: R53 est une résistance de 1 kΩ. Elle se place entre le bornier J34 (une sonde d'humidité du sol) et l'entrée analogique du DevKit. Avec le condensateur C9, elle forme un petit filtre. Elle protège aussi l'entrée contre les parasites des fils longs. Une résistance n'a pas de sens.
+    generique: 'R53 est une résistance de 1 kΩ (tolérant : 470 Ω–2,2 kΩ [estimé]). Elle se place entre le bornier J34 (une sonde d''humidité du sol) et l''entrée analogique du DevKit. Avec le condensateur C9, elle forme un petit filtre. Elle protège aussi l''entrée contre les parasites des fils longs. Une résistance n''a pas de sens. Valeur tolérante : avec C9, elle forme un filtre dont la vitesse change un peu avec sa valeur, donc une valeur voisine convient (coupure d''environ 1,6 kHz avec 1 kΩ [calculé]).'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R53 va à `ADC_D_IN`, le fil de signal de J34. L'autre va à `ADC_D`, l'entrée analogique du DevKit, avec C9 (100 nF) vers la masse.
 
@@ -1074,6 +1192,8 @@ R53:
       **Sans elle.** Les fils longs capteraient du bruit qui se lirait tel quel, et une surtension sur le fil irait droit à la broche du DevKit.
 
       **Pourquoi 1 kΩ.** Assez grande pour limiter le courant, assez petite pour ne pas fausser la mesure d'une entrée qui consomme presque rien. Le guide la range parmi les usages courants.
+
+      **Précise ou tolérante ?** Tolérante. R53 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C9, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2 convient [estimé]. Avec C9 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
     voir:
       - J34
       - JP19
@@ -1082,7 +1202,7 @@ R53:
 R54:
   - profils:
       - msp1
-    generique: R54 est une résistance de 1 kΩ. Elle se place entre le bornier J12 (le module d'humidité du sol) et l'entrée analogique E du DevKit. Avec le condensateur C10, elle forme un petit filtre. Elle protège aussi l'entrée contre les parasites des fils longs. Une résistance n'a pas de sens.
+    generique: 'R54 est une résistance de 1 kΩ (tolérant : 470 Ω–2,2 kΩ [estimé]). Elle se place entre le bornier J12 (le module d''humidité du sol) et l''entrée analogique E du DevKit. Avec le condensateur C10, elle forme un petit filtre. Elle protège aussi l''entrée contre les parasites des fils longs. Une résistance n''a pas de sens. Valeur tolérante : avec C10, elle forme un filtre dont la vitesse change un peu avec sa valeur, donc une valeur voisine convient (coupure d''environ 1,6 kHz avec 1 kΩ [calculé]).'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R54 va à `ADC_E_IN`, le fil de signal de J12. L'autre va à `ADC_E`, l'entrée analogique du DevKit, avec C10 (100 nF) vers la masse.
 
@@ -1093,6 +1213,8 @@ R54:
       **Sans elle.** Les fils longs capteraient du bruit qui se lirait tel quel, et une surtension sur le fil irait droit à la broche du DevKit.
 
       **Pourquoi 1 kΩ.** Assez grande pour limiter le courant, assez petite pour ne pas fausser la mesure. Le guide la range parmi les usages courants.
+
+      **Précise ou tolérante ?** Tolérante. R54 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C10, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2 convient [estimé]. Avec C10 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
     voir:
       - J12
       - C10
@@ -1101,7 +1223,7 @@ R54:
       - n3pp
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: R54 est une résistance de 1 kΩ. Elle se place entre le bornier J12 (la cellule de lumière, une LDR) et l'entrée analogique E du DevKit. Avec le condensateur C10, elle forme un petit filtre. Elle protège aussi l'entrée contre les parasites des fils longs. Une résistance n'a pas de sens.
+    generique: 'R54 est une résistance de 1 kΩ (tolérant : 470 Ω–2,2 kΩ [estimé]). Elle se place entre le bornier J12 (la cellule de lumière, une LDR) et l''entrée analogique E du DevKit. Avec le condensateur C10, elle forme un petit filtre. Elle protège aussi l''entrée contre les parasites des fils longs. Une résistance n''a pas de sens. Valeur tolérante : avec C10, elle forme un filtre dont la vitesse change un peu avec sa valeur, donc une valeur voisine convient (coupure d''environ 1,6 kHz avec 1 kΩ [calculé]).'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R54 va à `ADC_E_IN`, le point du milieu du pont de la LDR, où arrivent aussi J12 et R27 (10 kΩ). L'autre va à `ADC_E`, l'entrée analogique du DevKit, avec C10 (100 nF) vers la masse.
 
@@ -1110,6 +1232,8 @@ R54:
       **Sans elle.** Les fils longs capteraient du bruit qui se lirait tel quel, et une surtension sur le fil irait droit à la broche du DevKit.
 
       **Pourquoi 1 kΩ.** Assez grande pour limiter le courant, assez petite pour ne pas fausser la mesure. Le guide la range parmi les usages courants.
+
+      **Précise ou tolérante ?** Tolérante. R54 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C10, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2 convient [estimé]. Avec C10 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
     voir:
       - J12
       - R27
@@ -1122,7 +1246,7 @@ R57:
       - n3pp
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: 'R57 est une résistance de 100 kΩ. Elle relie la commande (la « grille ») du transistor Q12 à la masse. Grâce à elle, Q12 laisse passer le 5 V quand la source est branchée dans le bon sens, et le bloque si les fils sont inversés. Une résistance n''a pas de sens : elle se pose dans un sens ou dans l''autre.'
+    generique: 'R57 est une résistance de 100 kΩ (tolérant : 47–470 kΩ [estimé]). Elle relie la commande (la « grille ») du transistor Q12 à la masse. Grâce à elle, Q12 laisse passer le 5 V quand la source est branchée dans le bon sens, et le bloque si les fils sont inversés. Une résistance n''a pas de sens : elle se pose dans un sens ou dans l''autre. Valeur tolérante : elle tient la grille de Q12 à la masse sans rien consommer, donc une valeur voisine convient [estimé].'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R57 va à la grille de Q12 (signal `Q12_G`), l'autre à la masse (`GND`). Q12 est un transistor MOSFET à canal P (IRF4905) placé juste après l'entrée 5 V : il reçoit l'entrée et la rend sur le rail `+5V` de la carte.
 
@@ -1131,6 +1255,8 @@ R57:
       **Sans elle.** La grille de Q12 serait « en l'air » : Q12 pourrait rester bloqué, conduire à moitié en chauffant, ou conduire au hasard. La protection contre l'inversion ne serait plus garantie. C'est pour cela que R57 compte comme pièce d'alimentation.
 
       **Pourquoi 100 kΩ.** Une fois chargée, la grille d'un MOSFET ne consomme presque aucun courant : une grande valeur suffit pour la tenir à la masse, sans gaspiller d'énergie. La valeur exacte n'est pas critique ; 100 kΩ est un choix courant pour ce rôle.
+
+      **Précise ou tolérante ?** Tolérante. Une fois chargée, la grille d'un MOSFET ne consomme presque aucun courant : une grande valeur suffit pour la tenir à la masse. Toute valeur de 47–470 kΩ convient [estimé], mais le rôle de Q12 n'a pas encore été relu à fond [à vérifier].
     voir:
       - Q12
       - D12
@@ -1139,7 +1265,7 @@ R57:
 R58:
   - profils:
       - msp1
-    generique: R58 est une résistance de 100 kΩ. Avec R38, elle forme le pont qui ramène la tension de la cellule pleine (4,2 V [estimé]) à la moitié pour l'entrée analogique du DevKit. R58 est la résistance du bas, côté masse. Une résistance n'a pas de sens.
+    generique: 'R58 est une résistance de 100 kΩ (précis : 100 kΩ ±1 % conseillé, quand JP12 est en 2-3 [calculé]). Avec R38, elle forme le pont qui ramène la tension de la cellule pleine (4,2 V [estimé]) à la moitié pour l''entrée analogique du DevKit. R58 est la résistance du bas, côté masse. Une résistance n''a pas de sens. Valeur précise : le pont R38 / R58 doit diviser exactement par deux, donc on garde 100 kΩ, de préférence à 1 % ; à 5 %, le rapport peut être faussé de 5 %, soit environ 0,2 V sur une cellule à 4,2 V [calculé].'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R58 va à `VBAT_100K`, la broche 3 du cavalier JP12. L'autre va à la masse (`GND`). R38 (100 kΩ) amène la tension de la cellule sur la broche du milieu de JP12.
 
@@ -1150,6 +1276,8 @@ R58:
       **Sans elle.** Le pont ne serait plus fermé vers la masse : l'entrée analogique lirait n'importe quoi.
 
       **Pourquoi 100 kΩ.** Égale à R38 pour diviser par deux : l'entrée de l'ESP32 ne doit pas voir plus de 3,3 V, et la cellule pleine monte à 4,2 V [estimé].
+
+      **Précise ou tolérante ?** Précise. Le firmware suppose que le pont divise par deux : R58 doit rester égale à R38, donc on garde 100 kΩ, de préférence à 1 %. Avec des résistances à 5 %, le rapport peut être faussé de 5 % au pire ; avec du 1 %, de 1 % seulement [calculé]. Sur une cellule pleine à 4,2 V, 5 % représentent environ 0,2 V [calculé]. Une résistance à 1 % a cinq bagues, la dernière est marron : marron-noir-noir-orange-marron pour 100 kΩ.
     voir:
       - R38
       - R39
@@ -1157,7 +1285,7 @@ R58:
       - JP12
   - profils:
       - n3pp
-    generique: R58 est une résistance de 100 kΩ. Avec R38, elle forme un pont qui divise la tension par deux pour l'entrée analogique du DevKit. R58 est la résistance du bas, côté masse. Une résistance n'a pas de sens.
+    generique: 'R58 est une résistance de 100 kΩ (précis : 100 kΩ ±1 % conseillé, quand JP12 est en 2-3 [calculé]). Avec R38, elle forme un pont qui divise la tension par deux pour l''entrée analogique du DevKit. R58 est la résistance du bas, côté masse. Une résistance n''a pas de sens. Valeur précise : le pont R38 / R58 doit diviser exactement par deux, donc on garde 100 kΩ, de préférence à 1 % ; à 5 %, le rapport peut être faussé de 5 % [calculé].'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R58 va à `VBAT_100K`, la broche 3 du cavalier JP12. L'autre va à la masse (`GND`). R38 (100 kΩ) amène la tension de J25 sur la broche du milieu de JP12.
 
@@ -1168,6 +1296,8 @@ R58:
       **Sans elle.** Le pont ne serait plus fermé vers la masse : l'entrée analogique lirait n'importe quoi.
 
       **Pourquoi 100 kΩ.** Égale à R38 pour diviser par deux : l'entrée de l'ESP32 ne doit pas voir plus de 3,3 V.
+
+      **Précise ou tolérante ?** Précise. Le firmware suppose que le pont divise par deux : R58 doit rester égale à R38, donc on garde 100 kΩ, de préférence à 1 %. Avec des résistances à 5 %, le rapport peut être faussé de 5 % au pire ; avec du 1 %, de 1 % seulement [calculé]. Une résistance à 1 % a cinq bagues, la dernière est marron : marron-noir-noir-orange-marron pour 100 kΩ.
     voir:
       - R38
       - R39
@@ -1175,7 +1305,7 @@ R58:
       - JP12
   - profils:
       - ffp5cs-12v
-    generique: 'R58 est une résistance de 100 kΩ. Elle est le bas du pont du profil « batterie 1S » (msp1 et n3pp). Sur ffp5cs 12 V, elle est posée parce que la carte est la même pour tous les profils, mais le cavalier JP12 la laisse de côté : elle est inactive. Une résistance n''a pas de sens.'
+    generique: 'R58 est une résistance de 100 kΩ (tolérant : toute valeur, hors circuit, quand JP12 est en 1-2 [calculé]). Elle est le bas du pont du profil « batterie 1S » (msp1 et n3pp). Sur ffp5cs 12 V, elle est posée parce que la carte est la même pour tous les profils, mais le cavalier JP12 la laisse de côté : elle est inactive. Une résistance n''a pas de sens. Valeur tolérante : sur ce profil, JP12 est en 1-2 et R58 n''est pas dans le pont, donc sa valeur n''a aucun effet [calculé] ; on pose quand même 100 kΩ pour que la carte reste prête pour les autres profils.'
     plus_loin: |-
       **À quoi elle est reliée.** Une patte de R58 va à `VBAT_100K`, la broche 3 du cavalier JP12. L'autre va à la masse (`GND`).
 
@@ -1184,6 +1314,8 @@ R58:
       **Une erreur du guide.** Le guide de ce profil range R58 avec R38 comme « diviseur de la sonde du bus 12 V ». C'est inexact : generate.py la décrit comme le bas du pont du profil 1S (JP12 en 2-3), et avec JP12 en 1-2 elle n'est reliée à rien.
 
       **Pourquoi elle est posée quand même.** La carte est la même pour les quatre profils : si JP12 passait en 2-3, R58 reprendrait son rôle de bas de pont.
+
+      **Précise ou tolérante ?** Tolérante ici, précise ailleurs. Sur ce profil, JP12 est en 1-2 : seul R39 compte, et R58 est hors circuit, donc n'importe quelle valeur ferait le même effet [calculé]. Si JP12 passait en 2-3, R58 deviendrait le bas du pont et la valeur 100 kΩ à 1 % deviendrait obligatoire [calculé].
     voir:
       - R38
       - R39

@@ -3,6 +3,9 @@
 //  - chaque pièce posée de chaque profil a une fiche, avec ses deux niveaux non vides ;
 //  - aucune fiche orpheline (référence inexistante ou non posée sur le profil), aucun doublon ;
 //  - aucun chiffre électrique sans étiquette (règle documentée dans lib/fiches.mjs) ;
+//  - chaque résistance et chaque condensateur dit s'il est précis ou tolérant : la plage (celle des données de
+//    la carte) est entre parenthèses à côté de la valeur dans la fiche et dans le guide du profil, et la fiche
+//    a son paragraphe « Précis ou tolérant ? » ;
 //  - aucune marque [RELIRE dans les fiches ni dans les pages /piece/ ;
 //  - chaque fiche d'une pièce d'alimentation reprend l'avertissement du guide et y renvoie ;
 //  - chaque page de fiche existe, et le mode Souder porte son adresse (d.pieces[ref].f).
@@ -63,6 +66,13 @@ export default function controleFiches({ modele, RACINE, SITE, err, info }) {
       if (!v.generique) err(`${ou} (${pid}) : texte générique vide`);
       if (!v.plus_loin) err(`${ou} (${pid}) : « Pour aller plus loin » vide`);
       for (const r of v.voir) if (!p.pieces[r]) err(`${ou} (${pid}) : renvoi vers ${r}, pièce non posée sur ce profil`);
+      // Précis ou tolérant : la plage des données de la carte est dans le texte de la fiche et dans le guide.
+      if (piece.tol) {
+        if (!v.generique.includes(`(`) || !v.generique.includes(piece.tol.texte)) err(`${ou} (${pid}) : la tolérance « ${piece.tol.texte} » manque, entre parenthèses, dans le texte générique`);
+        if (!/\*\*Précis(?:e)? ou tolérant(?:e)? \?\*\*/.test(v.plus_loin)) err(`${ou} (${pid}) : paragraphe « Précis ou tolérant ? » manquant dans « Pour aller plus loin »`);
+        const guide = readFileSync(join(RACINE, 'data', 'guides', `${pid}.md`), 'utf8');
+        if (!guide.includes(`${piece.tol.classe} : ${piece.tol.plage}`)) err(`${ou} (${pid}) : la tolérance « ${piece.tol.classe} : ${piece.tol.plage} » manque dans data/guides/${pid}.md`);
+      }
       // Chiffres électriques sans étiquette (règle : lib/fiches.mjs).
       const nominaux = nominauxPiece(piece, v);
       const nominauxDe = (r) => (p.pieces[r] ? nominauxDeValeur(p.pieces[r].valeur, r) : []);

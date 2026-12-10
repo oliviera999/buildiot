@@ -1,11 +1,11 @@
 {
   "depot": "oliviera999/n3_firmwires",
   "dossier": "hardware/n3-universal/exports/guide-soudure",
-  "commit": "cd64d8a7a9d925c6bc02f48e478ec275d32c6663",
-  "date_commit": "2026-12-07T17:21:07+00:00",
-  "importe_le": "2026-12-09",
+  "commit": "f84a9718d24548cdceddb558b7aff142230b8163",
+  "date_commit": "2026-12-09T19:20:42+00:00",
+  "importe_le": "2026-12-10",
   "modele_3d": {
-    "depot_commit": "cd64d8a7a9d925c6bc02f48e478ec275d32c6663",
+    "depot_commit": "f84a9718d24548cdceddb558b7aff142230b8163",
     "outil": "glTF Transform 4.5.1, meshopt (niveau medium), sans simplification, sans fusion de nœuds",
     "profils": {
       "msp1": {
@@ -59,7 +59,7 @@
     "msp1/etape-7-polarite.png": "1a1c40fa7caaed6d6e9c505cd930a3613e03826a51f5c04d3ac97c3212a85946",
     "msp1/etape-8-a-reprendre.png": "fd5002df365d8b99b38c4b536887ed75bb5c6db8d4720e60e73419971d543289",
     "msp1/etape-8-devkit-cavaliers-entretoises.png": "c1566209c15821f0603d554048714677e7683cabbda197dcf8e54ddfe04d31a8",
-    "msp1/etapes.json": "4f1fe5f66ab7597646d67d67003994c1904bb79bbb28bc038584723505fc374b",
+    "msp1/etapes.json": "1f7f025259e01b3eceda55b4e7ecf5869a89133fcb6b464e2c69c9d6c4b85556",
     "msp1/n3u-msp1.glb": "d715aff424f0b4ac30b5817f49908d58dafe82757be7dd51121dd8640fbabfce",
     "msp1/n3u-msp1.boites.json": "95cb545c026067846c079a74bbbc5f010ea454639742cd8f112b7d4916871650",
     "n3pp/carte-terminee-dessus.png": "be13b41edd71760aa2a1ad70c11075d37ff654dc57a8d4caef055fbf435c7880",
@@ -86,7 +86,7 @@
     "n3pp/etape-7-polarite.png": "5d89345b4f349acb61218a20a03abccf9c4159b25fba8961cca9fb6932c8150c",
     "n3pp/etape-8-a-reprendre.png": "e8651d9766e0cc1204eb25a64bb844de0305f0c7f26511f856876f7cb3c4ab37",
     "n3pp/etape-8-devkit-cavaliers-entretoises.png": "663fadd01897317d268d2b34601f12e8a446fc8b72d70776e1d9a3196b785b92",
-    "n3pp/etapes.json": "350b45e24c05f69a9e3787247c1dc993bbfbb8ae3c66e2f5b3bd8b7e7243c654",
+    "n3pp/etapes.json": "ab31627dd0f2fe457bb9b92af98ba47197680fbf6ca378d928108a21a7da4a3c",
     "n3pp/n3u-n3pp.glb": "348b508ba8387a4eb2ac895ead35197601782578e3aa2cd59d9550da307103ed",
     "n3pp/n3u-n3pp.boites.json": "baee65fce77fc51b08da3ef613472261e1da2c0c82db5a722c74262b12adacb5",
     "ffp5cs-230v/carte-terminee-dessus.png": "f9d43b364e6f88fb791fbd4b35230f44ef4fb20ca09579ed1a499d33f3edfb07",
@@ -113,7 +113,7 @@
     "ffp5cs-230v/etape-7-polarite.png": "a12e58fcc9bc5b9d8eb73cac20604010d2c30bb40b50b8b03a68661117fd1c59",
     "ffp5cs-230v/etape-8-a-reprendre.png": "fbaa0bc5ed53de997c92497fb77e9a1d106cfa87c560a66d4be3500c3c303fbe",
     "ffp5cs-230v/etape-8-devkit-cavaliers-entretoises.png": "804706d5501e06cf4d87743199ba1d0cb0fd179d00013061d14128be53f1e696",
-    "ffp5cs-230v/etapes.json": "052be95b3d3f3647ecb2709a65e049931396c7f4f9f13d2f0f24f5fa6cb443d8",
+    "ffp5cs-230v/etapes.json": "150433696b7ef100b5e3040bc17edc1f9e29bf53602644e0c4fc0e9eb7589046",
     "ffp5cs-230v/n3u-ffp5cs-230v.glb": "b4e1d2f4272e202a43597112b5578a8b713170ba4aa15f9cb7dc55bf724c06fe",
     "ffp5cs-230v/n3u-ffp5cs-230v.boites.json": "9034d7c2abd690eb4bcd628658c1d96523a702a36407c2fd43b66f20ee1a8f06",
     "ffp5cs-12v/carte-terminee-dessus.png": "e4e879234a904d5f4b932fdfcdc5b25b07c37254ca6b6fb3eb9754a8e6621c2b",
@@ -140,8 +140,9 @@
     "ffp5cs-12v/etape-7-polarite.png": "fa3e32a2b4a5201df5b178c455a6d3ced062e1096d1d4866ca48992e2064425d",
     "ffp5cs-12v/etape-8-a-reprendre.png": "9eaf479ec4d876b0dbed3a0fceffc459188874348f430bc84c59eb195d433783",
     "ffp5cs-12v/etape-8-devkit-cavaliers-entretoises.png": "723cec5feca53b33be3ba7df5b8a5b1f645a3eaa0199282d7ada38fdd3e34e08",
-    "ffp5cs-12v/etapes.json": "d89a69b2706fb14c7d77dde10e1ee92dfd3a82aeaeb90c85863809eb5515a759",
+    "ffp5cs-12v/etapes.json": "de73877eff82daede42f189205cfcc0e422577986ff9cc3e773c21695274703f",
     "ffp5cs-12v/n3u-ffp5cs-12v.glb": "b12e27b8fd3a17780d9fcc0cb8662e385433fae4d8bd03ab87a5c9c10f9c39ad",
-    "ffp5cs-12v/n3u-ffp5cs-12v.boites.json": "f3957695163b680c0f8fbc0636aacabcf89655e07c144d920620020a18a5f92e"
+    "ffp5cs-12v/n3u-ffp5cs-12v.boites.json": "f3957695163b680c0f8fbc0636aacabcf89655e07c144d920620020a18a5f92e",
+    "couleurs-resistances.svg": "cd6fb48d6fa302e292fcfb4f6b2d76ddf8d3eb77acd6ba8b1123d469acf5c4b3"
   }
 }

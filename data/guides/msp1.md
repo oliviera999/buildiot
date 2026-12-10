@@ -79,25 +79,27 @@ Coche la case de chaque résistance dans les tableaux. Une résistance qui manqu
 
 | Valeur | Réf. | Quantité | Rôle en une phrase | Posée | Pas encore reçue |
 |---|---|---|---|---|---|
-| 220 Ω | R20, R21 | 2 | Série sur le signal de chaque servo du tracker [RELIRE OLIV] | ☐ | ☐ |
-| 1 kΩ | R34 | 1 | Limite le courant du GPIO13 vers la base de Q8 | ☐ | ☐ |
-| 1 kΩ | R49 | 1 | Série sur la mesure de la cellule (ADC_VBAT) | ☐ | ☐ |
-| 1 kΩ | R50, R51, R52, R53 | 4 | Série sur les quatre entrées analogiques (protection du GPIO, fils longs) | ☐ | ☐ |
-| 1 kΩ | R54 | 1 | Série sur l'entrée analogique E (protection du GPIO, fils longs) | ☐ | ☐ |
-| 4,7 kΩ | R24 | 1 | Rappel du bus 1-Wire de la sonde DS18B20 | ☐ | ☐ |
-| 4,7 kΩ | R25, R26 | 2 | Rappels du bus I2C (SDA et SCL) | ☐ | ☐ |
-| 10 kΩ | R23 | 1 | Rappel de la donnée du DHT11 | ☐ | ☐ |
-| 10 kΩ | R43, R44, R45, R46 | 4 | Bas de pont des quatre LDR du tracker (actifs avec JP16 à JP19 fermés) | ☐ | ☐ |
-| 10 kΩ | R47 | 1 | Rappel du DHT extérieur (actif avec JP21 fermé) | ☐ | ☐ |
-| 10 kΩ | R48 | 1 | Garde Q8 éteint tant que le GPIO13 flotte : le rail capteurs reste coupé | ☐ | ☐ |
-| 18 kΩ | R39 | 1 | Bas de pont du profil 12 V : posée mais **inactive** sur msp1, JP12 en 2-3 l'ignore | ☐ | ☐ |
-| 100 kΩ | R35 | 1 | Tire la grille de Q7 vers +5V : Q7 est ouvert par défaut, le rail capteurs est coupé | ☐ | ☐ |
-| 100 kΩ | R38, R58 | 2 | Diviseur 100 k / 100 k : la tension de la cellule 4,2 V devient 2,10 V pour l'ADC [calculé] | ☐ | ☐ |
-| 100 kΩ | R57 | 1 | Tient la grille de Q12 (protection contre l'inversion) à la masse | ☐ | ☐ |
+| 220 Ω (tolérant : 100–470 Ω [estimé]) | R20, R21 | 2 | Série sur le signal de chaque servo du tracker [RELIRE OLIV] | ☐ | ☐ |
+| 1 kΩ (tolérant : 470 Ω–4,7 kΩ [estimé]) | R34 | 1 | Limite le courant du GPIO13 vers la base de Q8 | ☐ | ☐ |
+| 1 kΩ (tolérant : 470 Ω–2,2 kΩ [estimé]) | R49 | 1 | Série sur la mesure de la cellule (ADC_VBAT) | ☐ | ☐ |
+| 1 kΩ (tolérant : 470 Ω–2,2 kΩ [estimé]) | R50, R51, R52, R53 | 4 | Série sur les quatre entrées analogiques (protection du GPIO, fils longs) | ☐ | ☐ |
+| 1 kΩ (tolérant : 470 Ω–2,2 kΩ [estimé]) | R54 | 1 | Série sur l'entrée analogique E (protection du GPIO, fils longs) | ☐ | ☐ |
+| 4,7 kΩ (tolérant : 2,2–4,7 kΩ [estimé]) | R24 | 1 | Rappel du bus 1-Wire de la sonde DS18B20 | ☐ | ☐ |
+| 4,7 kΩ (tolérant : 2,2–10 kΩ, ne pas descendre sous 2,2 kΩ [estimé]) | R25, R26 | 2 | Rappels du bus I2C (SDA et SCL) | ☐ | ☐ |
+| 10 kΩ (tolérant : 4,7–10 kΩ [estimé]) | R23 | 1 | Rappel de la donnée du DHT11 | ☐ | ☐ |
+| 10 kΩ (précis : 10 kΩ, 5 % suffit [à vérifier]) | R43, R44, R45, R46 | 4 | Bas de pont des quatre LDR du tracker (actifs avec JP16 à JP19 fermés) | ☐ | ☐ |
+| 10 kΩ (tolérant : 4,7–10 kΩ [estimé]) | R47 | 1 | Rappel du DHT extérieur (actif avec JP21 fermé) | ☐ | ☐ |
+| 10 kΩ (tolérant : 4,7–47 kΩ [estimé]) | R48 | 1 | Garde Q8 éteint tant que le GPIO13 flotte : le rail capteurs reste coupé | ☐ | ☐ |
+| 18 kΩ (tolérant : toute valeur, hors circuit, quand JP12 est en 2-3 [calculé]) | R39 | 1 | Bas de pont du profil 12 V : posée mais **inactive** sur msp1, JP12 en 2-3 l'ignore | ☐ | ☐ |
+| 100 kΩ (tolérant : 47–220 kΩ [estimé]) | R35 | 1 | Tire la grille de Q7 vers +5V : Q7 est ouvert par défaut, le rail capteurs est coupé | ☐ | ☐ |
+| 100 kΩ (précis : 100 kΩ ±1 % conseillé [calculé]) | R38, R58 | 2 | Diviseur 100 k / 100 k : la tension de la cellule 4,2 V devient 2,10 V pour l'ADC [calculé] | ☐ | ☐ |
+| 100 kΩ (tolérant : 47–470 kΩ [estimé]) | R57 | 1 | Tient la grille de Q12 (protection contre l'inversion) à la masse | ☐ | ☐ |
 
 Total : 2 + 7 + 3 + 7 + 1 + 4 = 24 résistances. [RELIRE OLIV] pour les rôles.
 
 **Pourquoi ces valeurs ?** Les valeurs banales (1 kΩ en série, 4,7 kΩ et 10 kΩ en rappel) sont des usages courants. Une valeur compte vraiment : le diviseur R38 / R58, parce que l'entrée analogique de l'ESP32 ne doit pas voir plus de 3,3 V. La cellule monte à 4,2 V, le diviseur la ramène à la moitié. [RELIRE OLIV]
+
+**Précises ou tolérantes ?** Sur msp1, les résistances précises sont R38 et R58 (100 kΩ ±1 % conseillé [calculé]) et R43 à R46 (10 kΩ, 5 % suffit [à vérifier]) : pour celles-là, on respecte la valeur (ou le rapport) indiquée, sans valeur voisine. Les 18 autres résistances sont tolérantes : la plage acceptée est écrite entre parenthèses derrière la valeur dans le tableau, et la fiche de chaque pièce explique pourquoi.
 
 > **Pour aller plus loin.** Le diviseur 100 k / 100 k donne 4,2 V × 100 / (100 + 100) = 2,10 V [calculé]. Il laisse passer en permanence 4,2 V / 200 kΩ ≈ 21 µA [calculé], un courant que le boost et la pile paient même en sommeil. [RELIRE OLIV]
 
@@ -171,11 +173,11 @@ Pour chaque condensateur :
 
 | Réf. | Valeur | Rôle en une phrase | Posé | Pas encore reçu |
 |---|---|---|---|---|
-| C3 | 100 nF | Découplage du 3,3 V des capteurs | ☐ | ☐ |
-| C4 | 100 nF | Découplage du 3,3 V du bus I2C | ☐ | ☐ |
-| C6, C7, C8, C9 | 100 nF | Filtrent chacune l'une des quatre entrées analogiques A à D (LDR du tracker) | ☐ | ☐ |
-| C10 | 100 nF | Filtre l'entrée analogique E (module d'humidité du sol) | ☐ | ☐ |
-| C13 | 100 nF | Filtre la mesure de la cellule (ADC_VBAT) | ☐ | ☐ |
+| C3 | 100 nF (tolérant : 47 nF–1 µF [estimé]) | Découplage du 3,3 V des capteurs | ☐ | ☐ |
+| C4 | 100 nF (tolérant : 47 nF–1 µF [estimé]) | Découplage du 3,3 V du bus I2C | ☐ | ☐ |
+| C6, C7, C8, C9 | 100 nF (tolérant : 100–470 nF [estimé]) | Filtrent chacune l'une des quatre entrées analogiques A à D (LDR du tracker) | ☐ | ☐ |
+| C10 | 100 nF (tolérant : 100–470 nF [estimé]) | Filtre l'entrée analogique E (module d'humidité du sol) | ☐ | ☐ |
+| C13 | 100 nF (tolérant : 100–470 nF [estimé]) | Filtre la mesure de la cellule (ADC_VBAT) | ☐ | ☐ |
 
 Total : 1 + 1 + 4 + 1 + 1 = 8 condensateurs. [RELIRE OLIV] pour les rôles.
 
@@ -379,11 +381,11 @@ Pour chaque condensateur :
 
 | Réf. | Valeur et tension | Rôle en une phrase | Posé | Pas encore reçu |
 |---|---|---|---|---|
-| C11 | 10 µF / 25 V | Entrée du régulateur 3,3 V U1 | ☐ | ☐ |
-| C12 | 100 µF / 16 V | Sortie du régulateur U1 : un LD1117 exige au moins 10 µF en électrolytique pour rester stable | ☐ | ☐ |
-| C2 | **100 µF / 16 V** | Réservoir des servos du tracker. La sérigraphie de la carte indique « 470u/16V » : sur msp1, tu poses un 100 µF / 16 V [signalé par la session des visuels 3D, 07/12/2026] | ☐ | ☐ |
-| C14 | 220 µF / 16 V | Tient le DevKit pendant les creux du rail 5 V, à la fermeture de Q7 [simulé] | ☐ | ☐ |
-| C1 | 1000 µF / 16 V | Réservoir du rail 5 V (le plus haut) | ☐ | ☐ |
+| C11 | 10 µF / 25 V (tolérant : 10–100 µF [estimé]) | Entrée du régulateur 3,3 V U1 | ☐ | ☐ |
+| C12 | 100 µF / 16 V (tolérant : 22–470 µF, ≥ 10 µF imposé [estimé]) | Sortie du régulateur U1 : un LD1117 exige au moins 10 µF en électrolytique pour rester stable | ☐ | ☐ |
+| C2 | **100 µF / 16 V** (précis : 100 µF, ne pas augmenter [simulé]) | Réservoir des servos du tracker. La sérigraphie de la carte indique « 470u/16V » : sur msp1, tu poses un 100 µF / 16 V [signalé par la session des visuels 3D, 07/12/2026] | ☐ | ☐ |
+| C14 | 220 µF / 16 V (tolérant : 100–470 µF [estimé]) | Tient le DevKit pendant les creux du rail 5 V, à la fermeture de Q7 [simulé] | ☐ | ☐ |
+| C1 | 1000 µF / 16 V (tolérant : 470–1000 µF [estimé]) | Réservoir du rail 5 V (le plus haut) | ☐ | ☐ |
 
 **Pourquoi C2 vaut 100 µF sur msp1 et pas 470 µF ?** À chaque réveil, Q7 se ferme sur C2 vide, et le rail 5 V chute un instant. Avec C14 posé et le boost réglé à 5,2 V (limité à 1 A), le 3,3 V du DevKit reste à 3,30 V avec 100 µF ; avec 470 µF, il descend à 3,05-3,10 V [simulé]. [RELIRE — corrigé par relecture] La valeur 100 µF est validée par Oliv le 07/12/2026. Le démarrage d'un servo avec 100 µF n'est pas encore vérifié : regarde-le à la première mise sous tension. [à vérifier]
 

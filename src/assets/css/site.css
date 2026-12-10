@@ -74,6 +74,13 @@ button { font: inherit; cursor: pointer; }
 .carnet { background: var(--carte); border-radius: var(--rayon); box-shadow: var(--ombre); padding: 18px clamp(16px, 3vw, 28px); margin: 16px 0; }
 .carnet > :is(h1, h2, h3):first-child { margin-top: 0; }
 .etiquette { display: inline-block; font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--guide-pale); color: var(--guide-fonce); }
+/* Précis ou tolérant : la classe se lit au texte, la couleur ne fait que l'appuyer (rouge pâle = précis, vert pâle = tolérant). */
+.etiquette.tol-precis { background: #fde2e1; color: #9b1c1c; }
+.etiquette.tol-tolerant { background: #d9f0d9; color: #1d5c2b; }
+.fiches-tol, .ex-tol, .lot-tol, .lot-tol-ref { font-size: 13px; font-weight: 600; }
+.lot-tol-mixte { font-size: 14px; color: var(--encre-2); margin: 4px 0 0; }
+.tol-precis:not(.etiquette) { color: #9b1c1c; }
+.tol-tolerant:not(.etiquette) { color: #1d5c2b; }
 .olu { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; align-items: center; background: var(--guide-pale); border-radius: var(--rayon); padding: 10px 14px; margin: 14px 0; }
 .olu-portrait { width: 72px; height: auto; border-radius: 50%; background: #fff; border: 3px solid #fff; box-shadow: 0 3px 8px -4px rgba(0, 0, 0, 0.4); }
 .olu-texte p { margin: 0; font-family: Raleway; font-style: italic; font-weight: 500; font-size: 17px; }
