@@ -45,6 +45,7 @@
 
 - id: calibre-ohm
   terme: calibre Ω (mesure de résistance)
+  lier: ["calibre Ω"]
   aussi: [calibre ohms]
   prio: 1
   court: "La position du multimètre qui mesure une résistance. On l'utilise hors tension, pièce ou carte non alimentée : elle doit tomber à 5 % près de la valeur attendue."
@@ -54,6 +55,7 @@
 
 - id: mode-diode
   terme: mode diode (multimètre)
+  lier: ["mode diode"]
   prio: 2
   court: "La position du multimètre qui teste une diode : une diode saine affiche une valeur dans un sens et rien dans l'autre."
   pourquoi: "Elle sert au contrôle C2, pour vérifier une diode sans l'arracher. Les valeurs attendues sont à relever sur la première carte [à vérifier]."
@@ -62,6 +64,7 @@
 
 - id: mode-bip
   terme: mode bip (continuité)
+  lier: ["mode bip", "bip continu"]
   aussi: [bip continu]
   prio: 1
   court: "La position du multimètre qui bipe quand deux points sont reliés. Un « bip continu » entre le +5V et la masse (au contrôle C6, carte débranchée) révèle un court-circuit : on ne branche pas."
@@ -71,6 +74,7 @@
 
 - id: continuite
   terme: continuité
+  lier: ["continuité"]
   prio: 2
   court: "Deux points sont « en continuité » quand le courant peut passer de l'un à l'autre sans résistance notable, comme par un fil. Le multimètre le dit par un bip."
   voir: [mode-bip, court-circuit]
@@ -88,6 +92,8 @@
 
 - id: tension
   terme: tension
+  lier: ["tension", "tensions"]
+  une_fois: true
   aussi: [volt, différence de potentiel]
   prio: 1
   court: "L'écart « de pression électrique » entre deux points, en volts (V). On mesure toujours une tension entre deux points, par exemple entre un point de test et la masse."
@@ -97,6 +103,7 @@
 
 - id: tension-nominale
   terme: tension nominale (valeur inscrite sur la pièce)
+  lier: ["tension nominale", "tension d'isolement"]
   aussi: [tension d'isolement, 16 V, 25 V]
   prio: 2
   court: "La tension maximale qu'un condensateur électrolytique supporte, inscrite sur son corps. On ne remplace jamais une pièce par une pièce de tension inférieure (un 25 V ne se remplace pas par un 16 V, par exemple)."
@@ -105,6 +112,7 @@
 
 - id: chute-de-tension
   terme: chute de tension
+  lier: ["chute de tension"]
   prio: 2
   court: "La perte de tension d'un composant que le courant traverse. Une diode en fait toujours un peu (D5 : 0,3 à 0,45 V [simulé]), c'est pourquoi la source de la carte est réglée à 5,2 V."
   voir: [diode, schottky, v5-2]
@@ -114,6 +122,7 @@
   terme: polarité (+ / −)
   aussi: [polarisée, pièce polarisée]
   lier: ["polarité", "polarisée", "polarisées", "polarisé"]
+  une_fois: true
   prio: 1
   court: "Le sens dans lequel une pièce se branche. Une pièce polarisée ne marche pas à l'envers, et peut être abîmée : les diodes, les électrolytiques, les LED, les transistors et les régulateurs en font partie."
   pourquoi: "Avant de souder, trois gestes : repérer la marque sur la carte, repérer la marque sur la pièce, enfiler pour que les deux marques soient du même côté. Une pièce polarisée soudée à l'envers est difficile à retirer."
@@ -122,6 +131,7 @@
 
 - id: repere-de-sens
   terme: repère de sens
+  lier: ["repère de sens", "marque K", "méplat", "pastille carrée"]
   aussi: [marque K, bague, méplat, pastille carrée, bande −]
   prio: 1
   court: "Ce qui indique le sens d'une pièce : la bague d'une diode (côté K), la bande − d'un électrolytique, le côté plat d'une LED ou d'un boîtier, la pastille carrée de la carte."
@@ -131,6 +141,8 @@
 
 - id: point-de-test
   terme: points de test (TP1 à TP4)
+  lier: ["points de test", "point de test", "TP1", "TP2", "TP3", "TP4"]
+  une_fois: true
   aussi: [TP, TP1, TP2, TP3, TP4]
   prio: 1
   court: "Quatre pastilles de la carte où on pose la pointe du multimètre : TP1 (la masse GND), TP2 (+5V), TP3 (+3V3_SW, le rail des capteurs) et TP4 (+3V3, le 3,3 V du DevKit)."
@@ -148,6 +160,7 @@
 
 - id: essai-sur-table
   terme: essai sur table
+  lier: ["essai sur table"]
   aussi: [mise hors tension]
   prio: 3
   court: "Un essai d'un module (relais, par exemple) sur la table, hors de la carte, pour vérifier son comportement avant de le brancher."

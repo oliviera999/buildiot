@@ -169,3 +169,15 @@ test('imprimer : les mots du glossaire restent du texte ordinaire (aucune décor
   const r = await lien(p, 'cavalier').evaluate((e) => getComputedStyle(e).textDecorationLine);
   assert.equal(r, 'none');
 });
+
+test('liens partout : accueil, mode Souder (hors consignes), contrôles et fiches', async (t) => {
+  const p = await page(t, { width: 390, height: 844 });
+  await p.goto(`${base}/souder/msp1/?carte=7`);
+  await p.getByRole('button', { name: "C'est parti" }).click();
+  await p.locator('.barre-prog').waitFor();
+  assert.ok(await p.locator('main a.gl:visible').count(), 'des mots du glossaire sont liés dans l’écran de Souder lui-même');
+  await p.getByRole('button', { name: 'Contrôles', exact: true }).click();
+  assert.ok(await p.locator('.controle a.gl').count(), 'les contrôles (cases et consignes) portent des liens');
+  await p.goto(`${base}/piece/msp1/D5/`);
+  assert.ok(await p.locator('.fiche-sens a.gl, .fiche-infos a.gl').count(), 'l’en-tête de la fiche porte des liens');
+});

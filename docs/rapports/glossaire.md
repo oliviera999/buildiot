@@ -18,7 +18,7 @@ Exigence ajoutée par Oliv : **un clic sur un mot ouvre sa définition sur la pa
 
 ## Chiffres
 
-204 termes : priorité 1 : 92, priorité 2 : 72, priorité 3 : 40 (niveau 1 seulement). 46 termes sont liés automatiquement (mots sans ambiguïté).
+204 termes : priorité 1 : 92, priorité 2 : 72, priorité 3 : 40 (niveau 1 seulement). 147 termes sont liés automatiquement (formes sans ambiguïté, déclarées dans `lier`) dans **tout le contenu des pages** (`<main>`) : guides, fiches, Souder (rôles, cases, contrôles), Explorer, accueil. Les mots très fréquents (`une_fois: true`) ne sont liés qu'à la première occurrence d'une section ; les autres, à chaque occurrence. Restent volontairement sans lien : les mots trop généraux (carte, guide, étape, geste, profil, posé) et les étiquettes de preuve, déjà des marques.
 
 ## Arbitrages appliqués (à confirmer)
 

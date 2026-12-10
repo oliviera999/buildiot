@@ -1,7 +1,7 @@
 // Données du glossaire pour les gabarits : entrées rendues en HTML, JSON lu par glossaire.js,
 // et index des références de la carte (généré depuis les données importées, jamais saisi à la main).
 import { lireGlossaire, RUBRIQUES, LIEN_EXPLICITE } from '../../lib/glossaire.mjs';
-import { rendreBrut, rendreLigne } from '../../lib/rendu.mjs';
+import { rendreBrut, rendreLigneBrut as rendreLigne } from '../../lib/rendu.mjs';
 import { charger } from '../../lib/modele.mjs';
 import { lireFiches, indexer, urlFiche } from '../../lib/fiches.mjs';
 

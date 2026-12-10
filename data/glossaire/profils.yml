@@ -1,6 +1,8 @@
 # Profils et usages.
 - id: msp1
   terme: msp1 (station météo)
+  lier: ["msp1"]
+  une_fois: true
   aussi: [station météo, tracker solaire]
   prio: 1
   court: "Le profil de la station météo avec tracker solaire. Elle tourne sur une pile 18650 rechargée par un panneau, dort presque tout le temps et se réveille pour mesurer. Elle n'a aucun relais."
@@ -11,6 +13,8 @@
 
 - id: n3pp
   terme: n3pp (serre)
+  lier: ["n3pp"]
+  une_fois: true
   aussi: [serre]
   prio: 1
   court: "Le profil de la serre : une carte alimentée par un chargeur 5 V sur le jack, qui lit des capteurs et commande une pompe d'arrosage par un seul module relais (canal K1)."
@@ -20,6 +24,7 @@
 
 - id: ffp5cs-230v
   terme: ffp5cs 230 V (aquaponie)
+  lier: ["ffp5cs 230 V"]
   aussi: [ffp5cs, aquaponie]
   prio: 1
   court: "Le profil de l'aquaponie alimenté par un bloc 5 V externe. Il lit des sondes (niveaux d'eau, température, lumière) et commande jusqu'à six modules relais. Il n'y a aucun 230 V sur la carte."
@@ -30,6 +35,7 @@
 
 - id: ffp5cs-12v
   terme: ffp5cs 12 V (aquaponie)
+  lier: ["ffp5cs 12 V"]
   aussi: [aquaponie sur batterie]
   prio: 1
   court: "Le profil de l'aquaponie sur batterie AGM de 12 V rechargée par un régulateur solaire. Un module buck, hors carte, abaisse le 12 V en 5,2 V pour la carte. Ici, il y a un 12 V sur la carte."
@@ -41,6 +47,7 @@
   terme: DevKit (A1)
   aussi: [ESP32 DevKitC, module ESP32, A1]
   lier: ["DevKit", "DevKits"]
+  une_fois: true
   prio: 1
   court: "Le petit module ESP32 déjà monté (ESP32 DevKitC à 38 broches) qui s'enfiche sur la carte, sur deux supports femelles. C'est lui qui exécute le programme (le firmware). Il ne se soude jamais."
   pourquoi: "On l'enfiche en dernier, après les contrôles C1 à C8, au contrôle C9. Les supports femelles se soudent à la fin parce qu'ils gênent l'accès aux autres soudures."
@@ -50,6 +57,7 @@
 
 - id: esp32
   terme: ESP32
+  lier: ["ESP32"]
   prio: 2
   court: "Le microcontrôleur (la « puce programmable ») du DevKit : il lit les capteurs, commande les relais et les servos, et peut communiquer par Wi-Fi."
   voir: [devkit, firmware, gpio]
@@ -57,6 +65,7 @@
 
 - id: firmware
   terme: firmware
+  lier: ["firmware"]
   aussi: [micrologiciel, programme]
   prio: 2
   court: "Le programme écrit dans le DevKit. C'est lui qui décide quand mesurer, quand dormir, quand allumer une pompe."
@@ -66,6 +75,7 @@
 
 - id: auto
   terme: AUTO (relais commandés par le firmware)
+  lier: ["AUTO"]
   aussi: [AUTO]
   prio: 2
   court: "Un relais en mode AUTO est commandé par le firmware du DevKit. On obtient ce mode en laissant la barrette de son canal sans cavalier."
@@ -75,6 +85,7 @@
 
 - id: mode-sommeil
   terme: sommeil, réveil, veille d'urgence
+  lier: ["sommeil", "veille d'urgence"]
   aussi: [sommeil, veille d'urgence, réveil]
   prio: 2
   court: "Pour économiser l'énergie, msp1 et n3pp coupent le rail des capteurs pendant le sommeil et ne l'alimentent que pendant les réveils. La veille d'urgence est le mode où le firmware se met en sommeil quand il juge la batterie trop faible [à vérifier : définition exacte, d'après la seule mention du guide n3pp]."
@@ -93,6 +104,7 @@
 
 - id: sans-objet
   terme: sans objet (pièce ou cavalier)
+  lier: ["sans objet"]
   prio: 2
   court: "Se dit d'une pièce ou d'un cavalier qui n'a aucune fonction sur ton profil. Les embases se soudent quand même (la carte reste identique), mais le capuchon ne se pose pas."
   voir: [pose, sans-cavalier]
@@ -100,6 +112,7 @@
 
 - id: canal-relais
   terme: canal de relais (K1 à K6)
+  lier: ["canal de relais", "canaux de relais"]
   aussi: [K1, K2, K3, K4, K5, K6, canal]
   prio: 2
   court: "Chacune des six sorties de commande de la carte pour un module relais. Sur ffp5cs : K1 pompe de l'aquarium, K2 pompe du réservoir, K3 chauffage, K4 lumière, K5 et K6 réservés à des usages en option (AUX1 et AUX2)."
@@ -109,6 +122,7 @@
 
 - id: capteur-aqua-tank-pota
   terme: AQUA, TANK, POTA (sondes de niveau)
+  lier: ["AQUA", "TANK", "POTA"]
   aussi: [AQUA, TANK, POTA]
   prio: 3
   court: "Les noms des trois sondes à ultrasons HC-SR04 de l'aquaponie : l'aquarium (AQUA), le réservoir (TANK) et le bac de potager (POTA)."
@@ -116,12 +130,14 @@
 
 - id: cle-serveur-112
   terme: clé serveur 112
+  lier: ["clé serveur 112"]
   prio: 3
   court: "Un réglage du serveur du projet qui, sur n3pp, peut désactiver la surveillance de la tension de batterie (qui n'existe pas sur cette carte)."
   source: "guide n3pp, étape 5 (J25) [à vérifier au premier allumage]"
 
 - id: profil-1s
   terme: profil 1S (une cellule)
+  lier: ["profil 1S"]
   aussi: [1S]
   prio: 3
   court: "Le réglage de la mesure de tension pour une pile à une seule cellule (18650) : le cavalier JP12 en 2-3 sur msp1 et n3pp."
