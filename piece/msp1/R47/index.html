@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R47 · msp1 · buildiot n³</title>
+<meta name="description" content="Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).">
+<link rel="icon" href="/img/logos/n3-msp1.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/glossaire.css">
+
+<link rel="stylesheet" href="/css/imprimer.css" media="print">
+</head>
+<body data-guide="msp1">
+<header class="entete">
+  <div class="in">
+    <a class="marque" href="/">
+      <img src="/img/logos/n3-msp1.png" alt="Logo n³" width="36" height="39">
+      <span><b>buildiot</b><span>Guides de soudure n3-universal</span></span>
+    </a>
+    
+    
+    <nav aria-label="Modes">
+      <a href="/souder/" aria-current="page">Souder</a>
+      <a href="/imprimer/" >Imprimer</a>
+      <a href="/composants/" >Composants</a>
+      <a href="/explorer/" >Explorer</a>
+      
+      <a href="/glossaire/" >Glossaire</a>
+    </nav>
+    
+    
+<link rel="stylesheet" href="/css/compte.css">
+<div class="connexion" id="connexion" data-api="https://foretmap.olution.info" hidden>
+  <div data-hors>
+    <button type="button" class="btn connexion-bouton" data-action="connecter">Se connecter avec ForêtMap</button>
+  </div>
+  <div data-dedans hidden>
+    <span class="connexion-nom" title="Connecté avec ForêtMap : l'avancement des cartes se synchronise"><span class="connexion-temoin" aria-hidden="true"></span><span data-prenom></span></span>
+    <a class="connexion-lien" href="/compte/cartes/" data-enseignant hidden>Cartes</a>
+    <button type="button" class="connexion-lien" data-action="deconnecter">Se déconnecter</button>
+  </div>
+  <form data-code hidden>
+    <label for="connexion-code">Code de double authentification</label>
+    <input id="connexion-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+    <button type="submit" class="btn">Valider</button>
+    <button type="button" class="connexion-lien" data-action="annuler-code">Annuler</button>
+  </form>
+  <p class="connexion-message" data-message role="status" hidden></p>
+</div>
+<script defer src="/js/compte.js"></script>
+
+  </div>
+</header>
+<main class="page" id="contenu">
+<link rel="stylesheet" href="/css/piece.css">
+<article class="fiche" data-ref="R47">
+  <p class="fiche-fil"><a href="/souder/msp1/">← Revenir au mode Souder</a> · <a href="/piece/msp1/">Toutes les pièces msp1</a></p>
+
+  <header class="carnet fiche-tete">
+    <h1><span class="fiche-ref">R47</span> <span class="fiche-valeur">10k</span> <span class="fiche-valeur-tol tol-tolerant">(tolérant : 4,7–10 kΩ [estimé])</span></h1>
+    <p class="fiche-infos">
+      <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a> · <a href="/guide/msp1/#etape-1">étape 1 : Résistances et diodes</a>
+    </p>
+    <p class="fiche-etiquettes">
+      
+      
+      <span class="etiquette fiche-neutre">sans sens</span>
+    </p>
+    
+    
+    <div class="fiche-tolerance tol-tolerant">
+      <p><span class="etiquette tol-tolerant">Valeur tolérante</span>
+        <span class="fiche-tol-legende">Une valeur voisine, dans la plage ci-dessous, fait le même travail.</span></p>
+      <p><b>Plage acceptée :</b> 4,7–10 kΩ <span class="preuve">estimé</span></p>
+            <p><b><a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">Bagues</a> de la valeur posée</b> (4 <a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">bagues</a>, 5 %) : marron, noir, orange, or.</p>
+    </div>
+    
+    <details class="alt fiche-alt"><summary>Alternatives</summary><p>8,2 kΩ (bonne), 6,8 kΩ (correcte), 5,6 kΩ (correcte), 4,7 kΩ (limite) [estimé]</p><p><small>bonne = équivalente ou voisine de la valeur posée ; correcte = convient, avec la réserve écrite ; limite = au bord de la plage ou à défaut ; à éviter = déconseillée.</small></p></details>
+  </header>
+
+
+  <section class="carnet fiche-generique">
+    <h2>À quoi sert R47 ?</h2>
+    <p>R47 est une <a class="gl" href="/glossaire/#resistance" data-gl="resistance">résistance</a> de 10 kΩ (tolérant : 4,7–10 kΩ <span class="preuve">estimé</span>). C'est une résistance de rappel : elle tient la ligne de données du DHT extérieur à l'<a class="gl" href="/glossaire/#etat-haut-bas" data-gl="etat-haut-bas">état haut</a> quand personne ne parle. Elle ne marche que si le <a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">cavalier</a> JP21 est fermé. Une résistance n'a pas de sens. Valeur tolérante : elle remonte la ligne de données entre deux messages, donc une valeur voisine convient.</p>
+
+  </section>
+
+  
+
+  <details class="carnet fiche-plus-loin">
+    <summary>Pour aller plus loin</summary>
+    <div class="fiche-plus-loin-corps">
+      <p><strong>À quoi elle est reliée.</strong> Une <a class="gl" href="/glossaire/#patte" data-gl="patte">patte</a> de R47 va au <code>+3V3_SW</code>, le <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> des <a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteurs</a>. L'autre va à <code>DHT_EXT_PU</code>, qui rejoint la ligne de données du DHT extérieur (<a class="gl" href="/glossaire/#bornier" data-gl="bornier">bornier</a> J30) par le <a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">cavalier</a> JP21.</p>
+<p><strong>Comment ça marche.</strong> Un DHT parle sur un seul fil. Ce fil est « à collecteur ouvert » : le capteur sait le tirer vers la <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a>, mais pas le remonter. R47 le remonte au 3,3 V entre deux messages. Avec JP21 fermé (cas de <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a>), le DHT extérieur de J30 a son rappel. Comme R47 est tirée sur <code>+3V3_SW</code>, elle est coupée avec le rail pendant le <a class="gl" href="/glossaire/#mode-sommeil" data-gl="mode-sommeil">sommeil</a>.</p>
+<p><strong>Sans elle.</strong> La ligne flotterait : le DHT extérieur ne répondrait pas, ou donnerait des lectures fausses.</p>
+<p><strong>Pourquoi 10 kΩ.</strong> C'est une valeur courante pour un rappel de ligne de données. Le guide la range parmi les usages courants.</p>
+<p><strong><a class="gl" href="/glossaire/#precise-tolerante" data-gl="precise-tolerante">Précise ou tolérante</a> ?</strong> Tolérante. Le rappel du DHT doit seulement remonter la ligne au 3,3 V entre deux messages. Toute valeur de 4,7–10 kΩ convient <span class="preuve">estimé</span>. Plus petite, elle fait passer plus de <a class="gl" href="/glossaire/#courant" data-gl="courant">courant</a> quand le capteur tire la ligne à zéro ; plus grande, la ligne remonte plus lentement <span class="preuve">estimé</span>. Les valeurs courantes de cette plage (série E12) sont 4,7 kΩ, 5,6 kΩ, 6,8 kΩ, 8,2 kΩ et 10 kΩ <span class="preuve">calculé</span>.</p>
+
+      
+      <h3>Brochage (données de la carte)</h3>
+      <div class="tableau"><table class="fiche-nets">
+        <thead><tr><th>Pastille</th><th>Reliée à</th></tr></thead>
+        <tbody><tr><td>1</td><td><code>+3V3_SW</code></td></tr><tr><td>2</td><td><code>DHT_EXT_PU</code></td></tr></tbody>
+      </table></div>
+      
+      <p class="fiche-donnees"><a class="gl" href="/glossaire/#empreinte" data-gl="empreinte">Empreinte</a> <code>R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</code></p>
+    </div>
+  </details>
+
+  
+  <nav class="carnet fiche-voir" aria-label="Voir aussi">
+    <h2>Voir aussi</h2>
+    <ul><li><a href="/piece/msp1/J30/"><b>J30</b> Bornier_5.08</a></li><li><a href="/piece/msp1/JP21/"><b>JP21</b> Jumper profil</a></li><li><a href="/piece/msp1/R23/"><b>R23</b> 10k <small class="tol-tolerant">(tolérant : 4,7–10 kΩ [estimé])</small></a></li></ul>
+  </nav>
+  
+
+  
+  <figure class="carnet fiche-pastille">
+    <a href="/guide/msp1/#etape-1">
+      <img src="/img/msp1/etape-1-resistances-diodes-800.webp" alt="Image de l'étape 1 : Résistances et diodes" width="800" height="309" loading="lazy">
+    </a>
+    <figcaption>R47 se pose à l'étape 1. <a href="/guide/msp1/#etape-1">Ouvrir l'étape dans le guide</a></figcaption>
+  </figure>
+  
+
+  <p class="fiche-retour"><a class="btn plein grand" href="/souder/msp1/">Revenir au mode Souder</a></p>
+</article>
+
+</main>
+<footer class="pied">
+  <div class="in">
+    Carte n3-universal rev 0.3.0 ·
+    données <code>oliviera999/n3_firmwires</code> @ f84a971 (2026-12-09) ·
+    projet n³, lycée Lyautey.
+    Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
+  </div>
+</footer>
+<script src="/js/habillage.js" defer></script>
+<script src="/js/glossaire.js" defer></script>
+
+</body>
+</html>

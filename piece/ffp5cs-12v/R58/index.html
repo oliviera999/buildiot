@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R58 · ffp5cs 12 V · buildiot n³</title>
+<meta name="description" content="Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).">
+<link rel="icon" href="/img/logos/n3-ffp5cs-12v.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/glossaire.css">
+
+<link rel="stylesheet" href="/css/imprimer.css" media="print">
+</head>
+<body data-guide="ffp5cs-12v">
+<header class="entete">
+  <div class="in">
+    <a class="marque" href="/">
+      <img src="/img/logos/n3-ffp5cs-12v.png" alt="Logo n³" width="36" height="39">
+      <span><b>buildiot</b><span>Guides de soudure n3-universal</span></span>
+    </a>
+    
+    
+    <nav aria-label="Modes">
+      <a href="/souder/" aria-current="page">Souder</a>
+      <a href="/imprimer/" >Imprimer</a>
+      <a href="/composants/" >Composants</a>
+      <a href="/explorer/" >Explorer</a>
+      
+      <a href="/glossaire/" >Glossaire</a>
+    </nav>
+    
+    
+<link rel="stylesheet" href="/css/compte.css">
+<div class="connexion" id="connexion" data-api="https://foretmap.olution.info" hidden>
+  <div data-hors>
+    <button type="button" class="btn connexion-bouton" data-action="connecter">Se connecter avec ForêtMap</button>
+  </div>
+  <div data-dedans hidden>
+    <span class="connexion-nom" title="Connecté avec ForêtMap : l'avancement des cartes se synchronise"><span class="connexion-temoin" aria-hidden="true"></span><span data-prenom></span></span>
+    <a class="connexion-lien" href="/compte/cartes/" data-enseignant hidden>Cartes</a>
+    <button type="button" class="connexion-lien" data-action="deconnecter">Se déconnecter</button>
+  </div>
+  <form data-code hidden>
+    <label for="connexion-code">Code de double authentification</label>
+    <input id="connexion-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+    <button type="submit" class="btn">Valider</button>
+    <button type="button" class="connexion-lien" data-action="annuler-code">Annuler</button>
+  </form>
+  <p class="connexion-message" data-message role="status" hidden></p>
+</div>
+<script defer src="/js/compte.js"></script>
+
+  </div>
+</header>
+<main class="page" id="contenu">
+<link rel="stylesheet" href="/css/piece.css">
+<article class="fiche" data-ref="R58">
+  <p class="fiche-fil"><a href="/souder/ffp5cs-12v/">← Revenir au mode Souder</a> · <a href="/piece/ffp5cs-12v/">Toutes les pièces ffp5cs 12 V</a></p>
+
+  <header class="carnet fiche-tete">
+    <h1><span class="fiche-ref">R58</span> <span class="fiche-valeur">100k</span> <span class="fiche-valeur-tol tol-tolerant">(tolérant : toute valeur, hors circuit, quand JP12 est en 1-2 [calculé])</span></h1>
+    <p class="fiche-infos">
+      <a class="gl" href="/glossaire/#ffp5cs-12v" data-gl="ffp5cs-12v">ffp5cs 12 V</a> · <a href="/guide/ffp5cs-12v/#etape-1">étape 1 : Résistances et diodes</a>
+    </p>
+    <p class="fiche-etiquettes">
+      
+      
+      <span class="etiquette fiche-neutre">sans sens</span>
+    </p>
+    
+    
+    <div class="fiche-tolerance tol-tolerant">
+      <p><span class="etiquette tol-tolerant">Valeur tolérante</span>
+        <span class="fiche-tol-legende">Une valeur voisine, dans la plage ci-dessous, fait le même travail.</span></p>
+      <p><b>Plage acceptée :</b> toute valeur, hors circuit, quand <a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a> est en 1-2 <span class="preuve">calculé</span></p>
+            <p><b><a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">Bagues</a> de la valeur posée</b> (4 <a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">bagues</a>, 5 %) : marron, noir, jaune, or.</p>
+    </div>
+    
+    <details class="alt fiche-alt"><summary>Alternatives</summary><p>toute valeur convient, la pièce étant hors circuit [calculé]</p></details>
+  </header>
+
+
+  <section class="carnet fiche-generique">
+    <h2>À quoi sert R58 ?</h2>
+    <p>R58 est une <a class="gl" href="/glossaire/#resistance" data-gl="resistance">résistance</a> de 100 kΩ (tolérant : toute valeur, hors circuit, quand <a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a> est en 1-2 <span class="preuve">calculé</span>). Elle est le bas du pont du profil « <a class="gl" href="/glossaire/#batterie" data-gl="batterie">batterie</a> 1S » (<a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a> et <a class="gl" href="/glossaire/#n3pp" data-gl="n3pp">n3pp</a>). Sur <a class="gl" href="/glossaire/#ffp5cs-12v" data-gl="ffp5cs-12v">ffp5cs 12 V</a>, elle est posée parce que la carte est la même pour tous les profils, mais le <a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">cavalier</a> <a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a> la laisse de côté : elle est inactive. Une résistance n'a pas de sens. Valeur tolérante : sur ce profil, <a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a> est en 1-2 et R58 n'est pas dans le pont, donc sa valeur n'a aucun effet <span class="preuve">calculé</span> ; on pose quand même 100 kΩ pour que la carte reste prête pour les autres profils.</p>
+
+  </section>
+
+  
+
+  <details class="carnet fiche-plus-loin">
+    <summary>Pour aller plus loin</summary>
+    <div class="fiche-plus-loin-corps">
+      <p><strong>À quoi elle est reliée.</strong> Une <a class="gl" href="/glossaire/#patte" data-gl="patte">patte</a> de R58 va à <code>VBAT_100K</code>, la <a class="gl" href="/glossaire/#broche" data-gl="broche">broche</a> 3 du <a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">cavalier</a> <a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a>. L'autre va à la <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a> (<code>GND</code>).</p>
+<p><strong>Pourquoi elle est inactive.</strong> <a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a> est en 1-2 sur <a class="gl" href="/glossaire/#ffp5cs-12v" data-gl="ffp5cs-12v">ffp5cs 12 V</a> : il relie la broche du milieu à R39 (18 kΩ), pas à R58. La broche 3 n'est reliée à rien : R58 pend sans être dans le pont. Le pont actif est R38 (100 kΩ) en haut et R39 en bas.</p>
+<p><strong>Une erreur du guide.</strong> Le guide de ce profil range R58 avec R38 comme « <a class="gl" href="/glossaire/#pont-diviseur" data-gl="pont-diviseur">diviseur</a> de la <a class="gl" href="/glossaire/#sonde" data-gl="sonde">sonde</a> du <a class="gl" href="/glossaire/#bus-12v" data-gl="bus-12v">bus 12 V</a> ». C'est inexact : generate.py la décrit comme le bas du pont du <a class="gl" href="/glossaire/#profil-1s" data-gl="profil-1s">profil 1S</a> (<a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a> en 2-3), et avec <a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a> en 1-2 elle n'est reliée à rien.</p>
+<p><strong>Pourquoi elle est posée quand même.</strong> La carte est la même pour les quatre profils : si <a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a> passait en 2-3, R58 reprendrait son rôle de <a class="gl" href="/glossaire/#bas-de-pont" data-gl="bas-de-pont">bas de pont</a>.</p>
+<p><strong><a class="gl" href="/glossaire/#precise-tolerante" data-gl="precise-tolerante">Précise ou tolérante</a> ?</strong> Tolérante ici, précise ailleurs. Sur ce profil, <a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a> est en 1-2 : seul R39 compte, et R58 est hors circuit, donc n'importe quelle valeur ferait le même effet <span class="preuve">calculé</span>. Si <a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a> passait en 2-3, R58 deviendrait le bas du pont et la valeur 100 kΩ à 1 % deviendrait obligatoire <span class="preuve">calculé</span>.</p>
+
+      
+      <h3>Brochage (données de la carte)</h3>
+      <div class="tableau"><table class="fiche-nets">
+        <thead><tr><th>Pastille</th><th>Reliée à</th></tr></thead>
+        <tbody><tr><td>1</td><td><code>VBAT_100K</code></td></tr><tr><td>2</td><td><code>GND</code></td></tr></tbody>
+      </table></div>
+      
+      <p class="fiche-donnees"><a class="gl" href="/glossaire/#empreinte" data-gl="empreinte">Empreinte</a> <code>R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</code></p>
+    </div>
+  </details>
+
+  
+  <nav class="carnet fiche-voir" aria-label="Voir aussi">
+    <h2>Voir aussi</h2>
+    <ul><li><a href="/piece/ffp5cs-12v/R38/"><b>R38</b> 100k <small class="tol-precis">(précis : 100 kΩ ±1 % conseillé [calculé])</small></a></li><li><a href="/piece/ffp5cs-12v/R39/"><b>R39</b> 18k <small class="tol-precis">(précis : 18 kΩ ±1 %, jamais plus que 18 kΩ [calculé])</small></a></li><li><a href="/piece/ffp5cs-12v/JP12/"><b>JP12</b> Jumper profil</a></li></ul>
+  </nav>
+  
+
+  
+  <figure class="carnet fiche-pastille">
+    <a href="/guide/ffp5cs-12v/#etape-1">
+      <img src="/img/ffp5cs-12v/etape-1-resistances-diodes-800.webp" alt="Image de l'étape 1 : Résistances et diodes" width="800" height="309" loading="lazy">
+    </a>
+    <figcaption>R58 se pose à l'étape 1. <a href="/guide/ffp5cs-12v/#etape-1">Ouvrir l'étape dans le guide</a></figcaption>
+  </figure>
+  
+
+  <p class="fiche-retour"><a class="btn plein grand" href="/souder/ffp5cs-12v/">Revenir au mode Souder</a></p>
+</article>
+
+</main>
+<footer class="pied">
+  <div class="in">
+    Carte n3-universal rev 0.3.0 ·
+    données <code>oliviera999/n3_firmwires</code> @ f84a971 (2026-12-09) ·
+    projet n³, lycée Lyautey.
+    Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
+  </div>
+</footer>
+<script src="/js/habillage.js" defer></script>
+<script src="/js/glossaire.js" defer></script>
+
+</body>
+</html>

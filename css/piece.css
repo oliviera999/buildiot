@@ -1,0 +1,36 @@
+/* Fiches pièces (chantier F). Charte : variables de site.css (--guide, --guide-pale…). */
+.fiche-fil { font-size: 15px; margin: 4px 0 8px; }
+.fiche-tete h1 { margin: 0 0 4px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.fiche-ref { font-family: Raleway; font-weight: 800; color: var(--guide-fonce); }
+.fiche-valeur { font-size: 0.7em; font-weight: 700; color: var(--encre-2); }
+.fiche-infos { margin: 0 0 8px; color: var(--encre-2); }
+.fiche-etiquettes { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.etiquette.fiche-alim { background: #fde2e1; color: #9b1c1c; }
+.etiquette.fiche-polarisee { background: var(--guide); color: var(--guide-encre); }
+.etiquette.fiche-neutre { background: var(--papier-2); color: var(--encre-2); }
+.fiche-sens { margin: 10px 0 0; }
+.fiche-avertissement { border: 3px solid #b42318; background: #fff5f4; border-radius: var(--rayon); padding: 12px clamp(14px, 3vw, 24px); margin: 16px 0; }
+.fiche-avertissement h2 { margin-top: 0; font-size: 20px; color: #9b1c1c; }
+.fiche-avertissement h3 { font-size: 17px; margin: 14px 0 4px; }
+.fiche-avertissement ul { padding-left: 1.2em; }
+.fiche-renvoi { font-size: 15px; margin-bottom: 0; }
+.fiche-plus-loin summary { cursor: pointer; font-family: Raleway; font-weight: 800; font-size: 20px; color: var(--guide-fonce); min-height: 44px; display: flex; align-items: center; }
+.fiche-plus-loin[open] summary { margin-bottom: 8px; }
+.fiche-nets td:first-child { width: 6em; }
+.fiche-nets code, .fiche-donnees code { overflow-wrap: anywhere; }
+.fiche-donnees { font-size: 14px; color: var(--encre-2); }
+.fiche-voir ul, .fiches-liste { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.fiche-voir a, .fiches-liste a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 12px; border-radius: 10px; background: var(--guide-pale); color: var(--encre); text-decoration: none; }
+.fiches-valeur { color: var(--encre-2); font-size: 15px; }
+.fiche-pastille { margin: 16px 0; }
+.fiche-pastille img { display: block; width: 100%; max-width: 480px; height: auto; border-radius: 8px; }
+.fiche-pastille figcaption { margin-top: 8px; font-size: 15px; }
+.fiche-retour { margin: 24px 0 8px; }
+.fiches-refs { color: var(--encre-2); }
+@media print { .fiche-retour, .fiche-fil { display: none; } .fiche-plus-loin { display: block; } }
+
+.fiche-tolerance { margin: 10px 0 0; padding: 10px 14px; border-left: 5px solid #1d5c2b; background: #f1f9f1; border-radius: 0 10px 10px 0; }
+.fiche-tolerance.tol-precis { border-left-color: #9b1c1c; background: #fff5f4; }
+.fiche-tolerance p { margin: 4px 0; }
+.fiche-tolerance .fiche-tol-legende { color: var(--encre-2); font-size: 15px; }
+.fiche-valeur-tol { font-size: 0.45em; font-weight: 700; }

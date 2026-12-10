@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R38 · n3pp · buildiot n³</title>
+<meta name="description" content="Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).">
+<link rel="icon" href="/img/logos/n3-n3pp.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/glossaire.css">
+
+<link rel="stylesheet" href="/css/imprimer.css" media="print">
+</head>
+<body data-guide="n3pp">
+<header class="entete">
+  <div class="in">
+    <a class="marque" href="/">
+      <img src="/img/logos/n3-n3pp.png" alt="Logo n³" width="36" height="39">
+      <span><b>buildiot</b><span>Guides de soudure n3-universal</span></span>
+    </a>
+    
+    
+    <nav aria-label="Modes">
+      <a href="/souder/" aria-current="page">Souder</a>
+      <a href="/imprimer/" >Imprimer</a>
+      <a href="/composants/" >Composants</a>
+      <a href="/explorer/" >Explorer</a>
+      
+      <a href="/glossaire/" >Glossaire</a>
+    </nav>
+    
+    
+<link rel="stylesheet" href="/css/compte.css">
+<div class="connexion" id="connexion" data-api="https://foretmap.olution.info" hidden>
+  <div data-hors>
+    <button type="button" class="btn connexion-bouton" data-action="connecter">Se connecter avec ForêtMap</button>
+  </div>
+  <div data-dedans hidden>
+    <span class="connexion-nom" title="Connecté avec ForêtMap : l'avancement des cartes se synchronise"><span class="connexion-temoin" aria-hidden="true"></span><span data-prenom></span></span>
+    <a class="connexion-lien" href="/compte/cartes/" data-enseignant hidden>Cartes</a>
+    <button type="button" class="connexion-lien" data-action="deconnecter">Se déconnecter</button>
+  </div>
+  <form data-code hidden>
+    <label for="connexion-code">Code de double authentification</label>
+    <input id="connexion-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+    <button type="submit" class="btn">Valider</button>
+    <button type="button" class="connexion-lien" data-action="annuler-code">Annuler</button>
+  </form>
+  <p class="connexion-message" data-message role="status" hidden></p>
+</div>
+<script defer src="/js/compte.js"></script>
+
+  </div>
+</header>
+<main class="page" id="contenu">
+<link rel="stylesheet" href="/css/piece.css">
+<article class="fiche" data-ref="R38">
+  <p class="fiche-fil"><a href="/souder/n3pp/">← Revenir au mode Souder</a> · <a href="/piece/n3pp/">Toutes les pièces n3pp</a></p>
+
+  <header class="carnet fiche-tete">
+    <h1><span class="fiche-ref">R38</span> <span class="fiche-valeur">100k</span> <span class="fiche-valeur-tol tol-precis">(précis : 100 kΩ ±1 % conseillé [calculé])</span></h1>
+    <p class="fiche-infos">
+      <a class="gl" href="/glossaire/#n3pp" data-gl="n3pp">n3pp</a> · <a href="/guide/n3pp/#etape-1">étape 1 : Résistances et diodes</a>
+    </p>
+    <p class="fiche-etiquettes">
+      
+      
+      <span class="etiquette fiche-neutre">sans sens</span>
+    </p>
+    
+    
+    <div class="fiche-tolerance tol-precis">
+      <p><span class="etiquette tol-precis">Valeur précise</span>
+        <span class="fiche-tol-legende">Respecte cette valeur : c'est elle, ou le rapport avec une autre <a class="gl" href="/glossaire/#resistance" data-gl="resistance">résistance</a>, qui fixe une mesure ou une <a class="gl" href="/glossaire/#tension" data-gl="tension">tension</a>.</span></p>
+      <p><b>À respecter :</b> 100 kΩ ±1 % conseillé <span class="preuve">calculé</span></p>
+            <p><b><a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">Bagues</a> de la valeur posée</b> (4 <a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">bagues</a>, 5 %) : marron, noir, jaune, or. <b>En 1 %</b> (5 <a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">bagues</a>) : marron, noir, noir, orange, marron.</p>
+    </div>
+    
+    <details class="alt fiche-alt"><summary>Alternatives</summary><p>aucune valeur voisine ; une résistance à 5 % marche aussi, avec une erreur plus grande (5 % au lieu de 1 %) [calculé]</p></details>
+  </header>
+
+
+  <section class="carnet fiche-generique">
+    <h2>À quoi sert R38 ?</h2>
+    <p>R38 est une <a class="gl" href="/glossaire/#resistance" data-gl="resistance">résistance</a> de 100 kΩ (précis : 100 kΩ ±1 % conseillé <span class="preuve">calculé</span>). Avec R58, elle forme un « <a class="gl" href="/glossaire/#pont-diviseur" data-gl="pont-diviseur">diviseur de tension</a> » : un pont de deux résistances qui divise la <a class="gl" href="/glossaire/#tension" data-gl="tension">tension</a> par deux, pour que l'<a class="gl" href="/glossaire/#adc" data-gl="adc">entrée analogique</a> du <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a> puisse la mesurer. R38 est la résistance du haut. Une résistance n'a pas de sens. Valeur précise : le pont R38 / R58 doit diviser exactement par deux, donc on garde 100 kΩ, de préférence à 1 % ; à 5 %, le rapport peut être faussé de 5 % <span class="preuve">calculé</span>.</p>
+
+  </section>
+
+  
+
+  <details class="carnet fiche-plus-loin">
+    <summary>Pour aller plus loin</summary>
+    <div class="fiche-plus-loin-corps">
+      <p><strong>À quoi elle est reliée.</strong> Une <a class="gl" href="/glossaire/#patte" data-gl="patte">patte</a> de R38 va à <code>VBAT_SENSE</code>, le fil amené par le <a class="gl" href="/glossaire/#bornier" data-gl="bornier">bornier</a> J25. L'autre va à <code>VBAT_DIV</code>, la <a class="gl" href="/glossaire/#broche" data-gl="broche">broche</a> du milieu du <a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">cavalier</a> <a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a>, d'où part R49 vers l'entrée <code>ADC_VBAT</code>.</p>
+<p><strong>Comment ça marche.</strong> <a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a> est en 2-3 sur <a class="gl" href="/glossaire/#n3pp" data-gl="n3pp">n3pp</a> : il relie <code>VBAT_DIV</code> à R58 (100 kΩ), qui descend à la <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a>. Les deux <a class="gl" href="/glossaire/#resistance" data-gl="resistance">résistances</a> sont égales, donc la <a class="gl" href="/glossaire/#tension" data-gl="tension">tension</a> est divisée par deux.</p>
+<p><strong>Sur n3pp.</strong> Il n'y a pas de <a class="gl" href="/glossaire/#batterie" data-gl="batterie">batterie</a> : le <a class="gl" href="/glossaire/#bloc-5v" data-gl="bloc-5v">chargeur</a> fournit le 5 V. Le <a class="gl" href="/glossaire/#firmware" data-gl="firmware">firmware</a> lit pourtant la tension de J25 et croirait sinon que la batterie est vide. Le guide prévoit donc un fil de J25-1 au <code>+5V</code> de J18-1 : l'entrée lit alors 2,5 V <span class="preuve">calculé</span>. Ce fil se pose après les <a class="gl" href="/glossaire/#controles" data-gl="controles">contrôles</a>, et son effet est <mark class="a-verifier">à vérifier au premier allumage</mark>.</p>
+<p><strong>Sans elle.</strong> Le fil de J25 ne serait plus relié à l'entrée : R58 tirerait l'entrée à la masse, la lecture tomberait vers zéro et le <a class="gl" href="/glossaire/#firmware" data-gl="firmware">firmware</a> croirait la batterie vide (<a class="gl" href="/glossaire/#mode-sommeil" data-gl="mode-sommeil">veille d'urgence</a>). Et R38 ne se remplace pas par un simple fil : le 5 V arriverait alors entier sur une entrée qui ne doit pas voir plus de 3,3 V.</p>
+<p><strong>Pourquoi 100 kΩ.</strong> C'est le pont commun aux profils de la carte. Une grande valeur limite le <a class="gl" href="/glossaire/#courant" data-gl="courant">courant</a> permanent.</p>
+<p><strong><a class="gl" href="/glossaire/#precise-tolerante" data-gl="precise-tolerante">Précise ou tolérante</a> ?</strong> Précise. Le <a class="gl" href="/glossaire/#firmware" data-gl="firmware">firmware</a> suppose que le pont divise par deux : R38 doit rester égale à R58, donc on garde 100 kΩ, de préférence à 1 %. Avec des résistances à 5 %, le rapport peut être faussé de 5 % au pire ; avec du 1 %, de 1 % seulement <span class="preuve">calculé</span>. Une résistance à 1 % a cinq <a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">bagues</a>, la dernière est marron : marron-noir-noir-orange-marron pour 100 kΩ.</p>
+
+      
+      <h3>Brochage (données de la carte)</h3>
+      <div class="tableau"><table class="fiche-nets">
+        <thead><tr><th>Pastille</th><th>Reliée à</th></tr></thead>
+        <tbody><tr><td>1</td><td><code>VBAT_SENSE</code></td></tr><tr><td>2</td><td><code>VBAT_DIV</code></td></tr></tbody>
+      </table></div>
+      
+      <p class="fiche-donnees"><a class="gl" href="/glossaire/#empreinte" data-gl="empreinte">Empreinte</a> <code>R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</code></p>
+    </div>
+  </details>
+
+  
+  <nav class="carnet fiche-voir" aria-label="Voir aussi">
+    <h2>Voir aussi</h2>
+    <ul><li><a href="/piece/n3pp/R58/"><b>R58</b> 100k <small class="tol-precis">(précis : 100 kΩ ±1 % conseillé, quand JP12 est en 2-3 [calculé])</small></a></li><li><a href="/piece/n3pp/R39/"><b>R39</b> 18k <small class="tol-tolerant">(tolérant : toute valeur, hors circuit, quand JP12 est en 2-3 [calculé])</small></a></li><li><a href="/piece/n3pp/R49/"><b>R49</b> 1k <small class="tol-tolerant">(tolérant : 470 Ω–2,2 kΩ [estimé])</small></a></li><li><a href="/piece/n3pp/JP12/"><b>JP12</b> Jumper profil</a></li><li><a href="/piece/n3pp/J25/"><b>J25</b> Bornier_5.08</a></li><li><a href="/piece/n3pp/D11/"><b>D11</b> BAT85</a></li></ul>
+  </nav>
+  
+
+  
+  <figure class="carnet fiche-pastille">
+    <a href="/guide/n3pp/#etape-1">
+      <img src="/img/n3pp/etape-1-resistances-diodes-800.webp" alt="Image de l'étape 1 : Résistances et diodes" width="800" height="309" loading="lazy">
+    </a>
+    <figcaption>R38 se pose à l'étape 1. <a href="/guide/n3pp/#etape-1">Ouvrir l'étape dans le guide</a></figcaption>
+  </figure>
+  
+
+  <p class="fiche-retour"><a class="btn plein grand" href="/souder/n3pp/">Revenir au mode Souder</a></p>
+</article>
+
+</main>
+<footer class="pied">
+  <div class="in">
+    Carte n3-universal rev 0.3.0 ·
+    données <code>oliviera999/n3_firmwires</code> @ f84a971 (2026-12-09) ·
+    projet n³, lycée Lyautey.
+    Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
+  </div>
+</footer>
+<script src="/js/habillage.js" defer></script>
+<script src="/js/glossaire.js" defer></script>
+
+</body>
+</html>

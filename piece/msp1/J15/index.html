@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J15 · msp1 · buildiot n³</title>
+<meta name="description" content="Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).">
+<link rel="icon" href="/img/logos/n3-msp1.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/glossaire.css">
+
+<link rel="stylesheet" href="/css/imprimer.css" media="print">
+</head>
+<body data-guide="msp1">
+<header class="entete">
+  <div class="in">
+    <a class="marque" href="/">
+      <img src="/img/logos/n3-msp1.png" alt="Logo n³" width="36" height="39">
+      <span><b>buildiot</b><span>Guides de soudure n3-universal</span></span>
+    </a>
+    
+    
+    <nav aria-label="Modes">
+      <a href="/souder/" aria-current="page">Souder</a>
+      <a href="/imprimer/" >Imprimer</a>
+      <a href="/composants/" >Composants</a>
+      <a href="/explorer/" >Explorer</a>
+      
+      <a href="/glossaire/" >Glossaire</a>
+    </nav>
+    
+    
+<link rel="stylesheet" href="/css/compte.css">
+<div class="connexion" id="connexion" data-api="https://foretmap.olution.info" hidden>
+  <div data-hors>
+    <button type="button" class="btn connexion-bouton" data-action="connecter">Se connecter avec ForêtMap</button>
+  </div>
+  <div data-dedans hidden>
+    <span class="connexion-nom" title="Connecté avec ForêtMap : l'avancement des cartes se synchronise"><span class="connexion-temoin" aria-hidden="true"></span><span data-prenom></span></span>
+    <a class="connexion-lien" href="/compte/cartes/" data-enseignant hidden>Cartes</a>
+    <button type="button" class="connexion-lien" data-action="deconnecter">Se déconnecter</button>
+  </div>
+  <form data-code hidden>
+    <label for="connexion-code">Code de double authentification</label>
+    <input id="connexion-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+    <button type="submit" class="btn">Valider</button>
+    <button type="button" class="connexion-lien" data-action="annuler-code">Annuler</button>
+  </form>
+  <p class="connexion-message" data-message role="status" hidden></p>
+</div>
+<script defer src="/js/compte.js"></script>
+
+  </div>
+</header>
+<main class="page" id="contenu">
+<link rel="stylesheet" href="/css/piece.css">
+<article class="fiche" data-ref="J15">
+  <p class="fiche-fil"><a href="/souder/msp1/">← Revenir au mode Souder</a> · <a href="/piece/msp1/">Toutes les pièces msp1</a></p>
+
+  <header class="carnet fiche-tete">
+    <h1><span class="fiche-ref">J15</span> <span class="fiche-valeur">Header servo</span></h1>
+    <p class="fiche-infos">
+      <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a> · <a href="/guide/msp1/#etape-3">étape 3 : Barrettes, embases de cavaliers et supports femelles</a>
+    </p>
+    <p class="fiche-etiquettes">
+      
+      
+      <span class="etiquette fiche-neutre">sans sens</span>
+    </p>
+    
+    
+    <details class="alt fiche-alt"><summary>Alternatives</summary><p><a class="gl" href="/glossaire/#embase" data-gl="embase">barrette</a> mâle sécable 2,54 mm coupée à la longueur (bonne) — d&#39;après <a class="gl" href="/glossaire/#commande" data-gl="commande">COMMANDE</a>.md et achats/prix.py de la carte [à vérifier]</p><p><small>bonne = équivalente ou voisine de la valeur posée ; correcte = convient, avec la réserve écrite ; limite = au bord de la plage ou à défaut ; à éviter = déconseillée.</small></p></details>
+  </header>
+
+
+  <section class="carnet fiche-generique">
+    <h2>À quoi sert J15 ?</h2>
+    <p>J15 est une <a class="gl" href="/glossaire/#embase" data-gl="embase">barrette</a> de 3 <a class="gl" href="/glossaire/#broche" data-gl="broche">broches</a> où se branche un servomoteur : un petit moteur qui tourne à un angle précis. Sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a>, c'est le <a class="gl" href="/glossaire/#servo" data-gl="servo">servo</a> gauche-droite du tracker, la partie qui oriente le <a class="gl" href="/glossaire/#panneau-solaire" data-gl="panneau-solaire">panneau</a>. Les trois broches sont le <a class="gl" href="/glossaire/#signal" data-gl="signal">signal</a>, le 5 V commuté et la <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a>, dans cet ordre.</p>
+
+  </section>
+
+  
+
+  <details class="carnet fiche-plus-loin">
+    <summary>Pour aller plus loin</summary>
+    <div class="fiche-plus-loin-corps">
+      <p><strong>À quoi il est relié.</strong> <a class="gl" href="/glossaire/#broche" data-gl="broche">Broche</a> 1 : <code>SERVO_GROS_SIG</code>, le <a class="gl" href="/glossaire/#signal" data-gl="signal">signal</a> de <a class="gl" href="/glossaire/#commande" data-gl="commande">commande</a>, qui passe par R20 (220 Ω) depuis le <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a>. Broche 2 : <code>LDO_IN</code>, le 5 V déjà commuté par Q7. Broche 3 : <code>GND</code>. C2 (100 µF) <a class="gl" href="/glossaire/#filtre" data-gl="filtre">lisse</a> l'<a class="gl" href="/glossaire/#alimentation" data-gl="alimentation">alimentation</a> des <a class="gl" href="/glossaire/#servo" data-gl="servo">servos</a>.</p>
+<p><strong>Comment ça marche.</strong> Le DevKit envoie des impulsions courtes ; leur durée dit au servo l'angle à prendre. L'alimentation vient de <code>LDO_IN</code> : les servos suivent donc le <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> <a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteurs</a>.</p>
+<p><strong>Sur ce profil.</strong> <a class="gl" href="/glossaire/#jp1" data-gl="jp1">JP1</a> est <a class="gl" href="/glossaire/#parque" data-gl="parque">parqué</a> en 2-3 : Q7 coupe le rail pendant le <a class="gl" href="/glossaire/#mode-sommeil" data-gl="mode-sommeil">sommeil</a> et le servo n'est plus alimenté. Deux petits servos sans signal tirent encore environ 10 mA <span class="preuve">estimé</span> s'ils restent alimentés.</p>
+<p><strong>Sans elle.</strong> On ne pourrait pas brancher ce servo : le tracker ne bougerait pas.</p>
+<p><strong>Pourquoi comme ça.</strong> Une <a class="gl" href="/glossaire/#embase" data-gl="embase">barrette</a> se remplace et garde la carte identique pour tous les profils. Un petit servo bloqué peut tirer environ 0,65 A <span class="preuve">estimé</span> : Q7 le supporte, ce <a class="gl" href="/glossaire/#courant" data-gl="courant">courant</a> compte pour la source 5 V.</p>
+
+      
+      <h3>Brochage (données de la carte)</h3>
+      <div class="tableau"><table class="fiche-nets">
+        <thead><tr><th>Pastille</th><th>Reliée à</th></tr></thead>
+        <tbody><tr><td>1</td><td><code>SERVO_GROS_SIG</code></td></tr><tr><td>2</td><td><code>LDO_IN</code></td></tr><tr><td>3</td><td><code>GND</code></td></tr></tbody>
+      </table></div>
+      
+      <p class="fiche-donnees"><a class="gl" href="/glossaire/#empreinte" data-gl="empreinte">Empreinte</a> <code>PinHeader_1x03_P2.54mm_Vertical</code></p>
+    </div>
+  </details>
+
+  
+  <nav class="carnet fiche-voir" aria-label="Voir aussi">
+    <h2>Voir aussi</h2>
+    <ul><li><a href="/piece/msp1/J16/"><b>J16</b> Header servo</a></li><li><a href="/piece/msp1/R20/"><b>R20</b> 220 <small class="tol-tolerant">(tolérant : 100–470 Ω [estimé])</small></a></li><li><a href="/piece/msp1/C2/"><b>C2</b> 100u/16V <small class="tol-precis">(précis : 100 µF, ne pas augmenter [simulé])</small></a></li><li><a href="/piece/msp1/Q7/"><b>Q7</b> IRF4905</a></li><li><a href="/piece/msp1/JP1/"><b>JP1</b> Jumper BYPASS</a></li></ul>
+  </nav>
+  
+
+  
+  <figure class="carnet fiche-pastille">
+    <a href="/guide/msp1/#etape-3">
+      <img src="/img/msp1/etape-3-barrettes-800.webp" alt="Image de l'étape 3 : Barrettes, embases de cavaliers et supports femelles" width="800" height="309" loading="lazy">
+    </a>
+    <figcaption>J15 se pose à l'étape 3. <a href="/guide/msp1/#etape-3">Ouvrir l'étape dans le guide</a></figcaption>
+  </figure>
+  
+
+  <p class="fiche-retour"><a class="btn plein grand" href="/souder/msp1/">Revenir au mode Souder</a></p>
+</article>
+
+</main>
+<footer class="pied">
+  <div class="in">
+    Carte n3-universal rev 0.3.0 ·
+    données <code>oliviera999/n3_firmwires</code> @ f84a971 (2026-12-09) ·
+    projet n³, lycée Lyautey.
+    Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
+  </div>
+</footer>
+<script src="/js/habillage.js" defer></script>
+<script src="/js/glossaire.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R13 · ffp5cs 12 V · buildiot n³</title>
+<meta name="description" content="Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).">
+<link rel="icon" href="/img/logos/n3-ffp5cs-12v.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/glossaire.css">
+
+<link rel="stylesheet" href="/css/imprimer.css" media="print">
+</head>
+<body data-guide="ffp5cs-12v">
+<header class="entete">
+  <div class="in">
+    <a class="marque" href="/">
+      <img src="/img/logos/n3-ffp5cs-12v.png" alt="Logo n³" width="36" height="39">
+      <span><b>buildiot</b><span>Guides de soudure n3-universal</span></span>
+    </a>
+    
+    
+    <nav aria-label="Modes">
+      <a href="/souder/" aria-current="page">Souder</a>
+      <a href="/imprimer/" >Imprimer</a>
+      <a href="/composants/" >Composants</a>
+      <a href="/explorer/" >Explorer</a>
+      
+      <a href="/glossaire/" >Glossaire</a>
+    </nav>
+    
+    
+<link rel="stylesheet" href="/css/compte.css">
+<div class="connexion" id="connexion" data-api="https://foretmap.olution.info" hidden>
+  <div data-hors>
+    <button type="button" class="btn connexion-bouton" data-action="connecter">Se connecter avec ForêtMap</button>
+  </div>
+  <div data-dedans hidden>
+    <span class="connexion-nom" title="Connecté avec ForêtMap : l'avancement des cartes se synchronise"><span class="connexion-temoin" aria-hidden="true"></span><span data-prenom></span></span>
+    <a class="connexion-lien" href="/compte/cartes/" data-enseignant hidden>Cartes</a>
+    <button type="button" class="connexion-lien" data-action="deconnecter">Se déconnecter</button>
+  </div>
+  <form data-code hidden>
+    <label for="connexion-code">Code de double authentification</label>
+    <input id="connexion-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+    <button type="submit" class="btn">Valider</button>
+    <button type="button" class="connexion-lien" data-action="annuler-code">Annuler</button>
+  </form>
+  <p class="connexion-message" data-message role="status" hidden></p>
+</div>
+<script defer src="/js/compte.js"></script>
+
+  </div>
+</header>
+<main class="page" id="contenu">
+<link rel="stylesheet" href="/css/piece.css">
+<article class="fiche" data-ref="R13">
+  <p class="fiche-fil"><a href="/souder/ffp5cs-12v/">← Revenir au mode Souder</a> · <a href="/piece/ffp5cs-12v/">Toutes les pièces ffp5cs 12 V</a></p>
+
+  <header class="carnet fiche-tete">
+    <h1><span class="fiche-ref">R13</span> <span class="fiche-valeur">1k</span> <span class="fiche-valeur-tol tol-tolerant">(tolérant : 470 Ω–2,2 kΩ [estimé])</span></h1>
+    <p class="fiche-infos">
+      <a class="gl" href="/glossaire/#ffp5cs-12v" data-gl="ffp5cs-12v">ffp5cs 12 V</a> · <a href="/guide/ffp5cs-12v/#etape-1">étape 1 : Résistances et diodes</a>
+    </p>
+    <p class="fiche-etiquettes">
+      
+      
+      <span class="etiquette fiche-neutre">sans sens</span>
+    </p>
+    
+    
+    <div class="fiche-tolerance tol-tolerant">
+      <p><span class="etiquette tol-tolerant">Valeur tolérante</span>
+        <span class="fiche-tol-legende">Une valeur voisine, dans la plage ci-dessous, fait le même travail.</span></p>
+      <p><b>Plage acceptée :</b> 470 Ω–2,2 kΩ <span class="preuve">estimé</span></p>
+            <p><b><a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">Bagues</a> de la valeur posée</b> (4 <a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">bagues</a>, 5 %) : marron, noir, rouge, or.</p>
+    </div>
+    
+    <details class="alt fiche-alt"><summary>Alternatives</summary><p>1,2 kΩ (bonne), 820 Ω (bonne), 680 Ω (correcte), 1,5 kΩ (correcte), 560 Ω (correcte) [estimé]</p><p><small>bonne = équivalente ou voisine de la valeur posée ; correcte = convient, avec la réserve écrite ; limite = au bord de la plage ou à défaut ; à éviter = déconseillée.</small></p></details>
+  </header>
+
+
+  <section class="carnet fiche-generique">
+    <h2>À quoi sert R13 ?</h2>
+    <p>R13 est une <a class="gl" href="/glossaire/#resistance" data-gl="resistance">résistance</a> de 1 kΩ (tolérant : 470 Ω–2,2 kΩ <span class="preuve">estimé</span>). Elle limite le <a class="gl" href="/glossaire/#courant" data-gl="courant">courant</a> dans la <a class="gl" href="/glossaire/#led" data-gl="led">LED</a> verte LED5, qui s'allume quand le <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> <code>+5V</code> de la carte est présent. Sans résistance, une LED prend trop de courant et grille. Cette LED n'est posée que sur ffp5cs. Une résistance n'a pas de sens. Valeur tolérante : elle règle seulement la luminosité de la LED, donc une valeur voisine convient.</p>
+
+  </section>
+
+  
+
+  <details class="carnet fiche-plus-loin">
+    <summary>Pour aller plus loin</summary>
+    <div class="fiche-plus-loin-corps">
+      <p><strong>À quoi elle est reliée.</strong> Une <a class="gl" href="/glossaire/#patte" data-gl="patte">patte</a> de R13 va au <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> <code>+5V</code>, l'autre à la ligne <code>PWR_LED</code>. <a class="gl" href="/glossaire/#led" data-gl="led">LED5</a> relie <code>PWR_LED</code> à <code>GND</code> : R13 et LED5 forment une petite branche posée entre le 5 V et la <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a>, qui ne <a class="gl" href="/glossaire/#commande" data-gl="commande">commande</a> rien d'autre.</p>
+<p><strong>Comment elle travaille.</strong> Une LED allumée laisse passer le <a class="gl" href="/glossaire/#courant" data-gl="courant">courant</a> presque sans <a class="gl" href="/glossaire/#resistance" data-gl="resistance">résistance</a> : c'est la résistance <a class="gl" href="/glossaire/#serie-parallele" data-gl="serie-parallele">en série</a> qui fixe ce courant. Avec R13, la branche prend environ 3 mA <span class="preuve">estimé</span>. Le courant exact dépend de la <a class="gl" href="/glossaire/#tension" data-gl="tension">tension</a> propre de la LED, que les sources ne donnent pas <mark class="a-verifier">à vérifier</mark>.</p>
+<p><strong>Sans elle.</strong> Rien ne limiterait le courant dans la LED, qui risquerait de griller. Le sens de LED5 compte ; celui de R13 non.</p>
+<p><strong>Pourquoi 1 kΩ.</strong> Une LED témoin n'a pas besoin de beaucoup de courant pour se voir, et chaque milliampère s'ajoute à la consommation permanente de la carte. <a class="gl" href="/glossaire/#alimentation" data-gl="alimentation">ALIMENTATION</a>.md range cette branche parmi les fuites : 3 mA permanents, soit 0,4 Wh par jour <span class="preuve">estimé</span>. C'est pour cela que LED5 et R13 ne sont pas posées sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a> et <a class="gl" href="/glossaire/#n3pp" data-gl="n3pp">n3pp</a>, et seulement sur ffp5cs.</p>
+<p><strong><a class="gl" href="/glossaire/#precise-tolerante" data-gl="precise-tolerante">Précise ou tolérante</a> ?</strong> Tolérante. R13 limite le courant dans LED5 : plus la valeur monte, plus la LED est faible ; plus elle descend, plus elle est vive. Aucune mesure ne dépend d'elle. Toute valeur de 470 Ω–2,2 kΩ convient <span class="preuve">estimé</span>.</p>
+
+      
+      <h3>Brochage (données de la carte)</h3>
+      <div class="tableau"><table class="fiche-nets">
+        <thead><tr><th>Pastille</th><th>Reliée à</th></tr></thead>
+        <tbody><tr><td>1</td><td><code>+5V</code></td></tr><tr><td>2</td><td><code>PWR_LED</code></td></tr></tbody>
+      </table></div>
+      
+      <p class="fiche-donnees"><a class="gl" href="/glossaire/#empreinte" data-gl="empreinte">Empreinte</a> <code>R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</code></p>
+    </div>
+  </details>
+
+  
+  <nav class="carnet fiche-voir" aria-label="Voir aussi">
+    <h2>Voir aussi</h2>
+    <ul><li><a href="/piece/ffp5cs-12v/LED5/"><b>LED5</b> verte</a></li></ul>
+  </nav>
+  
+
+  
+  <figure class="carnet fiche-pastille">
+    <a href="/guide/ffp5cs-12v/#etape-1">
+      <img src="/img/ffp5cs-12v/etape-1-resistances-diodes-800.webp" alt="Image de l'étape 1 : Résistances et diodes" width="800" height="309" loading="lazy">
+    </a>
+    <figcaption>R13 se pose à l'étape 1. <a href="/guide/ffp5cs-12v/#etape-1">Ouvrir l'étape dans le guide</a></figcaption>
+  </figure>
+  
+
+  <p class="fiche-retour"><a class="btn plein grand" href="/souder/ffp5cs-12v/">Revenir au mode Souder</a></p>
+</article>
+
+</main>
+<footer class="pied">
+  <div class="in">
+    Carte n3-universal rev 0.3.0 ·
+    données <code>oliviera999/n3_firmwires</code> @ f84a971 (2026-12-09) ·
+    projet n³, lycée Lyautey.
+    Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
+  </div>
+</footer>
+<script src="/js/habillage.js" defer></script>
+<script src="/js/glossaire.js" defer></script>
+
+</body>
+</html>

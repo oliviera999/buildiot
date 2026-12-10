@@ -1,0 +1,307 @@
+/* buildiot — charte « carnet n³ ». Texte : Cabin ; titres : Raleway (hébergées ici, pas de CDN).
+   Une couleur par guide (--guide), posée par l'attribut data-guide du <body>.
+   Deux couleurs hors charte, réservées : jaune = « à vérifier / à trancher », rouge = verrou. */
+
+@font-face { font-family: Cabin; src: url(/polices/cabin-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Cabin; src: url(/polices/cabin-latin-400-italic.woff2) format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: Cabin; src: url(/polices/cabin-latin-600-normal.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: Cabin; src: url(/polices/cabin-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: Raleway; src: url(/polices/raleway-latin-500-normal.woff2) format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: Raleway; src: url(/polices/raleway-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: Raleway; src: url(/polices/raleway-latin-800-normal.woff2) format('woff2'); font-weight: 800; font-display: swap; }
+
+:root {
+  --papier: #f7f3ea;
+  --papier-2: #efe8d9;
+  --carte: #ffffff;
+  --encre: #1f1e1b;
+  --encre-2: #57524a;
+  --trait: #ddd5c4;
+  --marge: #e5a3a3;
+  --jaune: #ffe14d;
+  --jaune-fond: #fff6c2;
+  --rouge: #b71c1c;
+  --vert: #1b6e45;
+  --guide: #008b74;
+  --guide-fonce: #00695a;
+  --guide-encre: #ffffff;
+  --guide-pale: #e3f3ef;
+  --guide-plein: #00826d; /* remplissage des boutons et onglets actifs : contraste AA avec le texte blanc */
+  --rayon: 12px;
+  --ombre: 0 1px 0 rgba(60, 40, 10, 0.08), 0 8px 22px -14px rgba(60, 40, 10, 0.35);
+}
+[data-guide='msp1'] { --guide: #2980b9; --guide-plein: #2677ad; --guide-fonce: #1f6391; --guide-encre: #ffffff; --guide-pale: #e6f0f8; }
+[data-guide='n3pp'] { --guide: #f39c12; --guide-plein: #f39c12; --guide-fonce: #8c5300; --guide-encre: #1f1e1b; --guide-pale: #fdf0dc; }
+[data-guide='ffp5cs-230v'] { --guide: #ff6300; --guide-plein: #ff6300; --guide-fonce: #a84100; --guide-encre: #1f1e1b; --guide-pale: #ffeadc; }
+[data-guide='ffp5cs-12v'] { --guide: #8e44ad; --guide-plein: #8e44ad; --guide-fonce: #6f3487; --guide-encre: #ffffff; --guide-pale: #f2e8f6; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--encre);
+  font: 17px/1.55 Cabin, system-ui, sans-serif;
+  overflow-x: clip;
+}
+h1, h2, h3, h4 { font-family: Raleway, Cabin, sans-serif; line-height: 1.15; margin: 1.4em 0 0.5em; letter-spacing: -0.01em; }
+h1 { font-weight: 800; font-size: clamp(28px, 5vw, 42px); margin-top: 0.4em; }
+h2 { font-weight: 800; font-size: clamp(22px, 3.6vw, 30px); }
+h3 { font-weight: 700; font-size: 20px; }
+p { margin: 0 0 0.8em; }
+a { color: var(--guide-fonce); text-underline-offset: 2px; }
+img { max-width: 100%; height: auto; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--guide-fonce); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---------- en-tête et pied ---------- */
+.entete { background: var(--carte); border-bottom: 4px solid var(--guide); }
+.entete .in { max-width: 1100px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.entete .marque { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--encre); min-height: 44px; }
+.entete .marque img { width: 36px; height: auto; }
+.entete .marque b { font-family: Raleway; font-weight: 800; font-size: 18px; }
+.entete .marque span { display: block; font-size: 13px; color: var(--encre-2); line-height: 1.2; }
+.entete nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 4px; }
+.entete nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; text-decoration: none; color: var(--encre); font-weight: 600; }
+.entete nav a[aria-current='page'] { background: var(--guide-plein); color: var(--guide-encre); }
+.page { max-width: 1100px; margin: 0 auto; padding: 8px 16px 48px; }
+.pied { border-top: 1px solid var(--trait); color: var(--encre-2); font-size: 14px; }
+.pied .in { max-width: 1100px; margin: 0 auto; padding: 16px; }
+
+/* ---------- éléments « carnet » ---------- */
+.carnet { background: var(--carte); border-radius: var(--rayon); box-shadow: var(--ombre); padding: 18px clamp(16px, 3vw, 28px); margin: 16px 0; }
+.carnet > :is(h1, h2, h3):first-child { margin-top: 0; }
+.etiquette { display: inline-block; font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--guide-pale); color: var(--guide-fonce); }
+/* Précis ou tolérant : la classe se lit au texte, la couleur ne fait que l'appuyer (rouge pâle = précis, vert pâle = tolérant). */
+.etiquette.tol-precis { background: #fde2e1; color: #9b1c1c; }
+.etiquette.tol-tolerant { background: #d9f0d9; color: #1d5c2b; }
+.fiches-tol, .ex-tol, .lot-tol, .lot-tol-ref { font-size: 13px; font-weight: 600; }
+.lot-tol-mixte { font-size: 14px; color: var(--encre-2); margin: 4px 0 0; }
+.tol-precis:not(.etiquette) { color: #9b1c1c; }
+.tol-tolerant:not(.etiquette) { color: #1d5c2b; }
+.olu { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; align-items: center; background: var(--guide-pale); border-radius: var(--rayon); padding: 10px 14px; margin: 14px 0; }
+.olu-portrait { width: 72px; height: auto; border-radius: 50%; background: #fff; border: 3px solid #fff; box-shadow: 0 3px 8px -4px rgba(0, 0, 0, 0.4); }
+.olu-texte p { margin: 0; font-family: Raleway; font-style: italic; font-weight: 500; font-size: 17px; }
+.olu-nom { display: block; font-family: Raleway; font-weight: 800; font-size: 14px; color: var(--guide-fonce); font-style: normal; }
+blockquote { margin: 14px 0; padding: 10px 16px; border-left: 4px solid var(--guide); background: var(--papier-2); border-radius: 0 var(--rayon) var(--rayon) 0; }
+blockquote p:last-child { margin: 0; }
+mark.a-verifier { background: var(--jaune); color: #1d1d1b; padding: 0 4px; border-radius: 4px; font-weight: 600; }
+.preuve { font-size: 0.82em; font-weight: 700; color: var(--encre-2); background: var(--papier-2); border: 1px solid var(--trait); padding: 0 6px; border-radius: 999px; white-space: nowrap; }
+.a-venir { display: inline-block; font-size: 0.9em; color: var(--encre-2); border: 1.5px dashed var(--trait); border-radius: 8px; padding: 1px 8px; background: var(--papier); }
+.a-venir.bloc { display: block; padding: 18px; text-align: center; margin: 14px 0; }
+.a-venir-t { font-weight: 700; }
+.case { display: inline-block; width: 0.95em; height: 0.95em; border: 2px solid currentColor; border-radius: 3px; vertical-align: -0.1em; margin-right: 0.35em; }
+li.a-cocher { list-style: none; margin-left: -1.2em; }
+.tableau { overflow-x: auto; margin: 12px 0; -webkit-overflow-scrolling: touch; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; background: var(--carte); }
+th, td { border: 1px solid var(--trait); padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: var(--papier-2); font-family: Raleway; font-weight: 700; }
+.image-etape { display: block; margin: 12px 0; background: #fff; padding: 6px; border-radius: 8px; box-shadow: var(--ombre); }
+.image-etape img { display: block; width: 100%; }
+
+/* ---------- boutons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 12px; border: 2px solid var(--guide-fonce); background: var(--carte); color: var(--guide-fonce); font-weight: 700; text-decoration: none; }
+.btn.plein { background: var(--guide-plein); border-color: var(--guide-plein); color: var(--guide-encre); }
+.btn.grand { min-height: 60px; font-size: 19px; width: 100%; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ---------- accueil et choix ---------- */
+.tuiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin: 16px 0; }
+.tuile { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; align-items: center; background: var(--carte); border-radius: var(--rayon); box-shadow: var(--ombre); padding: 14px; text-decoration: none; color: var(--encre); border-left: 8px solid var(--guide); min-height: 88px; }
+.tuile img { width: 48px; height: auto; }
+.tuile b { font-family: Raleway; font-weight: 800; font-size: 20px; display: block; }
+.tuile span { color: var(--encre-2); font-size: 15px; line-height: 1.35; }
+.modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.modes .carnet { margin: 0; }
+.modes h2 { margin-top: 0; font-size: 22px; }
+.bientot { color: var(--encre-2); font-style: italic; }
+
+/* ---------- guide complet (vue notice, base du PDF) ---------- */
+.guide-entete { display: flex; gap: 16px; align-items: center; margin-top: 12px; }
+.guide-entete img { width: 64px; height: auto; }
+.guide-entete h1 { margin: 0; }
+.provenance-pdf { display: none; }
+.sommaire { columns: 2 260px; padding-left: 20px; }
+.sommaire li { margin: 2px 0; break-inside: avoid; }
+.section-guide { background: var(--carte); border-radius: var(--rayon); box-shadow: var(--ombre); padding: 6px clamp(16px, 3vw, 28px) 16px; margin: 18px 0; border-top: 6px solid var(--guide); }
+.section-guide > h2 { color: var(--guide-fonce); }
+.section-guide ul { padding-left: 22px; }
+.section-guide li { margin: 3px 0; }
+
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .entete nav a { padding: 0 10px; }
+  .entete nav { margin-left: 0; flex-basis: 100%; }
+  .olu { grid-template-columns: 56px minmax(0, 1fr); }
+  .olu-portrait { width: 56px; }
+}
+
+/* =====================================================================
+   Habillage « carnet n³ » — ÉCRAN SEULEMENT.
+   Tout ce qui est décor (papier ligné, marge, rubans, angles, ombres) est dans @media screen :
+   le PDF (WeasyPrint, media « print » + imprimer.css) ne le voit jamais.
+   ===================================================================== */
+.photo-legende { display: none; }
+
+@media screen {
+  :root { --papier: #f6f1e7; --papier-ligne: #e3dccd; --ruban: rgba(240, 214, 140, 0.78); }
+
+  /* A. Papier ligné : lignes de cahier tous les 32 px et marge rouge à gauche (fine sur téléphone).
+     Les cartes blanches (.carnet, .lot, .section-guide…) restent blanches par-dessus. */
+  body {
+    background-color: var(--papier);
+    background-image: repeating-linear-gradient(var(--papier) 0 31px, var(--papier-ligne) 31px 32px);
+  }
+  body::before {
+    content: '';
+    position: fixed; z-index: -1; top: 0; bottom: 0; pointer-events: none;
+    left: clamp(6px, calc((100vw - 1100px) / 2 - 8px), 34px);
+    border-left: 1px solid var(--marge);
+  }
+  @media (min-width: 600px) { body::before { border-left-width: 2px; } }
+
+  /* B. Photos « scotchées » : cadre blanc, ombre douce, angle de ±1°, ruban, légende en italique.
+     La classe .photo est posée par habillage.js sur les .image-etape existantes (rendu.mjs inchangé). */
+  .image-etape {
+    --angle: -1deg;
+    position: relative; margin: 26px 4px 20px; padding: 10px 10px 12px;
+    border-radius: 3px; background: #fff; color: var(--encre); text-decoration: none;
+    box-shadow: 0 1px 0 rgba(60, 40, 10, 0.08), 0 10px 22px -12px rgba(60, 40, 10, 0.45);
+    transform: rotate(var(--angle)); transition: transform 0.2s ease;
+  }
+  .section-guide p:nth-of-type(even) > .image-etape { --angle: 1deg; }
+  .image-etape::before {
+    content: ''; position: absolute; top: -13px; left: calc(50% - 46px); width: 92px; height: 26px;
+    background: var(--ruban); transform: rotate(3deg); box-shadow: 0 1px 2px rgba(60, 40, 10, 0.12);
+  }
+  .image-etape:hover, .image-etape:focus-visible { transform: none; }
+  /* Étapes 1, 4, 6 et 7 : l'image porte les annotations de polarité (broche 1 en orange…) :
+     elle reste droite, sans rognage. */
+  .image-etape[href*='/etape-1-'], .image-etape[href*='/etape-4-'],
+  .image-etape[href*='/etape-6-'], .image-etape[href*='/etape-7-'] { transform: none; }
+  .photo-legende { display: block; margin: 8px 2px 0; font-style: italic; font-size: 14px; line-height: 1.35; color: var(--encre-2); }
+
+  /* Point 0 : sur téléphone, une image d'étape de 1600 px réduite à 314 px est presque grise et
+     illisible. On la garde à une taille lisible et on la fait défiler d'un doigt (un appui l'ouvre en grand). */
+  @media (max-width: 700px) {
+    .image-etape { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; padding-top: 24px; }
+    .image-etape::before { top: 4px; }
+    .image-etape img { width: auto; max-width: none; min-width: 720px; }
+    .image-etape .photo-legende { position: sticky; left: 0; }
+    .image-etape .photo-legende::after { content: ' · glisse pour voir tout, touche pour agrandir'; font-style: normal; font-size: 13px; }
+  }
+
+  /* F. Cases à cocher : vraie <input type="checkbox"> (clavier, lecteur d'écran) habillée en case de carnet. */
+  input[type='checkbox'].coche, .case-controle input[type='checkbox'] {
+    -webkit-appearance: none; appearance: none; flex: none; margin: 0;
+    display: inline-grid; place-content: center; width: 28px; height: 28px;
+    border: 2px solid var(--encre); border-radius: 5px; background: #fff; cursor: pointer;
+    transform: rotate(-2deg);
+  }
+  input[type='checkbox'].coche:checked, .case-controle input[type='checkbox']:checked { background: var(--guide-fonce); border-color: var(--guide-fonce); }
+  input[type='checkbox'].coche:checked::after, .case-controle input[type='checkbox']:checked::after {
+    content: ''; width: 13px; height: 7px; border: 3px solid #fff; border-top: 0; border-right: 0; transform: translateY(-2px) rotate(-45deg);
+  }
+  input[type='checkbox'].coche:disabled, .case-controle input[type='checkbox']:disabled { opacity: 0.45; cursor: not-allowed; }
+  .case { border-radius: 4px; transform: rotate(-2deg); }
+
+  /* F. Tableaux : traits fins, entête sur fond papier, lignes alternées très pâles. */
+  table { border: 1px solid var(--trait); background: #fff; }
+  th, td { border: 1px solid var(--trait); }
+  th { background: var(--papier); border-bottom: 2px solid var(--trait); }
+  tbody tr:nth-child(even) td { background: #fcfaf5; }
+  .tableau { border-radius: 8px; }
+  @media (max-width: 700px) {
+    .tableau { overflow-x: auto; max-width: 100%; box-shadow: inset -14px 0 10px -12px rgba(60, 40, 10, 0.25); }
+    .tableau table:has(th:nth-child(4)) { min-width: 520px; }
+  }
+
+  /* F. Sommaire : table des matières de carnet (numéros en Raleway, points de conduite). */
+  .sommaire { columns: 1; list-style: none; padding: 0; margin: 8px 0 0; }
+  .sommaire li { margin: 0; break-inside: auto; }
+  .sommaire a {
+    display: flex; align-items: baseline; gap: 8px; min-height: 44px; padding: 8px 0;
+    color: var(--encre); text-decoration: none; font-weight: 600;
+  }
+  .sommaire a::after { content: ''; order: 2; flex: 1 1 24px; min-width: 24px; align-self: flex-end; margin-bottom: 0.45em; border-bottom: 2px dotted #c9bfa8; }
+  .sommaire a::before { content: '›'; order: 3; color: var(--guide-fonce); font-weight: 800; }
+  .sommaire a > * { order: 0; }
+  .sommaire a:hover { color: var(--guide-fonce); }
+  .sommaire a:hover .som-txt { text-decoration: underline; text-underline-offset: 3px; }
+  .som-txt::first-letter { text-transform: uppercase; }
+  .som-num { flex: none; min-width: 2.2em; font-family: Raleway, Cabin, sans-serif; font-weight: 800; color: var(--guide-fonce); }
+  nav.carnet > b { font-family: Raleway, Cabin, sans-serif; font-weight: 800; font-size: 20px; }
+
+  @media (prefers-reduced-motion: reduce) { .image-etape { transform: none; } .case, input[type='checkbox'].coche, .case-controle input[type='checkbox'] { transform: none; } }
+}
+
+/* =====================================================================
+   E. Accueil en couverture de carnet + menu — écran seulement (l'accueil n'est pas imprimé ; le menu
+   est masqué à l'impression par imprimer.css).
+   ===================================================================== */
+.nav-bientot { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; color: var(--encre-2); font-weight: 600; font-style: italic; cursor: default; }
+.nav-bientot small { font-size: 12px; font-style: normal; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--guide-pale); color: var(--guide-fonce); }
+
+@media screen {
+  .couverture { position: relative; display: grid; grid-template-columns: 22px minmax(0, 1fr); margin: 18px 0 8px; background: var(--carte); border-radius: 6px 18px 18px 6px; box-shadow: var(--ombre), 0 18px 36px -24px rgba(60, 40, 10, 0.5); overflow: hidden; }
+  .couverture-tranche { background: var(--guide); background-image: repeating-linear-gradient(#0000 0 22px, rgba(0, 0, 0, 0.18) 22px 26px); border-right: 2px solid rgba(0, 0, 0, 0.12); }
+  .couverture-corps { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 22px; align-items: center; padding: clamp(18px, 4vw, 36px) clamp(16px, 4vw, 40px); }
+  .couverture-logo { width: clamp(96px, 16vw, 144px); height: auto; }
+  .couverture-sur { margin: 0 0 4px; font-family: Raleway, Cabin, sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--guide-fonce); }
+  .couverture-titre h1 { margin: 0 0 10px; font-size: clamp(30px, 5.4vw, 48px); text-wrap: balance; }
+  .couverture-titre p:last-child { margin: 0; max-width: 40em; }
+  .couverture-olu { grid-column: 1 / -1; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: end; margin-top: 8px; }
+  .couverture-olu .olu-montre { width: 96px; }
+  .couverture-olu .bulle-olu { font-size: 18px; }
+
+  .onglets { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 22px 0 8px; align-items: stretch; }
+  .onglet { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 18px; background: var(--carte); color: var(--encre); text-decoration: none; border-radius: 14px 14px 10px 10px; border: 2px solid var(--trait); border-top: 8px solid var(--guide); box-shadow: var(--ombre); min-height: 44px; }
+  .onglet b { font-family: Raleway, Cabin, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.15; }
+  .onglet > span:not(.onglet-action) { color: var(--encre-2); font-size: 16px; line-height: 1.4; }
+  .onglet-action { margin-top: auto; padding-top: 8px; display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; color: var(--guide-fonce); }
+  .onglet-action::after { content: ' →'; margin-left: 6px; }
+  a.onglet:hover { border-color: var(--guide); }
+  .onglet-souder { background: var(--guide-pale); border-color: var(--guide); }
+  .onglet-bientot { border-style: dashed; border-top-style: solid; border-top-color: var(--trait); background: var(--papier); box-shadow: none; }
+  .onglet-bientot b { color: var(--encre-2); }
+}
+@media (max-width: 560px) {
+  .couverture-corps { grid-template-columns: minmax(0, 1fr); }
+  .couverture-logo { width: 88px; }
+  .couverture-olu { grid-template-columns: 72px minmax(0, 1fr); }
+  .couverture-olu .olu-montre { width: 72px; }
+}
+
+/* Bulle d'Olu (accueil et mode Souder) et portrait « montre du doigt » — écran seulement. */
+@media screen {
+  .olu-montre { width: 72px; height: auto; border-radius: 50%; border: 3px solid #fff; background: #fff; box-shadow: 0 3px 8px -4px rgba(0, 0, 0, 0.4); }
+  .bulle-olu { position: relative; margin: 0; padding: 10px 14px; background: var(--guide-pale); border: 2px solid var(--guide); border-radius: 16px; font-family: Raleway, Cabin, sans-serif; font-weight: 700; font-size: 18px; }
+  .bulle-olu::before { content: ''; position: absolute; left: -9px; bottom: 18px; width: 14px; height: 14px; background: var(--guide-pale); border-left: 2px solid var(--guide); border-bottom: 2px solid var(--guide); transform: rotate(45deg); }
+  .bulle-olu .olu-nom { margin-bottom: 2px; }
+}
+
+/* Page « Imprimer » : liens en pastilles (cibles d'au moins 44 px). */
+@media screen {
+  .actions-tuile { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .lien-pastille { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 2px solid var(--guide-fonce); border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; background: var(--carte); color: var(--guide-fonce); }
+  .lien-pastille:first-child { background: var(--guide-plein); border-color: var(--guide-plein); color: var(--guide-encre); }
+  .tuile .actions-tuile { color: inherit; }
+}
+
+/* Alternatives à la valeur posée (bonne / correcte / limite) : texte petit, sous la valeur. */
+.lot-alt, .fiche-alt, .ex-alt { font-size: 13px; color: var(--encre-2); margin: 2px 0; }
+.depart-ligne .lot-alt, .depart-ligne .lot-tol-ref { flex-basis: 100%; font-size: 13px; color: var(--encre-2); }
+.depart-ligne .lot-tol { font-size: 13px; }
+.lot-detail .lot-tol-ref, .lot-detail .lot-alt { display: block; }
+.reprendre small.lot-alt { color: var(--encre-2); font-weight: 400; }
+.reprendre .lot-tol { font-size: 13px; }
+.reprendre-piece { margin: 0 0 6px; }
+.reprendre-piece small { display: block; color: var(--encre-2); font-size: 13px; }
+
+/* Alternatives : repliées par défaut, dépliables au clic. */
+details.alt { margin: 4px 0; font-size: 13px; color: var(--encre-2); }
+details.alt > summary { cursor: pointer; font-weight: 700; min-height: 24px; }
+details.alt > p { margin: 4px 0 6px; }
+.depart-ligne details.alt { flex-basis: 100%; }

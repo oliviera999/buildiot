@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D5 · n3pp · buildiot n³</title>
+<meta name="description" content="Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).">
+<link rel="icon" href="/img/logos/n3-n3pp.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/glossaire.css">
+
+<link rel="stylesheet" href="/css/imprimer.css" media="print">
+</head>
+<body data-guide="n3pp">
+<header class="entete">
+  <div class="in">
+    <a class="marque" href="/">
+      <img src="/img/logos/n3-n3pp.png" alt="Logo n³" width="36" height="39">
+      <span><b>buildiot</b><span>Guides de soudure n3-universal</span></span>
+    </a>
+    
+    
+    <nav aria-label="Modes">
+      <a href="/souder/" aria-current="page">Souder</a>
+      <a href="/imprimer/" >Imprimer</a>
+      <a href="/composants/" >Composants</a>
+      <a href="/explorer/" >Explorer</a>
+      
+      <a href="/glossaire/" >Glossaire</a>
+    </nav>
+    
+    
+<link rel="stylesheet" href="/css/compte.css">
+<div class="connexion" id="connexion" data-api="https://foretmap.olution.info" hidden>
+  <div data-hors>
+    <button type="button" class="btn connexion-bouton" data-action="connecter">Se connecter avec ForêtMap</button>
+  </div>
+  <div data-dedans hidden>
+    <span class="connexion-nom" title="Connecté avec ForêtMap : l'avancement des cartes se synchronise"><span class="connexion-temoin" aria-hidden="true"></span><span data-prenom></span></span>
+    <a class="connexion-lien" href="/compte/cartes/" data-enseignant hidden>Cartes</a>
+    <button type="button" class="connexion-lien" data-action="deconnecter">Se déconnecter</button>
+  </div>
+  <form data-code hidden>
+    <label for="connexion-code">Code de double authentification</label>
+    <input id="connexion-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+    <button type="submit" class="btn">Valider</button>
+    <button type="button" class="connexion-lien" data-action="annuler-code">Annuler</button>
+  </form>
+  <p class="connexion-message" data-message role="status" hidden></p>
+</div>
+<script defer src="/js/compte.js"></script>
+
+  </div>
+</header>
+<main class="page" id="contenu">
+<link rel="stylesheet" href="/css/piece.css">
+<article class="fiche" data-ref="D5">
+  <p class="fiche-fil"><a href="/souder/n3pp/">← Revenir au mode Souder</a> · <a href="/piece/n3pp/">Toutes les pièces n3pp</a></p>
+
+  <header class="carnet fiche-tete">
+    <h1><span class="fiche-ref">D5</span> <span class="fiche-valeur">1N5822</span></h1>
+    <p class="fiche-infos">
+      <a class="gl" href="/glossaire/#n3pp" data-gl="n3pp">n3pp</a> · <a href="/guide/n3pp/#etape-1">étape 1 : Résistances et diodes</a>
+    </p>
+    <p class="fiche-etiquettes">
+      <span class="etiquette fiche-polarisee"><a class="gl" href="/glossaire/#polarite" data-gl="polarite">polarisée</a></span>
+      <span class="etiquette fiche-alim"><a class="gl" href="/glossaire/#alimentation" data-gl="alimentation">alimentation</a></span>
+      
+    </p>
+    <p class="fiche-sens"><b>Sens :</b> bague (<a class="gl" href="/glossaire/#anode-cathode" data-gl="anode-cathode">cathode</a>) côté <a class="gl" href="/glossaire/#pastille" data-gl="pastille">pastille</a> 1 (carrée) ; repère K <a class="gl" href="/glossaire/#serigraphie" data-gl="serigraphie">sérigraphié</a></p>
+    
+    <details class="alt fiche-alt"><summary>Alternatives</summary><p>SR360 ou SB340 (bonne : <a class="gl" href="/glossaire/#schottky" data-gl="schottky">Schottky</a> 3 A, même boîtier <a class="gl" href="/glossaire/#boitiers-diodes" data-gl="boitiers-diodes">DO-201</a>) ; 1N4007 (à éviter : chute de 0,8 V trop forte) ; 1N5819 (à éviter : 1 A seulement) — une <a class="gl" href="/glossaire/#schottky" data-gl="schottky">Schottky</a> 3 A 40 V convient ; d&#39;après <a class="gl" href="/glossaire/#commande" data-gl="commande">COMMANDE</a>.md et achats/prix.py de la carte [estimé]</p><p><small>bonne = équivalente ou voisine de la valeur posée ; correcte = convient, avec la réserve écrite ; limite = au bord de la plage ou à défaut ; à éviter = déconseillée.</small></p></details>
+  </header>
+
+
+  <section class="carnet fiche-generique">
+    <h2>À quoi sert D5 ?</h2>
+    <p>D5 est une <a class="gl" href="/glossaire/#diode" data-gl="diode">diode</a> <a class="gl" href="/glossaire/#schottky" data-gl="schottky">Schottky</a> (<a class="gl" href="/glossaire/#schottky" data-gl="schottky">1N5822</a>). Une diode laisse passer le <a class="gl" href="/glossaire/#courant" data-gl="courant">courant</a> dans un seul sens, comme un clapet. Sur la carte, D5 est placée entre le 5 V de la carte et le <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a> ; sur <a class="gl" href="/glossaire/#n3pp" data-gl="n3pp">n3pp</a>, le <a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">cavalier</a> <a class="gl" href="/glossaire/#jp22" data-gl="jp22">JP22</a> est posé et la contourne. Elle se soude quand même, car la carte est la même pour tous les profils. Elle a un sens : la bague (la <a class="gl" href="/glossaire/#anode-cathode" data-gl="anode-cathode">cathode</a>, K) se place du côté de la <a class="gl" href="/glossaire/#repere-de-sens" data-gl="repere-de-sens">marque K</a> de la carte.</p>
+
+  </section>
+
+  
+  <aside class="fiche-avertissement" aria-label="Avertissement du guide">
+    <h2>Pièce d'alimentation : l'avertissement du guide</h2>
+    <p><strong>Règle.</strong> Si une <a class="gl" href="/glossaire/#piece-d-alimentation" data-gl="piece-d-alimentation">pièce d'alimentation</a> est dans la liste « <a class="gl" href="/glossaire/#a-reprendre" data-gl="a-reprendre">À reprendre</a> », <strong>la <a class="gl" href="/glossaire/#mise-sous-tension" data-gl="mise-sous-tension">mise sous tension</a> est interdite</strong>. Pas de source branchée, pas de <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a> enfiché, pas d'<a class="gl" href="/glossaire/#usb" data-gl="usb">USB</a>. La liste ci-dessous est une proposition à valider.</p>
+
+    
+    <h3>Sécurité (n3pp)</h3>
+    <ul>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span><a class="gl" href="/glossaire/#jp22" data-gl="jp22">JP22</a> est posé : <strong>jamais le câble <a class="gl" href="/glossaire/#usb" data-gl="usb">USB</a> du <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a> en même temps que le <a class="gl" href="/glossaire/#bloc-5v" data-gl="bloc-5v">chargeur</a>.</strong> Les deux sources se retrouveraient reliées à travers la seule <a class="gl" href="/glossaire/#diode" data-gl="diode">diode</a> du DevKit.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Le <a class="gl" href="/glossaire/#jack" data-gl="jack">jack</a> J2 reçoit du <strong>5 V</strong> seulement. Un <a class="gl" href="/glossaire/#pas-de-12v" data-gl="pas-de-12v">bloc 12 V</a> a la même fiche : lis l'étiquette du bloc avant de le brancher.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Aucun <a class="gl" href="/glossaire/#secteur-230v" data-gl="secteur-230v">230 V</a> sur la carte. Si la pompe fonctionne en <a class="gl" href="/glossaire/#secteur-230v" data-gl="secteur-230v">230 V</a>, un adulte câble le <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">module relais</a>. Tu ne touches jamais à un fil <a class="gl" href="/glossaire/#secteur-230v" data-gl="secteur-230v">230 V</a>.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Le <a class="gl" href="/glossaire/#bloc-5v" data-gl="bloc-5v">chargeur</a> ne se branche qu'après les <a class="gl" href="/glossaire/#controles" data-gl="controles">contrôles</a> du Guide commun : C1 à C7 d'abord, carte débranchée ; puis le <a class="gl" href="/glossaire/#bloc-5v" data-gl="bloc-5v">chargeur</a> est branché pour C8 et C9, sous la <a class="gl" href="/glossaire/#adulte-encadrant" data-gl="adulte-encadrant">surveillance d'un adulte</a>.</li>
+</ul>
+
+    
+    <p class="fiche-renvoi">La liste dont parle la règle est dans le guide commun. Voir le <a href="/guide/commun/#8-pieces-d-alimentation-et-page-a-reprendre">guide commun, section « 8. Pièces d&#39;alimentation et page « À reprendre » »</a> et l'<a href="/guide/n3pp/#ouverture-ce-que-tu-poses-sur-n3pp">ouverture du guide n3pp</a>.</p>
+  </aside>
+  
+
+  <details class="carnet fiche-plus-loin">
+    <summary>Pour aller plus loin</summary>
+    <div class="fiche-plus-loin-corps">
+      <p><strong>À quoi elle est reliée.</strong> Son <a class="gl" href="/glossaire/#anode-cathode" data-gl="anode-cathode">anode</a> est sur le <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> <code>+5V</code> de la carte, sa cathode (la bague) sur <code>VIN_5V</code>, la <a class="gl" href="/glossaire/#broche" data-gl="broche">broche</a> 5 V du <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a>. Le <a class="gl" href="/glossaire/#condensateur" data-gl="condensateur">condensateur</a> C14 est juste derrière elle, côté DevKit. Le <a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">cavalier</a> <a class="gl" href="/glossaire/#jp22" data-gl="jp22">JP22</a> est branché <a class="gl" href="/glossaire/#serie-parallele" data-gl="serie-parallele">en parallèle</a> de D5 : posé, il la court-circuite.</p>
+<p><strong>Pourquoi JP22 la contourne sur <a class="gl" href="/glossaire/#n3pp" data-gl="n3pp">n3pp</a>.</strong> D5 perd 0,3 à 0,45 V <span class="preuve">simulé</span>. Avec un <a class="gl" href="/glossaire/#bloc-5v" data-gl="bloc-5v">chargeur</a> à 5,0 V, le régulateur du DevKit n'aurait plus assez de marge : elle tomberait à −0,15 V dans le pire cas <span class="preuve">simulé</span>. Avec JP22 posé, le <a class="gl" href="/glossaire/#courant" data-gl="courant">courant</a> passe par le cavalier et la marge remonte à +0,32 V <span class="preuve">simulé</span>.</p>
+<p><strong>Le prix à payer.</strong> Sans D5 dans le circuit, plus rien n'empêche le 5 V du câble <a class="gl" href="/glossaire/#usb" data-gl="usb">USB</a> du DevKit de rencontrer celui du <a class="gl" href="/glossaire/#bloc-5v" data-gl="bloc-5v">chargeur</a>, à part la petite <a class="gl" href="/glossaire/#diode" data-gl="diode">diode</a> du DevKit, que la carte ne maîtrise pas. D'où la règle de n3pp : jamais le câble USB du DevKit en même temps que le <a class="gl" href="/glossaire/#bloc-5v" data-gl="bloc-5v">chargeur</a>.</p>
+<p><strong>Pourquoi la poser quand même.</strong> La carte est la même pour les quatre profils, et D5 reprend son rôle de clapet si JP22 est un jour ôté (par exemple avec une source réglée plus haut). Elle compte comme <a class="gl" href="/glossaire/#piece-d-alimentation" data-gl="piece-d-alimentation">pièce d'alimentation</a> : sans elle et sans JP22, le DevKit ne serait plus alimenté par la carte.</p>
+<p><strong>Pourquoi une <a class="gl" href="/glossaire/#schottky" data-gl="schottky">1N5822</a>.</strong> C'est une diode <a class="gl" href="/glossaire/#schottky" data-gl="schottky">Schottky</a> prévue pour 3 A : une faible <a class="gl" href="/glossaire/#chute-de-tension" data-gl="chute-de-tension">chute de tension</a> et assez de réserve pour le courant du DevKit. Sa <a class="gl" href="/glossaire/#patte" data-gl="patte">patte</a> épaisse demande de chauffer un peu plus longtemps.</p>
+
+      
+      <h3>Brochage (données de la carte)</h3>
+      <div class="tableau"><table class="fiche-nets">
+        <thead><tr><th>Pastille</th><th>Reliée à</th></tr></thead>
+        <tbody><tr><td>1</td><td><code>VIN_5V</code></td></tr><tr><td>2</td><td><code>+5V</code></td></tr></tbody>
+      </table></div>
+      
+      <p class="fiche-donnees"><a class="gl" href="/glossaire/#empreinte" data-gl="empreinte">Empreinte</a> <code>D_DO-201AD_P15.24mm_Horizontal</code></p>
+    </div>
+  </details>
+
+  
+  <nav class="carnet fiche-voir" aria-label="Voir aussi">
+    <h2>Voir aussi</h2>
+    <ul><li><a href="/piece/n3pp/JP22/"><b>JP22</b> Jumper USB SEUL</a></li><li><a href="/piece/n3pp/C14/"><b>C14</b> 220u/16V <small class="tol-tolerant">(tolérant : 100–470 µF [estimé])</small></a></li><li><a href="/piece/n3pp/Q12/"><b>Q12</b> IRF4905</a></li><li><a href="/piece/n3pp/D12/"><b>D12</b> 1.5KE6.8A</a></li></ul>
+  </nav>
+  
+
+  
+  <figure class="carnet fiche-pastille">
+    <a href="/guide/n3pp/#etape-1">
+      <img src="/img/n3pp/etape-1-resistances-diodes-800.webp" alt="Image de l'étape 1 : Résistances et diodes" width="800" height="309" loading="lazy">
+    </a>
+    <figcaption>D5 se pose à l'étape 1. <a href="/guide/n3pp/#etape-1">Ouvrir l'étape dans le guide</a></figcaption>
+  </figure>
+  
+
+  <p class="fiche-retour"><a class="btn plein grand" href="/souder/n3pp/">Revenir au mode Souder</a></p>
+</article>
+
+</main>
+<footer class="pied">
+  <div class="in">
+    Carte n3-universal rev 0.3.0 ·
+    données <code>oliviera999/n3_firmwires</code> @ f84a971 (2026-12-09) ·
+    projet n³, lycée Lyautey.
+    Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
+  </div>
+</footer>
+<script src="/js/habillage.js" defer></script>
+<script src="/js/glossaire.js" defer></script>
+
+</body>
+</html>

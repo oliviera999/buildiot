@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R6 · ffp5cs 230 V · buildiot n³</title>
+<meta name="description" content="Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).">
+<link rel="icon" href="/img/logos/n3-ffp5cs-230v.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/glossaire.css">
+
+<link rel="stylesheet" href="/css/imprimer.css" media="print">
+</head>
+<body data-guide="ffp5cs-230v">
+<header class="entete">
+  <div class="in">
+    <a class="marque" href="/">
+      <img src="/img/logos/n3-ffp5cs-230v.png" alt="Logo n³" width="36" height="39">
+      <span><b>buildiot</b><span>Guides de soudure n3-universal</span></span>
+    </a>
+    
+    
+    <nav aria-label="Modes">
+      <a href="/souder/" aria-current="page">Souder</a>
+      <a href="/imprimer/" >Imprimer</a>
+      <a href="/composants/" >Composants</a>
+      <a href="/explorer/" >Explorer</a>
+      
+      <a href="/glossaire/" >Glossaire</a>
+    </nav>
+    
+    
+<link rel="stylesheet" href="/css/compte.css">
+<div class="connexion" id="connexion" data-api="https://foretmap.olution.info" hidden>
+  <div data-hors>
+    <button type="button" class="btn connexion-bouton" data-action="connecter">Se connecter avec ForêtMap</button>
+  </div>
+  <div data-dedans hidden>
+    <span class="connexion-nom" title="Connecté avec ForêtMap : l'avancement des cartes se synchronise"><span class="connexion-temoin" aria-hidden="true"></span><span data-prenom></span></span>
+    <a class="connexion-lien" href="/compte/cartes/" data-enseignant hidden>Cartes</a>
+    <button type="button" class="connexion-lien" data-action="deconnecter">Se déconnecter</button>
+  </div>
+  <form data-code hidden>
+    <label for="connexion-code">Code de double authentification</label>
+    <input id="connexion-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+    <button type="submit" class="btn">Valider</button>
+    <button type="button" class="connexion-lien" data-action="annuler-code">Annuler</button>
+  </form>
+  <p class="connexion-message" data-message role="status" hidden></p>
+</div>
+<script defer src="/js/compte.js"></script>
+
+  </div>
+</header>
+<main class="page" id="contenu">
+<link rel="stylesheet" href="/css/piece.css">
+<article class="fiche" data-ref="R6">
+  <p class="fiche-fil"><a href="/souder/ffp5cs-230v/">← Revenir au mode Souder</a> · <a href="/piece/ffp5cs-230v/">Toutes les pièces ffp5cs 230 V</a></p>
+
+  <header class="carnet fiche-tete">
+    <h1><span class="fiche-ref">R6</span> <span class="fiche-valeur">10k</span> <span class="fiche-valeur-tol tol-tolerant">(tolérant : 4,7–22 kΩ [estimé])</span></h1>
+    <p class="fiche-infos">
+      <a class="gl" href="/glossaire/#ffp5cs-230v" data-gl="ffp5cs-230v">ffp5cs 230 V</a> · <a href="/guide/ffp5cs-230v/#etape-1">étape 1 : Résistances et diodes</a>
+    </p>
+    <p class="fiche-etiquettes">
+      
+      
+      <span class="etiquette fiche-neutre">sans sens</span>
+    </p>
+    
+    
+    <div class="fiche-tolerance tol-tolerant">
+      <p><span class="etiquette tol-tolerant">Valeur tolérante</span>
+        <span class="fiche-tol-legende">Une valeur voisine, dans la plage ci-dessous, fait le même travail.</span></p>
+      <p><b>Plage acceptée :</b> 4,7–22 kΩ <span class="preuve">estimé</span></p>
+            <p><b><a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">Bagues</a> de la valeur posée</b> (4 <a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">bagues</a>, 5 %) : marron, noir, orange, or.</p>
+    </div>
+    
+    <details class="alt fiche-alt"><summary>Alternatives</summary><p>12 kΩ (bonne), 8,2 kΩ (bonne), 6,8 kΩ (correcte), 15 kΩ (correcte), 5,6 kΩ (correcte) [estimé]</p><p><small>bonne = équivalente ou voisine de la valeur posée ; correcte = convient, avec la réserve écrite ; limite = au bord de la plage ou à défaut ; à éviter = déconseillée.</small></p></details>
+  </header>
+
+
+  <section class="carnet fiche-generique">
+    <h2>À quoi sert R6 ?</h2>
+    <p>R6 est une <a class="gl" href="/glossaire/#resistance" data-gl="resistance">résistance</a> de 10 kΩ (tolérant : 4,7–22 kΩ <span class="preuve">estimé</span>), qui relie la <a class="gl" href="/glossaire/#commande" data-gl="commande">commande</a> du canal K2 (la pompe du <a class="gl" href="/glossaire/#reservoir" data-gl="reservoir">réservoir</a>) à la <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a>. On l'appelle une résistance de rappel : elle tire la ligne vers le bas quand rien ne la pilote. Grâce à elle, le <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">module relais</a> reste au repos tant que l'<a class="gl" href="/glossaire/#esp32" data-gl="esp32">ESP32</a> n'a pas démarré, pendant un <a class="gl" href="/glossaire/#televersement" data-gl="televersement">téléversement</a>, ou si le fil S est coupé côté carte. Une résistance n'a pas de sens. Valeur tolérante : un rappel à la masse doit seulement tenir la ligne à zéro quand rien ne la pilote, donc une valeur voisine convient, ni trop petite ni trop grande.</p>
+
+  </section>
+
+  
+
+  <details class="carnet fiche-plus-loin">
+    <summary>Pour aller plus loin</summary>
+    <div class="fiche-plus-loin-corps">
+      <p><strong>À quoi elle est reliée.</strong> Une <a class="gl" href="/glossaire/#patte" data-gl="patte">patte</a> de R6 va à la ligne <code>CMD2</code>, l'autre à <code>GND</code>. Sur <code>CMD2</code> se trouvent aussi R2 (470 Ω, qui la relie à la <a class="gl" href="/glossaire/#broche" data-gl="broche">broche</a> <code>K2</code> du <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a>), la <a class="gl" href="/glossaire/#bornier" data-gl="bornier">borne</a> S du bornier J40 et la broche centrale de JP6.</p>
+<p><strong>Comment elle travaille.</strong> Un <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">module relais</a> actif à l'<a class="gl" href="/glossaire/#etat-haut-bas" data-gl="etat-haut-bas">état haut</a> colle quand son entrée S monte. Pendant le démarrage de l'<a class="gl" href="/glossaire/#esp32" data-gl="esp32">ESP32</a>, la broche n'est pas encore pilotée : elle peut <a class="gl" href="/glossaire/#flottante" data-gl="flottante">flotter</a> ou être tirée vers 3,3 V par une <a class="gl" href="/glossaire/#resistance" data-gl="resistance">résistance</a> interne. R6 tient alors la ligne bas. Dans la <a class="gl" href="/glossaire/#simule" data-gl="simule">simulation</a>, avec le <a class="gl" href="/glossaire/#module" data-gl="module">module</a> le plus sensible et une broche tirée vers 3,3 V par 45 kΩ, la ligne monte à 0,57 V et la <a class="gl" href="/glossaire/#bobine" data-gl="bobine">bobine</a> reçoit 1,4 mA : le <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> reste au repos <span class="preuve">simulé</span>. Avec 30 kΩ au lieu de 45 kΩ, la bobine reçoit 0,68 V, très loin des 3,75 V au plus qu'il faut pour coller <span class="preuve">simulé</span>. Quand la broche passe à l'état haut, R6 ne prend que 0,33 mA sous 3,3 V <span class="preuve">calculé</span>.</p>
+<p><strong>Sans elle.</strong> Avec la même broche tirée par 45 kΩ mais sans R6, la <a class="gl" href="/glossaire/#simule" data-gl="simule">simulation</a> donne 24 mA dans la bobine et 1,7 V dessus <span class="preuve">simulé</span> : c'est ce que le rappel évite. Un fil S coupé laisserait aussi l'entrée du module flotter, et le <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> pourrait coller au hasard.</p>
+<p><strong>Pourquoi 10 kΩ.</strong> Assez petite pour dominer les résistances de tirage internes de l'<a class="gl" href="/glossaire/#esp32" data-gl="esp32">ESP32</a> au démarrage, assez grande pour ne presque rien prendre à la broche en fonctionnement normal. Ces chiffres supposent le module décrit dans <a class="gl" href="/glossaire/#fiche-modules-relais" data-gl="fiche-modules-relais">MODULES_RELAIS</a>.md, pas encore contrôlé sur un exemplaire <mark class="a-verifier">à vérifier</mark>.</p>
+<p><strong><a class="gl" href="/glossaire/#precise-tolerante" data-gl="precise-tolerante">Précise ou tolérante</a> ?</strong> Tolérante. Un rappel à la <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a> n'a pas de valeur exacte à respecter : il doit seulement tenir la ligne à zéro quand rien ne la pilote. Toute valeur de 4,7–22 kΩ convient <span class="preuve">estimé</span>. Trop petite, la résistance laisse passer plus de <a class="gl" href="/glossaire/#courant" data-gl="courant">courant</a> et pèse sur la broche qui <a class="gl" href="/glossaire/#commande" data-gl="commande">commande</a> la ligne ; trop grande, elle tient mal la ligne face aux <a class="gl" href="/glossaire/#bruit-parasites" data-gl="bruit-parasites">parasites</a> et aux petites fuites <span class="preuve">estimé</span>.</p>
+
+      
+      <h3>Brochage (données de la carte)</h3>
+      <div class="tableau"><table class="fiche-nets">
+        <thead><tr><th>Pastille</th><th>Reliée à</th></tr></thead>
+        <tbody><tr><td>1</td><td><code>CMD2</code></td></tr><tr><td>2</td><td><code>GND</code></td></tr></tbody>
+      </table></div>
+      
+      <p class="fiche-donnees"><a class="gl" href="/glossaire/#empreinte" data-gl="empreinte">Empreinte</a> <code>R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</code></p>
+    </div>
+  </details>
+
+  
+  <nav class="carnet fiche-voir" aria-label="Voir aussi">
+    <h2>Voir aussi</h2>
+    <ul><li><a href="/piece/ffp5cs-230v/J40/"><b>J40</b> Bornier_5.08</a></li><li><a href="/piece/ffp5cs-230v/R2/"><b>R2</b> 470 <small class="tol-tolerant">(tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé])</small></a></li></ul>
+  </nav>
+  
+
+  
+  <figure class="carnet fiche-pastille">
+    <a href="/guide/ffp5cs-230v/#etape-1">
+      <img src="/img/ffp5cs-230v/etape-1-resistances-diodes-800.webp" alt="Image de l'étape 1 : Résistances et diodes" width="800" height="309" loading="lazy">
+    </a>
+    <figcaption>R6 se pose à l'étape 1. <a href="/guide/ffp5cs-230v/#etape-1">Ouvrir l'étape dans le guide</a></figcaption>
+  </figure>
+  
+
+  <p class="fiche-retour"><a class="btn plein grand" href="/souder/ffp5cs-230v/">Revenir au mode Souder</a></p>
+</article>
+
+</main>
+<footer class="pied">
+  <div class="in">
+    Carte n3-universal rev 0.3.0 ·
+    données <code>oliviera999/n3_firmwires</code> @ f84a971 (2026-12-09) ·
+    projet n³, lycée Lyautey.
+    Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
+  </div>
+</footer>
+<script src="/js/habillage.js" defer></script>
+<script src="/js/glossaire.js" defer></script>
+
+</body>
+</html>

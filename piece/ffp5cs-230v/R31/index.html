@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R31 · ffp5cs 230 V · buildiot n³</title>
+<meta name="description" content="Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).">
+<link rel="icon" href="/img/logos/n3-ffp5cs-230v.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/glossaire.css">
+
+<link rel="stylesheet" href="/css/imprimer.css" media="print">
+</head>
+<body data-guide="ffp5cs-230v">
+<header class="entete">
+  <div class="in">
+    <a class="marque" href="/">
+      <img src="/img/logos/n3-ffp5cs-230v.png" alt="Logo n³" width="36" height="39">
+      <span><b>buildiot</b><span>Guides de soudure n3-universal</span></span>
+    </a>
+    
+    
+    <nav aria-label="Modes">
+      <a href="/souder/" aria-current="page">Souder</a>
+      <a href="/imprimer/" >Imprimer</a>
+      <a href="/composants/" >Composants</a>
+      <a href="/explorer/" >Explorer</a>
+      
+      <a href="/glossaire/" >Glossaire</a>
+    </nav>
+    
+    
+<link rel="stylesheet" href="/css/compte.css">
+<div class="connexion" id="connexion" data-api="https://foretmap.olution.info" hidden>
+  <div data-hors>
+    <button type="button" class="btn connexion-bouton" data-action="connecter">Se connecter avec ForêtMap</button>
+  </div>
+  <div data-dedans hidden>
+    <span class="connexion-nom" title="Connecté avec ForêtMap : l'avancement des cartes se synchronise"><span class="connexion-temoin" aria-hidden="true"></span><span data-prenom></span></span>
+    <a class="connexion-lien" href="/compte/cartes/" data-enseignant hidden>Cartes</a>
+    <button type="button" class="connexion-lien" data-action="deconnecter">Se déconnecter</button>
+  </div>
+  <form data-code hidden>
+    <label for="connexion-code">Code de double authentification</label>
+    <input id="connexion-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+    <button type="submit" class="btn">Valider</button>
+    <button type="button" class="connexion-lien" data-action="annuler-code">Annuler</button>
+  </form>
+  <p class="connexion-message" data-message role="status" hidden></p>
+</div>
+<script defer src="/js/compte.js"></script>
+
+  </div>
+</header>
+<main class="page" id="contenu">
+<link rel="stylesheet" href="/css/piece.css">
+<article class="fiche" data-ref="R31">
+  <p class="fiche-fil"><a href="/souder/ffp5cs-230v/">← Revenir au mode Souder</a> · <a href="/piece/ffp5cs-230v/">Toutes les pièces ffp5cs 230 V</a></p>
+
+  <header class="carnet fiche-tete">
+    <h1><span class="fiche-ref">R31</span> <span class="fiche-valeur">470</span> <span class="fiche-valeur-tol tol-tolerant">(tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé])</span></h1>
+    <p class="fiche-infos">
+      <a class="gl" href="/glossaire/#ffp5cs-230v" data-gl="ffp5cs-230v">ffp5cs 230 V</a> · <a href="/guide/ffp5cs-230v/#etape-1">étape 1 : Résistances et diodes</a>
+    </p>
+    <p class="fiche-etiquettes">
+      
+      
+      <span class="etiquette fiche-neutre">sans sens</span>
+    </p>
+    
+    
+    <div class="fiche-tolerance tol-tolerant">
+      <p><span class="etiquette tol-tolerant">Valeur tolérante</span>
+        <span class="fiche-tol-legende">Une valeur voisine, dans la plage ci-dessous, fait le même travail.</span></p>
+      <p><b>Plage acceptée :</b> 330–560 Ω, jamais ≥ 1 kΩ <span class="preuve">estimé</span></p>
+            <p><b><a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">Bagues</a> de la valeur posée</b> (4 <a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">bagues</a>, 5 %) : jaune, violet, marron, or.</p>
+    </div>
+    
+    <details class="alt fiche-alt"><summary>Alternatives</summary><p>560 Ω (bonne), 390 Ω (bonne), 330 Ω (limite) [estimé]</p><p><small>bonne = équivalente ou voisine de la valeur posée ; correcte = convient, avec la réserve écrite ; limite = au bord de la plage ou à défaut ; à éviter = déconseillée.</small></p></details>
+  </header>
+
+
+  <section class="carnet fiche-generique">
+    <h2>À quoi sert R31 ?</h2>
+    <p>R31 est une <a class="gl" href="/glossaire/#resistance" data-gl="resistance">résistance</a> de 470 Ω (tolérant : 330–560 Ω, jamais ≥ 1 kΩ <span class="preuve">estimé</span>). Elle se place entre la <a class="gl" href="/glossaire/#broche" data-gl="broche">broche</a> du <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a> qui <a class="gl" href="/glossaire/#commande" data-gl="commande">commande</a> le canal K6 (la sortie « AUX2 ») et la <a class="gl" href="/glossaire/#bornier" data-gl="bornier">borne</a> S du bornier J44, où se branche un <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">module relais</a> du commerce. Elle limite le <a class="gl" href="/glossaire/#courant" data-gl="courant">courant</a> qui peut passer dans la broche du DevKit si quelque chose la contredit. Une résistance n'a pas de sens : elle se pose dans un sens ou dans l'autre. Valeur tolérante : elle ne fixe aucune mesure, elle limite seulement un courant, donc une valeur voisine convient, tant qu'elle reste sous 1 kΩ (au-delà, le <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">module relais</a> ne colle plus au pire cas <span class="preuve">simulé</span>).</p>
+
+  </section>
+
+  
+
+  <details class="carnet fiche-plus-loin">
+    <summary>Pour aller plus loin</summary>
+    <div class="fiche-plus-loin-corps">
+      <p><strong>À quoi elle est reliée.</strong> Une <a class="gl" href="/glossaire/#patte" data-gl="patte">patte</a> de R31 va au <a class="gl" href="/glossaire/#signal" data-gl="signal">signal</a> <code>K6</code>, la <a class="gl" href="/glossaire/#broche" data-gl="broche">broche</a> du <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a> qui <a class="gl" href="/glossaire/#commande" data-gl="commande">commande</a> ce canal (GPIO25 sur le DevKit WROOM, GPIO45 sur le DevKit S3). L'autre patte va au signal <code>CMD6</code>, qui rejoint la <a class="gl" href="/glossaire/#bornier" data-gl="bornier">borne</a> S de J44 et le <a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">cavalier</a> JP10. R32 (10 kΩ) relie aussi <code>CMD6</code> à la <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a>.</p>
+<p><strong>Comment ça marche.</strong> Le <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">module relais</a> est un petit circuit du commerce, actif à l'<a class="gl" href="/glossaire/#etat-haut-bas" data-gl="etat-haut-bas">état haut</a> : quand sa borne S est à l'état haut, son <a class="gl" href="/glossaire/#transistor" data-gl="transistor">transistor</a> colle le <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a>. R31 laisse passer ce signal, mais borne le <a class="gl" href="/glossaire/#courant" data-gl="courant">courant</a>. <a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">Sans cavalier</a> sur JP10 (position <a class="gl" href="/glossaire/#auto" data-gl="auto">AUTO</a>), le courant dans la broche reste faible : 1,8 mA <span class="preuve">simulé</span>. Si un cavalier force l'arrêt (côté OFF) alors que le <a class="gl" href="/glossaire/#firmware" data-gl="firmware">firmware</a> demande la marche, la broche débite dans R31 : 6,5 mA <span class="preuve">simulé</span>, sans danger pour elle.</p>
+<p><strong>Sans elle.</strong> Un cavalier posé à l'envers du <a class="gl" href="/glossaire/#firmware" data-gl="firmware">firmware</a> relierait la broche directement à la masse, sans rien pour limiter le courant : la broche du DevKit pourrait être abîmée.</p>
+<p><strong>Pourquoi 470 Ω.</strong> Elle ne doit pas être trop grande : le <a class="gl" href="/glossaire/#module" data-gl="module">module</a> tire un petit courant sur S, et il faut que son transistor conduise franchement. La <a class="gl" href="/glossaire/#simule" data-gl="simule">simulation</a> du canal le montre : avec 470 Ω le transistor <a class="gl" href="/glossaire/#conduit-bloque" data-gl="conduit-bloque">sature</a> dans le cas défavorable, alors qu'avec 1 kΩ il n'est plus <a class="gl" href="/glossaire/#conduit-bloque" data-gl="conduit-bloque">saturé</a> dans ce même cas <span class="preuve">simulé</span>. K6 n'a pas de position ON sur JP10, parce que GPIO45 du S3 ne doit pas être tiré vers le haut au démarrage.</p>
+<p><strong><a class="gl" href="/glossaire/#precise-tolerante" data-gl="precise-tolerante">Précise ou tolérante</a> ?</strong> Tolérante. Cette <a class="gl" href="/glossaire/#resistance" data-gl="resistance">résistance</a> ne fixe aucune mesure : elle limite un courant, et plusieurs valeurs voisines font le même travail. Toute valeur de 330–560 Ω convient <span class="preuve">estimé</span>. La borne haute est la vraie limite : à partir de 1 kΩ, le transistor du <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">module relais</a> ne <a class="gl" href="/glossaire/#conduit-bloque" data-gl="conduit-bloque">sature</a> plus au pire cas <span class="preuve">simulé</span>. La borne basse est une estimation : plus petite, la résistance protégerait moins la broche du DevKit si un cavalier force la ligne à l'inverse du programme <span class="preuve">estimé</span>. Les valeurs courantes de cette plage (série E12) sont 330 Ω, 390 Ω, 470 Ω et 560 Ω <span class="preuve">calculé</span>.</p>
+
+      
+      <h3>Brochage (données de la carte)</h3>
+      <div class="tableau"><table class="fiche-nets">
+        <thead><tr><th>Pastille</th><th>Reliée à</th></tr></thead>
+        <tbody><tr><td>1</td><td><code>K6</code></td></tr><tr><td>2</td><td><code>CMD6</code></td></tr></tbody>
+      </table></div>
+      
+      <p class="fiche-donnees"><a class="gl" href="/glossaire/#empreinte" data-gl="empreinte">Empreinte</a> <code>R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</code></p>
+    </div>
+  </details>
+
+  
+  <nav class="carnet fiche-voir" aria-label="Voir aussi">
+    <h2>Voir aussi</h2>
+    <ul><li><a href="/piece/ffp5cs-230v/R32/"><b>R32</b> 10k <small class="tol-tolerant">(tolérant : 4,7–22 kΩ [estimé])</small></a></li><li><a href="/piece/ffp5cs-230v/J44/"><b>J44</b> Bornier_5.08</a></li><li><a href="/piece/ffp5cs-230v/JP10/"><b>JP10</b> Jumper ON/OFF</a></li></ul>
+  </nav>
+  
+
+  
+  <figure class="carnet fiche-pastille">
+    <a href="/guide/ffp5cs-230v/#etape-1">
+      <img src="/img/ffp5cs-230v/etape-1-resistances-diodes-800.webp" alt="Image de l'étape 1 : Résistances et diodes" width="800" height="309" loading="lazy">
+    </a>
+    <figcaption>R31 se pose à l'étape 1. <a href="/guide/ffp5cs-230v/#etape-1">Ouvrir l'étape dans le guide</a></figcaption>
+  </figure>
+  
+
+  <p class="fiche-retour"><a class="btn plein grand" href="/souder/ffp5cs-230v/">Revenir au mode Souder</a></p>
+</article>
+
+</main>
+<footer class="pied">
+  <div class="in">
+    Carte n3-universal rev 0.3.0 ·
+    données <code>oliviera999/n3_firmwires</code> @ f84a971 (2026-12-09) ·
+    projet n³, lycée Lyautey.
+    Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
+  </div>
+</footer>
+<script src="/js/habillage.js" defer></script>
+<script src="/js/glossaire.js" defer></script>
+
+</body>
+</html>

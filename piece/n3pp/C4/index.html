@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C4 · n3pp · buildiot n³</title>
+<meta name="description" content="Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).">
+<link rel="icon" href="/img/logos/n3-n3pp.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/glossaire.css">
+
+<link rel="stylesheet" href="/css/imprimer.css" media="print">
+</head>
+<body data-guide="n3pp">
+<header class="entete">
+  <div class="in">
+    <a class="marque" href="/">
+      <img src="/img/logos/n3-n3pp.png" alt="Logo n³" width="36" height="39">
+      <span><b>buildiot</b><span>Guides de soudure n3-universal</span></span>
+    </a>
+    
+    
+    <nav aria-label="Modes">
+      <a href="/souder/" aria-current="page">Souder</a>
+      <a href="/imprimer/" >Imprimer</a>
+      <a href="/composants/" >Composants</a>
+      <a href="/explorer/" >Explorer</a>
+      
+      <a href="/glossaire/" >Glossaire</a>
+    </nav>
+    
+    
+<link rel="stylesheet" href="/css/compte.css">
+<div class="connexion" id="connexion" data-api="https://foretmap.olution.info" hidden>
+  <div data-hors>
+    <button type="button" class="btn connexion-bouton" data-action="connecter">Se connecter avec ForêtMap</button>
+  </div>
+  <div data-dedans hidden>
+    <span class="connexion-nom" title="Connecté avec ForêtMap : l'avancement des cartes se synchronise"><span class="connexion-temoin" aria-hidden="true"></span><span data-prenom></span></span>
+    <a class="connexion-lien" href="/compte/cartes/" data-enseignant hidden>Cartes</a>
+    <button type="button" class="connexion-lien" data-action="deconnecter">Se déconnecter</button>
+  </div>
+  <form data-code hidden>
+    <label for="connexion-code">Code de double authentification</label>
+    <input id="connexion-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+    <button type="submit" class="btn">Valider</button>
+    <button type="button" class="connexion-lien" data-action="annuler-code">Annuler</button>
+  </form>
+  <p class="connexion-message" data-message role="status" hidden></p>
+</div>
+<script defer src="/js/compte.js"></script>
+
+  </div>
+</header>
+<main class="page" id="contenu">
+<link rel="stylesheet" href="/css/piece.css">
+<article class="fiche" data-ref="C4">
+  <p class="fiche-fil"><a href="/souder/n3pp/">← Revenir au mode Souder</a> · <a href="/piece/n3pp/">Toutes les pièces n3pp</a></p>
+
+  <header class="carnet fiche-tete">
+    <h1><span class="fiche-ref">C4</span> <span class="fiche-valeur">100n</span> <span class="fiche-valeur-tol tol-tolerant">(tolérant : 47 nF–1 µF [estimé])</span></h1>
+    <p class="fiche-infos">
+      <a class="gl" href="/glossaire/#n3pp" data-gl="n3pp">n3pp</a> · <a href="/guide/n3pp/#etape-2">étape 2 : Condensateurs céramiques 100 nF</a>
+    </p>
+    <p class="fiche-etiquettes">
+      
+      
+      <span class="etiquette fiche-neutre">sans sens</span>
+    </p>
+    
+    
+    <div class="fiche-tolerance tol-tolerant">
+      <p><span class="etiquette tol-tolerant">Valeur tolérante</span>
+        <span class="fiche-tol-legende">Une valeur voisine, dans la plage ci-dessous, fait le même travail.</span></p>
+      <p><b>Plage acceptée :</b> 47 nF–1 µF <span class="preuve">estimé</span></p>
+            
+    </div>
+    
+    <details class="alt fiche-alt"><summary>Alternatives</summary><p>68 nF (bonne), 150 nF (bonne), 47 nF (limite), 220 nF (correcte), 330 nF (correcte) ; à respecter : ≥ 16 V, pas 5 mm [estimé]</p><p><small>bonne = équivalente ou voisine de la valeur posée ; correcte = convient, avec la réserve écrite ; limite = au bord de la plage ou à défaut ; à éviter = déconseillée.</small></p></details>
+  </header>
+
+
+  <section class="carnet fiche-generique">
+    <h2>À quoi sert C4 ?</h2>
+    <p>C4 est un <a class="gl" href="/glossaire/#ceramique" data-gl="ceramique">condensateur céramique</a> de 100 nF (tolérant : 47 nF–1 µF <span class="preuve">estimé</span>), un petit disque sans sens. Il se place sur le <a class="gl" href="/glossaire/#bus" data-gl="bus">bus</a> <a class="gl" href="/glossaire/#i2c" data-gl="i2c">I2C</a> (la liaison à deux fils qui relie l'écran <a class="gl" href="/glossaire/#oled" data-gl="oled">OLED</a> et les autres <a class="gl" href="/glossaire/#module" data-gl="module">modules</a> au <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a>), entre le 3,3 V et la <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a>. Son rôle : garder une <a class="gl" href="/glossaire/#alimentation" data-gl="alimentation">alimentation</a> propre pour ce bus. C'est un <a class="gl" href="/glossaire/#condensateur" data-gl="condensateur">condensateur</a> de <a class="gl" href="/glossaire/#decouplage" data-gl="decouplage">découplage</a>. Valeur tolérante : un <a class="gl" href="/glossaire/#decouplage" data-gl="decouplage">découplage</a> marche avec une capacité voisine (47 nF–1 µF <span class="preuve">estimé</span>), 100 nF étant la valeur habituelle.</p>
+
+  </section>
+
+  
+
+  <details class="carnet fiche-plus-loin">
+    <summary>Pour aller plus loin</summary>
+    <div class="fiche-plus-loin-corps">
+      <p><strong>À quoi il est relié.</strong> Une <a class="gl" href="/glossaire/#patte" data-gl="patte">patte</a> est sur <code>+3V3_SW</code>, l'autre sur <code>GND</code>. Il partage ce <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> avec J13 (l'écran <a class="gl" href="/glossaire/#oled" data-gl="oled">OLED</a>) et avec les <a class="gl" href="/glossaire/#rappel" data-gl="rappel">pull-up</a> R25 et R26 du <a class="gl" href="/glossaire/#bus" data-gl="bus">bus</a> <a class="gl" href="/glossaire/#i2c" data-gl="i2c">I2C</a>, qui tiennent les fils <code>I2C_SDA</code> et <code>I2C_SCL</code> à l'<a class="gl" href="/glossaire/#etat-haut-bas" data-gl="etat-haut-bas">état haut</a>.</p>
+<p><strong>Comment ça marche.</strong> Les <a class="gl" href="/glossaire/#signal" data-gl="signal">signaux</a> <a class="gl" href="/glossaire/#i2c" data-gl="i2c">I2C</a> (<code>I2C_SDA</code> et <code>I2C_SCL</code>) changent d'état très vite. Chaque changement provoque un petit <a class="gl" href="/glossaire/#appel-de-courant" data-gl="appel-de-courant">appel de courant</a> chez les <a class="gl" href="/glossaire/#module" data-gl="module">modules</a> <a class="gl" href="/glossaire/#i2c" data-gl="i2c">I2C</a>. Le <a class="gl" href="/glossaire/#ceramique" data-gl="ceramique">condensateur céramique</a> fournit ce <a class="gl" href="/glossaire/#courant" data-gl="courant">courant</a> sur place et coupe le <a class="gl" href="/glossaire/#bruit-parasites" data-gl="bruit-parasites">bruit</a> rapide avant qu'il ne se propage dans le reste du rail <code>+3V3_SW</code>.</p>
+<p><strong>Sur ce rail.</strong> Sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a> et <a class="gl" href="/glossaire/#n3pp" data-gl="n3pp">n3pp</a>, <code>+3V3_SW</code> peut être coupé en <a class="gl" href="/glossaire/#mode-sommeil" data-gl="mode-sommeil">sommeil</a> ; sur ffp5cs, <a class="gl" href="/glossaire/#jp1" data-gl="jp1">JP1</a> est fermé et le rail reste alimenté. C4 joue le même rôle dans tous les cas.</p>
+<p><strong>Sans lui.</strong> Les modules <a class="gl" href="/glossaire/#i2c" data-gl="i2c">I2C</a> pourraient recevoir une <a class="gl" href="/glossaire/#alimentation" data-gl="alimentation">alimentation</a> bruitée, avec des échanges qui échouent par moments <mark class="a-verifier">à vérifier sur la carte réelle</mark>.</p>
+<p><strong>Pourquoi 100 nF.</strong> C'est la valeur habituelle pour un <a class="gl" href="/glossaire/#decouplage" data-gl="decouplage">découplage</a> local : petite et rapide.</p>
+<p><strong><a class="gl" href="/glossaire/#precise-tolerante" data-gl="precise-tolerante">Précis ou tolérant</a> ?</strong> Tolérant. Un <a class="gl" href="/glossaire/#condensateur" data-gl="condensateur">condensateur</a> de <a class="gl" href="/glossaire/#decouplage" data-gl="decouplage">découplage</a> fournit les petits appels de courant rapides à côté d'un circuit : sa capacité exacte n'est pas critique. Toute valeur de 47 nF–1 µF convient <span class="preuve">estimé</span>. Limites à respecter : ≥ 16 V, pas 5 mm <span class="preuve">estimé</span>.</p>
+
+      
+      <h3>Brochage (données de la carte)</h3>
+      <div class="tableau"><table class="fiche-nets">
+        <thead><tr><th>Pastille</th><th>Reliée à</th></tr></thead>
+        <tbody><tr><td>1</td><td><code>+3V3_SW</code></td></tr><tr><td>2</td><td><code>GND</code></td></tr></tbody>
+      </table></div>
+      
+      <p class="fiche-donnees"><a class="gl" href="/glossaire/#empreinte" data-gl="empreinte">Empreinte</a> <code>C_Disc_D5.0mm_W2.5mm_P5.00mm</code></p>
+    </div>
+  </details>
+
+  
+  <nav class="carnet fiche-voir" aria-label="Voir aussi">
+    <h2>Voir aussi</h2>
+    <ul><li><a href="/piece/n3pp/J13/"><b>J13</b> Support OLED</a></li><li><a href="/piece/n3pp/R25/"><b>R25</b> 4.7k <small class="tol-tolerant">(tolérant : 2,2–10 kΩ, ne pas descendre sous 2,2 kΩ [estimé])</small></a></li><li><a href="/piece/n3pp/R26/"><b>R26</b> 4.7k <small class="tol-tolerant">(tolérant : 2,2–10 kΩ, ne pas descendre sous 2,2 kΩ [estimé])</small></a></li></ul>
+  </nav>
+  
+
+  
+  <figure class="carnet fiche-pastille">
+    <a href="/guide/n3pp/#etape-2">
+      <img src="/img/n3pp/etape-2-condensateurs-ceramiques-800.webp" alt="Image de l'étape 2 : Condensateurs céramiques 100 nF" width="800" height="309" loading="lazy">
+    </a>
+    <figcaption>C4 se pose à l'étape 2. <a href="/guide/n3pp/#etape-2">Ouvrir l'étape dans le guide</a></figcaption>
+  </figure>
+  
+
+  <p class="fiche-retour"><a class="btn plein grand" href="/souder/n3pp/">Revenir au mode Souder</a></p>
+</article>
+
+</main>
+<footer class="pied">
+  <div class="in">
+    Carte n3-universal rev 0.3.0 ·
+    données <code>oliviera999/n3_firmwires</code> @ f84a971 (2026-12-09) ·
+    projet n³, lycée Lyautey.
+    Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
+  </div>
+</footer>
+<script src="/js/habillage.js" defer></script>
+<script src="/js/glossaire.js" defer></script>
+
+</body>
+</html>

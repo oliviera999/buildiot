@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorer ffp5cs 230 V · buildiot n³</title>
+<meta name="description" content="Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).">
+<link rel="icon" href="/img/logos/n3-ffp5cs-230v.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/glossaire.css">
+
+<link rel="stylesheet" href="/css/imprimer.css" media="print">
+</head>
+<body data-guide="ffp5cs-230v">
+<header class="entete">
+  <div class="in">
+    <a class="marque" href="/">
+      <img src="/img/logos/n3-ffp5cs-230v.png" alt="Logo n³" width="36" height="39">
+      <span><b>buildiot</b><span>Guides de soudure n3-universal</span></span>
+    </a>
+    
+    
+    <nav aria-label="Modes">
+      <a href="/souder/" >Souder</a>
+      <a href="/imprimer/" >Imprimer</a>
+      <a href="/composants/" >Composants</a>
+      <a href="/explorer/" aria-current="page">Explorer</a>
+      
+      <a href="/glossaire/" >Glossaire</a>
+    </nav>
+    
+    
+<link rel="stylesheet" href="/css/compte.css">
+<div class="connexion" id="connexion" data-api="https://foretmap.olution.info" hidden>
+  <div data-hors>
+    <button type="button" class="btn connexion-bouton" data-action="connecter">Se connecter avec ForêtMap</button>
+  </div>
+  <div data-dedans hidden>
+    <span class="connexion-nom" title="Connecté avec ForêtMap : l'avancement des cartes se synchronise"><span class="connexion-temoin" aria-hidden="true"></span><span data-prenom></span></span>
+    <a class="connexion-lien" href="/compte/cartes/" data-enseignant hidden>Cartes</a>
+    <button type="button" class="connexion-lien" data-action="deconnecter">Se déconnecter</button>
+  </div>
+  <form data-code hidden>
+    <label for="connexion-code">Code de double authentification</label>
+    <input id="connexion-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+    <button type="submit" class="btn">Valider</button>
+    <button type="button" class="connexion-lien" data-action="annuler-code">Annuler</button>
+  </form>
+  <p class="connexion-message" data-message role="status" hidden></p>
+</div>
+<script defer src="/js/compte.js"></script>
+
+  </div>
+</header>
+<main class="page" id="contenu">
+<link rel="stylesheet" href="/css/explorer.css">
+<script type="application/json" id="donnees-explorer">{"id":"ffp5cs-230v","nom":"ffp5cs 230 V","resume":"Aquaponie, bloc 5 V externe, modules relais (le 230 V reste hors de la carte).","quantite":96,"glb":"/modeles/n3u-ffp5cs-230v.glb","pieces":{"A1":{"e":8,"v":"ESP32 DevKitC 38 broches","r":"\u003ca class=\"gl\" href=\"/glossaire/#module\" data-gl=\"module\">Module\u003c/a> \u003ca class=\"gl\" href=\"/glossaire/#esp32\" data-gl=\"esp32\">ESP32\u003c/a>-WROOM-32 DevKitC 38 \u003ca class=\"gl\" href=\"/glossaire/#broche\" data-gl=\"broche\">broches\u003c/a>, sur 2 supports 1x19","p":false,"s":"","a":false,"al":"clone de DevKitC 38 broches (correcte : même brochage attendu ; consommation de 9 à 15 mA selon les clones [mesuré]) ; DevKit 30 broches (à éviter : autre brochage) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.1127,0.0043,0.13132],"h":0.0101},"C1":{"e":7,"v":"1000u/16V","r":"\u003ca class=\"gl\" href=\"/glossaire/#reservoir\" data-gl=\"reservoir\">Réservoir\u003c/a> du \u003ca class=\"gl\" href=\"/glossaire/#rail\" data-gl=\"rail\">rail\u003c/a> 5 V (le plus haut) : alimente aussi les \u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">modules relais\u003c/a>, les \u003ca class=\"gl\" href=\"/glossaire/#servo\" data-gl=\"servo\">servos\u003c/a> et les \u003ca class=\"gl\" href=\"/glossaire/#sonde\" data-gl=\"sonde\">sondes\u003c/a>","p":true,"s":"bande « − » du boîtier côté pastille 2 (ronde) ; pastille 1 = + (carrée, « + » sérigraphié)","a":true,"t":"tolérant : 470–1000 µF [estimé]","tp":false,"al":"680 µF (bonne), 470 µF (limite) ; à respecter : ≥ 16 V, Ø 10 mm max, pas 5 mm [estimé]","x":[0.0605,0.00559,0.124],"h":0.01159},"C2":{"e":7,"v":"470u/16V","r":"\u003ca class=\"gl\" href=\"/glossaire/#reservoir\" data-gl=\"reservoir\">Réservoir\u003c/a> des \u003ca class=\"gl\" href=\"/glossaire/#servo\" data-gl=\"servo\">servos\u003c/a> (appels de \u003ca class=\"gl\" href=\"/glossaire/#courant\" data-gl=\"courant\">courant\u003c/a> des SG90)","p":true,"s":"bande « − » du boîtier côté pastille 2 (ronde) ; pastille 1 = + (carrée, « + » sérigraphié)","a":false,"t":"tolérant : 220–680 µF [estimé]","tp":false,"al":"330 µF (bonne), 680 µF (bonne), 220 µF (limite) ; à respecter : ≥ 16 V, Ø 8 mm, pas 3,5 mm [estimé]","x":[0.29775,0.0046,0.152],"h":0.009600000000000001},"C3":{"e":2,"v":"100n","r":"\u003ca class=\"gl\" href=\"/glossaire/#decouplage\" data-gl=\"decouplage\">Découplage\u003c/a> du 3,3 V des \u003ca class=\"gl\" href=\"/glossaire/#capteur\" data-gl=\"capteur\">capteurs\u003c/a>","p":false,"s":"","a":false,"t":"tolérant : 47 nF–1 µF [estimé]","tp":false,"al":"68 nF (bonne), 150 nF (bonne), 47 nF (limite), 220 nF (correcte), 330 nF (correcte) ; à respecter : ≥ 16 V, pas 5 mm [estimé]","x":[0.2405,0.00314,0.106],"h":0.006685},"C4":{"e":2,"v":"100n","r":"\u003ca class=\"gl\" href=\"/glossaire/#decouplage\" data-gl=\"decouplage\">Découplage\u003c/a> du 3,3 V du \u003ca class=\"gl\" href=\"/glossaire/#bus\" data-gl=\"bus\">bus\u003c/a> \u003ca class=\"gl\" href=\"/glossaire/#i2c\" data-gl=\"i2c\">I2C\u003c/a>","p":false,"s":"","a":false,"t":"tolérant : 47 nF–1 µF [estimé]","tp":false,"al":"68 nF (bonne), 150 nF (bonne), 47 nF (limite), 220 nF (correcte), 330 nF (correcte) ; à respecter : ≥ 16 V, pas 5 mm [estimé]","x":[0.0865,0.00314,0.133],"h":0.006685},"C10":{"e":2,"v":"100n","r":"\u003ca class=\"gl\" href=\"/glossaire/#filtre\" data-gl=\"filtre\">Filtre\u003c/a> l'\u003ca class=\"gl\" href=\"/glossaire/#adc\" data-gl=\"adc\">entrée analogique\u003c/a> E (la cellule de lumière sur J12)","p":false,"s":"","a":false,"t":"tolérant : 100–470 nF [estimé]","tp":false,"al":"150 nF (bonne), 220 nF (correcte), 330 nF (correcte), 470 nF (limite) ; à respecter : ≥ 16 V, pas 5 mm [estimé]","x":[0.2195,0.00314,0.149],"h":0.006685},"C11":{"e":7,"v":"10u/25V","r":"Entrée du régulateur 3,3 V U1","p":true,"s":"bande « − » du boîtier côté pastille 2 (ronde) ; pastille 1 = + (carrée à coins arrondis, « + » sérigraphié)","a":true,"t":"tolérant : 10–100 µF [estimé]","tp":false,"al":"15 µF (bonne), 22 µF (correcte), 33 µF (correcte), 47 µF (correcte), 68 µF (correcte) ; à respecter : ≥ 10 V, Ø 5 mm, pas 2,5 mm [estimé]","x":[0.22726,0.00309,0.122],"h":0.00659},"C12":{"e":7,"v":"100u/16V","r":"Sortie du régulateur U1 : un \u003ca class=\"gl\" href=\"/glossaire/#regulateur\" data-gl=\"regulateur\">LD1117\u003c/a> exige au moins 10 µF en \u003ca class=\"gl\" href=\"/glossaire/#electrolytique\" data-gl=\"electrolytique\">électrolytique\u003c/a> pour rester stable","p":true,"s":"bande « − » du boîtier côté pastille 2 (ronde) ; pastille 1 = + (carrée à coins arrondis, « + » sérigraphié)","a":true,"t":"tolérant : 22–470 µF, ≥ 10 µF imposé [estimé]","tp":false,"al":"68 µF (bonne), 150 µF (bonne), 47 µF (correcte), 220 µF (correcte), 33 µF (correcte) ; à respecter : ≥ 10 µF imposé ; ≥ 10 V, Ø 6,3 mm, électrolytique ou tantale [estimé]","x":[0.23625,0.00374,0.122],"h":0.00789},"C14":{"e":7,"v":"220u/16V","r":"Tient le \u003ca class=\"gl\" href=\"/glossaire/#devkit\" data-gl=\"devkit\">DevKit\u003c/a> pendant les creux du \u003ca class=\"gl\" href=\"/glossaire/#rail\" data-gl=\"rail\">rail\u003c/a> 5 V \u003cspan class=\"preuve\">simulé sur msp1\u003c/span>","p":true,"s":"bande « − » du boîtier côté pastille 2 (ronde) ; pastille 1 = + (carrée, « + » sérigraphié)","a":true,"t":"tolérant : 100–470 µF [estimé]","tp":false,"al":"150 µF (bonne), 330 µF (bonne), 470 µF (limite), 100 µF (limite) ; à respecter : ≥ 16 V, Ø 8 mm, pas 3,5 mm [estimé]","x":[0.08875,0.0046,0.152],"h":0.009600000000000001},"D5":{"e":1,"v":"1N5822","r":"Elle empêche l'\u003ca class=\"gl\" href=\"/glossaire/#usb\" data-gl=\"usb\">USB\u003c/a> du \u003ca class=\"gl\" href=\"/glossaire/#devkit\" data-gl=\"devkit\">DevKit\u003c/a> de remonter dans la source de la carte. Elle coûte 0,3 à 0,45 V \u003cspan class=\"preuve\">simulé\u003c/span>. Sa \u003ca class=\"gl\" href=\"/glossaire/#anode-cathode\" data-gl=\"anode-cathode\">cathode\u003c/a> (K, la bague) va côté DevKit (\u003ca class=\"gl\" href=\"/glossaire/#plus-5v\" data-gl=\"plus-5v\">VIN_5V\u003c/a>), son anode côté +5V.","p":true,"s":"bague (cathode) côté pastille 1 (carrée) ; repère K sérigraphié","a":true,"al":"SR360 ou SB340 (bonne : Schottky 3 A, même boîtier DO-201) ; 1N4007 (à éviter : chute de 0,8 V trop forte) ; 1N5819 (à éviter : 1 A seulement) — une Schottky 3 A 40 V convient ; d'après COMMANDE.md et achats/prix.py de la carte [estimé]","x":[0.08362,0.0032,0.114],"h":0.007305000000000001},"D12":{"e":1,"v":"1.5KE6.8A","r":"Elle écrase une \u003ca class=\"gl\" href=\"/glossaire/#surtension\" data-gl=\"surtension\">surtension\u003c/a> brève sur le \u003ca class=\"gl\" href=\"/glossaire/#rail\" data-gl=\"rail\">rail\u003c/a> 5 V. Elle ne retient pas un 12 V permanent. Sa \u003ca class=\"gl\" href=\"/glossaire/#anode-cathode\" data-gl=\"anode-cathode\">cathode\u003c/a> (K, la bague) est reliée au rail +5V.","p":true,"s":"bague (cathode) côté pastille 1 (carrée) ; repère K sérigraphié","a":true,"al":"P6KE6.8A (correcte : boîtier DO-15, pattes 0,8 mm, mêmes trous) — la 1.5KE6.8A est parfois en rupture : commander tôt ; d'après COMMANDE.md et achats/prix.py de la carte [estimé]","x":[0.06362,0.0032,0.114],"h":0.007305000000000001},"H1":{"e":8,"v":"M3","r":"Trou de fixation M3","p":false,"s":"","a":false},"H2":{"e":8,"v":"M3","r":"Trou de fixation M3","p":false,"s":"","a":false},"H3":{"e":8,"v":"M3","r":"Trou de fixation M3","p":false,"s":"","a":false},"H4":{"e":8,"v":"M3","r":"Trou de fixation M3","p":false,"s":"","a":false},"H6":{"e":8,"v":"M3","r":"Trou de fixation M3","p":false,"s":"","a":false},"H7":{"e":8,"v":"M3","r":"Trou de fixation M3","p":false,"s":"","a":false},"J1":{"e":5,"v":"Bornier_5.08","r":"Le \u003ca class=\"gl\" href=\"/glossaire/#bloc-5v\" data-gl=\"bloc-5v\">bloc 5 V\u003c/a>, s'il n'est pas sur le \u003ca class=\"gl\" href=\"/glossaire/#jack\" data-gl=\"jack\">jack\u003c/a>. Touche à l'\u003ca class=\"gl\" href=\"/glossaire/#alimentation\" data-gl=\"alimentation\">alimentation\u003c/a>.","p":false,"s":"","a":true,"al":"bornier à vis KF301 (pas 5,08 mm) (bonne : même pas, même nombre de plots) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.0463,0.00674,0.10717],"h":0.015390000000000001},"J2":{"e":5,"v":"Jack 5.5/2.1","r":"Entrée 5V","p":false,"s":"","a":true,"x":[0.0413,0.005,0.11915],"h":0.0123},"J7":{"e":5,"v":"Bornier_5.08","r":"La \u003ca class=\"gl\" href=\"/glossaire/#sonde\" data-gl=\"sonde\">sonde\u003c/a> \u003ca class=\"gl\" href=\"/glossaire/#hc-sr04\" data-gl=\"hc-sr04\">HC-SR04\u003c/a> \u003ca class=\"gl\" href=\"/glossaire/#capteur-aqua-tank-pota\" data-gl=\"capteur-aqua-tank-pota\">AQUA\u003c/a>","p":false,"s":"","a":false,"al":"bornier à vis KF301 (pas 5,08 mm) (bonne : même pas, même nombre de plots) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.13225,0.00674,0.1657],"h":0.015390000000000001},"J8":{"e":5,"v":"Bornier_5.08","r":"La \u003ca class=\"gl\" href=\"/glossaire/#sonde\" data-gl=\"sonde\">sonde\u003c/a> \u003ca class=\"gl\" href=\"/glossaire/#hc-sr04\" data-gl=\"hc-sr04\">HC-SR04\u003c/a> \u003ca class=\"gl\" href=\"/glossaire/#capteur-aqua-tank-pota\" data-gl=\"capteur-aqua-tank-pota\">TANK\u003c/a>","p":false,"s":"","a":false,"al":"bornier à vis KF301 (pas 5,08 mm) (bonne : même pas, même nombre de plots) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.15375,0.00674,0.1657],"h":0.015390000000000001},"J9":{"e":5,"v":"Bornier_5.08","r":"La \u003ca class=\"gl\" href=\"/glossaire/#sonde\" data-gl=\"sonde\">sonde\u003c/a> \u003ca class=\"gl\" href=\"/glossaire/#hc-sr04\" data-gl=\"hc-sr04\">HC-SR04\u003c/a> \u003ca class=\"gl\" href=\"/glossaire/#capteur-aqua-tank-pota\" data-gl=\"capteur-aqua-tank-pota\">POTA\u003c/a>","p":false,"s":"","a":false,"al":"bornier à vis KF301 (pas 5,08 mm) (bonne : même pas, même nombre de plots) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.17525,0.00674,0.1657],"h":0.015390000000000001},"J10":{"e":5,"v":"Bornier_5.08","r":"Le \u003ca class=\"gl\" href=\"/glossaire/#dht\" data-gl=\"dht\">DHT11\u003c/a> ou \u003ca class=\"gl\" href=\"/glossaire/#dht\" data-gl=\"dht\">DHT22\u003c/a>","p":false,"s":"","a":false,"al":"bornier à vis KF301 (pas 5,08 mm) (bonne : même pas, même nombre de plots) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.09071,0.00674,0.1657],"h":0.015390000000000001},"J11":{"e":5,"v":"Bornier_5.08","r":"La \u003ca class=\"gl\" href=\"/glossaire/#sonde\" data-gl=\"sonde\">sonde\u003c/a> de température \u003ca class=\"gl\" href=\"/glossaire/#ds18b20\" data-gl=\"ds18b20\">DS18B20\u003c/a> \u003cmark class=\"a-verifier\">à vérifier avec la sonde réelle\u003c/mark>","p":false,"s":"","a":false,"al":"bornier à vis KF301 (pas 5,08 mm) (bonne : même pas, même nombre de plots) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.0463,0.00674,0.15871],"h":0.015390000000000001},"J12":{"e":5,"v":"Bornier_5.08","r":"La cellule de lumière (\u003ca class=\"gl\" href=\"/glossaire/#ldr\" data-gl=\"ldr\">LDR\u003c/a>) déportée","p":false,"s":"","a":false,"al":"bornier à vis KF301 (pas 5,08 mm) (bonne : même pas, même nombre de plots) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.0463,0.00674,0.14517],"h":0.015390000000000001},"J13":{"e":3,"v":"Support OLED","r":"Support de l'écran \u003ca class=\"gl\" href=\"/glossaire/#oled\" data-gl=\"oled\">OLED\u003c/a> : \u003ca class=\"gl\" href=\"/glossaire/#masse-gnd\" data-gl=\"masse-gnd\">masse\u003c/a>, 3,3 V, SCL, SDA","p":false,"s":"","a":false,"al":"barrette femelle sécable 2,54 mm coupée à la longueur (bonne) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.06,0.0043,0.13681],"h":0.0101},"J14":{"e":3,"v":"Support I2C ext","r":"Extension \u003ca class=\"gl\" href=\"/glossaire/#i2c\" data-gl=\"i2c\">I2C\u003c/a>, par exemple pour une horloge \u003ca class=\"gl\" href=\"/glossaire/#ds3231\" data-gl=\"ds3231\">DS3231\u003c/a> : \u003ca class=\"gl\" href=\"/glossaire/#masse-gnd\" data-gl=\"masse-gnd\">masse\u003c/a>, 3,3 V, SCL, SDA","p":false,"s":"","a":false,"al":"barrette femelle sécable 2,54 mm coupée à la longueur (bonne) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.068,0.0043,0.13681],"h":0.0101},"J15":{"e":3,"v":"Header servo","r":"\u003ca class=\"gl\" href=\"/glossaire/#servo\" data-gl=\"servo\">Servo\u003c/a> « gros » (1 = \u003ca class=\"gl\" href=\"/glossaire/#signal\" data-gl=\"signal\">signal\u003c/a>, 2 = 5 V, 3 = \u003ca class=\"gl\" href=\"/glossaire/#masse-gnd\" data-gl=\"masse-gnd\">masse\u003c/a>)","p":false,"s":"","a":false,"al":"barrette mâle sécable 2,54 mm coupée à la longueur (bonne) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.298,0.00436,0.14054],"h":0.01013},"J16":{"e":3,"v":"Header servo","r":"\u003ca class=\"gl\" href=\"/glossaire/#servo\" data-gl=\"servo\">Servo\u003c/a> « petits » (même ordre)","p":false,"s":"","a":false,"al":"barrette mâle sécable 2,54 mm coupée à la longueur (bonne) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.304,0.00436,0.14054],"h":0.01013},"J17":{"e":3,"v":"Header service","r":"\u003ca class=\"gl\" href=\"/glossaire/#dupont\" data-gl=\"dupont\">Header de service\u003c/a> : 3,3 V, \u003ca class=\"gl\" href=\"/glossaire/#masse-gnd\" data-gl=\"masse-gnd\">masse\u003c/a>, EN, RX0, TX0, 5 V","p":false,"s":"","a":false,"al":"barrette mâle sécable 2,54 mm coupée à la longueur (bonne) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.312,0.00436,0.13935],"h":0.01013},"J18":{"e":5,"v":"Bornier_5.08","r":"Distribution du 5 V","p":false,"s":"","a":false,"al":"bornier à vis KF301 (pas 5,08 mm) (bonne : même pas, même nombre de plots) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.0463,0.00674,0.13317],"h":0.015390000000000001},"J19":{"e":5,"v":"Bornier_5.08","r":"Distribution du 3,3 V","p":false,"s":"","a":false,"al":"bornier à vis KF301 (pas 5,08 mm) (bonne : même pas, même nombre de plots) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.30417,0.00674,0.1657],"h":0.015390000000000001},"J20":{"e":3,"v":"Header alim","r":"\u003ca class=\"gl\" href=\"/glossaire/#dupont\" data-gl=\"dupont\">Rail Dupont\u003c/a> : 5 V (1-2), \u003ca class=\"gl\" href=\"/glossaire/#masse-gnd\" data-gl=\"masse-gnd\">masse\u003c/a> (3-4), 3,3 V (5-6)","p":false,"s":"","a":false,"al":"barrette mâle sécable 2,54 mm coupée à la longueur (bonne) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.312,0.00436,0.15635],"h":0.01013},"J39":{"e":5,"v":"Bornier_5.08","r":"\u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">Module relais\u003c/a> K1 : pompe de l'aquarium","p":false,"s":"","a":false,"al":"bornier à vis KF301 (pas 5,08 mm) (bonne : même pas, même nombre de plots) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.07075,0.00674,0.0933],"h":0.015390000000000001},"J40":{"e":5,"v":"Bornier_5.08","r":"\u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">Module relais\u003c/a> K2 : pompe du \u003ca class=\"gl\" href=\"/glossaire/#reservoir\" data-gl=\"reservoir\">réservoir\u003c/a>","p":false,"s":"","a":false,"al":"bornier à vis KF301 (pas 5,08 mm) (bonne : même pas, même nombre de plots) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.10475,0.00674,0.0933],"h":0.015390000000000001},"J41":{"e":5,"v":"Bornier_5.08","r":"\u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">Module relais\u003c/a> K3 : chauffage","p":false,"s":"","a":false,"al":"bornier à vis KF301 (pas 5,08 mm) (bonne : même pas, même nombre de plots) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.13875,0.00674,0.0933],"h":0.015390000000000001},"J42":{"e":5,"v":"Bornier_5.08","r":"\u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">Module relais\u003c/a> K4 : lumière","p":false,"s":"","a":false,"al":"bornier à vis KF301 (pas 5,08 mm) (bonne : même pas, même nombre de plots) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.17275,0.00674,0.0933],"h":0.015390000000000001},"J43":{"e":5,"v":"Bornier_5.08","r":"\u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">Module relais\u003c/a> K5 : AUX1 (option)","p":false,"s":"","a":false,"al":"bornier à vis KF301 (pas 5,08 mm) (bonne : même pas, même nombre de plots) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.20675,0.00674,0.0933],"h":0.015390000000000001},"J44":{"e":5,"v":"Bornier_5.08","r":"\u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">Module relais\u003c/a> K6 : AUX2 (option)","p":false,"s":"","a":false,"al":"bornier à vis KF301 (pas 5,08 mm) (bonne : même pas, même nombre de plots) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.24075,0.00674,0.0933],"h":0.015390000000000001},"JP1":{"e":3,"v":"Jumper BYPASS","r":"Garde le \u003ca class=\"gl\" href=\"/glossaire/#rail\" data-gl=\"rail\">rail\u003c/a> \u003ca class=\"gl\" href=\"/glossaire/#capteur\" data-gl=\"capteur\">capteurs\u003c/a> et \u003ca class=\"gl\" href=\"/glossaire/#servo\" data-gl=\"servo\">servos\u003c/a> permanent (fermé en 1-2 sur ffp5cs). Touche à l'\u003ca class=\"gl\" href=\"/glossaire/#alimentation\" data-gl=\"alimentation\">alimentation\u003c/a>.","p":false,"s":"","a":true,"al":"barrette mâle sécable 2,54 mm coupée à la longueur (bonne) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.208,0.00436,0.12254],"h":0.01013},"JP5":{"e":3,"v":"Jumper ON/OFF","r":"Forcent le \u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">relais\u003c/a> du canal K1 à K6 (\u003ca class=\"gl\" href=\"/glossaire/#sans-cavalier\" data-gl=\"sans-cavalier\">sans cavalier\u003c/a> = \u003ca class=\"gl\" href=\"/glossaire/#auto\" data-gl=\"auto\">AUTO\u003c/a>). JP7 et JP10 : jamais en 1-2.","p":false,"s":"","a":false,"al":"barrette mâle sécable 2,54 mm coupée à la longueur (bonne) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.0802,0.00436,0.09254],"h":0.01013},"JP6":{"e":3,"v":"Jumper ON/OFF","r":"Forcent le \u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">relais\u003c/a> du canal K1 à K6 (\u003ca class=\"gl\" href=\"/glossaire/#sans-cavalier\" data-gl=\"sans-cavalier\">sans cavalier\u003c/a> = \u003ca class=\"gl\" href=\"/glossaire/#auto\" data-gl=\"auto\">AUTO\u003c/a>). JP7 et JP10 : jamais en 1-2.","p":false,"s":"","a":false,"al":"barrette mâle sécable 2,54 mm coupée à la longueur (bonne) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.1142,0.00436,0.09254],"h":0.01013},"JP7":{"e":3,"v":"Jumper ON/OFF","r":"Forcent le \u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">relais\u003c/a> du canal K1 à K6 (\u003ca class=\"gl\" href=\"/glossaire/#sans-cavalier\" data-gl=\"sans-cavalier\">sans cavalier\u003c/a> = \u003ca class=\"gl\" href=\"/glossaire/#auto\" data-gl=\"auto\">AUTO\u003c/a>). JP7 et JP10 : jamais en 1-2.","p":false,"s":"","a":false,"al":"barrette mâle sécable 2,54 mm coupée à la longueur (bonne) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.1482,0.00436,0.09254],"h":0.01013},"JP8":{"e":3,"v":"Jumper ON/OFF","r":"Forcent le \u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">relais\u003c/a> du canal K1 à K6 (\u003ca class=\"gl\" href=\"/glossaire/#sans-cavalier\" data-gl=\"sans-cavalier\">sans cavalier\u003c/a> = \u003ca class=\"gl\" href=\"/glossaire/#auto\" data-gl=\"auto\">AUTO\u003c/a>). JP7 et JP10 : jamais en 1-2.","p":false,"s":"","a":false,"al":"barrette mâle sécable 2,54 mm coupée à la longueur (bonne) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.1822,0.00436,0.09254],"h":0.01013},"JP9":{"e":3,"v":"Jumper ON/OFF","r":"Forcent le \u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">relais\u003c/a> du canal K1 à K6 (\u003ca class=\"gl\" href=\"/glossaire/#sans-cavalier\" data-gl=\"sans-cavalier\">sans cavalier\u003c/a> = \u003ca class=\"gl\" href=\"/glossaire/#auto\" data-gl=\"auto\">AUTO\u003c/a>). JP7 et JP10 : jamais en 1-2.","p":false,"s":"","a":false,"al":"barrette mâle sécable 2,54 mm coupée à la longueur (bonne) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.2162,0.00436,0.09254],"h":0.01013},"JP10":{"e":3,"v":"Jumper ON/OFF","r":"Forcent le \u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">relais\u003c/a> du canal K1 à K6 (\u003ca class=\"gl\" href=\"/glossaire/#sans-cavalier\" data-gl=\"sans-cavalier\">sans cavalier\u003c/a> = \u003ca class=\"gl\" href=\"/glossaire/#auto\" data-gl=\"auto\">AUTO\u003c/a>). JP7 et JP10 : jamais en 1-2.","p":false,"s":"","a":false,"al":"barrette mâle sécable 2,54 mm coupée à la longueur (bonne) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.2502,0.00436,0.09254],"h":0.01013},"JP13":{"e":3,"v":"Jumper profil","r":"\u003ca class=\"gl\" href=\"/glossaire/#pont-d-echo\" data-gl=\"pont-d-echo\">Ponts d'écho\u003c/a> des trois \u003ca class=\"gl\" href=\"/glossaire/#sonde\" data-gl=\"sonde\">sondes\u003c/a> \u003ca class=\"gl\" href=\"/glossaire/#hc-sr04\" data-gl=\"hc-sr04\">HC-SR04\u003c/a> (fermés sur ffp5cs)","p":false,"s":"","a":false,"al":"barrette mâle sécable 2,54 mm coupée à la longueur (bonne) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.14827,0.00436,0.111],"h":0.01013},"JP14":{"e":3,"v":"Jumper profil","r":"\u003ca class=\"gl\" href=\"/glossaire/#pont-d-echo\" data-gl=\"pont-d-echo\">Ponts d'écho\u003c/a> des trois \u003ca class=\"gl\" href=\"/glossaire/#sonde\" data-gl=\"sonde\">sondes\u003c/a> \u003ca class=\"gl\" href=\"/glossaire/#hc-sr04\" data-gl=\"hc-sr04\">HC-SR04\u003c/a> (fermés sur ffp5cs)","p":false,"s":"","a":false,"al":"barrette mâle sécable 2,54 mm coupée à la longueur (bonne) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.16927,0.00436,0.111],"h":0.01013},"JP15":{"e":3,"v":"Jumper profil","r":"\u003ca class=\"gl\" href=\"/glossaire/#pont-d-echo\" data-gl=\"pont-d-echo\">Ponts d'écho\u003c/a> des trois \u003ca class=\"gl\" href=\"/glossaire/#sonde\" data-gl=\"sonde\">sondes\u003c/a> \u003ca class=\"gl\" href=\"/glossaire/#hc-sr04\" data-gl=\"hc-sr04\">HC-SR04\u003c/a> (fermés sur ffp5cs)","p":false,"s":"","a":false,"al":"barrette mâle sécable 2,54 mm coupée à la longueur (bonne) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.19027,0.00436,0.111],"h":0.01013},"JP16":{"e":3,"v":"Jumper profil","r":"\u003ca class=\"gl\" href=\"/glossaire/#bas-de-pont\" data-gl=\"bas-de-pont\">Bas de pont\u003c/a> des \u003ca class=\"gl\" href=\"/glossaire/#ldr\" data-gl=\"ldr\">LDR\u003c/a> du tracker (\u003ca class=\"gl\" href=\"/glossaire/#sans-objet\" data-gl=\"sans-objet\">sans objet\u003c/a> sur ffp5cs, \u003ca class=\"gl\" href=\"/glossaire/#sans-cavalier\" data-gl=\"sans-cavalier\">sans cavalier\u003c/a>)","p":false,"s":"","a":false,"al":"barrette mâle sécable 2,54 mm coupée à la longueur (bonne) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.14827,0.00436,0.139],"h":0.01013},"JP17":{"e":3,"v":"Jumper profil","r":"\u003ca class=\"gl\" href=\"/glossaire/#bas-de-pont\" data-gl=\"bas-de-pont\">Bas de pont\u003c/a> des \u003ca class=\"gl\" href=\"/glossaire/#ldr\" data-gl=\"ldr\">LDR\u003c/a> du tracker (\u003ca class=\"gl\" href=\"/glossaire/#sans-objet\" data-gl=\"sans-objet\">sans objet\u003c/a> sur ffp5cs, \u003ca class=\"gl\" href=\"/glossaire/#sans-cavalier\" data-gl=\"sans-cavalier\">sans cavalier\u003c/a>)","p":false,"s":"","a":false,"al":"barrette mâle sécable 2,54 mm coupée à la longueur (bonne) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.16927,0.00436,0.139],"h":0.01013},"JP18":{"e":3,"v":"Jumper profil","r":"\u003ca class=\"gl\" href=\"/glossaire/#bas-de-pont\" data-gl=\"bas-de-pont\">Bas de pont\u003c/a> des \u003ca class=\"gl\" href=\"/glossaire/#ldr\" data-gl=\"ldr\">LDR\u003c/a> du tracker (\u003ca class=\"gl\" href=\"/glossaire/#sans-objet\" data-gl=\"sans-objet\">sans objet\u003c/a> sur ffp5cs, \u003ca class=\"gl\" href=\"/glossaire/#sans-cavalier\" data-gl=\"sans-cavalier\">sans cavalier\u003c/a>)","p":false,"s":"","a":false,"al":"barrette mâle sécable 2,54 mm coupée à la longueur (bonne) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.19027,0.00436,0.139],"h":0.01013},"JP19":{"e":3,"v":"Jumper profil","r":"\u003ca class=\"gl\" href=\"/glossaire/#bas-de-pont\" data-gl=\"bas-de-pont\">Bas de pont\u003c/a> des \u003ca class=\"gl\" href=\"/glossaire/#ldr\" data-gl=\"ldr\">LDR\u003c/a> du tracker (\u003ca class=\"gl\" href=\"/glossaire/#sans-objet\" data-gl=\"sans-objet\">sans objet\u003c/a> sur ffp5cs, \u003ca class=\"gl\" href=\"/glossaire/#sans-cavalier\" data-gl=\"sans-cavalier\">sans cavalier\u003c/a>)","p":false,"s":"","a":false,"al":"barrette mâle sécable 2,54 mm coupée à la longueur (bonne) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.21127,0.00436,0.139],"h":0.01013},"JP20":{"e":3,"v":"Jumper profil","r":"\u003ca class=\"gl\" href=\"/glossaire/#bas-de-pont\" data-gl=\"bas-de-pont\">Bas de pont\u003c/a> de la cellule de lumière sur J12 (fermé)","p":false,"s":"","a":false,"al":"barrette mâle sécable 2,54 mm coupée à la longueur (bonne) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.23327,0.00436,0.139],"h":0.01013},"JP21":{"e":3,"v":"Jumper profil","r":"Rappel du DHT extérieur (\u003ca class=\"gl\" href=\"/glossaire/#sans-objet\" data-gl=\"sans-objet\">sans objet\u003c/a> sur ffp5cs, \u003ca class=\"gl\" href=\"/glossaire/#sans-cavalier\" data-gl=\"sans-cavalier\">sans cavalier\u003c/a>)","p":false,"s":"","a":false,"al":"barrette mâle sécable 2,54 mm coupée à la longueur (bonne) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.21227,0.00436,0.111],"h":0.01013},"JP22":{"e":3,"v":"Jumper USB SEUL","r":"Court-circuite la \u003ca class=\"gl\" href=\"/glossaire/#diode\" data-gl=\"diode\">diode\u003c/a> D5 (position selon la mesure du bloc). Touche à l'\u003ca class=\"gl\" href=\"/glossaire/#alimentation\" data-gl=\"alimentation\">alimentation\u003c/a>.","p":false,"s":"","a":true,"al":"barrette mâle sécable 2,54 mm coupée à la longueur (bonne) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.08827,0.00436,0.1048],"h":0.01013},"LED5":{"e":4,"v":"verte","r":"Elle s'allume quand le \u003ca class=\"gl\" href=\"/glossaire/#rail\" data-gl=\"rail\">rail\u003c/a> 5 V est présent. Lis la section 5.4 du Guide commun : la \u003ca class=\"gl\" href=\"/glossaire/#patte\" data-gl=\"patte\">patte\u003c/a> longue est le + (\u003ca class=\"gl\" href=\"/glossaire/#anode-cathode\" data-gl=\"anode-cathode\">anode\u003c/a>), le côté plat du bord est le − (cathode). \u003cmark class=\"a-verifier\">à vérifier : quel côté de la carte correspond à la cathode\u003c/mark>","p":true,"s":"méplat et patte courte = cathode, côté pastille 1 (carrée)","a":false,"al":"LED 5 mm d'une autre couleur (correcte : luminosité différente avec la même résistance R13) — d'après COMMANDE.md et achats/prix.py de la carte [à vérifier]","x":[0.086,0.00614,0.12153],"h":0.01319},"Q7":{"e":6,"v":"IRF4905","r":"Interrupteur du \u003ca class=\"gl\" href=\"/glossaire/#rail\" data-gl=\"rail\">rail\u003c/a> \u003ca class=\"gl\" href=\"/glossaire/#capteur\" data-gl=\"capteur\">capteurs\u003c/a> et \u003ca class=\"gl\" href=\"/glossaire/#servo\" data-gl=\"servo\">servos\u003c/a>. Avec \u003ca class=\"gl\" href=\"/glossaire/#jp1\" data-gl=\"jp1\">JP1\u003c/a> fermé sur ffp5cs, il reste fermé en permanence.","p":true,"s":"languette métallique du côté de la bande étroite du rectangle sérigraphié (double trait) ; broches G D S","a":true,"al":"IRF9540N (limite : résistance à l'état passant plus élevée : plus de chute de tension) — pièce spéciale : pas de repli équivalent ; d'après COMMANDE.md et achats/prix.py de la carte [estimé]","x":[0.19854,0.00611,0.12107],"h":0.02037},"Q8":{"e":4,"v":"BC337-40","r":"Q8 est le petit \u003ca class=\"gl\" href=\"/glossaire/#transistor\" data-gl=\"transistor\">transistor\u003c/a> qui \u003ca class=\"gl\" href=\"/glossaire/#commande\" data-gl=\"commande\">commande\u003c/a> Q7. Sur ffp5cs, \u003ca class=\"gl\" href=\"/glossaire/#jp1\" data-gl=\"jp1\">JP1\u003c/a> est fermé : le \u003ca class=\"gl\" href=\"/glossaire/#rail\" data-gl=\"rail\">rail\u003c/a> \u003ca class=\"gl\" href=\"/glossaire/#capteur\" data-gl=\"capteur\">capteurs\u003c/a> reste alimenté en permanence, mais Q8 se pose quand même, car la carte est la même pour tous les profils. Q8 touche à l'\u003ca class=\"gl\" href=\"/glossaire/#alimentation\" data-gl=\"alimentation\">alimentation\u003c/a>.","p":true,"s":"face plate imprimée vers la sérigraphie ; broches C B E de gauche à droite","a":true,"al":"autre BC337 (-16, -25) (bonne : brochage C-B-E identique) — tout BC337 convient ; d'après COMMANDE.md et achats/prix.py de la carte [estimé]","x":[0.24054,0.0039,0.11547],"h":0.0089},"Q12":{"e":6,"v":"IRF4905","r":"Protège l'entrée 5 V : si la source est branchée à l'envers, rien ne passe \u003cspan class=\"preuve\">simulé\u003c/span>","p":true,"s":"languette métallique du côté de la bande étroite du rectangle sérigraphié (double trait) ; broches G D S","a":true,"al":"IRF9540N (limite : résistance à l'état passant plus élevée : plus de chute de tension) — pièce spéciale : pas de repli équivalent ; d'après COMMANDE.md et achats/prix.py de la carte [estimé]","x":[0.06054,0.00611,0.10507],"h":0.02037},"R1":{"e":1,"v":"470","r":"Série sur la \u003ca class=\"gl\" href=\"/glossaire/#commande\" data-gl=\"commande\">commande\u003c/a> de chaque \u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">relais\u003c/a> K1 à K6 : protège le GPIO si on force un \u003ca class=\"gl\" href=\"/glossaire/#cavalier\" data-gl=\"cavalier\">cavalier\u003c/a> à l'envers du \u003ca class=\"gl\" href=\"/glossaire/#firmware\" data-gl=\"firmware\">firmware\u003c/a>","p":false,"s":"","a":false,"t":"tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé]","tp":false,"al":"560 Ω (bonne), 390 Ω (bonne), 330 Ω (limite) [estimé]","x":[0.05608,0.00134,0.0905],"h":0.00409},"R2":{"e":1,"v":"470","r":"Série sur la \u003ca class=\"gl\" href=\"/glossaire/#commande\" data-gl=\"commande\">commande\u003c/a> de chaque \u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">relais\u003c/a> K1 à K6 : protège le GPIO si on force un \u003ca class=\"gl\" href=\"/glossaire/#cavalier\" data-gl=\"cavalier\">cavalier\u003c/a> à l'envers du \u003ca class=\"gl\" href=\"/glossaire/#firmware\" data-gl=\"firmware\">firmware\u003c/a>","p":false,"s":"","a":false,"t":"tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé]","tp":false,"al":"560 Ω (bonne), 390 Ω (bonne), 330 Ω (limite) [estimé]","x":[0.09008,0.00134,0.0905],"h":0.00409},"R3":{"e":1,"v":"470","r":"Série sur la \u003ca class=\"gl\" href=\"/glossaire/#commande\" data-gl=\"commande\">commande\u003c/a> de chaque \u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">relais\u003c/a> K1 à K6 : protège le GPIO si on force un \u003ca class=\"gl\" href=\"/glossaire/#cavalier\" data-gl=\"cavalier\">cavalier\u003c/a> à l'envers du \u003ca class=\"gl\" href=\"/glossaire/#firmware\" data-gl=\"firmware\">firmware\u003c/a>","p":false,"s":"","a":false,"t":"tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé]","tp":false,"al":"560 Ω (bonne), 390 Ω (bonne), 330 Ω (limite) [estimé]","x":[0.12408,0.00134,0.0905],"h":0.00409},"R4":{"e":1,"v":"470","r":"Série sur la \u003ca class=\"gl\" href=\"/glossaire/#commande\" data-gl=\"commande\">commande\u003c/a> de chaque \u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">relais\u003c/a> K1 à K6 : protège le GPIO si on force un \u003ca class=\"gl\" href=\"/glossaire/#cavalier\" data-gl=\"cavalier\">cavalier\u003c/a> à l'envers du \u003ca class=\"gl\" href=\"/glossaire/#firmware\" data-gl=\"firmware\">firmware\u003c/a>","p":false,"s":"","a":false,"t":"tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé]","tp":false,"al":"560 Ω (bonne), 390 Ω (bonne), 330 Ω (limite) [estimé]","x":[0.15808,0.00134,0.0905],"h":0.00409},"R5":{"e":1,"v":"10k","r":"Rappel à la \u003ca class=\"gl\" href=\"/glossaire/#masse-gnd\" data-gl=\"masse-gnd\">masse\u003c/a> de chaque \u003ca class=\"gl\" href=\"/glossaire/#commande\" data-gl=\"commande\">commande\u003c/a> de \u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">relais\u003c/a> : le \u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">relais\u003c/a> reste au repos tant que l'\u003ca class=\"gl\" href=\"/glossaire/#esp32\" data-gl=\"esp32\">ESP32\u003c/a> n'a pas démarré","p":false,"s":"","a":false,"t":"tolérant : 4,7–22 kΩ [estimé]","tp":false,"al":"12 kΩ (bonne), 8,2 kΩ (bonne), 6,8 kΩ (correcte), 15 kΩ (correcte), 5,6 kΩ (correcte) [estimé]","x":[0.05608,0.00134,0.095],"h":0.00409},"R6":{"e":1,"v":"10k","r":"Rappel à la \u003ca class=\"gl\" href=\"/glossaire/#masse-gnd\" data-gl=\"masse-gnd\">masse\u003c/a> de chaque \u003ca class=\"gl\" href=\"/glossaire/#commande\" data-gl=\"commande\">commande\u003c/a> de \u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">relais\u003c/a> : le \u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">relais\u003c/a> reste au repos tant que l'\u003ca class=\"gl\" href=\"/glossaire/#esp32\" data-gl=\"esp32\">ESP32\u003c/a> n'a pas démarré","p":false,"s":"","a":false,"t":"tolérant : 4,7–22 kΩ [estimé]","tp":false,"al":"12 kΩ (bonne), 8,2 kΩ (bonne), 6,8 kΩ (correcte), 15 kΩ (correcte), 5,6 kΩ (correcte) [estimé]","x":[0.09008,0.00134,0.095],"h":0.00409},"R7":{"e":1,"v":"10k","r":"Rappel à la \u003ca class=\"gl\" href=\"/glossaire/#masse-gnd\" data-gl=\"masse-gnd\">masse\u003c/a> de chaque \u003ca class=\"gl\" href=\"/glossaire/#commande\" data-gl=\"commande\">commande\u003c/a> de \u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">relais\u003c/a> : le \u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">relais\u003c/a> reste au repos tant que l'\u003ca class=\"gl\" href=\"/glossaire/#esp32\" data-gl=\"esp32\">ESP32\u003c/a> n'a pas démarré","p":false,"s":"","a":false,"t":"tolérant : 4,7–22 kΩ [estimé]","tp":false,"al":"12 kΩ (bonne), 8,2 kΩ (bonne), 6,8 kΩ (correcte), 15 kΩ (correcte), 5,6 kΩ (correcte) [estimé]","x":[0.12408,0.00134,0.095],"h":0.00409},"R8":{"e":1,"v":"10k","r":"Rappel à la \u003ca class=\"gl\" href=\"/glossaire/#masse-gnd\" data-gl=\"masse-gnd\">masse\u003c/a> de chaque \u003ca class=\"gl\" href=\"/glossaire/#commande\" data-gl=\"commande\">commande\u003c/a> de \u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">relais\u003c/a> : le \u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">relais\u003c/a> reste au repos tant que l'\u003ca class=\"gl\" href=\"/glossaire/#esp32\" data-gl=\"esp32\">ESP32\u003c/a> n'a pas démarré","p":false,"s":"","a":false,"t":"tolérant : 4,7–22 kΩ [estimé]","tp":false,"al":"12 kΩ (bonne), 8,2 kΩ (bonne), 6,8 kΩ (correcte), 15 kΩ (correcte), 5,6 kΩ (correcte) [estimé]","x":[0.15808,0.00134,0.095],"h":0.00409},"R13":{"e":1,"v":"1k","r":"Limite le \u003ca class=\"gl\" href=\"/glossaire/#courant\" data-gl=\"courant\">courant\u003c/a> de la \u003ca class=\"gl\" href=\"/glossaire/#led\" data-gl=\"led\">LED\u003c/a> de présence 5 V","p":false,"s":"","a":false,"t":"tolérant : 470 Ω–2,2 kΩ [estimé]","tp":false,"al":"1,2 kΩ (bonne), 820 Ω (bonne), 680 Ω (correcte), 1,5 kΩ (correcte), 560 Ω (correcte) [estimé]","x":[0.07508,0.00134,0.121],"h":0.00409},"R14":{"e":1,"v":"1k","r":"Série sur l'écho de chaque \u003ca class=\"gl\" href=\"/glossaire/#sonde\" data-gl=\"sonde\">sonde\u003c/a> \u003ca class=\"gl\" href=\"/glossaire/#hc-sr04\" data-gl=\"hc-sr04\">HC-SR04\u003c/a>","p":false,"s":"","a":false,"t":"précis : rapport R17-19 / R14-16 entre 1,2 et 2,0 [calculé]","tp":true,"al":"aucune valeur seule : change la paire entière, en gardant le rapport indiqué [calculé]","x":[0.13708,0.00134,0.106],"h":0.00409},"R15":{"e":1,"v":"1k","r":"Série sur l'écho de chaque \u003ca class=\"gl\" href=\"/glossaire/#sonde\" data-gl=\"sonde\">sonde\u003c/a> \u003ca class=\"gl\" href=\"/glossaire/#hc-sr04\" data-gl=\"hc-sr04\">HC-SR04\u003c/a>","p":false,"s":"","a":false,"t":"précis : rapport R17-19 / R14-16 entre 1,2 et 2,0 [calculé]","tp":true,"al":"aucune valeur seule : change la paire entière, en gardant le rapport indiqué [calculé]","x":[0.15808,0.00134,0.106],"h":0.00409},"R16":{"e":1,"v":"1k","r":"Série sur l'écho de chaque \u003ca class=\"gl\" href=\"/glossaire/#sonde\" data-gl=\"sonde\">sonde\u003c/a> \u003ca class=\"gl\" href=\"/glossaire/#hc-sr04\" data-gl=\"hc-sr04\">HC-SR04\u003c/a>","p":false,"s":"","a":false,"t":"précis : rapport R17-19 / R14-16 entre 1,2 et 2,0 [calculé]","tp":true,"al":"aucune valeur seule : change la paire entière, en gardant le rapport indiqué [calculé]","x":[0.17908,0.00134,0.106],"h":0.00409},"R17":{"e":1,"v":"2k","r":"\u003ca class=\"gl\" href=\"/glossaire/#pont-diviseur\" data-gl=\"pont-diviseur\">Pont diviseur\u003c/a> de l'écho (5 V vers 3,3 V), en circuit si JP13, JP14, JP15 sont fermés","p":false,"s":"","a":false,"t":"précis : 2 kΩ, pas 2,2 kΩ [calculé]","tp":true,"al":"aucune valeur voisine : on garde la valeur posée [calculé]","x":[0.13708,0.00134,0.111],"h":0.00409},"R18":{"e":1,"v":"2k","r":"\u003ca class=\"gl\" href=\"/glossaire/#pont-diviseur\" data-gl=\"pont-diviseur\">Pont diviseur\u003c/a> de l'écho (5 V vers 3,3 V), en circuit si JP13, JP14, JP15 sont fermés","p":false,"s":"","a":false,"t":"précis : 2 kΩ, pas 2,2 kΩ [calculé]","tp":true,"al":"aucune valeur voisine : on garde la valeur posée [calculé]","x":[0.15808,0.00134,0.111],"h":0.00409},"R19":{"e":1,"v":"2k","r":"\u003ca class=\"gl\" href=\"/glossaire/#pont-diviseur\" data-gl=\"pont-diviseur\">Pont diviseur\u003c/a> de l'écho (5 V vers 3,3 V), en circuit si JP13, JP14, JP15 sont fermés","p":false,"s":"","a":false,"t":"précis : 2 kΩ, pas 2,2 kΩ [calculé]","tp":true,"al":"aucune valeur voisine : on garde la valeur posée [calculé]","x":[0.17908,0.00134,0.111],"h":0.00409},"R20":{"e":1,"v":"220","r":"Série sur le \u003ca class=\"gl\" href=\"/glossaire/#signal\" data-gl=\"signal\">signal\u003c/a> de chaque \u003ca class=\"gl\" href=\"/glossaire/#servo\" data-gl=\"servo\">servo\u003c/a>","p":false,"s":"","a":false,"t":"tolérant : 100–470 Ω [estimé]","tp":false,"al":"180 Ω (bonne), 270 Ω (bonne), 150 Ω (correcte), 330 Ω (correcte), 390 Ω (correcte) [estimé]","x":[0.28708,0.00134,0.14],"h":0.00409},"R21":{"e":1,"v":"220","r":"Série sur le \u003ca class=\"gl\" href=\"/glossaire/#signal\" data-gl=\"signal\">signal\u003c/a> de chaque \u003ca class=\"gl\" href=\"/glossaire/#servo\" data-gl=\"servo\">servo\u003c/a>","p":false,"s":"","a":false,"t":"tolérant : 100–470 Ω [estimé]","tp":false,"al":"180 Ω (bonne), 270 Ω (bonne), 150 Ω (correcte), 330 Ω (correcte), 390 Ω (correcte) [estimé]","x":[0.28708,0.00134,0.145],"h":0.00409},"R23":{"e":1,"v":"10k","r":"Rappel de la donnée du DHT","p":false,"s":"","a":false,"t":"tolérant : 4,7–10 kΩ [estimé]","tp":false,"al":"8,2 kΩ (bonne), 6,8 kΩ (correcte), 5,6 kΩ (correcte), 4,7 kΩ (limite) [estimé]","x":[0.22908,0.00134,0.106],"h":0.00409},"R24":{"e":1,"v":"4.7k","r":"Rappel du \u003ca class=\"gl\" href=\"/glossaire/#bus\" data-gl=\"bus\">bus\u003c/a> \u003ca class=\"gl\" href=\"/glossaire/#un-fil\" data-gl=\"un-fil\">1-Wire\u003c/a> de la \u003ca class=\"gl\" href=\"/glossaire/#sonde\" data-gl=\"sonde\">sonde\u003c/a> de température","p":false,"s":"","a":false,"t":"tolérant : 2,2–4,7 kΩ [estimé]","tp":false,"al":"3,9 kΩ (bonne), 3,3 kΩ (correcte), 2,7 kΩ (correcte), 2,2 kΩ (limite) [estimé]","x":[0.06108,0.00134,0.146],"h":0.00409},"R25":{"e":1,"v":"4.7k","r":"Rappels du \u003ca class=\"gl\" href=\"/glossaire/#bus\" data-gl=\"bus\">bus\u003c/a> \u003ca class=\"gl\" href=\"/glossaire/#i2c\" data-gl=\"i2c\">I2C\u003c/a> (SDA et SCL)","p":false,"s":"","a":false,"t":"tolérant : 2,2–10 kΩ, ne pas descendre sous 2,2 kΩ [estimé]","tp":false,"al":"5,6 kΩ (bonne), 3,9 kΩ (bonne), 3,3 kΩ (correcte), 6,8 kΩ (correcte), 2,7 kΩ (correcte) [estimé]","x":[0.20108,0.00134,0.106],"h":0.00409},"R26":{"e":1,"v":"4.7k","r":"Rappels du \u003ca class=\"gl\" href=\"/glossaire/#bus\" data-gl=\"bus\">bus\u003c/a> \u003ca class=\"gl\" href=\"/glossaire/#i2c\" data-gl=\"i2c\">I2C\u003c/a> (SDA et SCL)","p":false,"s":"","a":false,"t":"tolérant : 2,2–10 kΩ, ne pas descendre sous 2,2 kΩ [estimé]","tp":false,"al":"5,6 kΩ (bonne), 3,9 kΩ (bonne), 3,3 kΩ (correcte), 6,8 kΩ (correcte), 2,7 kΩ (correcte) [estimé]","x":[0.21508,0.00134,0.106],"h":0.00409},"R27":{"e":1,"v":"10k","r":"\u003ca class=\"gl\" href=\"/glossaire/#bas-de-pont\" data-gl=\"bas-de-pont\">Bas de pont\u003c/a> de la cellule de lumière sur J12 (actif avec JP20 fermé)","p":false,"s":"","a":false,"t":"précis : 10 kΩ, 5 % suffit [à vérifier]","tp":true,"al":"aucune valeur voisine ; une résistance à 5 % suffit [à vérifier]","x":[0.22208,0.00134,0.139],"h":0.00409},"R28":{"e":1,"v":"470","r":"Série sur la \u003ca class=\"gl\" href=\"/glossaire/#commande\" data-gl=\"commande\">commande\u003c/a> de chaque \u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">relais\u003c/a> K1 à K6 : protège le GPIO si on force un \u003ca class=\"gl\" href=\"/glossaire/#cavalier\" data-gl=\"cavalier\">cavalier\u003c/a> à l'envers du \u003ca class=\"gl\" href=\"/glossaire/#firmware\" data-gl=\"firmware\">firmware\u003c/a>","p":false,"s":"","a":false,"t":"tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé]","tp":false,"al":"560 Ω (bonne), 390 Ω (bonne), 330 Ω (limite) [estimé]","x":[0.19208,0.00134,0.0905],"h":0.00409},"R29":{"e":1,"v":"10k","r":"Rappel à la \u003ca class=\"gl\" href=\"/glossaire/#masse-gnd\" data-gl=\"masse-gnd\">masse\u003c/a> de chaque \u003ca class=\"gl\" href=\"/glossaire/#commande\" data-gl=\"commande\">commande\u003c/a> de \u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">relais\u003c/a> : le \u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">relais\u003c/a> reste au repos tant que l'\u003ca class=\"gl\" href=\"/glossaire/#esp32\" data-gl=\"esp32\">ESP32\u003c/a> n'a pas démarré","p":false,"s":"","a":false,"t":"tolérant : 4,7–22 kΩ [estimé]","tp":false,"al":"12 kΩ (bonne), 8,2 kΩ (bonne), 6,8 kΩ (correcte), 15 kΩ (correcte), 5,6 kΩ (correcte) [estimé]","x":[0.19208,0.00134,0.095],"h":0.00409},"R31":{"e":1,"v":"470","r":"Série sur la \u003ca class=\"gl\" href=\"/glossaire/#commande\" data-gl=\"commande\">commande\u003c/a> de chaque \u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">relais\u003c/a> K1 à K6 : protège le GPIO si on force un \u003ca class=\"gl\" href=\"/glossaire/#cavalier\" data-gl=\"cavalier\">cavalier\u003c/a> à l'envers du \u003ca class=\"gl\" href=\"/glossaire/#firmware\" data-gl=\"firmware\">firmware\u003c/a>","p":false,"s":"","a":false,"t":"tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé]","tp":false,"al":"560 Ω (bonne), 390 Ω (bonne), 330 Ω (limite) [estimé]","x":[0.22608,0.00134,0.0905],"h":0.00409},"R32":{"e":1,"v":"10k","r":"Rappel à la \u003ca class=\"gl\" href=\"/glossaire/#masse-gnd\" data-gl=\"masse-gnd\">masse\u003c/a> de chaque \u003ca class=\"gl\" href=\"/glossaire/#commande\" data-gl=\"commande\">commande\u003c/a> de \u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">relais\u003c/a> : le \u003ca class=\"gl\" href=\"/glossaire/#module-relais\" data-gl=\"module-relais\">relais\u003c/a> reste au repos tant que l'\u003ca class=\"gl\" href=\"/glossaire/#esp32\" data-gl=\"esp32\">ESP32\u003c/a> n'a pas démarré","p":false,"s":"","a":false,"t":"tolérant : 4,7–22 kΩ [estimé]","tp":false,"al":"12 kΩ (bonne), 8,2 kΩ (bonne), 6,8 kΩ (correcte), 15 kΩ (correcte), 5,6 kΩ (correcte) [estimé]","x":[0.22608,0.00134,0.095],"h":0.00409},"R34":{"e":1,"v":"1k","r":"Limite le \u003ca class=\"gl\" href=\"/glossaire/#courant\" data-gl=\"courant\">courant\u003c/a> du \u003ca class=\"gl\" href=\"/glossaire/#gpio\" data-gl=\"gpio\">GPIO13\u003c/a> vers la base de Q8","p":false,"s":"","a":true,"t":"tolérant : 470 Ω–4,7 kΩ [estimé]","tp":false,"al":"1,2 kΩ (bonne), 820 Ω (bonne), 680 Ω (correcte), 1,5 kΩ (correcte), 560 Ω (correcte) [estimé]","x":[0.22908,0.00134,0.111],"h":0.00409},"R35":{"e":1,"v":"100k","r":"Tire la grille de Q7 vers +5V (avec \u003ca class=\"gl\" href=\"/glossaire/#jp1\" data-gl=\"jp1\">JP1\u003c/a> fermé, le \u003ca class=\"gl\" href=\"/glossaire/#rail\" data-gl=\"rail\">rail\u003c/a> reste alimenté)","p":false,"s":"","a":true,"t":"tolérant : 47–220 kΩ [estimé]","tp":false,"al":"120 kΩ (bonne), 82 kΩ (bonne), 68 kΩ (correcte), 150 kΩ (correcte), 56 kΩ (correcte) [estimé]","x":[0.20108,0.00134,0.116],"h":0.00409},"R48":{"e":1,"v":"10k","r":"Garde Q8 éteint tant que le \u003ca class=\"gl\" href=\"/glossaire/#gpio\" data-gl=\"gpio\">GPIO13\u003c/a> flotte","p":false,"s":"","a":true,"t":"tolérant : 4,7–47 kΩ [estimé]","tp":false,"al":"12 kΩ (bonne), 8,2 kΩ (bonne), 6,8 kΩ (correcte), 15 kΩ (correcte), 5,6 kΩ (correcte) [estimé]","x":[0.21508,0.00134,0.116],"h":0.00409},"R54":{"e":1,"v":"1k","r":"Série sur l'\u003ca class=\"gl\" href=\"/glossaire/#adc\" data-gl=\"adc\">entrée analogique\u003c/a> E (protection du GPIO, fils longs)","p":false,"s":"","a":false,"t":"tolérant : 470 Ω–2,2 kΩ [estimé]","tp":false,"al":"1,2 kΩ (bonne), 820 Ω (bonne), 680 Ω (correcte), 1,5 kΩ (correcte), 560 Ω (correcte) [estimé]","x":[0.22208,0.00134,0.144],"h":0.00409},"R57":{"e":1,"v":"100k","r":"Tient la grille de Q12 (protection contre l'inversion) à la \u003ca class=\"gl\" href=\"/glossaire/#masse-gnd\" data-gl=\"masse-gnd\">masse\u003c/a>","p":false,"s":"","a":true,"t":"tolérant : 47–470 kΩ [estimé]","tp":false,"al":"120 kΩ (bonne), 82 kΩ (bonne), 68 kΩ (correcte), 150 kΩ (correcte), 56 kΩ (correcte) [estimé]","x":[0.07308,0.00134,0.108],"h":0.00409},"TP1":{"e":4,"v":"GND","r":"\u003ca class=\"gl\" href=\"/glossaire/#masse-gnd\" data-gl=\"masse-gnd\">Masse\u003c/a> (GND)","p":false,"s":"","a":true},"TP2":{"e":4,"v":"+5V","r":"\u003ca class=\"gl\" href=\"/glossaire/#rail\" data-gl=\"rail\">Rail\u003c/a> +5V","p":false,"s":"","a":true},"TP3":{"e":4,"v":"+3V3_SW","r":"\u003ca class=\"gl\" href=\"/glossaire/#rail\" data-gl=\"rail\">Rail\u003c/a> \u003ca class=\"gl\" href=\"/glossaire/#rail-3v3-sw\" data-gl=\"rail-3v3-sw\">+3V3_SW\u003c/a> (les \u003ca class=\"gl\" href=\"/glossaire/#capteur\" data-gl=\"capteur\">capteurs\u003c/a>)","p":false,"s":"","a":true},"TP4":{"e":4,"v":"+3V3","r":"\u003ca class=\"gl\" href=\"/glossaire/#rail-3v3-sw\" data-gl=\"rail-3v3-sw\">+3V3\u003c/a> du \u003ca class=\"gl\" href=\"/glossaire/#devkit\" data-gl=\"devkit\">DevKit\u003c/a>","p":false,"s":"","a":true},"U1":{"e":6,"v":"LD1117V33","r":"Régulateur 3,3 V du \u003ca class=\"gl\" href=\"/glossaire/#rail\" data-gl=\"rail\">rail\u003c/a> \u003ca class=\"gl\" href=\"/glossaire/#capteur\" data-gl=\"capteur\">capteurs\u003c/a>","p":true,"s":"languette métallique du côté de la bande étroite du rectangle sérigraphié (double trait) ; broches GND OUT IN","a":true,"al":"LM1117T-3.3 (TO-220) (bonne : même brochage) — pas de version CMS (SOT-223) ; d'après COMMANDE.md et achats/prix.py de la carte [estimé]","x":[0.21654,0.00611,0.12107],"h":0.02037}},"etapes":[{"n":1,"titre":"Résistances et diodes","refs":["D5","D12","R1","R2","R3","R4","R5","R6","R7","R8","R13","R14","R15","R16","R17","R18","R19","R20","R21","R23","R24","R25","R26","R27","R28","R29","R31","R32","R34","R35","R48","R54","R57"]},{"n":2,"titre":"Condensateurs céramiques 100 nF","refs":["C3","C4","C10"]},{"n":3,"titre":"Barrettes, embases de cavaliers et supports femelles","refs":["J13","J14","J15","J16","J17","J20","JP1","JP5","JP6","JP7","JP8","JP9","JP10","JP13","JP14","JP15","JP16","JP17","JP18","JP19","JP20","JP21","JP22"]},{"n":4,"titre":"Transistor Q8, LED de présence et points de test","refs":["LED5","Q8","TP1","TP2","TP3","TP4"]},{"n":5,"titre":"Borniers à vis et jack","refs":["J1","J2","J7","J8","J9","J10","J11","J12","J18","J19","J39","J40","J41","J42","J43","J44"]},{"n":6,"titre":"Q7, Q12 et U1 (boîtiers TO-220)","refs":["Q7","Q12","U1"]},{"n":7,"titre":"Condensateurs électrolytiques","refs":["C1","C2","C11","C12","C14"]},{"n":8,"titre":"Supports du DevKit, cavaliers, entretoises","refs":["A1","H1","H2","H3","H4","H6","H7"]}],"nbPolarisees":12,"nbAlim":22}</script>
+<div class="explorer" id="explorer" data-profil="ffp5cs-230v">
+  <h1>Explorer ffp5cs 230 V</h1>
+  <p class="intro-explorer">Carte en 3D : tourne-la (glisser), zoome (pincer ou molette), touche une pièce pour la connaître. Rien à faire ici ne change ton <a class="gl" href="/glossaire/#avancement" data-gl="avancement">avancement</a> : pour souder, va dans <a href="/souder/ffp5cs-230v/">Souder ffp5cs 230 V</a>.</p>
+  <p class="note-explorer"><b>Explorer ne remplace pas le guide.</b> Les avertissements de sécurité (dont la partie « Le <a class="gl" href="/glossaire/#secteur-230v" data-gl="secteur-230v">230 V</a> ») et les <a class="gl" href="/glossaire/#controles" data-gl="controles">contrôles</a> avant la <a class="gl" href="/glossaire/#mise-sous-tension" data-gl="mise-sous-tension">mise sous tension</a> sont dans le <a href="/guide/ffp5cs-230v/">guide de ffp5cs 230 V</a> : lis-les avant de souder.</p>
+
+  <noscript><p class="carnet">Le modèle 3D a besoin de JavaScript. La liste des pièces ci-dessous marche sans, et le <a href="/guide/ffp5cs-230v/">guide complet</a> aussi.</p></noscript>
+
+  <div class="ex-grille">
+    <div class="ex-scene">
+      <div class="ex-viewer" id="ex-viewer" data-etat="attente">
+        <model-viewer id="ex-mv" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1.05"
+          camera-orbit="0deg 28deg 88%" min-camera-orbit="auto 0deg 4%" max-camera-orbit="auto 88deg auto"
+          alt="Carte n3-universal ffp5cs 230 V en 3D, vue de dessus et de côté, avec ses 96 pièces posées. La liste des pièces sous le modèle donne les mêmes informations en texte."><div slot="progress-bar"></div></model-viewer>
+        <div class="ex-chargement" id="ex-chargement" role="status">
+          <span id="ex-chargement-texte">Le modèle 3D se charge à l'ouverture de la page…</span>
+          <progress id="ex-progres" max="100" value="0" aria-label="Chargement du modèle 3D"></progress>
+        </div>
+      </div>
+      <div class="ex-repli carnet" id="ex-repli" hidden>
+        <h2>La 3D n'est pas disponible ici</h2>
+        <p id="ex-repli-motif">Ton navigateur ne peut pas afficher la 3D (WebGL absent ou modèle non chargé).</p>
+        <p>Tu peux quand même tout faire : la <a href="#ex-liste">liste des pièces</a> est juste en dessous, et pour souder, ouvre <a class="btn plein" href="/souder/ffp5cs-230v/">Souder ffp5cs 230 V</a> ou le <a href="/guide/ffp5cs-230v/">guide complet</a>.</p>
+      </div>
+      <div class="ex-vues" id="ex-vues" role="group" aria-label="Point de vue" hidden>
+        <button type="button" data-vue="dessus">Vue de dessus</button>
+        <button type="button" data-vue="biais">Vue en biais</button>
+        <button type="button" data-vue="recentrer">Recentrer</button>
+      </div>
+    </div>
+
+    <aside class="ex-panneau carnet" aria-labelledby="ex-panneau-titre">
+      <h2 id="ex-panneau-titre">Pièce choisie</h2>
+      <div id="ex-panneau" aria-live="polite">
+        <p class="ex-vide">Touche une pièce sur la carte ou dans la liste.</p>
+      </div>
+      <h3>Repères</h3>
+      <ul class="ex-legende">
+        <li><span class="pastille choisie" aria-hidden="true"></span> Pièce choisie</li>
+        <li><span class="pastille etape" aria-hidden="true"></span> Pièces de l'étape</li>
+        <li><span class="pastille polarisee" aria-hidden="true"></span> <b>±</b> <a class="gl" href="/glossaire/#polarite" data-gl="polarite">Polarisée</a> : le sens compte</li>
+        <li><span class="pastille alim" aria-hidden="true"></span> <b>⚡</b> Touche à l'<a class="gl" href="/glossaire/#alimentation" data-gl="alimentation">alimentation</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <section class="ex-reglages carnet" aria-labelledby="ex-reglages-titre">
+    <h2 id="ex-reglages-titre">Montrer</h2>
+    <p class="ex-aide" id="ex-aide-etape">Allume les pièces d'une étape (les autres s'estompent) :</p>
+    <div class="ex-etapes" role="group" aria-labelledby="ex-aide-etape">
+      <button type="button" class="ex-puce" data-etape="0" aria-pressed="true">Toutes</button>
+      
+      <button type="button" class="ex-puce" data-etape="1" aria-pressed="false" title="Résistances et diodes">Étape 1 <small>Résistances et diodes</small></button>
+      
+      <button type="button" class="ex-puce" data-etape="2" aria-pressed="false" title="Condensateurs céramiques 100 nF">Étape 2 <small>Condensateurs céramiques 100 nF</small></button>
+      
+      <button type="button" class="ex-puce" data-etape="3" aria-pressed="false" title="Barrettes, embases de cavaliers et supports femelles">Étape 3 <small>Barrettes, embases de cavaliers et supports femelles</small></button>
+      
+      <button type="button" class="ex-puce" data-etape="4" aria-pressed="false" title="Transistor Q8, LED de présence et points de test">Étape 4 <small>Transistor Q8, LED de présence et points de test</small></button>
+      
+      <button type="button" class="ex-puce" data-etape="5" aria-pressed="false" title="Borniers à vis et jack">Étape 5 <small>Borniers à vis et jack</small></button>
+      
+      <button type="button" class="ex-puce" data-etape="6" aria-pressed="false" title="Q7, Q12 et U1 (boîtiers TO-220)">Étape 6 <small>Q7, Q12 et U1 (boîtiers TO-220)</small></button>
+      
+      <button type="button" class="ex-puce" data-etape="7" aria-pressed="false" title="Condensateurs électrolytiques">Étape 7 <small>Condensateurs électrolytiques</small></button>
+      
+      <button type="button" class="ex-puce" data-etape="8" aria-pressed="false" title="Supports du DevKit, cavaliers, entretoises">Étape 8 <small>Supports du DevKit, cavaliers, entretoises</small></button>
+      
+    </div>
+    <p class="ex-aide">Repérer les pièces à ne pas rater :</p>
+    <div class="ex-filtres" role="group" aria-label="Pièces à repérer">
+      <button type="button" class="ex-filtre" data-filtre="p" aria-pressed="false"><b aria-hidden="true">±</b> Polarisées (12)</button>
+      <button type="button" class="ex-filtre" data-filtre="a" aria-pressed="false"><b aria-hidden="true">⚡</b> Alimentation (22)</button>
+    </div>
+    <p class="ex-compte" id="ex-compte" role="status"></p>
+  </section>
+
+  <section class="ex-liste" id="ex-liste" aria-labelledby="ex-liste-titre">
+    <h2 id="ex-liste-titre">Toutes les pièces, par étape</h2>
+    <p>Même contenu que la 3D, en texte. Touche une pièce pour la montrer dans le <a class="gl" href="/glossaire/#panneau-solaire" data-gl="panneau-solaire">panneau</a> et sur la carte.</p>
+    
+    <section class="ex-groupe" data-etape="1">
+      <h3>Étape 1 · Résistances et diodes</h3>
+      <ul>
+        
+        <li class="ex-piece" data-ref="D5" data-pol="1" data-alim="1">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="D5, 1N5822, polarisée, touche à l'alimentation"><b>D5</b> <span class="valeur">1N5822</span></button>
+          <span class="ex-marques"><span class="marque pol"><b aria-hidden="true">±</b> Polarisée</span><span class="marque alim"><b aria-hidden="true">⚡</b> Alimentation</span></span>
+          <span class="ex-role">Elle empêche l'<a class="gl" href="/glossaire/#usb" data-gl="usb">USB</a> du <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a> de remonter dans la source de la carte. Elle coûte 0,3 à 0,45 V <span class="preuve">simulé</span>. Sa <a class="gl" href="/glossaire/#anode-cathode" data-gl="anode-cathode">cathode</a> (K, la bague) va côté DevKit (<a class="gl" href="/glossaire/#plus-5v" data-gl="plus-5v">VIN_5V</a>), son anode côté +5V.</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="D12" data-pol="1" data-alim="1">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="D12, 1.5KE6.8A, polarisée, touche à l'alimentation"><b>D12</b> <span class="valeur">1.5KE6.8A</span></button>
+          <span class="ex-marques"><span class="marque pol"><b aria-hidden="true">±</b> Polarisée</span><span class="marque alim"><b aria-hidden="true">⚡</b> Alimentation</span></span>
+          <span class="ex-role">Elle écrase une <a class="gl" href="/glossaire/#surtension" data-gl="surtension">surtension</a> brève sur le <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> 5 V. Elle ne retient pas un 12 V permanent. Sa <a class="gl" href="/glossaire/#anode-cathode" data-gl="anode-cathode">cathode</a> (K, la bague) est reliée au rail +5V.</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R1" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R1, 470 (tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé])"><b>R1</b> <span class="valeur">470</span> <span class="ex-tol tol-tolerant">(tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé])</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Série sur la <a class="gl" href="/glossaire/#commande" data-gl="commande">commande</a> de chaque <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> K1 à K6 : protège le GPIO si on force un <a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">cavalier</a> à l'envers du <a class="gl" href="/glossaire/#firmware" data-gl="firmware">firmware</a></span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R2" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R2, 470 (tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé])"><b>R2</b> <span class="valeur">470</span> <span class="ex-tol tol-tolerant">(tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé])</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Série sur la <a class="gl" href="/glossaire/#commande" data-gl="commande">commande</a> de chaque <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> K1 à K6 : protège le GPIO si on force un <a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">cavalier</a> à l'envers du <a class="gl" href="/glossaire/#firmware" data-gl="firmware">firmware</a></span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R3" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R3, 470 (tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé])"><b>R3</b> <span class="valeur">470</span> <span class="ex-tol tol-tolerant">(tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé])</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Série sur la <a class="gl" href="/glossaire/#commande" data-gl="commande">commande</a> de chaque <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> K1 à K6 : protège le GPIO si on force un <a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">cavalier</a> à l'envers du <a class="gl" href="/glossaire/#firmware" data-gl="firmware">firmware</a></span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R4" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R4, 470 (tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé])"><b>R4</b> <span class="valeur">470</span> <span class="ex-tol tol-tolerant">(tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé])</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Série sur la <a class="gl" href="/glossaire/#commande" data-gl="commande">commande</a> de chaque <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> K1 à K6 : protège le GPIO si on force un <a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">cavalier</a> à l'envers du <a class="gl" href="/glossaire/#firmware" data-gl="firmware">firmware</a></span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R5" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R5, 10k (tolérant : 4,7–22 kΩ [estimé])"><b>R5</b> <span class="valeur">10k</span> <span class="ex-tol tol-tolerant">(tolérant : 4,7–22 kΩ [estimé])</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Rappel à la <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a> de chaque <a class="gl" href="/glossaire/#commande" data-gl="commande">commande</a> de <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> : le <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> reste au repos tant que l'<a class="gl" href="/glossaire/#esp32" data-gl="esp32">ESP32</a> n'a pas démarré</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R6" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R6, 10k (tolérant : 4,7–22 kΩ [estimé])"><b>R6</b> <span class="valeur">10k</span> <span class="ex-tol tol-tolerant">(tolérant : 4,7–22 kΩ [estimé])</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Rappel à la <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a> de chaque <a class="gl" href="/glossaire/#commande" data-gl="commande">commande</a> de <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> : le <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> reste au repos tant que l'<a class="gl" href="/glossaire/#esp32" data-gl="esp32">ESP32</a> n'a pas démarré</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R7" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R7, 10k (tolérant : 4,7–22 kΩ [estimé])"><b>R7</b> <span class="valeur">10k</span> <span class="ex-tol tol-tolerant">(tolérant : 4,7–22 kΩ [estimé])</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Rappel à la <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a> de chaque <a class="gl" href="/glossaire/#commande" data-gl="commande">commande</a> de <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> : le <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> reste au repos tant que l'<a class="gl" href="/glossaire/#esp32" data-gl="esp32">ESP32</a> n'a pas démarré</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R8" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R8, 10k (tolérant : 4,7–22 kΩ [estimé])"><b>R8</b> <span class="valeur">10k</span> <span class="ex-tol tol-tolerant">(tolérant : 4,7–22 kΩ [estimé])</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Rappel à la <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a> de chaque <a class="gl" href="/glossaire/#commande" data-gl="commande">commande</a> de <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> : le <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> reste au repos tant que l'<a class="gl" href="/glossaire/#esp32" data-gl="esp32">ESP32</a> n'a pas démarré</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R13" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R13, 1k (tolérant : 470 Ω–2,2 kΩ [estimé])"><b>R13</b> <span class="valeur">1k</span> <span class="ex-tol tol-tolerant">(tolérant : 470 Ω–2,2 kΩ [estimé])</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Limite le <a class="gl" href="/glossaire/#courant" data-gl="courant">courant</a> de la <a class="gl" href="/glossaire/#led" data-gl="led">LED</a> de présence 5 V</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R14" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R14, 1k (précis : rapport R17-19 / R14-16 entre 1,2 et 2,0 [calculé])"><b>R14</b> <span class="valeur">1k</span> <span class="ex-tol tol-precis">(précis : rapport R17-19 / R14-16 entre 1,2 et 2,0 [calculé])</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Série sur l'écho de chaque <a class="gl" href="/glossaire/#sonde" data-gl="sonde">sonde</a> <a class="gl" href="/glossaire/#hc-sr04" data-gl="hc-sr04">HC-SR04</a></span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R15" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R15, 1k (précis : rapport R17-19 / R14-16 entre 1,2 et 2,0 [calculé])"><b>R15</b> <span class="valeur">1k</span> <span class="ex-tol tol-precis">(précis : rapport R17-19 / R14-16 entre 1,2 et 2,0 [calculé])</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Série sur l'écho de chaque <a class="gl" href="/glossaire/#sonde" data-gl="sonde">sonde</a> <a class="gl" href="/glossaire/#hc-sr04" data-gl="hc-sr04">HC-SR04</a></span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R16" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R16, 1k (précis : rapport R17-19 / R14-16 entre 1,2 et 2,0 [calculé])"><b>R16</b> <span class="valeur">1k</span> <span class="ex-tol tol-precis">(précis : rapport R17-19 / R14-16 entre 1,2 et 2,0 [calculé])</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Série sur l'écho de chaque <a class="gl" href="/glossaire/#sonde" data-gl="sonde">sonde</a> <a class="gl" href="/glossaire/#hc-sr04" data-gl="hc-sr04">HC-SR04</a></span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R17" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R17, 2k (précis : 2 kΩ, pas 2,2 kΩ [calculé])"><b>R17</b> <span class="valeur">2k</span> <span class="ex-tol tol-precis">(précis : 2 kΩ, pas 2,2 kΩ [calculé])</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#pont-diviseur" data-gl="pont-diviseur">Pont diviseur</a> de l'écho (5 V vers 3,3 V), en circuit si JP13, JP14, JP15 sont fermés</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R18" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R18, 2k (précis : 2 kΩ, pas 2,2 kΩ [calculé])"><b>R18</b> <span class="valeur">2k</span> <span class="ex-tol tol-precis">(précis : 2 kΩ, pas 2,2 kΩ [calculé])</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#pont-diviseur" data-gl="pont-diviseur">Pont diviseur</a> de l'écho (5 V vers 3,3 V), en circuit si JP13, JP14, JP15 sont fermés</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R19" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R19, 2k (précis : 2 kΩ, pas 2,2 kΩ [calculé])"><b>R19</b> <span class="valeur">2k</span> <span class="ex-tol tol-precis">(précis : 2 kΩ, pas 2,2 kΩ [calculé])</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#pont-diviseur" data-gl="pont-diviseur">Pont diviseur</a> de l'écho (5 V vers 3,3 V), en circuit si JP13, JP14, JP15 sont fermés</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R20" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R20, 220 (tolérant : 100–470 Ω [estimé])"><b>R20</b> <span class="valeur">220</span> <span class="ex-tol tol-tolerant">(tolérant : 100–470 Ω [estimé])</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Série sur le <a class="gl" href="/glossaire/#signal" data-gl="signal">signal</a> de chaque <a class="gl" href="/glossaire/#servo" data-gl="servo">servo</a></span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R21" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R21, 220 (tolérant : 100–470 Ω [estimé])"><b>R21</b> <span class="valeur">220</span> <span class="ex-tol tol-tolerant">(tolérant : 100–470 Ω [estimé])</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Série sur le <a class="gl" href="/glossaire/#signal" data-gl="signal">signal</a> de chaque <a class="gl" href="/glossaire/#servo" data-gl="servo">servo</a></span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R23" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R23, 10k (tolérant : 4,7–10 kΩ [estimé])"><b>R23</b> <span class="valeur">10k</span> <span class="ex-tol tol-tolerant">(tolérant : 4,7–10 kΩ [estimé])</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Rappel de la donnée du DHT</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R24" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R24, 4.7k (tolérant : 2,2–4,7 kΩ [estimé])"><b>R24</b> <span class="valeur">4.7k</span> <span class="ex-tol tol-tolerant">(tolérant : 2,2–4,7 kΩ [estimé])</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Rappel du <a class="gl" href="/glossaire/#bus" data-gl="bus">bus</a> <a class="gl" href="/glossaire/#un-fil" data-gl="un-fil">1-Wire</a> de la <a class="gl" href="/glossaire/#sonde" data-gl="sonde">sonde</a> de température</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R25" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R25, 4.7k (tolérant : 2,2–10 kΩ, ne pas descendre sous 2,2 kΩ [estimé])"><b>R25</b> <span class="valeur">4.7k</span> <span class="ex-tol tol-tolerant">(tolérant : 2,2–10 kΩ, ne pas descendre sous 2,2 kΩ [estimé])</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Rappels du <a class="gl" href="/glossaire/#bus" data-gl="bus">bus</a> <a class="gl" href="/glossaire/#i2c" data-gl="i2c">I2C</a> (SDA et SCL)</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R26" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R26, 4.7k (tolérant : 2,2–10 kΩ, ne pas descendre sous 2,2 kΩ [estimé])"><b>R26</b> <span class="valeur">4.7k</span> <span class="ex-tol tol-tolerant">(tolérant : 2,2–10 kΩ, ne pas descendre sous 2,2 kΩ [estimé])</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Rappels du <a class="gl" href="/glossaire/#bus" data-gl="bus">bus</a> <a class="gl" href="/glossaire/#i2c" data-gl="i2c">I2C</a> (SDA et SCL)</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R27" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R27, 10k (précis : 10 kΩ, 5 % suffit [à vérifier])"><b>R27</b> <span class="valeur">10k</span> <span class="ex-tol tol-precis">(précis : 10 kΩ, 5 % suffit [à vérifier])</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#bas-de-pont" data-gl="bas-de-pont">Bas de pont</a> de la cellule de lumière sur J12 (actif avec JP20 fermé)</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R28" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R28, 470 (tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé])"><b>R28</b> <span class="valeur">470</span> <span class="ex-tol tol-tolerant">(tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé])</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Série sur la <a class="gl" href="/glossaire/#commande" data-gl="commande">commande</a> de chaque <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> K1 à K6 : protège le GPIO si on force un <a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">cavalier</a> à l'envers du <a class="gl" href="/glossaire/#firmware" data-gl="firmware">firmware</a></span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R29" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R29, 10k (tolérant : 4,7–22 kΩ [estimé])"><b>R29</b> <span class="valeur">10k</span> <span class="ex-tol tol-tolerant">(tolérant : 4,7–22 kΩ [estimé])</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Rappel à la <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a> de chaque <a class="gl" href="/glossaire/#commande" data-gl="commande">commande</a> de <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> : le <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> reste au repos tant que l'<a class="gl" href="/glossaire/#esp32" data-gl="esp32">ESP32</a> n'a pas démarré</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R31" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R31, 470 (tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé])"><b>R31</b> <span class="valeur">470</span> <span class="ex-tol tol-tolerant">(tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé])</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Série sur la <a class="gl" href="/glossaire/#commande" data-gl="commande">commande</a> de chaque <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> K1 à K6 : protège le GPIO si on force un <a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">cavalier</a> à l'envers du <a class="gl" href="/glossaire/#firmware" data-gl="firmware">firmware</a></span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R32" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R32, 10k (tolérant : 4,7–22 kΩ [estimé])"><b>R32</b> <span class="valeur">10k</span> <span class="ex-tol tol-tolerant">(tolérant : 4,7–22 kΩ [estimé])</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Rappel à la <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a> de chaque <a class="gl" href="/glossaire/#commande" data-gl="commande">commande</a> de <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> : le <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> reste au repos tant que l'<a class="gl" href="/glossaire/#esp32" data-gl="esp32">ESP32</a> n'a pas démarré</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R34" data-pol="0" data-alim="1">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R34, 1k (tolérant : 470 Ω–4,7 kΩ [estimé]), touche à l'alimentation"><b>R34</b> <span class="valeur">1k</span> <span class="ex-tol tol-tolerant">(tolérant : 470 Ω–4,7 kΩ [estimé])</span></button>
+          <span class="ex-marques"><span class="marque alim"><b aria-hidden="true">⚡</b> Alimentation</span></span>
+          <span class="ex-role">Limite le <a class="gl" href="/glossaire/#courant" data-gl="courant">courant</a> du <a class="gl" href="/glossaire/#gpio" data-gl="gpio">GPIO13</a> vers la base de Q8</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R35" data-pol="0" data-alim="1">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R35, 100k (tolérant : 47–220 kΩ [estimé]), touche à l'alimentation"><b>R35</b> <span class="valeur">100k</span> <span class="ex-tol tol-tolerant">(tolérant : 47–220 kΩ [estimé])</span></button>
+          <span class="ex-marques"><span class="marque alim"><b aria-hidden="true">⚡</b> Alimentation</span></span>
+          <span class="ex-role">Tire la grille de Q7 vers +5V (avec <a class="gl" href="/glossaire/#jp1" data-gl="jp1">JP1</a> fermé, le <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> reste alimenté)</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R48" data-pol="0" data-alim="1">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R48, 10k (tolérant : 4,7–47 kΩ [estimé]), touche à l'alimentation"><b>R48</b> <span class="valeur">10k</span> <span class="ex-tol tol-tolerant">(tolérant : 4,7–47 kΩ [estimé])</span></button>
+          <span class="ex-marques"><span class="marque alim"><b aria-hidden="true">⚡</b> Alimentation</span></span>
+          <span class="ex-role">Garde Q8 éteint tant que le <a class="gl" href="/glossaire/#gpio" data-gl="gpio">GPIO13</a> flotte</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R54" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R54, 1k (tolérant : 470 Ω–2,2 kΩ [estimé])"><b>R54</b> <span class="valeur">1k</span> <span class="ex-tol tol-tolerant">(tolérant : 470 Ω–2,2 kΩ [estimé])</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Série sur l'<a class="gl" href="/glossaire/#adc" data-gl="adc">entrée analogique</a> E (protection du GPIO, fils longs)</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="R57" data-pol="0" data-alim="1">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="R57, 100k (tolérant : 47–470 kΩ [estimé]), touche à l'alimentation"><b>R57</b> <span class="valeur">100k</span> <span class="ex-tol tol-tolerant">(tolérant : 47–470 kΩ [estimé])</span></button>
+          <span class="ex-marques"><span class="marque alim"><b aria-hidden="true">⚡</b> Alimentation</span></span>
+          <span class="ex-role">Tient la grille de Q12 (protection contre l'inversion) à la <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a></span>
+        </li>
+        
+      </ul>
+    </section>
+    
+    <section class="ex-groupe" data-etape="2">
+      <h3>Étape 2 · Condensateurs céramiques 100 nF</h3>
+      <ul>
+        
+        <li class="ex-piece" data-ref="C3" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="C3, 100n (tolérant : 47 nF–1 µF [estimé])"><b>C3</b> <span class="valeur">100n</span> <span class="ex-tol tol-tolerant">(tolérant : 47 nF–1 µF [estimé])</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#decouplage" data-gl="decouplage">Découplage</a> du 3,3 V des <a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteurs</a></span>
+        </li>
+        
+        <li class="ex-piece" data-ref="C4" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="C4, 100n (tolérant : 47 nF–1 µF [estimé])"><b>C4</b> <span class="valeur">100n</span> <span class="ex-tol tol-tolerant">(tolérant : 47 nF–1 µF [estimé])</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#decouplage" data-gl="decouplage">Découplage</a> du 3,3 V du <a class="gl" href="/glossaire/#bus" data-gl="bus">bus</a> <a class="gl" href="/glossaire/#i2c" data-gl="i2c">I2C</a></span>
+        </li>
+        
+        <li class="ex-piece" data-ref="C10" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="C10, 100n (tolérant : 100–470 nF [estimé])"><b>C10</b> <span class="valeur">100n</span> <span class="ex-tol tol-tolerant">(tolérant : 100–470 nF [estimé])</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#filtre" data-gl="filtre">Filtre</a> l'<a class="gl" href="/glossaire/#adc" data-gl="adc">entrée analogique</a> E (la cellule de lumière sur J12)</span>
+        </li>
+        
+      </ul>
+    </section>
+    
+    <section class="ex-groupe" data-etape="3">
+      <h3>Étape 3 · Barrettes, embases de cavaliers et supports femelles</h3>
+      <ul>
+        
+        <li class="ex-piece" data-ref="J13" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="J13, Support OLED"><b>J13</b> <span class="valeur">Support OLED</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Support de l'écran <a class="gl" href="/glossaire/#oled" data-gl="oled">OLED</a> : <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a>, 3,3 V, SCL, SDA</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="J14" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="J14, Support I2C ext"><b>J14</b> <span class="valeur">Support I2C ext</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Extension <a class="gl" href="/glossaire/#i2c" data-gl="i2c">I2C</a>, par exemple pour une horloge <a class="gl" href="/glossaire/#ds3231" data-gl="ds3231">DS3231</a> : <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a>, 3,3 V, SCL, SDA</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="J15" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="J15, Header servo"><b>J15</b> <span class="valeur">Header servo</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#servo" data-gl="servo">Servo</a> « gros » (1 = <a class="gl" href="/glossaire/#signal" data-gl="signal">signal</a>, 2 = 5 V, 3 = <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a>)</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="J16" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="J16, Header servo"><b>J16</b> <span class="valeur">Header servo</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#servo" data-gl="servo">Servo</a> « petits » (même ordre)</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="J17" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="J17, Header service"><b>J17</b> <span class="valeur">Header service</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#dupont" data-gl="dupont">Header de service</a> : 3,3 V, <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a>, EN, RX0, TX0, 5 V</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="J20" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="J20, Header alim"><b>J20</b> <span class="valeur">Header alim</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#dupont" data-gl="dupont">Rail Dupont</a> : 5 V (1-2), <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a> (3-4), 3,3 V (5-6)</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="JP1" data-pol="0" data-alim="1">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="JP1, Jumper BYPASS, touche à l'alimentation"><b>JP1</b> <span class="valeur">Jumper BYPASS</span></button>
+          <span class="ex-marques"><span class="marque alim"><b aria-hidden="true">⚡</b> Alimentation</span></span>
+          <span class="ex-role">Garde le <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> <a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteurs</a> et <a class="gl" href="/glossaire/#servo" data-gl="servo">servos</a> permanent (fermé en 1-2 sur ffp5cs). Touche à l'<a class="gl" href="/glossaire/#alimentation" data-gl="alimentation">alimentation</a>.</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="JP5" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="JP5, Jumper ON/OFF"><b>JP5</b> <span class="valeur">Jumper ON/OFF</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Forcent le <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> du canal K1 à K6 (<a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a> = <a class="gl" href="/glossaire/#auto" data-gl="auto">AUTO</a>). JP7 et JP10 : jamais en 1-2.</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="JP6" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="JP6, Jumper ON/OFF"><b>JP6</b> <span class="valeur">Jumper ON/OFF</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Forcent le <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> du canal K1 à K6 (<a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a> = <a class="gl" href="/glossaire/#auto" data-gl="auto">AUTO</a>). JP7 et JP10 : jamais en 1-2.</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="JP7" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="JP7, Jumper ON/OFF"><b>JP7</b> <span class="valeur">Jumper ON/OFF</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Forcent le <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> du canal K1 à K6 (<a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a> = <a class="gl" href="/glossaire/#auto" data-gl="auto">AUTO</a>). JP7 et JP10 : jamais en 1-2.</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="JP8" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="JP8, Jumper ON/OFF"><b>JP8</b> <span class="valeur">Jumper ON/OFF</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Forcent le <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> du canal K1 à K6 (<a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a> = <a class="gl" href="/glossaire/#auto" data-gl="auto">AUTO</a>). JP7 et JP10 : jamais en 1-2.</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="JP9" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="JP9, Jumper ON/OFF"><b>JP9</b> <span class="valeur">Jumper ON/OFF</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Forcent le <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> du canal K1 à K6 (<a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a> = <a class="gl" href="/glossaire/#auto" data-gl="auto">AUTO</a>). JP7 et JP10 : jamais en 1-2.</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="JP10" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="JP10, Jumper ON/OFF"><b>JP10</b> <span class="valeur">Jumper ON/OFF</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Forcent le <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> du canal K1 à K6 (<a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a> = <a class="gl" href="/glossaire/#auto" data-gl="auto">AUTO</a>). JP7 et JP10 : jamais en 1-2.</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="JP13" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="JP13, Jumper profil"><b>JP13</b> <span class="valeur">Jumper profil</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#pont-d-echo" data-gl="pont-d-echo">Ponts d'écho</a> des trois <a class="gl" href="/glossaire/#sonde" data-gl="sonde">sondes</a> <a class="gl" href="/glossaire/#hc-sr04" data-gl="hc-sr04">HC-SR04</a> (fermés sur ffp5cs)</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="JP14" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="JP14, Jumper profil"><b>JP14</b> <span class="valeur">Jumper profil</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#pont-d-echo" data-gl="pont-d-echo">Ponts d'écho</a> des trois <a class="gl" href="/glossaire/#sonde" data-gl="sonde">sondes</a> <a class="gl" href="/glossaire/#hc-sr04" data-gl="hc-sr04">HC-SR04</a> (fermés sur ffp5cs)</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="JP15" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="JP15, Jumper profil"><b>JP15</b> <span class="valeur">Jumper profil</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#pont-d-echo" data-gl="pont-d-echo">Ponts d'écho</a> des trois <a class="gl" href="/glossaire/#sonde" data-gl="sonde">sondes</a> <a class="gl" href="/glossaire/#hc-sr04" data-gl="hc-sr04">HC-SR04</a> (fermés sur ffp5cs)</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="JP16" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="JP16, Jumper profil"><b>JP16</b> <span class="valeur">Jumper profil</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#bas-de-pont" data-gl="bas-de-pont">Bas de pont</a> des <a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a> du tracker (<a class="gl" href="/glossaire/#sans-objet" data-gl="sans-objet">sans objet</a> sur ffp5cs, <a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a>)</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="JP17" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="JP17, Jumper profil"><b>JP17</b> <span class="valeur">Jumper profil</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#bas-de-pont" data-gl="bas-de-pont">Bas de pont</a> des <a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a> du tracker (<a class="gl" href="/glossaire/#sans-objet" data-gl="sans-objet">sans objet</a> sur ffp5cs, <a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a>)</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="JP18" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="JP18, Jumper profil"><b>JP18</b> <span class="valeur">Jumper profil</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#bas-de-pont" data-gl="bas-de-pont">Bas de pont</a> des <a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a> du tracker (<a class="gl" href="/glossaire/#sans-objet" data-gl="sans-objet">sans objet</a> sur ffp5cs, <a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a>)</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="JP19" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="JP19, Jumper profil"><b>JP19</b> <span class="valeur">Jumper profil</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#bas-de-pont" data-gl="bas-de-pont">Bas de pont</a> des <a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a> du tracker (<a class="gl" href="/glossaire/#sans-objet" data-gl="sans-objet">sans objet</a> sur ffp5cs, <a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a>)</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="JP20" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="JP20, Jumper profil"><b>JP20</b> <span class="valeur">Jumper profil</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#bas-de-pont" data-gl="bas-de-pont">Bas de pont</a> de la cellule de lumière sur J12 (fermé)</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="JP21" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="JP21, Jumper profil"><b>JP21</b> <span class="valeur">Jumper profil</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Rappel du DHT extérieur (<a class="gl" href="/glossaire/#sans-objet" data-gl="sans-objet">sans objet</a> sur ffp5cs, <a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a>)</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="JP22" data-pol="0" data-alim="1">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="JP22, Jumper USB SEUL, touche à l'alimentation"><b>JP22</b> <span class="valeur">Jumper USB SEUL</span></button>
+          <span class="ex-marques"><span class="marque alim"><b aria-hidden="true">⚡</b> Alimentation</span></span>
+          <span class="ex-role">Court-circuite la <a class="gl" href="/glossaire/#diode" data-gl="diode">diode</a> D5 (position selon la mesure du bloc). Touche à l'<a class="gl" href="/glossaire/#alimentation" data-gl="alimentation">alimentation</a>.</span>
+        </li>
+        
+      </ul>
+    </section>
+    
+    <section class="ex-groupe" data-etape="4">
+      <h3>Étape 4 · Transistor Q8, LED de présence et points de test</h3>
+      <ul>
+        
+        <li class="ex-piece" data-ref="LED5" data-pol="1" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="LED5, verte, polarisée"><b>LED5</b> <span class="valeur">verte</span></button>
+          <span class="ex-marques"><span class="marque pol"><b aria-hidden="true">±</b> Polarisée</span></span>
+          <span class="ex-role">Elle s'allume quand le <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> 5 V est présent. Lis la section 5.4 du Guide commun : la <a class="gl" href="/glossaire/#patte" data-gl="patte">patte</a> longue est le + (<a class="gl" href="/glossaire/#anode-cathode" data-gl="anode-cathode">anode</a>), le côté plat du bord est le − (cathode). <mark class="a-verifier">à vérifier : quel côté de la carte correspond à la cathode</mark></span>
+        </li>
+        
+        <li class="ex-piece" data-ref="Q8" data-pol="1" data-alim="1">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="Q8, BC337-40, polarisée, touche à l'alimentation"><b>Q8</b> <span class="valeur">BC337-40</span></button>
+          <span class="ex-marques"><span class="marque pol"><b aria-hidden="true">±</b> Polarisée</span><span class="marque alim"><b aria-hidden="true">⚡</b> Alimentation</span></span>
+          <span class="ex-role">Q8 est le petit <a class="gl" href="/glossaire/#transistor" data-gl="transistor">transistor</a> qui <a class="gl" href="/glossaire/#commande" data-gl="commande">commande</a> Q7. Sur ffp5cs, <a class="gl" href="/glossaire/#jp1" data-gl="jp1">JP1</a> est fermé : le <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> <a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteurs</a> reste alimenté en permanence, mais Q8 se pose quand même, car la carte est la même pour tous les profils. Q8 touche à l'<a class="gl" href="/glossaire/#alimentation" data-gl="alimentation">alimentation</a>.</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="TP1" data-pol="0" data-alim="1">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="TP1, GND, touche à l'alimentation"><b>TP1</b> <span class="valeur">GND</span></button>
+          <span class="ex-marques"><span class="marque alim"><b aria-hidden="true">⚡</b> Alimentation</span><span class="marque hors">Pas dans le modèle 3D</span></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">Masse</a> (GND)</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="TP2" data-pol="0" data-alim="1">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="TP2, +5V, touche à l'alimentation"><b>TP2</b> <span class="valeur">+5V</span></button>
+          <span class="ex-marques"><span class="marque alim"><b aria-hidden="true">⚡</b> Alimentation</span><span class="marque hors">Pas dans le modèle 3D</span></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#rail" data-gl="rail">Rail</a> +5V</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="TP3" data-pol="0" data-alim="1">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="TP3, +3V3_SW, touche à l'alimentation"><b>TP3</b> <span class="valeur">+3V3_SW</span></button>
+          <span class="ex-marques"><span class="marque alim"><b aria-hidden="true">⚡</b> Alimentation</span><span class="marque hors">Pas dans le modèle 3D</span></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#rail" data-gl="rail">Rail</a> <a class="gl" href="/glossaire/#rail-3v3-sw" data-gl="rail-3v3-sw">+3V3_SW</a> (les <a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteurs</a>)</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="TP4" data-pol="0" data-alim="1">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="TP4, +3V3, touche à l'alimentation"><b>TP4</b> <span class="valeur">+3V3</span></button>
+          <span class="ex-marques"><span class="marque alim"><b aria-hidden="true">⚡</b> Alimentation</span><span class="marque hors">Pas dans le modèle 3D</span></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#rail-3v3-sw" data-gl="rail-3v3-sw">+3V3</a> du <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a></span>
+        </li>
+        
+      </ul>
+    </section>
+    
+    <section class="ex-groupe" data-etape="5">
+      <h3>Étape 5 · Borniers à vis et jack</h3>
+      <ul>
+        
+        <li class="ex-piece" data-ref="J1" data-pol="0" data-alim="1">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="J1, Bornier_5.08, touche à l'alimentation"><b>J1</b> <span class="valeur">Bornier_5.08</span></button>
+          <span class="ex-marques"><span class="marque alim"><b aria-hidden="true">⚡</b> Alimentation</span></span>
+          <span class="ex-role">Le <a class="gl" href="/glossaire/#bloc-5v" data-gl="bloc-5v">bloc 5 V</a>, s'il n'est pas sur le <a class="gl" href="/glossaire/#jack" data-gl="jack">jack</a>. Touche à l'<a class="gl" href="/glossaire/#alimentation" data-gl="alimentation">alimentation</a>.</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="J2" data-pol="0" data-alim="1">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="J2, Jack 5.5/2.1, touche à l'alimentation"><b>J2</b> <span class="valeur">Jack 5.5/2.1</span></button>
+          <span class="ex-marques"><span class="marque alim"><b aria-hidden="true">⚡</b> Alimentation</span></span>
+          <span class="ex-role">Entrée 5V</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="J7" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="J7, Bornier_5.08"><b>J7</b> <span class="valeur">Bornier_5.08</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">La <a class="gl" href="/glossaire/#sonde" data-gl="sonde">sonde</a> <a class="gl" href="/glossaire/#hc-sr04" data-gl="hc-sr04">HC-SR04</a> <a class="gl" href="/glossaire/#capteur-aqua-tank-pota" data-gl="capteur-aqua-tank-pota">AQUA</a></span>
+        </li>
+        
+        <li class="ex-piece" data-ref="J8" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="J8, Bornier_5.08"><b>J8</b> <span class="valeur">Bornier_5.08</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">La <a class="gl" href="/glossaire/#sonde" data-gl="sonde">sonde</a> <a class="gl" href="/glossaire/#hc-sr04" data-gl="hc-sr04">HC-SR04</a> <a class="gl" href="/glossaire/#capteur-aqua-tank-pota" data-gl="capteur-aqua-tank-pota">TANK</a></span>
+        </li>
+        
+        <li class="ex-piece" data-ref="J9" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="J9, Bornier_5.08"><b>J9</b> <span class="valeur">Bornier_5.08</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">La <a class="gl" href="/glossaire/#sonde" data-gl="sonde">sonde</a> <a class="gl" href="/glossaire/#hc-sr04" data-gl="hc-sr04">HC-SR04</a> <a class="gl" href="/glossaire/#capteur-aqua-tank-pota" data-gl="capteur-aqua-tank-pota">POTA</a></span>
+        </li>
+        
+        <li class="ex-piece" data-ref="J10" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="J10, Bornier_5.08"><b>J10</b> <span class="valeur">Bornier_5.08</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Le <a class="gl" href="/glossaire/#dht" data-gl="dht">DHT11</a> ou <a class="gl" href="/glossaire/#dht" data-gl="dht">DHT22</a></span>
+        </li>
+        
+        <li class="ex-piece" data-ref="J11" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="J11, Bornier_5.08"><b>J11</b> <span class="valeur">Bornier_5.08</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">La <a class="gl" href="/glossaire/#sonde" data-gl="sonde">sonde</a> de température <a class="gl" href="/glossaire/#ds18b20" data-gl="ds18b20">DS18B20</a> <mark class="a-verifier">à vérifier avec la sonde réelle</mark></span>
+        </li>
+        
+        <li class="ex-piece" data-ref="J12" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="J12, Bornier_5.08"><b>J12</b> <span class="valeur">Bornier_5.08</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">La cellule de lumière (<a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a>) déportée</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="J18" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="J18, Bornier_5.08"><b>J18</b> <span class="valeur">Bornier_5.08</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Distribution du 5 V</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="J19" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="J19, Bornier_5.08"><b>J19</b> <span class="valeur">Bornier_5.08</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role">Distribution du 3,3 V</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="J39" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="J39, Bornier_5.08"><b>J39</b> <span class="valeur">Bornier_5.08</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">Module relais</a> K1 : pompe de l'aquarium</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="J40" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="J40, Bornier_5.08"><b>J40</b> <span class="valeur">Bornier_5.08</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">Module relais</a> K2 : pompe du <a class="gl" href="/glossaire/#reservoir" data-gl="reservoir">réservoir</a></span>
+        </li>
+        
+        <li class="ex-piece" data-ref="J41" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="J41, Bornier_5.08"><b>J41</b> <span class="valeur">Bornier_5.08</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">Module relais</a> K3 : chauffage</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="J42" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="J42, Bornier_5.08"><b>J42</b> <span class="valeur">Bornier_5.08</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">Module relais</a> K4 : lumière</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="J43" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="J43, Bornier_5.08"><b>J43</b> <span class="valeur">Bornier_5.08</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">Module relais</a> K5 : AUX1 (option)</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="J44" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="J44, Bornier_5.08"><b>J44</b> <span class="valeur">Bornier_5.08</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">Module relais</a> K6 : AUX2 (option)</span>
+        </li>
+        
+      </ul>
+    </section>
+    
+    <section class="ex-groupe" data-etape="6">
+      <h3>Étape 6 · Q7, Q12 et U1 (boîtiers TO-220)</h3>
+      <ul>
+        
+        <li class="ex-piece" data-ref="Q7" data-pol="1" data-alim="1">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="Q7, IRF4905, polarisée, touche à l'alimentation"><b>Q7</b> <span class="valeur">IRF4905</span></button>
+          <span class="ex-marques"><span class="marque pol"><b aria-hidden="true">±</b> Polarisée</span><span class="marque alim"><b aria-hidden="true">⚡</b> Alimentation</span></span>
+          <span class="ex-role">Interrupteur du <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> <a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteurs</a> et <a class="gl" href="/glossaire/#servo" data-gl="servo">servos</a>. Avec <a class="gl" href="/glossaire/#jp1" data-gl="jp1">JP1</a> fermé sur ffp5cs, il reste fermé en permanence.</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="Q12" data-pol="1" data-alim="1">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="Q12, IRF4905, polarisée, touche à l'alimentation"><b>Q12</b> <span class="valeur">IRF4905</span></button>
+          <span class="ex-marques"><span class="marque pol"><b aria-hidden="true">±</b> Polarisée</span><span class="marque alim"><b aria-hidden="true">⚡</b> Alimentation</span></span>
+          <span class="ex-role">Protège l'entrée 5 V : si la source est branchée à l'envers, rien ne passe <span class="preuve">simulé</span></span>
+        </li>
+        
+        <li class="ex-piece" data-ref="U1" data-pol="1" data-alim="1">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="U1, LD1117V33, polarisée, touche à l'alimentation"><b>U1</b> <span class="valeur">LD1117V33</span></button>
+          <span class="ex-marques"><span class="marque pol"><b aria-hidden="true">±</b> Polarisée</span><span class="marque alim"><b aria-hidden="true">⚡</b> Alimentation</span></span>
+          <span class="ex-role">Régulateur 3,3 V du <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> <a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteurs</a></span>
+        </li>
+        
+      </ul>
+    </section>
+    
+    <section class="ex-groupe" data-etape="7">
+      <h3>Étape 7 · Condensateurs électrolytiques</h3>
+      <ul>
+        
+        <li class="ex-piece" data-ref="C1" data-pol="1" data-alim="1">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="C1, 1000u/16V (tolérant : 470–1000 µF [estimé]), polarisée, touche à l'alimentation"><b>C1</b> <span class="valeur">1000u/16V</span> <span class="ex-tol tol-tolerant">(tolérant : 470–1000 µF [estimé])</span></button>
+          <span class="ex-marques"><span class="marque pol"><b aria-hidden="true">±</b> Polarisée</span><span class="marque alim"><b aria-hidden="true">⚡</b> Alimentation</span></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#reservoir" data-gl="reservoir">Réservoir</a> du <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> 5 V (le plus haut) : alimente aussi les <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">modules relais</a>, les <a class="gl" href="/glossaire/#servo" data-gl="servo">servos</a> et les <a class="gl" href="/glossaire/#sonde" data-gl="sonde">sondes</a></span>
+        </li>
+        
+        <li class="ex-piece" data-ref="C2" data-pol="1" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="C2, 470u/16V (tolérant : 220–680 µF [estimé]), polarisée"><b>C2</b> <span class="valeur">470u/16V</span> <span class="ex-tol tol-tolerant">(tolérant : 220–680 µF [estimé])</span></button>
+          <span class="ex-marques"><span class="marque pol"><b aria-hidden="true">±</b> Polarisée</span></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#reservoir" data-gl="reservoir">Réservoir</a> des <a class="gl" href="/glossaire/#servo" data-gl="servo">servos</a> (appels de <a class="gl" href="/glossaire/#courant" data-gl="courant">courant</a> des SG90)</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="C11" data-pol="1" data-alim="1">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="C11, 10u/25V (tolérant : 10–100 µF [estimé]), polarisée, touche à l'alimentation"><b>C11</b> <span class="valeur">10u/25V</span> <span class="ex-tol tol-tolerant">(tolérant : 10–100 µF [estimé])</span></button>
+          <span class="ex-marques"><span class="marque pol"><b aria-hidden="true">±</b> Polarisée</span><span class="marque alim"><b aria-hidden="true">⚡</b> Alimentation</span></span>
+          <span class="ex-role">Entrée du régulateur 3,3 V U1</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="C12" data-pol="1" data-alim="1">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="C12, 100u/16V (tolérant : 22–470 µF, ≥ 10 µF imposé [estimé]), polarisée, touche à l'alimentation"><b>C12</b> <span class="valeur">100u/16V</span> <span class="ex-tol tol-tolerant">(tolérant : 22–470 µF, ≥ 10 µF imposé [estimé])</span></button>
+          <span class="ex-marques"><span class="marque pol"><b aria-hidden="true">±</b> Polarisée</span><span class="marque alim"><b aria-hidden="true">⚡</b> Alimentation</span></span>
+          <span class="ex-role">Sortie du régulateur U1 : un <a class="gl" href="/glossaire/#regulateur" data-gl="regulateur">LD1117</a> exige au moins 10 µF en <a class="gl" href="/glossaire/#electrolytique" data-gl="electrolytique">électrolytique</a> pour rester stable</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="C14" data-pol="1" data-alim="1">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="C14, 220u/16V (tolérant : 100–470 µF [estimé]), polarisée, touche à l'alimentation"><b>C14</b> <span class="valeur">220u/16V</span> <span class="ex-tol tol-tolerant">(tolérant : 100–470 µF [estimé])</span></button>
+          <span class="ex-marques"><span class="marque pol"><b aria-hidden="true">±</b> Polarisée</span><span class="marque alim"><b aria-hidden="true">⚡</b> Alimentation</span></span>
+          <span class="ex-role">Tient le <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a> pendant les creux du <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> 5 V <span class="preuve">simulé sur msp1</span></span>
+        </li>
+        
+      </ul>
+    </section>
+    
+    <section class="ex-groupe" data-etape="8">
+      <h3>Étape 8 · Supports du DevKit, cavaliers, entretoises</h3>
+      <ul>
+        
+        <li class="ex-piece" data-ref="A1" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="A1, ESP32 DevKitC 38 broches"><b>A1</b> <span class="valeur">ESP32 DevKitC 38 broches</span></button>
+          <span class="ex-marques"></span>
+          <span class="ex-role"><a class="gl" href="/glossaire/#module" data-gl="module">Module</a> <a class="gl" href="/glossaire/#esp32" data-gl="esp32">ESP32</a>-WROOM-32 DevKitC 38 <a class="gl" href="/glossaire/#broche" data-gl="broche">broches</a>, sur 2 supports 1x19</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="H1" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="H1, M3"><b>H1</b> <span class="valeur">M3</span></button>
+          <span class="ex-marques"><span class="marque hors">Pas dans le modèle 3D</span></span>
+          <span class="ex-role">Trou de fixation M3</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="H2" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="H2, M3"><b>H2</b> <span class="valeur">M3</span></button>
+          <span class="ex-marques"><span class="marque hors">Pas dans le modèle 3D</span></span>
+          <span class="ex-role">Trou de fixation M3</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="H3" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="H3, M3"><b>H3</b> <span class="valeur">M3</span></button>
+          <span class="ex-marques"><span class="marque hors">Pas dans le modèle 3D</span></span>
+          <span class="ex-role">Trou de fixation M3</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="H4" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="H4, M3"><b>H4</b> <span class="valeur">M3</span></button>
+          <span class="ex-marques"><span class="marque hors">Pas dans le modèle 3D</span></span>
+          <span class="ex-role">Trou de fixation M3</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="H6" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="H6, M3"><b>H6</b> <span class="valeur">M3</span></button>
+          <span class="ex-marques"><span class="marque hors">Pas dans le modèle 3D</span></span>
+          <span class="ex-role">Trou de fixation M3</span>
+        </li>
+        
+        <li class="ex-piece" data-ref="H7" data-pol="0" data-alim="0">
+          <button type="button" class="ex-ref" aria-pressed="false" aria-label="H7, M3"><b>H7</b> <span class="valeur">M3</span></button>
+          <span class="ex-marques"><span class="marque hors">Pas dans le modèle 3D</span></span>
+          <span class="ex-role">Trou de fixation M3</span>
+        </li>
+        
+      </ul>
+    </section>
+    
+  </section>
+</div>
+<script type="module" src="/js/explorer.js"></script>
+
+</main>
+<footer class="pied">
+  <div class="in">
+    Carte n3-universal rev 0.3.0 ·
+    données <code>oliviera999/n3_firmwires</code> @ f84a971 (2026-12-09) ·
+    projet n³, lycée Lyautey.
+    Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
+  </div>
+</footer>
+<script src="/js/habillage.js" defer></script>
+<script src="/js/glossaire.js" defer></script>
+
+</body>
+</html>

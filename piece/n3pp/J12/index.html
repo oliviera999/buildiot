@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J12 · n3pp · buildiot n³</title>
+<meta name="description" content="Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).">
+<link rel="icon" href="/img/logos/n3-n3pp.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/glossaire.css">
+
+<link rel="stylesheet" href="/css/imprimer.css" media="print">
+</head>
+<body data-guide="n3pp">
+<header class="entete">
+  <div class="in">
+    <a class="marque" href="/">
+      <img src="/img/logos/n3-n3pp.png" alt="Logo n³" width="36" height="39">
+      <span><b>buildiot</b><span>Guides de soudure n3-universal</span></span>
+    </a>
+    
+    
+    <nav aria-label="Modes">
+      <a href="/souder/" aria-current="page">Souder</a>
+      <a href="/imprimer/" >Imprimer</a>
+      <a href="/composants/" >Composants</a>
+      <a href="/explorer/" >Explorer</a>
+      
+      <a href="/glossaire/" >Glossaire</a>
+    </nav>
+    
+    
+<link rel="stylesheet" href="/css/compte.css">
+<div class="connexion" id="connexion" data-api="https://foretmap.olution.info" hidden>
+  <div data-hors>
+    <button type="button" class="btn connexion-bouton" data-action="connecter">Se connecter avec ForêtMap</button>
+  </div>
+  <div data-dedans hidden>
+    <span class="connexion-nom" title="Connecté avec ForêtMap : l'avancement des cartes se synchronise"><span class="connexion-temoin" aria-hidden="true"></span><span data-prenom></span></span>
+    <a class="connexion-lien" href="/compte/cartes/" data-enseignant hidden>Cartes</a>
+    <button type="button" class="connexion-lien" data-action="deconnecter">Se déconnecter</button>
+  </div>
+  <form data-code hidden>
+    <label for="connexion-code">Code de double authentification</label>
+    <input id="connexion-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+    <button type="submit" class="btn">Valider</button>
+    <button type="button" class="connexion-lien" data-action="annuler-code">Annuler</button>
+  </form>
+  <p class="connexion-message" data-message role="status" hidden></p>
+</div>
+<script defer src="/js/compte.js"></script>
+
+  </div>
+</header>
+<main class="page" id="contenu">
+<link rel="stylesheet" href="/css/piece.css">
+<article class="fiche" data-ref="J12">
+  <p class="fiche-fil"><a href="/souder/n3pp/">← Revenir au mode Souder</a> · <a href="/piece/n3pp/">Toutes les pièces n3pp</a></p>
+
+  <header class="carnet fiche-tete">
+    <h1><span class="fiche-ref">J12</span> <span class="fiche-valeur">Bornier_5.08</span></h1>
+    <p class="fiche-infos">
+      <a class="gl" href="/glossaire/#n3pp" data-gl="n3pp">n3pp</a> · <a href="/guide/n3pp/#etape-5">étape 5 : Borniers à vis et jack</a>
+    </p>
+    <p class="fiche-etiquettes">
+      
+      
+      <span class="etiquette fiche-neutre">sans sens</span>
+    </p>
+    
+    
+    <details class="alt fiche-alt"><summary>Alternatives</summary><p><a class="gl" href="/glossaire/#bornier" data-gl="bornier">bornier à vis</a> KF301 (pas 5,08 mm) (bonne : même pas, même nombre de plots) — d&#39;après <a class="gl" href="/glossaire/#commande" data-gl="commande">COMMANDE</a>.md et achats/prix.py de la carte [à vérifier]</p><p><small>bonne = équivalente ou voisine de la valeur posée ; correcte = convient, avec la réserve écrite ; limite = au bord de la plage ou à défaut ; à éviter = déconseillée.</small></p></details>
+  </header>
+
+
+  <section class="carnet fiche-generique">
+    <h2>À quoi sert J12 ?</h2>
+    <p>J12 est un <a class="gl" href="/glossaire/#bornier" data-gl="bornier">bornier à vis</a> à 2 bornes pour une cellule de lumière (<a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a>) déportée. Une <a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a> est une <a class="gl" href="/glossaire/#resistance" data-gl="resistance">résistance</a> dont la valeur baisse quand la lumière augmente : la carte en tire une <a class="gl" href="/glossaire/#tension" data-gl="tension">tension</a> qui dit s'il fait clair. Les bornes sont : 3,3 V, ADC (l'entrée de mesure).</p>
+
+  </section>
+
+  
+
+  <details class="carnet fiche-plus-loin">
+    <summary>Pour aller plus loin</summary>
+    <div class="fiche-plus-loin-corps">
+      <p><strong>À quoi il est relié.</strong> <a class="gl" href="/glossaire/#bornier" data-gl="bornier">Borne</a> 1 : <code>+3V3_SW</code>, le <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> 3,3 V des <a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteurs</a>. Borne 2 : <code>ADC_E_IN</code>, l'entrée de mesure. La <a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a> se branche entre les deux. De <code>ADC_E_IN</code>, R27 (10 kΩ) descend vers la <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a> à travers JP20 (fermé sur ces profils), et R54 (1 kΩ) envoie le <a class="gl" href="/glossaire/#signal" data-gl="signal">signal</a> vers une <a class="gl" href="/glossaire/#adc" data-gl="adc">entrée analogique</a> du <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a> ; C10 (100 nF) le <a class="gl" href="/glossaire/#filtre" data-gl="filtre">filtre</a>.</p>
+<p><strong>Comment ça marche.</strong> La <a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a> et R27 forment un <a class="gl" href="/glossaire/#pont-diviseur" data-gl="pont-diviseur">pont diviseur</a> : plus il y a de lumière, plus la <a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a> laisse passer de <a class="gl" href="/glossaire/#courant" data-gl="courant">courant</a>, et plus la <a class="gl" href="/glossaire/#tension" data-gl="tension">tension</a> de <code>ADC_E_IN</code> monte. Le DevKit lit cette tension.</p>
+<p><strong>Selon le profil.</strong> Sur <a class="gl" href="/glossaire/#n3pp" data-gl="n3pp">n3pp</a>, le rail <code>+3V3_SW</code> est coupé pendant le <a class="gl" href="/glossaire/#mode-sommeil" data-gl="mode-sommeil">sommeil</a> (<a class="gl" href="/glossaire/#jp1" data-gl="jp1">JP1</a> <a class="gl" href="/glossaire/#parque" data-gl="parque">parqué</a> en 2-3). Sur ffp5cs, JP1 est fermé : le rail reste alimenté en permanence.</p>
+<p><strong>Sans lui.</strong> Plus de mesure de la lumière. Sans R27, la tension de mesure ne serait pas fixée par le pont.</p>
+
+      
+      <h3>Brochage (données de la carte)</h3>
+      <div class="tableau"><table class="fiche-nets">
+        <thead><tr><th>Pastille</th><th>Reliée à</th></tr></thead>
+        <tbody><tr><td>1</td><td><code>+3V3_SW</code></td></tr><tr><td>2</td><td><code>ADC_E_IN</code></td></tr></tbody>
+      </table></div>
+      
+      <p class="fiche-donnees"><a class="gl" href="/glossaire/#empreinte" data-gl="empreinte">Empreinte</a> <code>TerminalBlock_bornier-2_P5.08mm</code></p>
+    </div>
+  </details>
+
+  
+  <nav class="carnet fiche-voir" aria-label="Voir aussi">
+    <h2>Voir aussi</h2>
+    <ul><li><a href="/piece/n3pp/R27/"><b>R27</b> 10k <small class="tol-precis">(précis : 10 kΩ, 5 % suffit [à vérifier])</small></a></li><li><a href="/piece/n3pp/JP20/"><b>JP20</b> Jumper profil</a></li><li><a href="/piece/n3pp/R54/"><b>R54</b> 1k <small class="tol-tolerant">(tolérant : 470 Ω–2,2 kΩ [estimé])</small></a></li><li><a href="/piece/n3pp/C10/"><b>C10</b> 100n <small class="tol-tolerant">(tolérant : 100–470 nF [estimé])</small></a></li><li><a href="/piece/n3pp/JP1/"><b>JP1</b> Jumper BYPASS</a></li></ul>
+  </nav>
+  
+
+  
+  <figure class="carnet fiche-pastille">
+    <a href="/guide/n3pp/#etape-5">
+      <img src="/img/n3pp/etape-5-borniers-800.webp" alt="Image de l'étape 5 : Borniers à vis et jack" width="800" height="309" loading="lazy">
+    </a>
+    <figcaption>J12 se pose à l'étape 5. <a href="/guide/n3pp/#etape-5">Ouvrir l'étape dans le guide</a></figcaption>
+  </figure>
+  
+
+  <p class="fiche-retour"><a class="btn plein grand" href="/souder/n3pp/">Revenir au mode Souder</a></p>
+</article>
+
+</main>
+<footer class="pied">
+  <div class="in">
+    Carte n3-universal rev 0.3.0 ·
+    données <code>oliviera999/n3_firmwires</code> @ f84a971 (2026-12-09) ·
+    projet n³, lycée Lyautey.
+    Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
+  </div>
+</footer>
+<script src="/js/habillage.js" defer></script>
+<script src="/js/glossaire.js" defer></script>
+
+</body>
+</html>

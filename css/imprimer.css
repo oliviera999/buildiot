@@ -1,0 +1,61 @@
+/* Notice imprimée (navigateur et WeasyPrint) : A4, sobre, lisible en noir et blanc.
+   Les avertissements gardent leur cadre ; les cases sont à cocher au stylo. */
+@page {
+  size: A4;
+  margin: 16mm 14mm 18mm 16mm;
+  @top-left { content: string(titre-guide); font: 600 8.5pt Cabin, sans-serif; color: #555; }
+  @top-right { content: 'n3-universal rev 0.3'; font: 8.5pt Cabin, sans-serif; color: #555; }
+  @bottom-left { content: string(provenance); font: 7.5pt Cabin, sans-serif; color: #777; }
+  @bottom-right { content: counter(page) ' / ' counter(pages); font: 600 8.5pt Cabin, sans-serif; color: #555; }
+}
+@page :first {
+  @top-left { content: none; }
+  @top-right { content: none; }
+}
+
+html { font-size: 10.5pt; }
+body { background: #fff; color: #1d1d1b; font-size: 10.5pt; line-height: 1.42; }
+body::before, body::after { display: none !important; }
+.entete, .pied, .ecran-seul, nav[aria-label='Modes'] { display: none !important; }
+.page { max-width: none; padding: 0; margin: 0; }
+a { color: inherit; text-decoration: none; }
+
+/* ---------- couverture ---------- */
+.guide-entete { display: block; margin: 0; padding: 0 0 8mm; border-bottom: 3mm solid var(--guide); }
+.guide-entete img { width: 30mm; height: auto; margin-bottom: 6mm; }
+.guide-entete h1 { font-size: 26pt; string-set: titre-guide content(); }
+.guide-entete p { font-size: 11pt; color: #444; }
+.guide-entete .ecran-seul { display: none; }
+.provenance-pdf { display: block !important; string-set: provenance content(); font-size: 9pt; color: #666; margin-top: 3mm; }
+
+/* ---------- sommaire avec numéros de page ---------- */
+nav.carnet { box-shadow: none; border: 0.4mm solid #ccc; border-radius: 2mm; padding: 4mm 6mm; margin: 8mm 0 0; }
+.sommaire { columns: 1; padding-left: 6mm; }
+.sommaire a::after { content: leader('.') target-counter(attr(href), page); }
+
+/* ---------- sections ---------- */
+.section-guide { box-shadow: none; border-radius: 0; padding: 0; margin: 0; border-top: 0; background: none; break-before: page; }
+.section-guide > h2 { font-size: 17pt; color: #1d1d1b; border-left: 3mm solid var(--guide); padding-left: 3mm; margin: 0 0 4mm; }
+h2, h3, h4 { break-after: avoid; }
+h3 { font-size: 13pt; }
+p, li { orphans: 3; widows: 3; }
+.image-etape { box-shadow: none; padding: 0; border: 0.3mm solid #bbb; break-inside: avoid; }
+.image-etape img { width: 100%; height: auto; }
+.olu { break-inside: avoid; grid-template-columns: 16mm minmax(0, 1fr); background: #fff; border: 0.5mm solid var(--guide); padding: 2.5mm 4mm; }
+.olu-portrait { width: 16mm; box-shadow: none; border: 0.3mm solid #ccc; }
+.olu-texte p { font-size: 10.5pt; }
+
+/* tableaux complets, jamais coupés au milieu d'une ligne */
+.tableau { overflow: visible; }
+table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th, td { border: 0.3mm solid #999; padding: 1.2mm 2mm; }
+th { background: #eee; }
+
+/* repères qui doivent rester visibles sans couleur */
+mark.a-verifier { background: #fff3b0; border: 0.4mm solid #1d1d1b; }
+.preuve { background: #fff; border: 0.3mm solid #777; color: #333; }
+.case { border-width: 0.4mm; width: 3.6mm; height: 3.6mm; }
+.a-venir { background: #fff; }
+blockquote, .avertissement { break-inside: avoid; }

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J25 · n3pp · buildiot n³</title>
+<meta name="description" content="Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).">
+<link rel="icon" href="/img/logos/n3-n3pp.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/glossaire.css">
+
+<link rel="stylesheet" href="/css/imprimer.css" media="print">
+</head>
+<body data-guide="n3pp">
+<header class="entete">
+  <div class="in">
+    <a class="marque" href="/">
+      <img src="/img/logos/n3-n3pp.png" alt="Logo n³" width="36" height="39">
+      <span><b>buildiot</b><span>Guides de soudure n3-universal</span></span>
+    </a>
+    
+    
+    <nav aria-label="Modes">
+      <a href="/souder/" aria-current="page">Souder</a>
+      <a href="/imprimer/" >Imprimer</a>
+      <a href="/composants/" >Composants</a>
+      <a href="/explorer/" >Explorer</a>
+      
+      <a href="/glossaire/" >Glossaire</a>
+    </nav>
+    
+    
+<link rel="stylesheet" href="/css/compte.css">
+<div class="connexion" id="connexion" data-api="https://foretmap.olution.info" hidden>
+  <div data-hors>
+    <button type="button" class="btn connexion-bouton" data-action="connecter">Se connecter avec ForêtMap</button>
+  </div>
+  <div data-dedans hidden>
+    <span class="connexion-nom" title="Connecté avec ForêtMap : l'avancement des cartes se synchronise"><span class="connexion-temoin" aria-hidden="true"></span><span data-prenom></span></span>
+    <a class="connexion-lien" href="/compte/cartes/" data-enseignant hidden>Cartes</a>
+    <button type="button" class="connexion-lien" data-action="deconnecter">Se déconnecter</button>
+  </div>
+  <form data-code hidden>
+    <label for="connexion-code">Code de double authentification</label>
+    <input id="connexion-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+    <button type="submit" class="btn">Valider</button>
+    <button type="button" class="connexion-lien" data-action="annuler-code">Annuler</button>
+  </form>
+  <p class="connexion-message" data-message role="status" hidden></p>
+</div>
+<script defer src="/js/compte.js"></script>
+
+  </div>
+</header>
+<main class="page" id="contenu">
+<link rel="stylesheet" href="/css/piece.css">
+<article class="fiche" data-ref="J25">
+  <p class="fiche-fil"><a href="/souder/n3pp/">← Revenir au mode Souder</a> · <a href="/piece/n3pp/">Toutes les pièces n3pp</a></p>
+
+  <header class="carnet fiche-tete">
+    <h1><span class="fiche-ref">J25</span> <span class="fiche-valeur">Bornier_5.08</span></h1>
+    <p class="fiche-infos">
+      <a class="gl" href="/glossaire/#n3pp" data-gl="n3pp">n3pp</a> · <a href="/guide/n3pp/#etape-5">étape 5 : Borniers à vis et jack</a>
+    </p>
+    <p class="fiche-etiquettes">
+      
+      
+      <span class="etiquette fiche-neutre">sans sens</span>
+    </p>
+    
+    
+    <details class="alt fiche-alt"><summary>Alternatives</summary><p><a class="gl" href="/glossaire/#bornier" data-gl="bornier">bornier à vis</a> KF301 (pas 5,08 mm) (bonne : même pas, même nombre de plots) — d&#39;après <a class="gl" href="/glossaire/#commande" data-gl="commande">COMMANDE</a>.md et achats/prix.py de la carte [à vérifier]</p><p><small>bonne = équivalente ou voisine de la valeur posée ; correcte = convient, avec la réserve écrite ; limite = au bord de la plage ou à défaut ; à éviter = déconseillée.</small></p></details>
+  </header>
+
+
+  <section class="carnet fiche-generique">
+    <h2>À quoi sert J25 ?</h2>
+    <p>J25 est un <a class="gl" href="/glossaire/#bornier" data-gl="bornier">bornier à vis</a> à 2 bornes prévu pour mesurer la <a class="gl" href="/glossaire/#tension" data-gl="tension">tension</a> d'une <a class="gl" href="/glossaire/#batterie" data-gl="batterie">batterie</a>. <a class="gl" href="/glossaire/#n3pp" data-gl="n3pp">n3pp</a> n'a pas de batterie, mais le <a class="gl" href="/glossaire/#firmware" data-gl="firmware">firmware</a> lit tout de même cette mesure : sans rien sur J25, il croit que la batterie est vide. Le guide prévoit donc un fil qui relie J25 au 5 V de J18.</p>
+
+  </section>
+
+  
+
+  <details class="carnet fiche-plus-loin">
+    <summary>Pour aller plus loin</summary>
+    <div class="fiche-plus-loin-corps">
+      <p><strong>À quoi il est relié.</strong> <a class="gl" href="/glossaire/#bornier" data-gl="bornier">Borne</a> 1 : <code>VBAT_SENSE</code>. Borne 2 : <code>GND</code>. De là, R38 (100 kΩ) descend vers un pont avec R58 (100 kΩ), choisi par <a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a> en 2-3 : la <a class="gl" href="/glossaire/#tension" data-gl="tension">tension</a> est divisée par deux. R49 (1 kΩ) et C13 (100 nF) filtrent ce <a class="gl" href="/glossaire/#signal" data-gl="signal">signal</a> avant l'<a class="gl" href="/glossaire/#adc" data-gl="adc">entrée analogique</a> du <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a>, et D11 le protège en le limitant au <a class="gl" href="/glossaire/#rail-3v3-sw" data-gl="rail-3v3-sw">+3V3</a>.</p>
+<p><strong>Pourquoi un fil.</strong> Sur <a class="gl" href="/glossaire/#bloc-5v" data-gl="bloc-5v">chargeur</a>, J25 ne reçoit rien : la lecture serait proche de zéro et le <a class="gl" href="/glossaire/#firmware" data-gl="firmware">firmware</a> partirait en <a class="gl" href="/glossaire/#mode-sommeil" data-gl="mode-sommeil">veille d'urgence</a>. Avec un fil de J25-1 vers le <code>+5V</code> de J18-1, le pont ramène 5 V à 2,5 V <span class="preuve">calculé</span> sur l'<a class="gl" href="/glossaire/#adc" data-gl="adc">entrée analogique</a>. L'autre solution du <a class="gl" href="/glossaire/#depot" data-gl="depot">dépôt</a> est de désactiver la veille infinie côté serveur (clé 112). Le guide : « Tu poses le fil après les <a class="gl" href="/glossaire/#controles" data-gl="controles">contrôles</a>, pas avant. » <mark class="a-verifier">à vérifier au premier allumage</mark></p>
+<p><strong>Sur <a class="gl" href="/glossaire/#n3pp" data-gl="n3pp">n3pp</a>.</strong> R39 (18 kΩ) est posée mais inactive : <a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a> en 2-3 l'ignore.</p>
+<p><strong>Sans lui.</strong> Le <a class="gl" href="/glossaire/#firmware" data-gl="firmware">firmware</a> n'aurait aucune mesure et croirait la <a class="gl" href="/glossaire/#batterie" data-gl="batterie">batterie</a> vide.</p>
+
+      
+      <h3>Brochage (données de la carte)</h3>
+      <div class="tableau"><table class="fiche-nets">
+        <thead><tr><th>Pastille</th><th>Reliée à</th></tr></thead>
+        <tbody><tr><td>1</td><td><code>VBAT_SENSE</code></td></tr><tr><td>2</td><td><code>GND</code></td></tr></tbody>
+      </table></div>
+      
+      <p class="fiche-donnees"><a class="gl" href="/glossaire/#empreinte" data-gl="empreinte">Empreinte</a> <code>TerminalBlock_bornier-2_P5.08mm</code></p>
+    </div>
+  </details>
+
+  
+  <nav class="carnet fiche-voir" aria-label="Voir aussi">
+    <h2>Voir aussi</h2>
+    <ul><li><a href="/piece/n3pp/J18/"><b>J18</b> Bornier_5.08</a></li><li><a href="/piece/n3pp/R38/"><b>R38</b> 100k <small class="tol-precis">(précis : 100 kΩ ±1 % conseillé [calculé])</small></a></li><li><a href="/piece/n3pp/R58/"><b>R58</b> 100k <small class="tol-precis">(précis : 100 kΩ ±1 % conseillé, quand JP12 est en 2-3 [calculé])</small></a></li><li><a href="/piece/n3pp/R39/"><b>R39</b> 18k <small class="tol-tolerant">(tolérant : toute valeur, hors circuit, quand JP12 est en 2-3 [calculé])</small></a></li><li><a href="/piece/n3pp/R49/"><b>R49</b> 1k <small class="tol-tolerant">(tolérant : 470 Ω–2,2 kΩ [estimé])</small></a></li><li><a href="/piece/n3pp/C13/"><b>C13</b> 100n <small class="tol-tolerant">(tolérant : 100–470 nF [estimé])</small></a></li><li><a href="/piece/n3pp/D11/"><b>D11</b> BAT85</a></li><li><a href="/piece/n3pp/JP12/"><b>JP12</b> Jumper profil</a></li></ul>
+  </nav>
+  
+
+  
+  <figure class="carnet fiche-pastille">
+    <a href="/guide/n3pp/#etape-5">
+      <img src="/img/n3pp/etape-5-borniers-800.webp" alt="Image de l'étape 5 : Borniers à vis et jack" width="800" height="309" loading="lazy">
+    </a>
+    <figcaption>J25 se pose à l'étape 5. <a href="/guide/n3pp/#etape-5">Ouvrir l'étape dans le guide</a></figcaption>
+  </figure>
+  
+
+  <p class="fiche-retour"><a class="btn plein grand" href="/souder/n3pp/">Revenir au mode Souder</a></p>
+</article>
+
+</main>
+<footer class="pied">
+  <div class="in">
+    Carte n3-universal rev 0.3.0 ·
+    données <code>oliviera999/n3_firmwires</code> @ f84a971 (2026-12-09) ·
+    projet n³, lycée Lyautey.
+    Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
+  </div>
+</footer>
+<script src="/js/habillage.js" defer></script>
+<script src="/js/glossaire.js" defer></script>
+
+</body>
+</html>

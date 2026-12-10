@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JP19 · n3pp · buildiot n³</title>
+<meta name="description" content="Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).">
+<link rel="icon" href="/img/logos/n3-n3pp.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/glossaire.css">
+
+<link rel="stylesheet" href="/css/imprimer.css" media="print">
+</head>
+<body data-guide="n3pp">
+<header class="entete">
+  <div class="in">
+    <a class="marque" href="/">
+      <img src="/img/logos/n3-n3pp.png" alt="Logo n³" width="36" height="39">
+      <span><b>buildiot</b><span>Guides de soudure n3-universal</span></span>
+    </a>
+    
+    
+    <nav aria-label="Modes">
+      <a href="/souder/" aria-current="page">Souder</a>
+      <a href="/imprimer/" >Imprimer</a>
+      <a href="/composants/" >Composants</a>
+      <a href="/explorer/" >Explorer</a>
+      
+      <a href="/glossaire/" >Glossaire</a>
+    </nav>
+    
+    
+<link rel="stylesheet" href="/css/compte.css">
+<div class="connexion" id="connexion" data-api="https://foretmap.olution.info" hidden>
+  <div data-hors>
+    <button type="button" class="btn connexion-bouton" data-action="connecter">Se connecter avec ForêtMap</button>
+  </div>
+  <div data-dedans hidden>
+    <span class="connexion-nom" title="Connecté avec ForêtMap : l'avancement des cartes se synchronise"><span class="connexion-temoin" aria-hidden="true"></span><span data-prenom></span></span>
+    <a class="connexion-lien" href="/compte/cartes/" data-enseignant hidden>Cartes</a>
+    <button type="button" class="connexion-lien" data-action="deconnecter">Se déconnecter</button>
+  </div>
+  <form data-code hidden>
+    <label for="connexion-code">Code de double authentification</label>
+    <input id="connexion-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+    <button type="submit" class="btn">Valider</button>
+    <button type="button" class="connexion-lien" data-action="annuler-code">Annuler</button>
+  </form>
+  <p class="connexion-message" data-message role="status" hidden></p>
+</div>
+<script defer src="/js/compte.js"></script>
+
+  </div>
+</header>
+<main class="page" id="contenu">
+<link rel="stylesheet" href="/css/piece.css">
+<article class="fiche" data-ref="JP19">
+  <p class="fiche-fil"><a href="/souder/n3pp/">← Revenir au mode Souder</a> · <a href="/piece/n3pp/">Toutes les pièces n3pp</a></p>
+
+  <header class="carnet fiche-tete">
+    <h1><span class="fiche-ref">JP19</span> <span class="fiche-valeur">Jumper profil</span></h1>
+    <p class="fiche-infos">
+      <a class="gl" href="/glossaire/#n3pp" data-gl="n3pp">n3pp</a> · <a href="/guide/n3pp/#etape-3">étape 3 : Barrettes, embases de cavaliers et supports femelles</a>
+    </p>
+    <p class="fiche-etiquettes">
+      
+      
+      <span class="etiquette fiche-neutre">sans sens</span>
+    </p>
+    
+    
+    <details class="alt fiche-alt"><summary>Alternatives</summary><p><a class="gl" href="/glossaire/#embase" data-gl="embase">barrette</a> mâle sécable 2,54 mm coupée à la longueur (bonne) — d&#39;après <a class="gl" href="/glossaire/#commande" data-gl="commande">COMMANDE</a>.md et achats/prix.py de la carte [à vérifier]</p><p><small>bonne = équivalente ou voisine de la valeur posée ; correcte = convient, avec la réserve écrite ; limite = au bord de la plage ou à défaut ; à éviter = déconseillée.</small></p></details>
+  </header>
+
+
+  <section class="carnet fiche-generique">
+    <h2>À quoi sert JP19 ?</h2>
+    <p>JP19 est une <a class="gl" href="/glossaire/#embase" data-gl="embase">embase</a> à deux <a class="gl" href="/glossaire/#broche" data-gl="broche">broches</a> : une petite rangée de <a class="gl" href="/glossaire/#picot-boucle" data-gl="picot-boucle">picots</a> sur laquelle on peut enfoncer un <a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">cavalier</a>, un capuchon noir qui relie les deux broches. Elle servirait à mettre en circuit un <a class="gl" href="/glossaire/#bas-de-pont" data-gl="bas-de-pont">bas de pont</a> pour un <a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteur</a> de lumière à <a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a>. Sur <a class="gl" href="/glossaire/#n3pp" data-gl="n3pp">n3pp</a>, l'<a class="gl" href="/glossaire/#adc" data-gl="adc">entrée analogique</a> D reçoit une <a class="gl" href="/glossaire/#sol-humidite" data-gl="sol-humidite">sonde de sol</a> sur J34, et le guide laisse JP19 <a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a>. L'embase est soudée quand même, car la carte est la même pour tous les profils.</p>
+
+  </section>
+
+  
+
+  <details class="carnet fiche-plus-loin">
+    <summary>Pour aller plus loin</summary>
+    <div class="fiche-plus-loin-corps">
+      <p><strong>À quoi elle est reliée.</strong> La <a class="gl" href="/glossaire/#broche" data-gl="broche">broche</a> 1 est sur <code>ADC_D_DIV</code>, le bas de R46 ; la broche 2 est sur <code>GND</code>. Sur <a class="gl" href="/glossaire/#n3pp" data-gl="n3pp">n3pp</a>, R46 n'est pas posée : fermer JP19 ne relierait donc rien. La <a class="gl" href="/glossaire/#sol-humidite" data-gl="sol-humidite">sonde de sol</a> est sur J34 (<code>+3V3_SW</code>, <a class="gl" href="/glossaire/#signal" data-gl="signal">signal</a>, <code>GND</code>) <mark class="a-verifier">à vérifier avec les sondes réelles</mark>. R53 (1 kΩ) et C9 (100 nF) filtrent le signal vers l'entrée <code>ADC_D</code>.</p>
+<p><strong>Pourquoi <a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a>.</strong> Une <a class="gl" href="/glossaire/#sol-humidite" data-gl="sol-humidite">sonde de sol</a> donne elle-même une <a class="gl" href="/glossaire/#tension" data-gl="tension">tension</a>, d'au plus 3,3 V d'après le <a class="gl" href="/glossaire/#depot" data-gl="depot">dépôt</a>. Une <a class="gl" href="/glossaire/#resistance" data-gl="resistance">résistance</a> de <a class="gl" href="/glossaire/#bas-de-pont" data-gl="bas-de-pont">bas de pont</a> en circuit chargerait la sortie de la <a class="gl" href="/glossaire/#sonde" data-gl="sonde">sonde</a> et fausserait la lecture. Le <a class="gl" href="/glossaire/#depot" data-gl="depot">dépôt</a> laisse donc ces <a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">cavaliers</a> ouverts pour une sonde à sortie en tension.</p>
+<p><strong>Sans elle.</strong> Rien ne changerait pour n3pp. L'<a class="gl" href="/glossaire/#embase" data-gl="embase">embase</a> est là pour que la carte reste la même sur les quatre profils : sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a>, elle met le <a class="gl" href="/glossaire/#bas-de-pont" data-gl="bas-de-pont">bas de pont</a> des <a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a> du tracker en circuit.</p>
+
+      
+      <h3>Brochage (données de la carte)</h3>
+      <div class="tableau"><table class="fiche-nets">
+        <thead><tr><th>Pastille</th><th>Reliée à</th></tr></thead>
+        <tbody><tr><td>1</td><td><code>ADC_D_DIV</code></td></tr><tr><td>2</td><td><code>GND</code></td></tr></tbody>
+      </table></div>
+      
+      <p class="fiche-donnees"><a class="gl" href="/glossaire/#empreinte" data-gl="empreinte">Empreinte</a> <code>PinHeader_1x02_P2.54mm_Vertical</code></p>
+    </div>
+  </details>
+
+  
+  <nav class="carnet fiche-voir" aria-label="Voir aussi">
+    <h2>Voir aussi</h2>
+    <ul><li><a href="/piece/n3pp/J34/"><b>J34</b> Bornier_5.08</a></li><li><a href="/piece/n3pp/R53/"><b>R53</b> 1k <small class="tol-tolerant">(tolérant : 470 Ω–2,2 kΩ [estimé])</small></a></li><li><a href="/piece/n3pp/C9/"><b>C9</b> 100n <small class="tol-tolerant">(tolérant : 100–470 nF [estimé])</small></a></li></ul>
+  </nav>
+  
+
+  
+  <figure class="carnet fiche-pastille">
+    <a href="/guide/n3pp/#etape-3">
+      <img src="/img/n3pp/etape-3-barrettes-800.webp" alt="Image de l'étape 3 : Barrettes, embases de cavaliers et supports femelles" width="800" height="309" loading="lazy">
+    </a>
+    <figcaption>JP19 se pose à l'étape 3. <a href="/guide/n3pp/#etape-3">Ouvrir l'étape dans le guide</a></figcaption>
+  </figure>
+  
+
+  <p class="fiche-retour"><a class="btn plein grand" href="/souder/n3pp/">Revenir au mode Souder</a></p>
+</article>
+
+</main>
+<footer class="pied">
+  <div class="in">
+    Carte n3-universal rev 0.3.0 ·
+    données <code>oliviera999/n3_firmwires</code> @ f84a971 (2026-12-09) ·
+    projet n³, lycée Lyautey.
+    Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
+  </div>
+</footer>
+<script src="/js/habillage.js" defer></script>
+<script src="/js/glossaire.js" defer></script>
+
+</body>
+</html>

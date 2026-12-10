@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C11 · msp1 · buildiot n³</title>
+<meta name="description" content="Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).">
+<link rel="icon" href="/img/logos/n3-msp1.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/glossaire.css">
+
+<link rel="stylesheet" href="/css/imprimer.css" media="print">
+</head>
+<body data-guide="msp1">
+<header class="entete">
+  <div class="in">
+    <a class="marque" href="/">
+      <img src="/img/logos/n3-msp1.png" alt="Logo n³" width="36" height="39">
+      <span><b>buildiot</b><span>Guides de soudure n3-universal</span></span>
+    </a>
+    
+    
+    <nav aria-label="Modes">
+      <a href="/souder/" aria-current="page">Souder</a>
+      <a href="/imprimer/" >Imprimer</a>
+      <a href="/composants/" >Composants</a>
+      <a href="/explorer/" >Explorer</a>
+      
+      <a href="/glossaire/" >Glossaire</a>
+    </nav>
+    
+    
+<link rel="stylesheet" href="/css/compte.css">
+<div class="connexion" id="connexion" data-api="https://foretmap.olution.info" hidden>
+  <div data-hors>
+    <button type="button" class="btn connexion-bouton" data-action="connecter">Se connecter avec ForêtMap</button>
+  </div>
+  <div data-dedans hidden>
+    <span class="connexion-nom" title="Connecté avec ForêtMap : l'avancement des cartes se synchronise"><span class="connexion-temoin" aria-hidden="true"></span><span data-prenom></span></span>
+    <a class="connexion-lien" href="/compte/cartes/" data-enseignant hidden>Cartes</a>
+    <button type="button" class="connexion-lien" data-action="deconnecter">Se déconnecter</button>
+  </div>
+  <form data-code hidden>
+    <label for="connexion-code">Code de double authentification</label>
+    <input id="connexion-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+    <button type="submit" class="btn">Valider</button>
+    <button type="button" class="connexion-lien" data-action="annuler-code">Annuler</button>
+  </form>
+  <p class="connexion-message" data-message role="status" hidden></p>
+</div>
+<script defer src="/js/compte.js"></script>
+
+  </div>
+</header>
+<main class="page" id="contenu">
+<link rel="stylesheet" href="/css/piece.css">
+<article class="fiche" data-ref="C11">
+  <p class="fiche-fil"><a href="/souder/msp1/">← Revenir au mode Souder</a> · <a href="/piece/msp1/">Toutes les pièces msp1</a></p>
+
+  <header class="carnet fiche-tete">
+    <h1><span class="fiche-ref">C11</span> <span class="fiche-valeur">10u/25V</span> <span class="fiche-valeur-tol tol-tolerant">(tolérant : 10–100 µF [estimé])</span></h1>
+    <p class="fiche-infos">
+      <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a> · <a href="/guide/msp1/#etape-7">étape 7 : Condensateurs électrolytiques</a>
+    </p>
+    <p class="fiche-etiquettes">
+      <span class="etiquette fiche-polarisee"><a class="gl" href="/glossaire/#polarite" data-gl="polarite">polarisée</a></span>
+      <span class="etiquette fiche-alim"><a class="gl" href="/glossaire/#alimentation" data-gl="alimentation">alimentation</a></span>
+      
+    </p>
+    <p class="fiche-sens"><b>Sens :</b> bande « − » du boîtier côté <a class="gl" href="/glossaire/#pastille" data-gl="pastille">pastille</a> 2 (ronde) ; <a class="gl" href="/glossaire/#pastille" data-gl="pastille">pastille</a> 1 = + (carrée à coins arrondis, « + » <a class="gl" href="/glossaire/#serigraphie" data-gl="serigraphie">sérigraphié</a>)</p>
+    
+    <div class="fiche-tolerance tol-tolerant">
+      <p><span class="etiquette tol-tolerant">Valeur tolérante</span>
+        <span class="fiche-tol-legende">Une valeur voisine, dans la plage ci-dessous, fait le même travail.</span></p>
+      <p><b>Plage acceptée :</b> 10–100 µF <span class="preuve">estimé</span></p>
+            
+    </div>
+    
+    <details class="alt fiche-alt"><summary>Alternatives</summary><p>15 µF (bonne), 22 µF (correcte), 33 µF (correcte), 47 µF (correcte), 68 µF (correcte) ; à respecter : ≥ 10 V, Ø 5 mm, pas 2,5 mm [estimé]</p><p><small>bonne = équivalente ou voisine de la valeur posée ; correcte = convient, avec la réserve écrite ; limite = au bord de la plage ou à défaut ; à éviter = déconseillée.</small></p></details>
+  </header>
+
+
+  <section class="carnet fiche-generique">
+    <h2>À quoi sert C11 ?</h2>
+    <p>C11 est un <a class="gl" href="/glossaire/#condensateur" data-gl="condensateur">condensateur</a> <a class="gl" href="/glossaire/#electrolytique" data-gl="electrolytique">électrolytique</a> (10 µF, 25 V, tolérant : 10–100 µF <span class="preuve">estimé</span>) : un petit <a class="gl" href="/glossaire/#reservoir" data-gl="reservoir">réservoir</a> d'électricité. Il se place à l'entrée du régulateur U1, la pièce qui fabrique le 3,3 V des <a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteurs</a> à partir du 5 V. Il garde l'entrée de U1 stable. Il a un sens : la bande « − » se place côté <a class="gl" href="/glossaire/#pastille" data-gl="pastille">pastille</a> 2 (ronde), et la <a class="gl" href="/glossaire/#repere-de-sens" data-gl="repere-de-sens">pastille carrée</a> est le +. Lis la <a class="gl" href="/glossaire/#tension" data-gl="tension">tension</a> sur le cylindre : ne pose jamais une pièce de tension plus basse. Valeur tolérante : un condensateur d'entrée de régulateur marche avec une capacité voisine (10–100 µF <span class="preuve">estimé</span>).</p>
+
+  </section>
+
+  
+  <aside class="fiche-avertissement" aria-label="Avertissement du guide">
+    <h2>Pièce d'alimentation : l'avertissement du guide</h2>
+    <p><strong>Règle.</strong> Si une <a class="gl" href="/glossaire/#piece-d-alimentation" data-gl="piece-d-alimentation">pièce d'alimentation</a> est dans la liste « <a class="gl" href="/glossaire/#a-reprendre" data-gl="a-reprendre">À reprendre</a> », <strong>la <a class="gl" href="/glossaire/#mise-sous-tension" data-gl="mise-sous-tension">mise sous tension</a> est interdite</strong>. Pas de source branchée, pas de <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a> enfiché, pas d'<a class="gl" href="/glossaire/#usb" data-gl="usb">USB</a>. La liste ci-dessous est une proposition à valider.</p>
+
+    
+    <h3>Sécurité (msp1)</h3>
+    <ul>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Seule la sortie du <a class="gl" href="/glossaire/#boost" data-gl="boost">boost</a> réglé à <a class="gl" href="/glossaire/#v5-2" data-gl="v5-2">5,2 V</a> va sur J1.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Le <a class="gl" href="/glossaire/#boost" data-gl="boost">boost</a> n'est branché sur J1 qu'après le réglage à <a class="gl" href="/glossaire/#v5-2" data-gl="v5-2">5,2 V</a> et après les <a class="gl" href="/glossaire/#controles" data-gl="controles">contrôles</a> du guide commun : C1 à C7 d'abord, carte débranchée ; puis le <a class="gl" href="/glossaire/#boost" data-gl="boost">boost</a> est branché pour C8 et C9, sous la <a class="gl" href="/glossaire/#adulte-encadrant" data-gl="adulte-encadrant">surveillance d'un adulte</a>.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Le <a class="gl" href="/glossaire/#panneau-solaire" data-gl="panneau-solaire">panneau</a> ne se branche jamais sur J25 : J25 lit la <a class="gl" href="/glossaire/#tension" data-gl="tension">tension</a> de la pile, il ne la charge pas. La <a class="gl" href="/glossaire/#diode" data-gl="diode">diode</a> D11 limite les dégâts d'une erreur, elle ne l'autorise pas.</li>
+</ul>
+
+    
+    <p class="fiche-renvoi">La liste dont parle la règle est dans le guide commun. Voir le <a href="/guide/commun/#8-pieces-d-alimentation-et-page-a-reprendre">guide commun, section « 8. Pièces d&#39;alimentation et page « À reprendre » »</a> et l'<a href="/guide/msp1/#ouverture-ce-que-tu-poses-sur-msp1">ouverture du guide msp1</a>.</p>
+  </aside>
+  
+
+  <details class="carnet fiche-plus-loin">
+    <summary>Pour aller plus loin</summary>
+    <div class="fiche-plus-loin-corps">
+      <p><strong>À quoi il est relié.</strong> Sa <a class="gl" href="/glossaire/#patte" data-gl="patte">patte</a> + (<a class="gl" href="/glossaire/#pastille" data-gl="pastille">pastille</a> 1) est sur <code>LDO_IN</code>, l'entrée de U1 (<a class="gl" href="/glossaire/#broche" data-gl="broche">broche</a> 3 du <a class="gl" href="/glossaire/#regulateur" data-gl="regulateur">LD1117</a>) ; sa patte − (<a class="gl" href="/glossaire/#pastille" data-gl="pastille">pastille</a> 2) est sur <code>GND</code>. <code>LDO_IN</code> arrive du <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> <code>+5V</code> : à travers Q7 sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a> et <a class="gl" href="/glossaire/#n3pp" data-gl="n3pp">n3pp</a> (<a class="gl" href="/glossaire/#jp1" data-gl="jp1">JP1</a> en 2-3), directement par JP1 fermé sur ffp5cs.</p>
+<p><strong>Comment ça marche.</strong> Un régulateur linéaire comme le <a class="gl" href="/glossaire/#regulateur" data-gl="regulateur">LD1117</a> a besoin d'une entrée propre : si elle bouge trop vite, sa sortie bouge aussi. C11 fournit les petits courants rapides que U1 réclame et <a class="gl" href="/glossaire/#filtre" data-gl="filtre">lisse</a> l'entrée. Il travaille avec C12, sur la sortie.</p>
+<p><strong>Sans lui.</strong> L'entrée de U1 serait plus nerveuse, et le 3,3 V des <a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteurs</a> (<code>+3V3_SW</code>) risquerait d'être moins stable. C11 compte comme <a class="gl" href="/glossaire/#piece-d-alimentation" data-gl="piece-d-alimentation">pièce d'alimentation</a> : il est sur l'entrée du régulateur, et son sens compte.</p>
+<p><strong>Pourquoi 10 µF / 25 V.</strong> Les sources ne disent pas pourquoi cette valeur ni pourquoi 25 V plutôt que 16 V <mark class="a-verifier">à vérifier</mark>. Le guide demande seulement de poser la valeur et la <a class="gl" href="/glossaire/#tension" data-gl="tension">tension</a> écrites dans la liste.</p>
+<p><strong><a class="gl" href="/glossaire/#precise-tolerante" data-gl="precise-tolerante">Précis ou tolérant</a> ?</strong> Tolérant. C11 <a class="gl" href="/glossaire/#filtre" data-gl="filtre">lisse</a> l'entrée du régulateur U1 : sa capacité exacte n'est pas critique. Toute valeur de 10–100 µF convient <span class="preuve">estimé</span>. Limites à respecter : ≥ 10 V, Ø 5 mm, pas 2,5 mm <span class="preuve">estimé</span>.</p>
+
+      
+      <h3>Brochage (données de la carte)</h3>
+      <div class="tableau"><table class="fiche-nets">
+        <thead><tr><th>Pastille</th><th>Reliée à</th></tr></thead>
+        <tbody><tr><td>1</td><td><code>LDO_IN</code></td></tr><tr><td>2</td><td><code>GND</code></td></tr></tbody>
+      </table></div>
+      
+      <p class="fiche-donnees"><a class="gl" href="/glossaire/#empreinte" data-gl="empreinte">Empreinte</a> <code>CP_Radial_D5.0mm_P2.50mm</code></p>
+    </div>
+  </details>
+
+  
+  <nav class="carnet fiche-voir" aria-label="Voir aussi">
+    <h2>Voir aussi</h2>
+    <ul><li><a href="/piece/msp1/U1/"><b>U1</b> LD1117V33</a></li><li><a href="/piece/msp1/Q7/"><b>Q7</b> IRF4905</a></li><li><a href="/piece/msp1/C12/"><b>C12</b> 100u/16V <small class="tol-tolerant">(tolérant : 22–470 µF, ≥ 10 µF imposé [estimé])</small></a></li><li><a href="/piece/msp1/JP1/"><b>JP1</b> Jumper BYPASS</a></li></ul>
+  </nav>
+  
+
+  
+  <figure class="carnet fiche-pastille">
+    <a href="/guide/msp1/#etape-7">
+      <img src="/img/msp1/etape-7-electrolytiques-800.webp" alt="Image de l'étape 7 : Condensateurs électrolytiques" width="800" height="309" loading="lazy">
+    </a>
+    <figcaption>C11 se pose à l'étape 7. <a href="/guide/msp1/#etape-7">Ouvrir l'étape dans le guide</a></figcaption>
+  </figure>
+  
+
+  <p class="fiche-retour"><a class="btn plein grand" href="/souder/msp1/">Revenir au mode Souder</a></p>
+</article>
+
+</main>
+<footer class="pied">
+  <div class="in">
+    Carte n3-universal rev 0.3.0 ·
+    données <code>oliviera999/n3_firmwires</code> @ f84a971 (2026-12-09) ·
+    projet n³, lycée Lyautey.
+    Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
+  </div>
+</footer>
+<script src="/js/habillage.js" defer></script>
+<script src="/js/glossaire.js" defer></script>
+
+</body>
+</html>

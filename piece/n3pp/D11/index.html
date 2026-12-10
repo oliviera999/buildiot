@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D11 · n3pp · buildiot n³</title>
+<meta name="description" content="Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).">
+<link rel="icon" href="/img/logos/n3-n3pp.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/glossaire.css">
+
+<link rel="stylesheet" href="/css/imprimer.css" media="print">
+</head>
+<body data-guide="n3pp">
+<header class="entete">
+  <div class="in">
+    <a class="marque" href="/">
+      <img src="/img/logos/n3-n3pp.png" alt="Logo n³" width="36" height="39">
+      <span><b>buildiot</b><span>Guides de soudure n3-universal</span></span>
+    </a>
+    
+    
+    <nav aria-label="Modes">
+      <a href="/souder/" aria-current="page">Souder</a>
+      <a href="/imprimer/" >Imprimer</a>
+      <a href="/composants/" >Composants</a>
+      <a href="/explorer/" >Explorer</a>
+      
+      <a href="/glossaire/" >Glossaire</a>
+    </nav>
+    
+    
+<link rel="stylesheet" href="/css/compte.css">
+<div class="connexion" id="connexion" data-api="https://foretmap.olution.info" hidden>
+  <div data-hors>
+    <button type="button" class="btn connexion-bouton" data-action="connecter">Se connecter avec ForêtMap</button>
+  </div>
+  <div data-dedans hidden>
+    <span class="connexion-nom" title="Connecté avec ForêtMap : l'avancement des cartes se synchronise"><span class="connexion-temoin" aria-hidden="true"></span><span data-prenom></span></span>
+    <a class="connexion-lien" href="/compte/cartes/" data-enseignant hidden>Cartes</a>
+    <button type="button" class="connexion-lien" data-action="deconnecter">Se déconnecter</button>
+  </div>
+  <form data-code hidden>
+    <label for="connexion-code">Code de double authentification</label>
+    <input id="connexion-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+    <button type="submit" class="btn">Valider</button>
+    <button type="button" class="connexion-lien" data-action="annuler-code">Annuler</button>
+  </form>
+  <p class="connexion-message" data-message role="status" hidden></p>
+</div>
+<script defer src="/js/compte.js"></script>
+
+  </div>
+</header>
+<main class="page" id="contenu">
+<link rel="stylesheet" href="/css/piece.css">
+<article class="fiche" data-ref="D11">
+  <p class="fiche-fil"><a href="/souder/n3pp/">← Revenir au mode Souder</a> · <a href="/piece/n3pp/">Toutes les pièces n3pp</a></p>
+
+  <header class="carnet fiche-tete">
+    <h1><span class="fiche-ref">D11</span> <span class="fiche-valeur">BAT85</span></h1>
+    <p class="fiche-infos">
+      <a class="gl" href="/glossaire/#n3pp" data-gl="n3pp">n3pp</a> · <a href="/guide/n3pp/#etape-1">étape 1 : Résistances et diodes</a>
+    </p>
+    <p class="fiche-etiquettes">
+      <span class="etiquette fiche-polarisee"><a class="gl" href="/glossaire/#polarite" data-gl="polarite">polarisée</a></span>
+      
+      
+    </p>
+    <p class="fiche-sens"><b>Sens :</b> bague (<a class="gl" href="/glossaire/#anode-cathode" data-gl="anode-cathode">cathode</a>) côté <a class="gl" href="/glossaire/#pastille" data-gl="pastille">pastille</a> 1 (carrée à coins arrondis) ; repère K <a class="gl" href="/glossaire/#serigraphie" data-gl="serigraphie">sérigraphié</a></p>
+    
+    <details class="alt fiche-alt"><summary>Alternatives</summary><p>BAT42 (<a class="gl" href="/glossaire/#boitiers-diodes" data-gl="boitiers-diodes">DO-35</a>) (bonne : se pose sur les trous) ; BAT43W (SOD-123, <a class="gl" href="/glossaire/#cms" data-gl="cms">CMS</a>) (correcte : se pose sur les <a class="gl" href="/glossaire/#pastille" data-gl="pastille">pastilles</a> centrales de l&#39;<a class="gl" href="/glossaire/#empreinte" data-gl="empreinte">empreinte</a>) — le <a class="gl" href="/glossaire/#bat85" data-gl="bat85">BAT85</a> traversant est épuisé chez le fournisseur du colis ; d&#39;après <a class="gl" href="/glossaire/#commande" data-gl="commande">COMMANDE</a>.md et achats/prix.py de la carte [estimé]</p><p><small>bonne = équivalente ou voisine de la valeur posée ; correcte = convient, avec la réserve écrite ; limite = au bord de la plage ou à défaut ; à éviter = déconseillée.</small></p></details>
+  </header>
+
+
+  <section class="carnet fiche-generique">
+    <h2>À quoi sert D11 ?</h2>
+    <p>D11 est une <a class="gl" href="/glossaire/#diode" data-gl="diode">diode</a> <a class="gl" href="/glossaire/#schottky" data-gl="schottky">Schottky</a> (<a class="gl" href="/glossaire/#bat85" data-gl="bat85">BAT85</a>), une petite diode rapide qui perd peu de <a class="gl" href="/glossaire/#tension" data-gl="tension">tension</a>. Une diode laisse passer le <a class="gl" href="/glossaire/#courant" data-gl="courant">courant</a> dans un seul sens, comme un clapet. Ici, elle protège l'entrée de mesure de tension de la carte contre une source trop haute branchée par erreur sur J25. Elle a un sens : la bague (la <a class="gl" href="/glossaire/#anode-cathode" data-gl="anode-cathode">cathode</a>, K) se place du côté de la <a class="gl" href="/glossaire/#repere-de-sens" data-gl="repere-de-sens">marque K</a> de la carte.</p>
+
+  </section>
+
+  
+
+  <details class="carnet fiche-plus-loin">
+    <summary>Pour aller plus loin</summary>
+    <div class="fiche-plus-loin-corps">
+      <p><strong>À quoi elle est reliée.</strong> Sa <a class="gl" href="/glossaire/#anode-cathode" data-gl="anode-cathode">cathode</a> (la bague) est sur <code>+3V3</code>, son anode sur <code>ADC_VBAT</code>, la <a class="gl" href="/glossaire/#broche" data-gl="broche">broche</a> de mesure de l'<a class="gl" href="/glossaire/#esp32" data-gl="esp32">ESP32</a>. J25 passe par le pont R38 / R58 (100 kΩ chacune, <a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a> en 2-3), puis par R49 et C13. Sur <a class="gl" href="/glossaire/#n3pp" data-gl="n3pp">n3pp</a>, il n'y a pas de <a class="gl" href="/glossaire/#batterie" data-gl="batterie">batterie</a> : un fil relie J25 au <code>+5V</code> de J18, et l'entrée lit alors 2,5 V <span class="preuve">calculé</span>.</p>
+<p><strong>Comment ça marche.</strong> Tant que <code>ADC_VBAT</code> reste sous le 3,3 V de la carte, D11 est bloquée et ne change rien. Au-dessus, elle <a class="gl" href="/glossaire/#conduit-bloque" data-gl="conduit-bloque">conduit</a> et renvoie le trop-plein vers <code>+3V3</code>, ce qui garde la broche dans sa plage permise.</p>
+<p><strong>Sans elle.</strong> Une source trop haute branchée par erreur sur J25 irait jusqu'à la broche de mesure sans rien pour la limiter.</p>
+<p><strong>Pourquoi une <a class="gl" href="/glossaire/#bat85" data-gl="bat85">BAT85</a>.</strong> C'est une <a class="gl" href="/glossaire/#schottky" data-gl="schottky">Schottky</a> : elle <a class="gl" href="/glossaire/#conduit-bloque" data-gl="conduit-bloque">conduit</a> dès qu'on dépasse le 3,3 V de peu, et elle est petite. La carte a deux <a class="gl" href="/glossaire/#empreinte" data-gl="empreinte">empreintes</a> pour D11 (une <a class="gl" href="/glossaire/#traversante" data-gl="traversante">traversante</a>, une <a class="gl" href="/glossaire/#cms" data-gl="cms">CMS</a>) : tu ne poses que la <a class="gl" href="/glossaire/#traversante" data-gl="traversante">traversante</a> <mark class="a-verifier">à vérifier : la variante achetée</mark>.</p>
+
+      
+      <h3>Brochage (données de la carte)</h3>
+      <div class="tableau"><table class="fiche-nets">
+        <thead><tr><th>Pastille</th><th>Reliée à</th></tr></thead>
+        <tbody><tr><td>1</td><td><code>+3V3</code></td></tr><tr><td>2</td><td><code>ADC_VBAT</code></td></tr></tbody>
+      </table></div>
+      
+      <p class="fiche-donnees"><a class="gl" href="/glossaire/#empreinte" data-gl="empreinte">Empreinte</a> <code>D_DO-35_SOD-123_Dual_P7.62mm</code></p>
+    </div>
+  </details>
+
+  
+  <nav class="carnet fiche-voir" aria-label="Voir aussi">
+    <h2>Voir aussi</h2>
+    <ul><li><a href="/piece/n3pp/R38/"><b>R38</b> 100k <small class="tol-precis">(précis : 100 kΩ ±1 % conseillé [calculé])</small></a></li><li><a href="/piece/n3pp/R58/"><b>R58</b> 100k <small class="tol-precis">(précis : 100 kΩ ±1 % conseillé, quand JP12 est en 2-3 [calculé])</small></a></li><li><a href="/piece/n3pp/R49/"><b>R49</b> 1k <small class="tol-tolerant">(tolérant : 470 Ω–2,2 kΩ [estimé])</small></a></li><li><a href="/piece/n3pp/C13/"><b>C13</b> 100n <small class="tol-tolerant">(tolérant : 100–470 nF [estimé])</small></a></li></ul>
+  </nav>
+  
+
+  
+  <figure class="carnet fiche-pastille">
+    <a href="/guide/n3pp/#etape-1">
+      <img src="/img/n3pp/etape-1-resistances-diodes-800.webp" alt="Image de l'étape 1 : Résistances et diodes" width="800" height="309" loading="lazy">
+    </a>
+    <figcaption>D11 se pose à l'étape 1. <a href="/guide/n3pp/#etape-1">Ouvrir l'étape dans le guide</a></figcaption>
+  </figure>
+  
+
+  <p class="fiche-retour"><a class="btn plein grand" href="/souder/n3pp/">Revenir au mode Souder</a></p>
+</article>
+
+</main>
+<footer class="pied">
+  <div class="in">
+    Carte n3-universal rev 0.3.0 ·
+    données <code>oliviera999/n3_firmwires</code> @ f84a971 (2026-12-09) ·
+    projet n³, lycée Lyautey.
+    Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
+  </div>
+</footer>
+<script src="/js/habillage.js" defer></script>
+<script src="/js/glossaire.js" defer></script>
+
+</body>
+</html>

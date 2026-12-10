@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R49 · ffp5cs 12 V · buildiot n³</title>
+<meta name="description" content="Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).">
+<link rel="icon" href="/img/logos/n3-ffp5cs-12v.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/glossaire.css">
+
+<link rel="stylesheet" href="/css/imprimer.css" media="print">
+</head>
+<body data-guide="ffp5cs-12v">
+<header class="entete">
+  <div class="in">
+    <a class="marque" href="/">
+      <img src="/img/logos/n3-ffp5cs-12v.png" alt="Logo n³" width="36" height="39">
+      <span><b>buildiot</b><span>Guides de soudure n3-universal</span></span>
+    </a>
+    
+    
+    <nav aria-label="Modes">
+      <a href="/souder/" aria-current="page">Souder</a>
+      <a href="/imprimer/" >Imprimer</a>
+      <a href="/composants/" >Composants</a>
+      <a href="/explorer/" >Explorer</a>
+      
+      <a href="/glossaire/" >Glossaire</a>
+    </nav>
+    
+    
+<link rel="stylesheet" href="/css/compte.css">
+<div class="connexion" id="connexion" data-api="https://foretmap.olution.info" hidden>
+  <div data-hors>
+    <button type="button" class="btn connexion-bouton" data-action="connecter">Se connecter avec ForêtMap</button>
+  </div>
+  <div data-dedans hidden>
+    <span class="connexion-nom" title="Connecté avec ForêtMap : l'avancement des cartes se synchronise"><span class="connexion-temoin" aria-hidden="true"></span><span data-prenom></span></span>
+    <a class="connexion-lien" href="/compte/cartes/" data-enseignant hidden>Cartes</a>
+    <button type="button" class="connexion-lien" data-action="deconnecter">Se déconnecter</button>
+  </div>
+  <form data-code hidden>
+    <label for="connexion-code">Code de double authentification</label>
+    <input id="connexion-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+    <button type="submit" class="btn">Valider</button>
+    <button type="button" class="connexion-lien" data-action="annuler-code">Annuler</button>
+  </form>
+  <p class="connexion-message" data-message role="status" hidden></p>
+</div>
+<script defer src="/js/compte.js"></script>
+
+  </div>
+</header>
+<main class="page" id="contenu">
+<link rel="stylesheet" href="/css/piece.css">
+<article class="fiche" data-ref="R49">
+  <p class="fiche-fil"><a href="/souder/ffp5cs-12v/">← Revenir au mode Souder</a> · <a href="/piece/ffp5cs-12v/">Toutes les pièces ffp5cs 12 V</a></p>
+
+  <header class="carnet fiche-tete">
+    <h1><span class="fiche-ref">R49</span> <span class="fiche-valeur">1k</span> <span class="fiche-valeur-tol tol-tolerant">(tolérant : 470 Ω–2,2 kΩ [estimé])</span></h1>
+    <p class="fiche-infos">
+      <a class="gl" href="/glossaire/#ffp5cs-12v" data-gl="ffp5cs-12v">ffp5cs 12 V</a> · <a href="/guide/ffp5cs-12v/#etape-1">étape 1 : Résistances et diodes</a>
+    </p>
+    <p class="fiche-etiquettes">
+      
+      
+      <span class="etiquette fiche-neutre">sans sens</span>
+    </p>
+    
+    
+    <div class="fiche-tolerance tol-tolerant">
+      <p><span class="etiquette tol-tolerant">Valeur tolérante</span>
+        <span class="fiche-tol-legende">Une valeur voisine, dans la plage ci-dessous, fait le même travail.</span></p>
+      <p><b>Plage acceptée :</b> 470 Ω–2,2 kΩ <span class="preuve">estimé</span></p>
+            <p><b><a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">Bagues</a> de la valeur posée</b> (4 <a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">bagues</a>, 5 %) : marron, noir, rouge, or.</p>
+    </div>
+    
+    <details class="alt fiche-alt"><summary>Alternatives</summary><p>1,2 kΩ (bonne), 820 Ω (bonne), 680 Ω (correcte), 1,5 kΩ (correcte), 560 Ω (correcte) [estimé]</p><p><small>bonne = équivalente ou voisine de la valeur posée ; correcte = convient, avec la réserve écrite ; limite = au bord de la plage ou à défaut ; à éviter = déconseillée.</small></p></details>
+  </header>
+
+
+  <section class="carnet fiche-generique">
+    <h2>À quoi sert R49 ?</h2>
+    <p>R49 est une <a class="gl" href="/glossaire/#resistance" data-gl="resistance">résistance</a> de 1 kΩ (tolérant : 470 Ω–2,2 kΩ <span class="preuve">estimé</span>). Elle se place entre le pont de mesure du <a class="gl" href="/glossaire/#bus-12v" data-gl="bus-12v">bus 12 V</a> et l'<a class="gl" href="/glossaire/#adc" data-gl="adc">entrée analogique</a> du <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a>. Avec le <a class="gl" href="/glossaire/#condensateur" data-gl="condensateur">condensateur</a> C13, elle forme un petit <a class="gl" href="/glossaire/#filtre" data-gl="filtre">filtre</a> qui calme la mesure. Elle protège aussi l'entrée. La <a class="gl" href="/glossaire/#sonde" data-gl="sonde">sonde</a> est facultative. Une résistance n'a pas de sens. Valeur tolérante : avec C13, elle forme un <a class="gl" href="/glossaire/#filtre" data-gl="filtre">filtre</a> dont la vitesse change un peu avec sa valeur, donc une valeur voisine convient (coupure d'environ 1,6 kHz avec 1 kΩ <span class="preuve">calculé</span>).</p>
+
+  </section>
+
+  
+
+  <details class="carnet fiche-plus-loin">
+    <summary>Pour aller plus loin</summary>
+    <div class="fiche-plus-loin-corps">
+      <p><strong>À quoi elle est reliée.</strong> Une <a class="gl" href="/glossaire/#patte" data-gl="patte">patte</a> de R49 va à <code>VBAT_DIV</code>, le milieu du pont R38 / R39. L'autre va à <code>ADC_VBAT</code>, l'<a class="gl" href="/glossaire/#adc" data-gl="adc">entrée analogique</a> du <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a>, où se trouvent aussi C13 (100 nF) vers la <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a> et la <a class="gl" href="/glossaire/#diode" data-gl="diode">diode</a> D11 vers <code>+3V3</code>.</p>
+<p><strong>Comment ça marche.</strong> R49 et C13 forment un <a class="gl" href="/glossaire/#filtre" data-gl="filtre">filtre</a> qui <a class="gl" href="/glossaire/#filtre" data-gl="filtre">lisse</a> les <a class="gl" href="/glossaire/#bruit-parasites" data-gl="bruit-parasites">parasites</a>. Vu de l'entrée, le pont vaut environ 15 kΩ (R38 et R39 <a class="gl" href="/glossaire/#serie-parallele" data-gl="serie-parallele">en parallèle</a>) : avec R49, le <a class="gl" href="/glossaire/#filtre" data-gl="filtre">filtre</a> met environ 1,6 ms à réagir <span class="preuve">calculé</span>.</p>
+<p><strong>Sans elle.</strong> Le <a class="gl" href="/glossaire/#filtre" data-gl="filtre">filtre</a> serait moins efficace. Si une <a class="gl" href="/glossaire/#tension" data-gl="tension">tension</a> trop haute arrivait sur J25, c'est surtout R38 (100 kΩ) qui limiterait le <a class="gl" href="/glossaire/#courant" data-gl="courant">courant</a> dans D11 ; R49 s'ajoute à elle <a class="gl" href="/glossaire/#serie-parallele" data-gl="serie-parallele">en série</a>.</p>
+<p><strong>Pourquoi 1 kΩ.</strong> C'est la valeur courante des <a class="gl" href="/glossaire/#resistance" data-gl="resistance">résistances</a> <a class="gl" href="/glossaire/#serie-parallele" data-gl="serie-parallele">en série</a> sur les <a class="gl" href="/glossaire/#adc" data-gl="adc">entrées analogiques</a> de la carte. Elle est petite devant le pont, donc elle ne fausse presque pas la mesure.</p>
+<p><strong><a class="gl" href="/glossaire/#precise-tolerante" data-gl="precise-tolerante">Précise ou tolérante</a> ?</strong> Tolérante. R49 fait deux métiers : protéger la <a class="gl" href="/glossaire/#broche" data-gl="broche">broche</a> du DevKit (fils longs) et former, avec C13, un <a class="gl" href="/glossaire/#filtre" data-gl="filtre">filtre</a> qui <a class="gl" href="/glossaire/#filtre" data-gl="filtre">lisse</a> la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2,2 kΩ convient <span class="preuve">estimé</span>. Avec C13 (100 nF), la coupure du <a class="gl" href="/glossaire/#filtre" data-gl="filtre">filtre</a> est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ <span class="preuve">calculé</span> : plus la valeur monte, plus la mesure est <a class="gl" href="/glossaire/#filtre" data-gl="filtre">lissée</a> et plus elle est lente.</p>
+
+      
+      <h3>Brochage (données de la carte)</h3>
+      <div class="tableau"><table class="fiche-nets">
+        <thead><tr><th>Pastille</th><th>Reliée à</th></tr></thead>
+        <tbody><tr><td>1</td><td><code>VBAT_DIV</code></td></tr><tr><td>2</td><td><code>ADC_VBAT</code></td></tr></tbody>
+      </table></div>
+      
+      <p class="fiche-donnees"><a class="gl" href="/glossaire/#empreinte" data-gl="empreinte">Empreinte</a> <code>R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</code></p>
+    </div>
+  </details>
+
+  
+  <nav class="carnet fiche-voir" aria-label="Voir aussi">
+    <h2>Voir aussi</h2>
+    <ul><li><a href="/piece/ffp5cs-12v/R38/"><b>R38</b> 100k <small class="tol-precis">(précis : 100 kΩ ±1 % conseillé [calculé])</small></a></li><li><a href="/piece/ffp5cs-12v/R39/"><b>R39</b> 18k <small class="tol-precis">(précis : 18 kΩ ±1 %, jamais plus que 18 kΩ [calculé])</small></a></li><li><a href="/piece/ffp5cs-12v/C13/"><b>C13</b> 100n <small class="tol-tolerant">(tolérant : 100–470 nF [estimé])</small></a></li><li><a href="/piece/ffp5cs-12v/D11/"><b>D11</b> BAT85</a></li><li><a href="/piece/ffp5cs-12v/JP12/"><b>JP12</b> Jumper profil</a></li></ul>
+  </nav>
+  
+
+  
+  <figure class="carnet fiche-pastille">
+    <a href="/guide/ffp5cs-12v/#etape-1">
+      <img src="/img/ffp5cs-12v/etape-1-resistances-diodes-800.webp" alt="Image de l'étape 1 : Résistances et diodes" width="800" height="309" loading="lazy">
+    </a>
+    <figcaption>R49 se pose à l'étape 1. <a href="/guide/ffp5cs-12v/#etape-1">Ouvrir l'étape dans le guide</a></figcaption>
+  </figure>
+  
+
+  <p class="fiche-retour"><a class="btn plein grand" href="/souder/ffp5cs-12v/">Revenir au mode Souder</a></p>
+</article>
+
+</main>
+<footer class="pied">
+  <div class="in">
+    Carte n3-universal rev 0.3.0 ·
+    données <code>oliviera999/n3_firmwires</code> @ f84a971 (2026-12-09) ·
+    projet n³, lycée Lyautey.
+    Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
+  </div>
+</footer>
+<script src="/js/habillage.js" defer></script>
+<script src="/js/glossaire.js" defer></script>
+
+</body>
+</html>

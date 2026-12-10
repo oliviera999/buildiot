@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>msp1 · buildiot n³</title>
+<meta name="description" content="Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).">
+<link rel="icon" href="/img/logos/n3-msp1.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/glossaire.css">
+
+<link rel="stylesheet" href="/css/imprimer.css" media="print">
+</head>
+<body data-guide="msp1">
+<header class="entete">
+  <div class="in">
+    <a class="marque" href="/">
+      <img src="/img/logos/n3-msp1.png" alt="Logo n³" width="36" height="39">
+      <span><b>buildiot</b><span>Guides de soudure n3-universal</span></span>
+    </a>
+    
+    
+    <nav aria-label="Modes">
+      <a href="/souder/" >Souder</a>
+      <a href="/imprimer/" aria-current="page">Imprimer</a>
+      <a href="/composants/" >Composants</a>
+      <a href="/explorer/" >Explorer</a>
+      
+      <a href="/glossaire/" >Glossaire</a>
+    </nav>
+    
+    
+<link rel="stylesheet" href="/css/compte.css">
+<div class="connexion" id="connexion" data-api="https://foretmap.olution.info" hidden>
+  <div data-hors>
+    <button type="button" class="btn connexion-bouton" data-action="connecter">Se connecter avec ForêtMap</button>
+  </div>
+  <div data-dedans hidden>
+    <span class="connexion-nom" title="Connecté avec ForêtMap : l'avancement des cartes se synchronise"><span class="connexion-temoin" aria-hidden="true"></span><span data-prenom></span></span>
+    <a class="connexion-lien" href="/compte/cartes/" data-enseignant hidden>Cartes</a>
+    <button type="button" class="connexion-lien" data-action="deconnecter">Se déconnecter</button>
+  </div>
+  <form data-code hidden>
+    <label for="connexion-code">Code de double authentification</label>
+    <input id="connexion-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+    <button type="submit" class="btn">Valider</button>
+    <button type="button" class="connexion-lien" data-action="annuler-code">Annuler</button>
+  </form>
+  <p class="connexion-message" data-message role="status" hidden></p>
+</div>
+<script defer src="/js/compte.js"></script>
+
+  </div>
+</header>
+<main class="page" id="contenu">
+<div class="guide-entete">
+  <img src="/img/logos/n3-msp1.png" alt="Logo n³ msp1" width="64" height="69">
+  <div>
+    <h1>Guide de soudure msp1 — station météo et tracker solaire</h1>
+    <p>Carte <a class="gl" href="/glossaire/#n3-universal" data-gl="n3-universal">n3-universal</a> rev 0.3 · 86 pièces à poser<span class="ecran-seul"> ·
+      <a href="/pdf/guide-msp1.pdf">PDF à imprimer</a> · <a href="/souder/msp1/">Souder cette carte</a></span></p>
+    <p class="provenance-pdf">buildiot.olution.info · données oliviera999/n3_firmwires @ f84a971 · texte : révision 25 du guide</p>
+  </div>
+</div>
+<nav class="carnet" aria-label="Sommaire">
+  <b>Sommaire</b>
+  <ol class="sommaire">
+  <li><a href="#ouverture-ce-que-tu-poses-sur-msp1">Ouverture : ce que tu poses sur msp1</a></li><li><a href="#etape-1">Étape 1 : résistances et diodes</a></li><li><a href="#etape-2">Étape 2 : condensateurs céramiques 100 nF</a></li><li><a href="#etape-3">Étape 3 : barrettes, embases de cavaliers et supports femelles</a></li><li><a href="#etape-4">Étape 4 : transistor Q8 et points de test</a></li><li><a href="#etape-5">Étape 5 : borniers à vis</a></li><li><a href="#etape-6">Étape 6 : Q7, Q12 et U1 (boîtiers TO-220)</a></li><li><a href="#etape-7">Étape 7 : condensateurs électrolytiques</a></li><li><a href="#etape-8">Étape 8 : supports du DevKit, cavaliers, entretoises</a></li><li><a href="#controles-avant-mise-sous-tension-version-msp1">Contrôles avant mise sous tension, version msp1</a></li><li><a href="#a-reprendre">À reprendre</a></li>
+  </ol>
+</nav>
+
+<section class="section-guide" id="ouverture-ce-que-tu-poses-sur-msp1">
+  <h2>Ouverture : ce que tu poses sur msp1</h2>
+  <p><a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a> est la station météo avec un tracker solaire. Elle fonctionne sur une <a class="gl" href="/glossaire/#pile-18650" data-gl="pile-18650">pile 18650</a> rechargée par un <a class="gl" href="/glossaire/#panneau-solaire" data-gl="panneau-solaire">panneau</a>. La carte reçoit du <a class="gl" href="/glossaire/#v5-2" data-gl="v5-2">5,2 V</a> d'un <a class="gl" href="/glossaire/#module" data-gl="module">module</a> « <a class="gl" href="/glossaire/#boost" data-gl="boost">boost</a> » placé hors de la carte. Ce guide renvoie au <strong>Guide commun</strong> pour les <a class="gl" href="/glossaire/#gestes-de-soudure" data-gl="gestes-de-soudure">gestes de soudure</a>, les pièces qui ont un sens et les <a class="gl" href="/glossaire/#controles" data-gl="controles">contrôles</a>. Lis le guide commun d'abord.</p>
+<aside class="olu"><img class="olu-portrait" src="/img/olu/point.png" alt="Olu montre du doigt" width="96" height="119" loading="lazy"><div class="olu-texte"><b class="olu-nom">Olu</b>
+<p>Une station météo qui dort presque tout le temps et se réveille pour mesurer. Sa carte est la plus petite des quatre : 86 repères à poser.</p>
+</div></aside>
+<h3>Ce qui est posé, ce qui reste vide</h3>
+<div class="tableau"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Posé sur msp1</th>
+<th>Laissé vide sur msp1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entrée 5 V</td>
+<td>J1 (<a class="gl" href="/glossaire/#bornier" data-gl="bornier">bornier</a>), Q12, R57, D12, C1</td>
+<td>J2 (<a class="gl" href="/glossaire/#jack" data-gl="jack">jack</a>)</td>
+</tr>
+<tr>
+<td>Vers le <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a></td>
+<td>D5, C14, <a class="gl" href="/glossaire/#embase" data-gl="embase">embase</a> <a class="gl" href="/glossaire/#jp22" data-gl="jp22">JP22</a></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a class="gl" href="/glossaire/#rail" data-gl="rail">Rail</a> <a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteurs</a> (3,3 V coupé en <a class="gl" href="/glossaire/#mode-sommeil" data-gl="mode-sommeil">sommeil</a>)</td>
+<td>Q7, Q8, R34, R35, R48, U1, C11, C12</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a class="gl" href="/glossaire/#servo" data-gl="servo">Servos</a> du tracker</td>
+<td>J15, J16, R20, R21, C2 (100 µF)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Mesure de la cellule</td>
+<td>J25, R38, R58, R39, R49, C13, D11, <a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Capteurs</td>
+<td>J10, J11, J12, J13, J21, J29, J30, J31 à J34, R23, R24, R25, R26, R43 à R47, R50 à R54, C3, C4, C6 à C10</td>
+<td>R27 (<a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a> de la serre), J14, J22, J28</td>
+</tr>
+<tr>
+<td>Rail et service</td>
+<td>J17, J18, J19, J20, <a class="gl" href="/glossaire/#point-de-test" data-gl="point-de-test">TP1</a> à TP4</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">Relais</a>, <a class="gl" href="/glossaire/#sonde" data-gl="sonde">sondes</a> <a class="gl" href="/glossaire/#hc-sr04" data-gl="hc-sr04">HC-SR04</a>, 12 V</td>
+<td>rien</td>
+<td>J39 à J44, JP5 à JP10, R1 à R8, R28, R29, R31, R32, J7 à J9, R14 à R19, J26, J36, J37, Q11, D8, D9, <a class="gl" href="/glossaire/#led" data-gl="led">LED5</a>, R13</td>
+</tr>
+</tbody>
+</table></div>
+<p>msp1 n'a aucun <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a>. Les six canaux de <a class="gl" href="/glossaire/#commande" data-gl="commande">commande</a> de la carte restent vides.</p>
+<h3>Les cavaliers de msp1</h3>
+<p>Les embases de <a class="gl" href="/glossaire/#jp1" data-gl="jp1">JP1</a>, <a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a>, JP13 à JP22 se soudent toutes. Les <a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">capuchons</a> se posent selon ce tableau, à la dernière étape.</p>
+<div class="tableau"><table>
+<thead>
+<tr>
+<th>Cavalier</th>
+<th>Position sur msp1</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JP1</td>
+<td><strong><a class="gl" href="/glossaire/#parque" data-gl="parque">parqué</a> en 2-3</strong></td>
+<td>le rail capteurs est coupé pendant le <a class="gl" href="/glossaire/#mode-sommeil" data-gl="mode-sommeil">sommeil</a></td>
+</tr>
+<tr>
+<td><a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a></td>
+<td><strong>2-3 (100 k)</strong></td>
+<td>la <a class="gl" href="/glossaire/#tension" data-gl="tension">tension</a> de la cellule 1S est lue par un <a class="gl" href="/glossaire/#pont-diviseur" data-gl="pont-diviseur">diviseur</a> 100 k / 100 k</td>
+</tr>
+<tr>
+<td>JP16, JP17, JP18, JP19</td>
+<td><strong>fermés (1-2)</strong></td>
+<td>les quatre <a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a> du tracker sur J31 à J34</td>
+</tr>
+<tr>
+<td>JP21</td>
+<td><strong>fermé (1-2)</strong></td>
+<td><a class="gl" href="/glossaire/#resistance" data-gl="resistance">résistance</a> de rappel du DHT extérieur (J30)</td>
+</tr>
+<tr>
+<td>JP13, JP14, JP15, JP20</td>
+<td><a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a></td>
+<td><a class="gl" href="/glossaire/#sans-objet" data-gl="sans-objet">sans objet</a> sur msp1</td>
+</tr>
+<tr>
+<td>JP22</td>
+<td><strong>sans cavalier</strong></td>
+<td>la source est réglée à <a class="gl" href="/glossaire/#v5-2" data-gl="v5-2">5,2 V</a> ; l'<a class="gl" href="/glossaire/#usb" data-gl="usb">USB</a> du DevKit est permis en même temps <span class="preuve">simulé</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Une barrette sans capuchon est une position valide, pas un oubli.</p>
+<h3>La source</h3>
+<p>Tout ce qui alimente la carte est <strong>hors carte</strong> : <a class="gl" href="/glossaire/#panneau-solaire" data-gl="panneau-solaire">panneau</a>, <a class="gl" href="/glossaire/#bloc-5v" data-gl="bloc-5v">chargeur</a> <a class="gl" href="/glossaire/#tp4056" data-gl="tp4056">TP4056</a>, <a class="gl" href="/glossaire/#pile-18650" data-gl="pile-18650">pile 18650</a>, module <a class="gl" href="/glossaire/#boost" data-gl="boost">boost</a>. Le <a class="gl" href="/glossaire/#boost" data-gl="boost">boost</a> se règle <strong>à <a class="gl" href="/glossaire/#v5-2" data-gl="v5-2">5,2 V</a> au <a class="gl" href="/glossaire/#multimetre" data-gl="multimetre">multimètre</a> avant de le brancher sur J1</strong>. Sa sortie <a class="gl" href="/glossaire/#v5-2" data-gl="v5-2">5,2 V</a> sert à compenser la chute de la <a class="gl" href="/glossaire/#diode" data-gl="diode">diode</a> D5, qui coûte 0,3 à 0,45 V <span class="preuve">simulé</span>.</p>
+<h3>Sécurité</h3>
+<ul>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Seule la sortie du <a class="gl" href="/glossaire/#boost" data-gl="boost">boost</a> réglé à <a class="gl" href="/glossaire/#v5-2" data-gl="v5-2">5,2 V</a> va sur J1.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Le <a class="gl" href="/glossaire/#boost" data-gl="boost">boost</a> n'est branché sur J1 qu'après le réglage à <a class="gl" href="/glossaire/#v5-2" data-gl="v5-2">5,2 V</a> et après les contrôles du guide commun : C1 à C7 d'abord, carte débranchée ; puis le <a class="gl" href="/glossaire/#boost" data-gl="boost">boost</a> est branché pour C8 et C9, sous la <a class="gl" href="/glossaire/#adulte-encadrant" data-gl="adulte-encadrant">surveillance d'un adulte</a>.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Le <a class="gl" href="/glossaire/#panneau-solaire" data-gl="panneau-solaire">panneau</a> ne se branche jamais sur J25 : J25 lit la tension de la pile, il ne la charge pas. La diode D11 limite les dégâts d'une erreur, elle ne l'autorise pas.</li>
+</ul>
+<p><a class="image-etape" href="/img/msp1/etape-0-ouverture-1600.webp"><img src="/img/msp1/etape-0-ouverture-1600.webp" srcset="/img/msp1/etape-0-ouverture-800.webp 800w, /img/msp1/etape-0-ouverture-1600.webp 1600w" sizes="(min-width: 900px) 860px, 100vw" alt="Ouverture : carte msp1, pièces posées en couleur, pièces vides en gris" loading="lazy" width="1600" height="618"></a></p>
+
+</section>
+
+<section class="section-guide" id="etape-1">
+  <h2>Étape 1 : résistances et diodes</h2>
+  <p>Ce sont les pièces les plus basses. On les soude en premier, la carte à plat sur la table. Les <a class="gl" href="/glossaire/#resistance" data-gl="resistance">résistances</a> n'ont pas de sens. Les trois <a class="gl" href="/glossaire/#diode" data-gl="diode">diodes</a> en ont un : lis la section 5.1 du Guide commun avant de les poser.</p>
+<aside class="olu"><img class="olu-portrait" src="/img/olu/travail.png" alt="Olu au travail" width="96" height="119" loading="lazy"><div class="olu-texte"><b class="olu-nom">Olu</b>
+<p>24 résistances, trois diodes. Une valeur à la fois, et la carte se remplit toute seule.</p>
+</div></aside>
+<h3>Les 24 résistances</h3>
+<p>Pour chaque résistance, les gestes sont les mêmes :</p>
+<ul>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai lu la valeur (<a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">bagues</a>, tableau de la section 4 du Guide commun).</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai placé la résistance à plat, <a class="gl" href="/glossaire/#patte" data-gl="patte">pattes</a> dans les deux trous.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai soudé les deux pattes.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai coupé les pattes.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai vérifié les soudures à la <a class="gl" href="/glossaire/#loupe" data-gl="loupe">loupe</a>.</li>
+</ul>
+<p>Coche la case de chaque résistance dans les tableaux. Une résistance qui manque se coche « <a class="gl" href="/glossaire/#pas-encore-recue" data-gl="pas-encore-recue">pas encore reçue</a> » : passe à la suivante.</p>
+<div class="tableau"><table>
+<thead>
+<tr>
+<th>Valeur</th>
+<th>Réf.</th>
+<th>Quantité</th>
+<th>Rôle en une phrase</th>
+<th>Posée</th>
+<th>Pas encore reçue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>220 Ω (tolérant : 100–470 Ω <span class="preuve">estimé</span>)</td>
+<td>R20, R21</td>
+<td>2</td>
+<td>Série sur le <a class="gl" href="/glossaire/#signal" data-gl="signal">signal</a> de chaque <a class="gl" href="/glossaire/#servo" data-gl="servo">servo</a> du tracker</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>1 kΩ (tolérant : 470 Ω–4,7 kΩ <span class="preuve">estimé</span>)</td>
+<td>R34</td>
+<td>1</td>
+<td>Limite le <a class="gl" href="/glossaire/#courant" data-gl="courant">courant</a> du <a class="gl" href="/glossaire/#gpio" data-gl="gpio">GPIO13</a> vers la base de Q8</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>1 kΩ (tolérant : 470 Ω–2,2 kΩ <span class="preuve">estimé</span>)</td>
+<td>R49</td>
+<td>1</td>
+<td>Série sur la mesure de la cellule (<a class="gl" href="/glossaire/#vbat" data-gl="vbat">ADC_VBAT</a>)</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>1 kΩ (tolérant : 470 Ω–2,2 kΩ <span class="preuve">estimé</span>)</td>
+<td>R50, R51, R52, R53</td>
+<td>4</td>
+<td>Série sur les quatre <a class="gl" href="/glossaire/#adc" data-gl="adc">entrées analogiques</a> (protection du GPIO, fils longs)</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>1 kΩ (tolérant : 470 Ω–2,2 kΩ <span class="preuve">estimé</span>)</td>
+<td>R54</td>
+<td>1</td>
+<td>Série sur l'<a class="gl" href="/glossaire/#adc" data-gl="adc">entrée analogique</a> E (protection du GPIO, fils longs)</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>4,7 kΩ (tolérant : 2,2–4,7 kΩ <span class="preuve">estimé</span>)</td>
+<td>R24</td>
+<td>1</td>
+<td>Rappel du <a class="gl" href="/glossaire/#bus" data-gl="bus">bus</a> <a class="gl" href="/glossaire/#un-fil" data-gl="un-fil">1-Wire</a> de la <a class="gl" href="/glossaire/#sonde" data-gl="sonde">sonde</a> <a class="gl" href="/glossaire/#ds18b20" data-gl="ds18b20">DS18B20</a></td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>4,7 kΩ (tolérant : 2,2–10 kΩ, ne pas descendre sous 2,2 kΩ <span class="preuve">estimé</span>)</td>
+<td>R25, R26</td>
+<td>2</td>
+<td>Rappels du bus <a class="gl" href="/glossaire/#i2c" data-gl="i2c">I2C</a> (SDA et SCL)</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>10 kΩ (tolérant : 4,7–10 kΩ <span class="preuve">estimé</span>)</td>
+<td>R23</td>
+<td>1</td>
+<td>Rappel de la donnée du <a class="gl" href="/glossaire/#dht" data-gl="dht">DHT11</a></td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>10 kΩ (précis : 10 kΩ, 5 % suffit <mark class="a-verifier">à vérifier</mark>)</td>
+<td>R43, R44, R45, R46</td>
+<td>4</td>
+<td><a class="gl" href="/glossaire/#bas-de-pont" data-gl="bas-de-pont">Bas de pont</a> des quatre <a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a> du tracker (actifs avec JP16 à JP19 fermés)</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>10 kΩ (tolérant : 4,7–10 kΩ <span class="preuve">estimé</span>)</td>
+<td>R47</td>
+<td>1</td>
+<td>Rappel du DHT extérieur (actif avec JP21 fermé)</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>10 kΩ (tolérant : 4,7–47 kΩ <span class="preuve">estimé</span>)</td>
+<td>R48</td>
+<td>1</td>
+<td>Garde Q8 éteint tant que le <a class="gl" href="/glossaire/#gpio" data-gl="gpio">GPIO13</a> flotte : le <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> <a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteurs</a> reste coupé</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>18 kΩ (tolérant : toute valeur, hors circuit, quand <a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a> est en 2-3 <span class="preuve">calculé</span>)</td>
+<td>R39</td>
+<td>1</td>
+<td><a class="gl" href="/glossaire/#bas-de-pont" data-gl="bas-de-pont">Bas de pont</a> du profil 12 V : posée mais <strong>inactive</strong> sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a>, <a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a> en 2-3 l'ignore</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>100 kΩ (tolérant : 47–220 kΩ <span class="preuve">estimé</span>)</td>
+<td>R35</td>
+<td>1</td>
+<td>Tire la grille de Q7 vers +5V : Q7 est ouvert par défaut, le rail capteurs est coupé</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>100 kΩ (précis : 100 kΩ ±1 % conseillé <span class="preuve">calculé</span>)</td>
+<td>R38, R58</td>
+<td>2</td>
+<td><a class="gl" href="/glossaire/#pont-diviseur" data-gl="pont-diviseur">Diviseur</a> 100 k / 100 k : la <a class="gl" href="/glossaire/#tension" data-gl="tension">tension</a> de la cellule 4,2 V devient 2,10 V pour l'ADC <span class="preuve">calculé</span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>100 kΩ (tolérant : 47–470 kΩ <span class="preuve">estimé</span>)</td>
+<td>R57</td>
+<td>1</td>
+<td>Tient la grille de Q12 (protection contre l'inversion) à la <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a></td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Total : 2 + 7 + 3 + 7 + 1 + 4 = 24 résistances. pour les rôles.</p>
+<p><strong>Pourquoi ces valeurs ?</strong> Les valeurs banales (1 kΩ <a class="gl" href="/glossaire/#serie-parallele" data-gl="serie-parallele">en série</a>, 4,7 kΩ et 10 kΩ en rappel) sont des usages courants. Une valeur compte vraiment : le <a class="gl" href="/glossaire/#pont-diviseur" data-gl="pont-diviseur">diviseur</a> R38 / R58, parce que l'<a class="gl" href="/glossaire/#adc" data-gl="adc">entrée analogique</a> de l'<a class="gl" href="/glossaire/#esp32" data-gl="esp32">ESP32</a> ne doit pas voir plus de 3,3 V. La cellule monte à 4,2 V, le <a class="gl" href="/glossaire/#pont-diviseur" data-gl="pont-diviseur">diviseur</a> la ramène à la moitié.</p>
+<p><strong>Précises ou tolérantes ?</strong> Sur msp1, les résistances précises sont R38 et R58 (100 kΩ ±1 % conseillé <span class="preuve">calculé</span>) et R43 à R46 (10 kΩ, 5 % suffit <mark class="a-verifier">à vérifier</mark>) : pour celles-là, on respecte la valeur (ou le rapport) indiquée, sans valeur voisine. Les 18 autres résistances sont tolérantes : la plage acceptée est écrite entre parenthèses derrière la valeur dans le tableau, et la fiche de chaque pièce explique pourquoi.</p>
+<blockquote>
+<p><strong>Pour aller plus loin.</strong> Le <a class="gl" href="/glossaire/#pont-diviseur" data-gl="pont-diviseur">diviseur</a> 100 k / 100 k donne 4,2 V × 100 / (100 + 100) = 2,10 V <span class="preuve">calculé</span>. Il laisse passer en permanence 4,2 V / 200 kΩ ≈ 21 µA <span class="preuve">calculé</span>, un courant que le <a class="gl" href="/glossaire/#boost" data-gl="boost">boost</a> et la pile paient même en <a class="gl" href="/glossaire/#mode-sommeil" data-gl="mode-sommeil">sommeil</a>.</p>
+</blockquote>
+<p><a class="image-etape" href="/img/msp1/etape-1-resistances-diodes-1600.webp"><img src="/img/msp1/etape-1-resistances-diodes-1600.webp" srcset="/img/msp1/etape-1-resistances-diodes-800.webp 800w, /img/msp1/etape-1-resistances-diodes-1600.webp 1600w" sizes="(min-width: 900px) 860px, 100vw" alt="Étape 1 : résistances et diodes" loading="lazy" width="1600" height="618"></a></p>
+<h3>Les trois diodes</h3>
+<p> Avant chaque diode, fais les trois gestes de la section 5 du Guide commun : repérer la <a class="gl" href="/glossaire/#repere-de-sens" data-gl="repere-de-sens">marque K</a> de la carte, repérer la bague de la pièce, enfiler pour que les deux soient du même côté.</p>
+<aside class="olu"><img class="olu-portrait" src="/img/olu/vigilant.png" alt="Olu vigilant" width="96" height="119" loading="lazy"><div class="olu-texte"><b class="olu-nom">Olu</b>
+<p>Consigne : une diode se pose dans un seul sens. Vérifie la bague avant de souder.</p>
+</div></aside>
+<p><strong>D5 — <a class="gl" href="/glossaire/#schottky" data-gl="schottky">1N5822</a></strong> (grosse diode <a class="gl" href="/glossaire/#schottky" data-gl="schottky">Schottky</a>, entre le rail +5V et la <a class="gl" href="/glossaire/#broche" data-gl="broche">broche</a> 5 V du <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a>)</p>
+<p>Rôle : elle empêche l'<a class="gl" href="/glossaire/#usb" data-gl="usb">USB</a> du DevKit de remonter dans la source de la carte. Elle coûte 0,3 à 0,45 V <span class="preuve">simulé</span>. C'est pour ça que le <a class="gl" href="/glossaire/#boost" data-gl="boost">boost</a> est réglé à <a class="gl" href="/glossaire/#v5-2" data-gl="v5-2">5,2 V</a>. Sa <a class="gl" href="/glossaire/#anode-cathode" data-gl="anode-cathode">cathode</a> (K, la bague) va côté DevKit (<a class="gl" href="/glossaire/#plus-5v" data-gl="plus-5v">VIN_5V</a>), son anode côté +5V.</p>
+<ul>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai repéré la <a class="gl" href="/glossaire/#repere-de-sens" data-gl="repere-de-sens">marque K</a> de D5 sur la carte. <mark class="a-verifier">à vérifier sur la carte réelle</mark></li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai repéré la bague de la <a class="gl" href="/glossaire/#schottky" data-gl="schottky">1N5822</a>.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Je l'ai enfilée, bague et K du même côté.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai soudé les deux pattes (trou de 1,6 mm, patte plus épaisse : chauffe un peu plus longtemps).</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai coupé les pattes.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai vérifié les soudures.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Pas encore reçue, je reviens plus tard. <strong>Cette pièce touche à l'<a class="gl" href="/glossaire/#alimentation" data-gl="alimentation">alimentation</a>.</strong></li>
+</ul>
+<p><span class="a-venir"><span class="a-venir-t">Photo à venir</span> D5 sur la carte — à prendre par Oliv</span></p>
+<p><strong>D12 — <a class="gl" href="/glossaire/#tvs" data-gl="tvs">TVS</a> <a class="gl" href="/glossaire/#tvs" data-gl="tvs">1.5KE6.8A</a></strong> (grosse diode, sur le rail +5V)</p>
+<p>Rôle : elle écrase une <a class="gl" href="/glossaire/#surtension" data-gl="surtension">surtension</a> brève ou une inversion résiduelle sur le rail 5 V. Sa cathode (K, la bague) est reliée au rail +5V.</p>
+<ul>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai repéré la <a class="gl" href="/glossaire/#repere-de-sens" data-gl="repere-de-sens">marque K</a> de D12 sur la carte. <mark class="a-verifier">à vérifier</mark></li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai repéré la bague de la <a class="gl" href="/glossaire/#tvs" data-gl="tvs">TVS</a>.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Je l'ai enfilée, bague et K du même côté.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai soudé les deux pattes.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai coupé les pattes.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai vérifié les soudures.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Pas encore reçue, je reviens plus tard. <strong>Cette pièce touche à l'alimentation.</strong></li>
+</ul>
+<p><span class="a-venir"><span class="a-venir-t">Photo à venir</span> D12 sur la carte — à prendre par Oliv</span></p>
+<p><strong>D11 — <a class="gl" href="/glossaire/#bat85" data-gl="bat85">BAT85</a></strong> (petite diode en verre, sur la mesure de la cellule)</p>
+<p>Rôle : si le <a class="gl" href="/glossaire/#panneau-solaire" data-gl="panneau-solaire">panneau</a> est branché par erreur sur J25, elle limite la tension qui arrive sur l'ADC. La carte a deux <a class="gl" href="/glossaire/#empreinte" data-gl="empreinte">empreintes</a> pour D11 : tu soudes la diode <a class="gl" href="/glossaire/#traversante" data-gl="traversante">traversante</a>, et tu laisses les deux petites <a class="gl" href="/glossaire/#pastille" data-gl="pastille">pastilles</a> <a class="gl" href="/glossaire/#cms" data-gl="cms">CMS</a> vides.</p>
+<ul>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai repéré la <a class="gl" href="/glossaire/#repere-de-sens" data-gl="repere-de-sens">marque K</a> de D11 sur la carte. <mark class="a-verifier">à vérifier</mark></li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai repéré la bague de la <a class="gl" href="/glossaire/#bat85" data-gl="bat85">BAT85</a>.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Je l'ai enfilée, bague et K du même côté.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai soudé les deux pattes (verre fragile : plie les pattes loin du corps).</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai coupé les pattes.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai vérifié les soudures.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Pas encore reçue, je reviens plus tard.</li>
+</ul>
+<p><span class="a-venir"><span class="a-venir-t">Photo à venir</span> D11 sur la carte — à prendre par Oliv</span></p>
+
+</section>
+
+<section class="section-guide" id="etape-2">
+  <h2>Étape 2 : condensateurs céramiques 100 nF</h2>
+  <p>Huit petits disques, tous identiques, sans sens. Ils sont un peu plus hauts que les <a class="gl" href="/glossaire/#resistance" data-gl="resistance">résistances</a>. <mark class="a-verifier">à vérifier sur les pièces réelles</mark></p>
+<aside class="olu"><img class="olu-portrait" src="/img/olu/loupe.png" alt="Olu cherche, loupe en main" width="96" height="119" loading="lazy"><div class="olu-texte"><b class="olu-nom">Olu</b>
+<p>Huit disques identiques. Compte-les avant de commencer : si tu en as moins de huit, coche la case « pas encore reçu » pour les derniers.</p>
+</div></aside>
+<p>Pour chaque <a class="gl" href="/glossaire/#condensateur" data-gl="condensateur">condensateur</a> :</p>
+<ul>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai vérifié qu'il est marqué « 104 » ou « 100 nF ».</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Je l'ai enfilé dans son emplacement (aucun sens).</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai soudé les deux <a class="gl" href="/glossaire/#patte" data-gl="patte">pattes</a>.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai coupé les pattes.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai vérifié les soudures.</li>
+</ul>
+<div class="tableau"><table>
+<thead>
+<tr>
+<th>Réf.</th>
+<th>Valeur</th>
+<th>Rôle en une phrase</th>
+<th>Posé</th>
+<th>Pas encore reçu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C3</td>
+<td>100 nF (tolérant : 47 nF–1 µF <span class="preuve">estimé</span>)</td>
+<td><a class="gl" href="/glossaire/#decouplage" data-gl="decouplage">Découplage</a> du 3,3 V des <a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteurs</a></td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>C4</td>
+<td>100 nF (tolérant : 47 nF–1 µF <span class="preuve">estimé</span>)</td>
+<td><a class="gl" href="/glossaire/#decouplage" data-gl="decouplage">Découplage</a> du 3,3 V du <a class="gl" href="/glossaire/#bus" data-gl="bus">bus</a> <a class="gl" href="/glossaire/#i2c" data-gl="i2c">I2C</a></td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>C6, C7, C8, C9</td>
+<td>100 nF (tolérant : 100–470 nF <span class="preuve">estimé</span>)</td>
+<td>Filtrent chacune l'une des quatre <a class="gl" href="/glossaire/#adc" data-gl="adc">entrées analogiques</a> A à D (<a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a> du tracker)</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>C10</td>
+<td>100 nF (tolérant : 100–470 nF <span class="preuve">estimé</span>)</td>
+<td><a class="gl" href="/glossaire/#filtre" data-gl="filtre">Filtre</a> l'<a class="gl" href="/glossaire/#adc" data-gl="adc">entrée analogique</a> E (<a class="gl" href="/glossaire/#sol-humidite" data-gl="sol-humidite">module d'humidité du sol</a>)</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>C13</td>
+<td>100 nF (tolérant : 100–470 nF <span class="preuve">estimé</span>)</td>
+<td><a class="gl" href="/glossaire/#filtre" data-gl="filtre">Filtre</a> la mesure de la cellule (<a class="gl" href="/glossaire/#vbat" data-gl="vbat">ADC_VBAT</a>)</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Total : 1 + 1 + 4 + 1 + 1 = 8 condensateurs. pour les rôles.</p>
+<p><strong>Pourquoi 100 nF ?</strong> C'est la valeur habituelle d'un <a class="gl" href="/glossaire/#decouplage" data-gl="decouplage">découplage</a> ou d'un <a class="gl" href="/glossaire/#filtre" data-gl="filtre">filtre</a> sur une <a class="gl" href="/glossaire/#adc" data-gl="adc">entrée analogique</a>. Aucun calcul spécifique n'est noté dans le <a class="gl" href="/glossaire/#depot" data-gl="depot">dépôt</a>.</p>
+<p><a class="image-etape" href="/img/msp1/etape-2-condensateurs-ceramiques-1600.webp"><img src="/img/msp1/etape-2-condensateurs-ceramiques-1600.webp" srcset="/img/msp1/etape-2-condensateurs-ceramiques-800.webp 800w, /img/msp1/etape-2-condensateurs-ceramiques-1600.webp 1600w" sizes="(min-width: 900px) 860px, 100vw" alt="Étape 2 : condensateurs céramiques 100 nF" loading="lazy" width="1600" height="618"></a></p>
+
+</section>
+
+<section class="section-guide" id="etape-3">
+  <h2>Étape 3 : barrettes, embases de cavaliers et supports femelles</h2>
+  <p>Ces pièces viennent de longues <a class="gl" href="/glossaire/#embase" data-gl="embase">barrettes</a> de 40 <a class="gl" href="/glossaire/#broche" data-gl="broche">broches</a> que tu coupes à la longueur voulue. Elles se soudent une broche d'abord, pour contrôler qu'elles sont droites (section 6 du Guide commun).</p>
+<aside class="olu"><img class="olu-portrait" src="/img/olu/travail.png" alt="Olu au travail" width="96" height="119" loading="lazy"><div class="olu-texte"><b class="olu-nom">Olu</b>
+<p>Une barrette droite, c'est une barrette qui a eu droit à une seule <a class="gl" href="/glossaire/#soudure-d-essai" data-gl="soudure-d-essai">soudure d'essai</a> avant les autres.</p>
+</div></aside>
+<p><strong>Couper une barrette</strong> : compte les broches dont tu as besoin, plie la barrette à l'endroit voulu ou coupe avec la pince, et lime si besoin. Une barrette femelle perd une broche à chaque coupe.</p>
+<h3>Embases pour cavaliers (12)</h3>
+<p>Pour chaque embase :</p>
+<ul>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai coupé la bonne longueur (2 ou 3 broches).</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Je l'ai enfichée, la partie longue des broches <a class="gl" href="/glossaire/#cote-serigraphie-cuivre" data-gl="cote-serigraphie-cuivre">côté cuivre</a>.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai soudé une seule broche.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai vérifié qu'elle est droite et plaquée. Sinon, je rechauffe cette broche et je la redresse.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai soudé les autres broches.</li>
+</ul>
+<div class="tableau"><table>
+<thead>
+<tr>
+<th>Réf.</th>
+<th>Broches</th>
+<th>Rôle</th>
+<th>Posée</th>
+<th>Pas encore reçue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="gl" href="/glossaire/#jp1" data-gl="jp1">JP1</a></td>
+<td>3</td>
+<td>Coupe le <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> <a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteurs</a> pendant le <a class="gl" href="/glossaire/#mode-sommeil" data-gl="mode-sommeil">sommeil</a> (<a class="gl" href="/glossaire/#parque" data-gl="parque">parqué</a> en 2-3 sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a>)</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td><a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a></td>
+<td>3</td>
+<td>Choisit le <a class="gl" href="/glossaire/#pont-diviseur" data-gl="pont-diviseur">diviseur</a> de la mesure de cellule (2-3 = 100 k sur msp1)</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>JP13, JP14, JP15</td>
+<td>2 chacune</td>
+<td><a class="gl" href="/glossaire/#pont-d-echo" data-gl="pont-d-echo">Ponts d'écho</a> des <a class="gl" href="/glossaire/#sonde" data-gl="sonde">sondes</a> <a class="gl" href="/glossaire/#hc-sr04" data-gl="hc-sr04">HC-SR04</a> (<a class="gl" href="/glossaire/#sans-objet" data-gl="sans-objet">sans objet</a> sur msp1, <a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a>)</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>JP16, JP17, JP18, JP19</td>
+<td>2 chacune</td>
+<td>Branchent les <a class="gl" href="/glossaire/#bas-de-pont" data-gl="bas-de-pont">bas de pont</a> des <a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a> du tracker (fermés sur msp1)</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>JP20</td>
+<td>2</td>
+<td><a class="gl" href="/glossaire/#bas-de-pont" data-gl="bas-de-pont">Bas de pont</a> du <a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a> de la serre (<a class="gl" href="/glossaire/#sans-objet" data-gl="sans-objet">sans objet</a> sur msp1, sans cavalier)</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>JP21</td>
+<td>2</td>
+<td>Rappel du DHT extérieur (fermé sur msp1)</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td><a class="gl" href="/glossaire/#jp22" data-gl="jp22">JP22</a></td>
+<td>2</td>
+<td>Court-circuite la <a class="gl" href="/glossaire/#diode" data-gl="diode">diode</a> D5 (sans cavalier sur msp1) <strong>Touche à l'<a class="gl" href="/glossaire/#alimentation" data-gl="alimentation">alimentation</a>.</strong></td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>JP1 touche aussi à l'alimentation. Les embases JP13, JP14, JP15 et JP20 se soudent même si tu ne poses pas de <a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">cavalier</a> : la carte reste la même pour tous les profils.</p>
+<h3>Barrettes mâles</h3>
+<p>Mêmes gestes. Ces quatre barrettes restent ouvertes : on y branche des fils Dupont, ou le <a class="gl" href="/glossaire/#servo" data-gl="servo">servo</a>.</p>
+<div class="tableau"><table>
+<thead>
+<tr>
+<th>Réf.</th>
+<th>Broches</th>
+<th>Rôle</th>
+<th>Posée</th>
+<th>Pas encore reçue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J15</td>
+<td>3</td>
+<td>Servo gauche-droite du tracker (1 = <a class="gl" href="/glossaire/#signal" data-gl="signal">signal</a>, 2 = 5 V commuté, 3 = <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a>)</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>J16</td>
+<td>3</td>
+<td>Servo haut-bas du tracker (même ordre)</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>J17</td>
+<td>6</td>
+<td><a class="gl" href="/glossaire/#dupont" data-gl="dupont">Header de service</a> : 3,3 V, masse, EN, RX0, TX0, 5 V</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>J20</td>
+<td>6</td>
+<td><a class="gl" href="/glossaire/#dupont" data-gl="dupont">Rail Dupont</a> : 5 V (1-2), masse (3-4), 3,3 V commuté (5-6)</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Supports femelles (petites barrettes creuses)</h3>
+<p>Mêmes gestes, mais ces supports se soudent avec la partie creuse vers le haut.</p>
+<div class="tableau"><table>
+<thead>
+<tr>
+<th>Réf.</th>
+<th>Broches</th>
+<th>Rôle</th>
+<th>Posée</th>
+<th>Pas encore reçue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J13</td>
+<td>4</td>
+<td>Support de l'écran <a class="gl" href="/glossaire/#oled" data-gl="oled">OLED</a> : masse, 3,3 V, SCL, SDA</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>J21</td>
+<td>4</td>
+<td>Port <a class="gl" href="/glossaire/#i2c" data-gl="i2c">I2C</a> libre (par exemple pour un <a class="gl" href="/glossaire/#bme280" data-gl="bme280">BME280</a>) : même ordre</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+</tbody>
+</table></div>
+<p><mark class="a-verifier">À VÉRIFIER avec ton écran OLED réel</mark> L'ordre des broches des <a class="gl" href="/glossaire/#module" data-gl="module">modules</a> <a class="gl" href="/glossaire/#oled" data-gl="oled">OLED</a> varie d'un fournisseur à l'autre. Compare l'ordre sur ton module à l'ordre ci-dessus <strong>avant</strong> de le brancher.</p>
+<p><a class="image-etape" href="/img/msp1/etape-3-barrettes-1600.webp"><img src="/img/msp1/etape-3-barrettes-1600.webp" srcset="/img/msp1/etape-3-barrettes-800.webp 800w, /img/msp1/etape-3-barrettes-1600.webp 1600w" sizes="(min-width: 900px) 860px, 100vw" alt="Étape 3 : embases, barrettes et supports" loading="lazy" width="1600" height="618"></a></p>
+
+</section>
+
+<section class="section-guide" id="etape-4">
+  <h2>Étape 4 : transistor Q8 et points de test</h2>
+  <aside class="olu"><img class="olu-portrait" src="/img/olu/vigilant.png" alt="Olu vigilant" width="96" height="119" loading="lazy"><div class="olu-texte"><b class="olu-nom">Olu</b>
+<p>Consigne : Q8 a trois <a class="gl" href="/glossaire/#patte" data-gl="patte">pattes</a> différentes. <a class="gl" href="/glossaire/#controles" data-gl="controles">Contrôle</a> le sens avant de souder.</p>
+</div></aside>
+<h3>Q8 — BC337-40 (petit transistor noir, boîtier TO-92)</h3>
+<p></p>
+<p>Rôle : Q8 est le petit <a class="gl" href="/glossaire/#transistor" data-gl="transistor">transistor</a> qui <a class="gl" href="/glossaire/#commande" data-gl="commande">commande</a> Q7. Le <a class="gl" href="/glossaire/#gpio" data-gl="gpio">GPIO13</a> du <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a> lui parle, via R34. Quand le <a class="gl" href="/glossaire/#gpio" data-gl="gpio">GPIO13</a> est à l'<a class="gl" href="/glossaire/#etat-haut-bas" data-gl="etat-haut-bas">état haut</a>, Q8 <a class="gl" href="/glossaire/#conduit-bloque" data-gl="conduit-bloque">conduit</a>, Q7 <a class="gl" href="/glossaire/#conduit-bloque" data-gl="conduit-bloque">conduit</a>, et le <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> <a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteurs</a> est alimenté. Quand le <a class="gl" href="/glossaire/#gpio" data-gl="gpio">GPIO13</a> flotte ou dort, R48 garde Q8 éteint : le rail reste coupé. Q8 <strong>touche à l'<a class="gl" href="/glossaire/#alimentation" data-gl="alimentation">alimentation</a></strong>.</p>
+<p>Sur la carte, l'ordre des pattes est <a class="gl" href="/glossaire/#serigraphie" data-gl="serigraphie">sérigraphié</a> : <strong>C, B, E</strong> (de gauche à droite sur la carte, pattes 1, 2, 3). <mark class="a-verifier">à vérifier sur la carte réelle</mark></p>
+<ul>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai lu « BC337 » sur la pièce (pas un autre transistor).</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai repéré sur la carte l'ordre C, B, E et le dessin du boîtier.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai repéré la face plate de la pièce et je l'ai orientée comme le dessin de la carte. <mark class="a-verifier">à vérifier</mark></li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai enfilé les trois pattes sans les croiser.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai soudé les trois pattes.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai coupé les pattes.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai vérifié les soudures (trois pattes proches : pas de <a class="gl" href="/glossaire/#pont-d-etain" data-gl="pont-d-etain">pont d'étain</a>).</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Pas encore reçu, je reviens plus tard. <strong>Cette pièce touche à l'alimentation.</strong></li>
+</ul>
+<p><span class="a-venir"><span class="a-venir-t">Photo à venir</span> Q8 sur la carte — à prendre par Oliv</span></p>
+<h3>Les points de test TP1 à TP4</h3>
+<p>Ce sont de petits plots où tu poses la pointe du <a class="gl" href="/glossaire/#multimetre" data-gl="multimetre">multimètre</a> pendant les contrôles. On y soude une boucle de fil ou un <a class="gl" href="/glossaire/#picot-boucle" data-gl="picot-boucle">picot</a>. Ils n'ont pas de sens.</p>
+<div class="tableau"><table>
+<thead>
+<tr>
+<th>Réf.</th>
+<th>Tension mesurée ici</th>
+<th>Posé</th>
+<th>Pas encore reçu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="gl" href="/glossaire/#point-de-test" data-gl="point-de-test">TP1</a></td>
+<td><a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a> (GND)</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>TP2</td>
+<td>rail +5V</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>TP3</td>
+<td>rail <a class="gl" href="/glossaire/#rail-3v3-sw" data-gl="rail-3v3-sw">+3V3_SW</a> (les capteurs)</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>TP4</td>
+<td><a class="gl" href="/glossaire/#rail-3v3-sw" data-gl="rail-3v3-sw">+3V3</a> du DevKit</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai enfilé la boucle de fil ou le picot.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai soudé.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai coupé ce qui dépasse.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai vérifié la soudure.</li>
+</ul>
+<p>Les quatre points de test <strong>touchent à l'alimentation</strong> : sans eux, tu ne peux pas faire les contrôles du Guide commun.</p>
+<p><a class="image-etape" href="/img/msp1/etape-4-q8-points-de-test-1600.webp"><img src="/img/msp1/etape-4-q8-points-de-test-1600.webp" srcset="/img/msp1/etape-4-q8-points-de-test-800.webp 800w, /img/msp1/etape-4-q8-points-de-test-1600.webp 1600w" sizes="(min-width: 900px) 860px, 100vw" alt="Étape 4 : Q8 et TP1 à TP4" loading="lazy" width="1600" height="618"></a></p>
+
+</section>
+
+<section class="section-guide" id="etape-5">
+  <h2>Étape 5 : borniers à vis</h2>
+  <p>Treize <a class="gl" href="/glossaire/#bornier" data-gl="bornier">borniers à vis</a> (pas de 5,08 mm) : cinq à 2 plots et huit à 3 plots. C'est là que se vissent les fils des <a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteurs</a> et de l'<a class="gl" href="/glossaire/#alimentation" data-gl="alimentation">alimentation</a>. Un bornier n'a pas de <a class="gl" href="/glossaire/#polarite" data-gl="polarite">polarité</a>, mais il a un sens de pose : le trou où entre le fil doit regarder le bord de la carte. Les capteurs se branchent <strong>après</strong> les <a class="gl" href="/glossaire/#controles" data-gl="controles">contrôles</a> : ne visse aucun fil maintenant.</p>
+<aside class="olu"><img class="olu-portrait" src="/img/olu/travail.png" alt="Olu au travail" width="96" height="119" loading="lazy"><div class="olu-texte"><b class="olu-nom">Olu</b>
+<p>Treize borniers, trois gestes : bon côté, bien plaqué, deux extrémités d'abord.</p>
+</div></aside>
+<p>Pour chaque bornier :</p>
+<ul>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai tourné le trou des fils vers le bord de la carte. <mark class="a-verifier">à vérifier sur la carte réelle</mark></li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Je l'ai enfiché à fond.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai soudé les deux plots des extrémités.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai vérifié qu'il est plaqué à plat. Sinon, je rechauffe un plot et j'appuie.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai soudé les plots restants.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai vérifié les soudures.</li>
+</ul>
+<div class="tableau"><table>
+<thead>
+<tr>
+<th>Réf.</th>
+<th>Plots</th>
+<th>Ordre des bornes (1, 2, 3)</th>
+<th>Sert à brancher</th>
+<th>Posé</th>
+<th>Pas encore reçu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J1</td>
+<td>2</td>
+<td>+5V, <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">GND</a></td>
+<td>la sortie du <a class="gl" href="/glossaire/#boost" data-gl="boost">boost</a> <a class="gl" href="/glossaire/#v5-2" data-gl="v5-2">5,2 V</a>. <strong>Touche à l'alimentation.</strong></td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>J10</td>
+<td>3</td>
+<td>3,3 V, DATA, GND</td>
+<td>le <a class="gl" href="/glossaire/#dht" data-gl="dht">DHT11</a> intérieur</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>J11</td>
+<td>3</td>
+<td>3,3 V, DATA, GND</td>
+<td>la <a class="gl" href="/glossaire/#sol-humidite" data-gl="sol-humidite">sonde de sol</a> <a class="gl" href="/glossaire/#ds18b20" data-gl="ds18b20">DS18B20</a></td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>J12</td>
+<td>2</td>
+<td>3,3 V, ADC</td>
+<td>le <a class="gl" href="/glossaire/#sol-humidite" data-gl="sol-humidite">module d'humidité du sol</a> (il n'a pas de borne GND : prends la masse sur un bornier voisin)</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>J18</td>
+<td>2</td>
+<td>+5V, GND</td>
+<td>distribution du 5 V</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>J19</td>
+<td>2</td>
+<td><a class="gl" href="/glossaire/#rail-3v3-sw" data-gl="rail-3v3-sw">+3V3_SW</a>, GND</td>
+<td>distribution du 3,3 V des capteurs</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>J25</td>
+<td>2</td>
+<td><a class="gl" href="/glossaire/#vbat" data-gl="vbat">VBAT+</a>, GND</td>
+<td>le + de la <a class="gl" href="/glossaire/#pile-18650" data-gl="pile-18650">pile 18650</a>, pour mesurer sa <a class="gl" href="/glossaire/#tension" data-gl="tension">tension</a></td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>J29</td>
+<td>3</td>
+<td>3V3_SW, DO, GND</td>
+<td>le <a class="gl" href="/glossaire/#module-pluie" data-gl="module-pluie">module de pluie</a></td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>J30</td>
+<td>3</td>
+<td>3V3_SW, DATA, GND</td>
+<td>le DHT extérieur</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>J31, J32, J33, J34</td>
+<td>3 chacun</td>
+<td>3V3_SW, SIG, GND</td>
+<td>les quatre <a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a> du tracker</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+</tbody>
+</table></div>
+<p> pour les rôles. J1 est le seul bornier qui touche à l'alimentation. J25 : il ne doit jamais recevoir le <a class="gl" href="/glossaire/#panneau-solaire" data-gl="panneau-solaire">panneau</a> (voir l'ouverture).</p>
+<p><a class="image-etape" href="/img/msp1/etape-5-borniers-1600.webp"><img src="/img/msp1/etape-5-borniers-1600.webp" srcset="/img/msp1/etape-5-borniers-800.webp 800w, /img/msp1/etape-5-borniers-1600.webp 1600w" sizes="(min-width: 900px) 860px, 100vw" alt="Étape 5 : borniers à vis" loading="lazy" width="1600" height="618"></a></p>
+
+</section>
+
+<section class="section-guide" id="etape-6">
+  <h2>Étape 6 : Q7, Q12 et U1 (boîtiers TO-220)</h2>
+  <p> Toute cette étape. Lis d'abord la section 5.3 du Guide commun.</p>
+<p>Trois pièces de même forme (un petit bloc noir avec une <a class="gl" href="/glossaire/#to-220" data-gl="to-220">languette</a> métallique) : deux <a class="gl" href="/glossaire/#mosfet" data-gl="mosfet">MOSFET</a> <a class="gl" href="/glossaire/#mosfet" data-gl="mosfet">IRF4905</a> (Q7 et Q12) et un régulateur LD1117V33 (U1). <strong>Elles se ressemblent. Lis le texte imprimé sur chaque pièce avant de la poser.</strong></p>
+<aside class="olu"><img class="olu-portrait" src="/img/olu/vigilant.png" alt="Olu vigilant" width="96" height="119" loading="lazy"><div class="olu-texte"><b class="olu-nom">Olu</b>
+<p>Consigne : lis le texte sur chaque pièce, compare avec Q7, Q12 ou U1 écrit sur la carte. Une étape à faire sans te presser.</p>
+</div></aside>
+<p>Pour chaque pièce :</p>
+<ul>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai lu le texte imprimé sur la pièce.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai comparé avec la référence de la carte (Q7, Q12 ou U1).</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai reposé la <a class="gl" href="/glossaire/#to-220" data-gl="to-220">languette</a> comme le dessin de la carte. <mark class="a-verifier">à vérifier sur la carte réelle</mark></li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai enfilé les trois <a class="gl" href="/glossaire/#patte" data-gl="patte">pattes</a>, sans les plier.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai soudé les trois pattes.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai coupé les pattes.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai vérifié les soudures (pas de <a class="gl" href="/glossaire/#pont-d-etain" data-gl="pont-d-etain">pont d'étain</a>).</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span><a class="gl" href="/glossaire/#pas-encore-recue" data-gl="pas-encore-recue">Pas encore reçue</a>, je reviens plus tard. <strong>Ces trois pièces touchent à l'<a class="gl" href="/glossaire/#alimentation" data-gl="alimentation">alimentation</a>.</strong></li>
+</ul>
+<div class="tableau"><table>
+<thead>
+<tr>
+<th>Réf.</th>
+<th>Pièce à lire sur le boîtier</th>
+<th>Ordre des pattes sur la carte (1, 2, 3)</th>
+<th>Rôle en une phrase</th>
+<th>Posée</th>
+<th>Pas encore reçue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q7</td>
+<td><a class="gl" href="/glossaire/#mosfet" data-gl="mosfet">IRF4905</a></td>
+<td>G, D, S</td>
+<td>Interrupteur du <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> <a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteurs</a> : il coupe le 5 V des capteurs et des <a class="gl" href="/glossaire/#servo" data-gl="servo">servos</a> pendant le <a class="gl" href="/glossaire/#mode-sommeil" data-gl="mode-sommeil">sommeil</a> (<a class="gl" href="/glossaire/#jp1" data-gl="jp1">JP1</a> en 2-3)</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>Q12</td>
+<td><a class="gl" href="/glossaire/#mosfet" data-gl="mosfet">IRF4905</a></td>
+<td>G, D, S</td>
+<td>Protège l'entrée 5 V : si la source est branchée à l'envers, rien ne passe <span class="preuve">simulé</span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>U1</td>
+<td>LD1117V33</td>
+<td><strong><a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">GND</a>, OUT, IN</strong> (ce n'est pas un 78xx)</td>
+<td>Régulateur 3,3 V du rail capteurs</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Q7 et Q12 portent le même texte, mais ils ne se posent pas au même endroit. Regarde la référence blanche à côté de chaque emplacement.</p>
+<p><span class="a-venir"><span class="a-venir-t">Photo à venir</span> Q7, Q12 et U1 sur la carte — à prendre par Oliv</span> <span class="a-venir"><span class="a-venir-t">Photo à venir</span> un IRF4905 et un LD1117V33 côte à côte, texte lisible — à prendre par Oliv</span></p>
+<p><strong>Pourquoi Q12 ?</strong> Avec Q12, si la source est branchée à l'envers, le <a class="gl" href="/glossaire/#courant" data-gl="courant">courant</a> inverse mesure moins de 10 nA et la carte reprend normalement quand on la rebranche correctement <span class="preuve">simulé</span>.</p>
+<p><a class="image-etape" href="/img/msp1/etape-6-to220-1600.webp"><img src="/img/msp1/etape-6-to220-1600.webp" srcset="/img/msp1/etape-6-to220-800.webp 800w, /img/msp1/etape-6-to220-1600.webp 1600w" sizes="(min-width: 900px) 860px, 100vw" alt="Étape 6 : Q7, Q12, U1 (TO-220)" loading="lazy" width="1600" height="618"></a></p>
+
+</section>
+
+<section class="section-guide" id="etape-7">
+  <h2>Étape 7 : condensateurs électrolytiques</h2>
+  <p> Toute cette étape. Lis d'abord la section 5.2 du Guide commun.</p>
+<p>Cinq petits cylindres. Ce sont les pièces les plus hautes de la carte, d'où leur place ici. Un <a class="gl" href="/glossaire/#electrolytique" data-gl="electrolytique">électrolytique</a> a un + et un −.</p>
+<aside class="olu"><img class="olu-portrait" src="/img/olu/vigilant.png" alt="Olu vigilant" width="96" height="119" loading="lazy"><div class="olu-texte"><b class="olu-nom">Olu</b>
+<p>Consigne : la bande − est du côté opposé à la <a class="gl" href="/glossaire/#repere-de-sens" data-gl="repere-de-sens">pastille carrée</a> de la carte. Vérifie avant de souder.</p>
+</div></aside>
+<p>Pour chaque <a class="gl" href="/glossaire/#condensateur" data-gl="condensateur">condensateur</a> :</p>
+<ul>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai lu la valeur <strong>et la <a class="gl" href="/glossaire/#tension" data-gl="tension">tension</a></strong> sur le cylindre (par exemple « 100 µF 16 V »).</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai repéré sur la carte la <a class="gl" href="/glossaire/#repere-de-sens" data-gl="repere-de-sens">pastille carrée</a> (le +). <mark class="a-verifier">à vérifier sur la carte réelle</mark></li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai repéré sur la pièce la bande − et la <a class="gl" href="/glossaire/#patte" data-gl="patte">patte</a> la plus longue (le +).</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Je l'ai enfilé : la bande − du côté opposé à la <a class="gl" href="/glossaire/#repere-de-sens" data-gl="repere-de-sens">pastille carrée</a>.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai plaqué le cylindre contre la carte.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai soudé les deux pattes.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai coupé les pattes.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai vérifié les soudures.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Pas encore reçu, je reviens plus tard. <strong>Ces pièces touchent à l'<a class="gl" href="/glossaire/#alimentation" data-gl="alimentation">alimentation</a>, sauf C2.</strong></li>
+</ul>
+<p><mark class="a-verifier">ATTENTION à vérifier avec tes pièces réelles</mark> L'écart entre les trous de C2 et de C14 est de 3,5 mm sur la carte. Un cylindre plus petit a parfois des pattes plus proches. S'il ne rentre pas, écarte doucement les pattes avec la <a class="gl" href="/glossaire/#pince-plate" data-gl="pince-plate">pince plate</a>, sans forcer. Si c'est impossible, ne force pas : note-le et dis-le.</p>
+<div class="tableau"><table>
+<thead>
+<tr>
+<th>Réf.</th>
+<th>Valeur et tension</th>
+<th>Rôle en une phrase</th>
+<th>Posé</th>
+<th>Pas encore reçu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C11</td>
+<td>10 µF / 25 V (tolérant : 10–100 µF <span class="preuve">estimé</span>)</td>
+<td>Entrée du régulateur 3,3 V U1</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>C12</td>
+<td>100 µF / 16 V (tolérant : 22–470 µF, ≥ 10 µF imposé <span class="preuve">estimé</span>)</td>
+<td>Sortie du régulateur U1 : un <a class="gl" href="/glossaire/#regulateur" data-gl="regulateur">LD1117</a> exige au moins 10 µF en électrolytique pour rester stable</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>C2</td>
+<td><strong>100 µF / 16 V</strong> (précis : 100 µF, ne pas augmenter <span class="preuve">simulé</span>)</td>
+<td><a class="gl" href="/glossaire/#reservoir" data-gl="reservoir">Réservoir</a> des <a class="gl" href="/glossaire/#servo" data-gl="servo">servos</a> du tracker. La <a class="gl" href="/glossaire/#serigraphie" data-gl="serigraphie">sérigraphie</a> de la carte indique « 470u/16V » : sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a>, tu poses un 100 µF / 16 V [signalé par la session des visuels 3D, 07/12/2026]</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>C14</td>
+<td>220 µF / 16 V (tolérant : 100–470 µF <span class="preuve">estimé</span>)</td>
+<td>Tient le <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a> pendant les creux du <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> 5 V, à la fermeture de Q7 <span class="preuve">simulé</span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>C1</td>
+<td>1000 µF / 16 V (tolérant : 470–1000 µF <span class="preuve">estimé</span>)</td>
+<td><a class="gl" href="/glossaire/#reservoir" data-gl="reservoir">Réservoir</a> du rail 5 V (le plus haut)</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Pourquoi C2 vaut 100 µF sur msp1 et pas 470 µF ?</strong> À chaque réveil, Q7 se ferme sur C2 vide, et le rail 5 V chute un instant. Avec C14 posé et le <a class="gl" href="/glossaire/#boost" data-gl="boost">boost</a> réglé à <a class="gl" href="/glossaire/#v5-2" data-gl="v5-2">5,2 V</a> (limité à 1 A), le 3,3 V du DevKit reste à 3,30 V avec 100 µF ; avec 470 µF, il descend à 3,05-3,10 V <span class="preuve">simulé</span>. La valeur 100 µF est validée par Oliv le 07/12/2026. Le démarrage d'un servo avec 100 µF n'est pas encore vérifié : regarde-le à la première <a class="gl" href="/glossaire/#mise-sous-tension" data-gl="mise-sous-tension">mise sous tension</a>. <mark class="a-verifier">à vérifier</mark></p>
+<blockquote>
+<p><strong>Pour aller plus loin.</strong> C14 (220 µF) est posé derrière la <a class="gl" href="/glossaire/#diode" data-gl="diode">diode</a> D5, du côté DevKit. Sans lui, avec C2 à 470 µF et un <a class="gl" href="/glossaire/#boost" data-gl="boost">boost</a> 5,1 V limité à 1 A, le 3,3 V du DevKit descend jusqu'à 2,16 V et reste sous 3,0 V pendant 2 ms <span class="preuve">simulé</span>.</p>
+</blockquote>
+<p><span class="a-venir"><span class="a-venir-t">Photo à venir</span> un électrolytique de chaque valeur avec sa bande − — à prendre par Oliv</span></p>
+<p><a class="image-etape" href="/img/msp1/etape-7-electrolytiques-1600.webp"><img src="/img/msp1/etape-7-electrolytiques-1600.webp" srcset="/img/msp1/etape-7-electrolytiques-800.webp 800w, /img/msp1/etape-7-electrolytiques-1600.webp 1600w" sizes="(min-width: 900px) 860px, 100vw" alt="Étape 7 : condensateurs électrolytiques" loading="lazy" width="1600" height="618"></a></p>
+
+</section>
+
+<section class="section-guide" id="etape-8">
+  <h2>Étape 8 : supports du DevKit, cavaliers, entretoises</h2>
+  <p>C'est la dernière étape de soudure. Les supports du <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a> gênent l'accès aux autres soudures : c'est pour ça qu'on les pose en dernier. Tu peux faire cette étape même si d'autres pièces sont « <a class="gl" href="/glossaire/#a-reprendre" data-gl="a-reprendre">à reprendre</a> », mais <strong>pas</strong> quand une pièce que tu dois encore souder se trouve sous un support.</p>
+<aside class="olu"><img class="olu-portrait" src="/img/olu/travail.png" alt="Olu au travail" width="96" height="119" loading="lazy"><div class="olu-texte"><b class="olu-nom">Olu</b>
+<p>Dernière ligne droite. Les supports d'abord, les <a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">cavaliers</a> ensuite, la carte est prête à être contrôlée.</p>
+</div></aside>
+<h3>Les deux supports du DevKit (A1)</h3>
+<p>Deux <a class="gl" href="/glossaire/#embase" data-gl="embase">barrettes</a> femelles de 19 <a class="gl" href="/glossaire/#broche" data-gl="broche">broches</a>. Le DevKit s'enfiche dedans ; il n'est <strong>jamais soudé</strong>.</p>
+<p><strong>Choisir la rangée de droite.</strong> La carte a deux positions pour la rangée de droite. Pour le DevKit d'Oliv, l'écart est de 25,4 mm (1 pouce) <span class="preuve">mesuré par Oliv, 07/12/2026</span>. Choisis la position à 25,4 mm. Si ton DevKit est d'un autre modèle, mesure d'abord (22,86 mm est l'autre position possible).</p>
+<ul>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai mesuré l'écart entre les deux rangées de broches de mon DevKit : 25,4 mm (1 pouce) ou 22,86 mm.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai choisi la rangée de droite correspondante sur la carte.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai coupé deux barrettes de 19 broches.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai placé les supports sur la carte, creux vers le haut.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai soudé une broche de chaque support, puis vérifié qu'ils sont droits et plaqués.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai soudé les autres broches (38 en tout).</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai vérifié les soudures.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span><a class="gl" href="/glossaire/#pas-encore-recue" data-gl="pas-encore-recue">Pas encore reçue</a>, je reviens plus tard.</li>
+</ul>
+<p>Méthode possible pour aligner les deux supports : les enfiler sur les broches du DevKit, poser l'ensemble sur la carte, souder une broche de chaque support, puis retirer le DevKit pour finir. <mark class="a-verifier">à vérifier par Oliv</mark> Ne chauffe jamais le DevKit lui-même.</p>
+<p><span class="a-venir"><span class="a-venir-t">Photo à venir</span> les supports du DevKit posés — à prendre par Oliv</span></p>
+<h3>Les cavaliers</h3>
+<p>Les capuchons se posent maintenant, d'après le tableau de l'ouverture.</p>
+<div class="tableau"><table>
+<thead>
+<tr>
+<th>Cavalier</th>
+<th>Position</th>
+<th>Posé</th>
+<th>Pas encore reçu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="gl" href="/glossaire/#jp1" data-gl="jp1">JP1</a></td>
+<td><a class="gl" href="/glossaire/#parque" data-gl="parque">parqué</a> en 2-3</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td><a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a></td>
+<td>2-3 (100 k)</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>JP16</td>
+<td>fermé (1-2)</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>JP17</td>
+<td>fermé (1-2)</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>JP18</td>
+<td>fermé (1-2)</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>JP19</td>
+<td>fermé (1-2)</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>JP21</td>
+<td>fermé (1-2)</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>JP13, JP14, JP15, JP20, <a class="gl" href="/glossaire/#jp22" data-gl="jp22">JP22</a></td>
+<td><strong>aucun cavalier</strong></td>
+<td><span class="case" aria-hidden="true"></span>j'ai vérifié</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sept capuchons. Garde-en deux de rechange. pour JP1, <a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a> et JP22.</p>
+<ul>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai vérifié chaque cavalier avec la section 5 du Guide commun et le tableau de l'ouverture.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span><strong>JP22 reste <a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a>.</strong></li>
+</ul>
+<h3>Les entretoises</h3>
+<p>Six trous M3 aux coins et sur les bords. Chaque trou reçoit une vis M3 et une <a class="gl" href="/glossaire/#entretoise" data-gl="entretoise">entretoise</a> (H1, H2, H3, H4, H6, H7). Elles tiennent la carte dans le boîtier.</p>
+<ul>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai mis une vis M3 et une entretoise dans chacun des six trous.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Pas encore reçues, je reviens plus tard.</li>
+</ul>
+<p><a class="image-etape" href="/img/msp1/etape-8-devkit-cavaliers-entretoises-1600.webp"><img src="/img/msp1/etape-8-devkit-cavaliers-entretoises-1600.webp" srcset="/img/msp1/etape-8-devkit-cavaliers-entretoises-800.webp 800w, /img/msp1/etape-8-devkit-cavaliers-entretoises-1600.webp 1600w" sizes="(min-width: 900px) 860px, 100vw" alt="Étape 8 : supports du DevKit, cavaliers, entretoises" loading="lazy" width="1600" height="618"></a></p>
+
+</section>
+
+<section class="section-guide" id="controles-avant-mise-sous-tension-version-msp1">
+  <h2>Contrôles avant mise sous tension, version msp1</h2>
+  <p>Les <a class="gl" href="/glossaire/#controles" data-gl="controles">contrôles</a> C1 à C9 sont décrits dans la section 7 du <strong>Guide commun</strong>. Fais-les dans l'ordre. Voici ce qui change pour <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a>. pour C2, C3, C4, C5 et C7.</p>
+<aside class="olu"><img class="olu-portrait" src="/img/olu/grave.png" alt="Olu grave" width="96" height="119" loading="lazy"><div class="olu-texte"><b class="olu-nom">Olu</b>
+<p>Consigne : la carte reste débranchée tant que C1 à C9 ne sont pas cochés et que la page « <a class="gl" href="/glossaire/#a-reprendre" data-gl="a-reprendre">À reprendre</a> » ne contient aucune pièce qui touche à l'<a class="gl" href="/glossaire/#alimentation" data-gl="alimentation">alimentation</a>. Dans l'ordre : C1 à C7 carte débranchée, puis C8 et C9 carte branchée, sous la <a class="gl" href="/glossaire/#adulte-encadrant" data-gl="adulte-encadrant">surveillance d'un adulte</a>.</p>
+</div></aside>
+<div class="tableau"><table>
+<thead>
+<tr>
+<th>Contrôle</th>
+<th>Ce qui est propre à msp1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C2. Sens des <a class="gl" href="/glossaire/#diode" data-gl="diode">diodes</a></td>
+<td>D5, D12, D11 (trois diodes). D8 et D9 ne sont pas posées.</td>
+</tr>
+<tr>
+<td>C3. Sens des <a class="gl" href="/glossaire/#electrolytique" data-gl="electrolytique">électrolytiques</a></td>
+<td>C1, C2, C11, C12, C14 (cinq <a class="gl" href="/glossaire/#condensateur" data-gl="condensateur">condensateurs</a>). C5 n'est pas posé.</td>
+</tr>
+<tr>
+<td>C4. Pièces à trois <a class="gl" href="/glossaire/#patte" data-gl="patte">pattes</a></td>
+<td>Q7 et Q12 portent « <a class="gl" href="/glossaire/#mosfet" data-gl="mosfet">IRF4905</a> » ; U1 porte « <a class="gl" href="/glossaire/#regulateur" data-gl="regulateur">LD1117</a> » ; Q8 porte « <a class="gl" href="/glossaire/#transistor" data-gl="transistor">BC337</a> ». Q11 n'est pas posé.</td>
+</tr>
+<tr>
+<td>C5. <a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">Cavaliers</a></td>
+<td><a class="gl" href="/glossaire/#jp1" data-gl="jp1">JP1</a> en 2-3, <a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a> en 2-3, JP16 à JP19 et JP21 fermés, <strong><a class="gl" href="/glossaire/#jp22" data-gl="jp22">JP22</a> <a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a></strong>.</td>
+</tr>
+<tr>
+<td>C7. La source</td>
+<td>Le <a class="gl" href="/glossaire/#boost" data-gl="boost">boost</a> est réglé à <strong><a class="gl" href="/glossaire/#v5-2" data-gl="v5-2">5,2 V</a></strong> au <a class="gl" href="/glossaire/#multimetre" data-gl="multimetre">multimètre</a>, <strong>hors de la carte</strong>, avant d'être branché sur J1.</td>
+</tr>
+<tr>
+<td>C8. Sans <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a></td>
+<td><a class="gl" href="/glossaire/#point-de-test" data-gl="point-de-test">TP2</a> (+5V) est légèrement en dessous de <a class="gl" href="/glossaire/#v5-2" data-gl="v5-2">5,2 V</a>. TP3 (<a class="gl" href="/glossaire/#rail-3v3-sw" data-gl="rail-3v3-sw">+3V3_SW</a>) lit <strong>0 V</strong> : JP1 est <a class="gl" href="/glossaire/#parque" data-gl="parque">parké</a> en 2-3 et le <a class="gl" href="/glossaire/#gpio" data-gl="gpio">GPIO13</a> est absent, donc le <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> <a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteurs</a> est coupé <span class="preuve">simulé</span>.</td>
+</tr>
+<tr>
+<td>C9. Avec le DevKit</td>
+<td>TP2 ≈ 5,1 V et TP4 ≈ 3,30 V <span class="preuve">simulé</span>. Branche aussi le câble <a class="gl" href="/glossaire/#usb" data-gl="usb">USB</a> du DevKit : c'est permis, JP22 étant sans cavalier <span class="preuve">simulé</span>.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Un test de plus, à faire une fois, après C9.</strong> Débranche la source, laisse l'USB branché : le DevKit doit rester allumé et TP2 doit tomber à 0 V. <mark class="a-verifier">à vérifier sur la première carte, MODULES_RELAIS.md</mark></p>
+<p><strong>Au premier réveil.</strong> Regarde un <a class="gl" href="/glossaire/#servo" data-gl="servo">servo</a> au démarrage : C2 vaut 100 µF, le démarrage n'est pas simulé. <mark class="a-verifier">à vérifier</mark></p>
+<ul>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>C1 à C9 sont cochés dans le Guide commun.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Les points du tableau ci-dessus, propres à msp1, sont faits.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>La page « <a class="gl" href="/glossaire/#a-reprendre" data-gl="a-reprendre">À reprendre</a> » ne contient aucune pièce qui touche à l'alimentation.</li>
+</ul>
+<p><a class="image-etape" href="/img/msp1/controles-1600.webp"><img src="/img/msp1/controles-1600.webp" srcset="/img/msp1/controles-800.webp 800w, /img/msp1/controles-1600.webp 1600w" sizes="(min-width: 900px) 860px, 100vw" alt="Contrôles avant mise sous tension : points de test et JP22" loading="lazy" width="1600" height="812"></a></p>
+
+</section>
+
+<section class="section-guide" id="a-reprendre">
+  <h2>À reprendre</h2>
+  <p>Pour chaque pièce « <a class="gl" href="/glossaire/#pas-encore-recue" data-gl="pas-encore-recue">pas encore reçue</a> », coche la case en face de sa ligne. Quand elle arrive, retourne à la page de son étape, pose-la, puis coche « posée ».</p>
+<p><strong>Règle.</strong> Si une ligne marquée <strong>oui</strong> (elle touche à l'<a class="gl" href="/glossaire/#alimentation" data-gl="alimentation">alimentation</a>) est cochée « <a class="gl" href="/glossaire/#a-reprendre" data-gl="a-reprendre">à reprendre</a> » et n'est pas encore posée, <strong>la <a class="gl" href="/glossaire/#mise-sous-tension" data-gl="mise-sous-tension">mise sous tension</a> est interdite</strong> : ni source, ni <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a>, ni <a class="gl" href="/glossaire/#usb" data-gl="usb">USB</a>.</p>
+<aside class="olu"><img class="olu-portrait" src="/img/olu/content.png" alt="Olu content" width="96" height="119" loading="lazy"><div class="olu-texte"><b class="olu-nom">Olu</b>
+<p>Tout ce qui reste est sur cette page. Une ligne à la fois : quand elle est posée, tu coches, et la liste raccourcit.</p>
+</div></aside>
+<div class="tableau"><table>
+<thead>
+<tr>
+<th>Pièce(s)</th>
+<th>Étape</th>
+<th>Touche à l'alimentation</th>
+<th>À reprendre</th>
+<th>Reçue et posée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R20, R21 (220 Ω)</td>
+<td>1</td>
+<td>non</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>R34 (1 kΩ)</td>
+<td>1</td>
+<td><strong>oui</strong></td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>R49, R50 à R54 (1 kΩ)</td>
+<td>1</td>
+<td>non</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>R24, R25, R26 (4,7 kΩ)</td>
+<td>1</td>
+<td>non</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>R23, R43 à R47 (10 kΩ)</td>
+<td>1</td>
+<td>non</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>R48 (10 kΩ)</td>
+<td>1</td>
+<td><strong>oui</strong></td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>R39 (18 kΩ)</td>
+<td>1</td>
+<td>non</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>R35, R57 (100 kΩ)</td>
+<td>1</td>
+<td><strong>oui</strong></td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>R38, R58 (100 kΩ)</td>
+<td>1</td>
+<td>non</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>D5</td>
+<td>1</td>
+<td><strong>oui</strong></td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>D12</td>
+<td>1</td>
+<td><strong>oui</strong></td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>D11</td>
+<td>1</td>
+<td>non</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>C3, C4, C6 à C10, C13 (100 nF)</td>
+<td>2</td>
+<td>non</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td><a class="gl" href="/glossaire/#jp1" data-gl="jp1">JP1</a> (<a class="gl" href="/glossaire/#embase" data-gl="embase">embase</a>)</td>
+<td>3</td>
+<td><strong>oui</strong></td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td><a class="gl" href="/glossaire/#jp22" data-gl="jp22">JP22</a> (embase)</td>
+<td>3</td>
+<td><strong>oui</strong></td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td><a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a>, JP13 à JP21 (embases)</td>
+<td>3</td>
+<td>non</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>J15, J16, J17, J20 (barrettes)</td>
+<td>3</td>
+<td>non</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>J13, J21 (<a class="gl" href="/glossaire/#support-femelle" data-gl="support-femelle">supports femelles</a>)</td>
+<td>3</td>
+<td>non</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>Q8</td>
+<td>4</td>
+<td><strong>oui</strong></td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td><a class="gl" href="/glossaire/#point-de-test" data-gl="point-de-test">TP1</a>, TP2, TP3, TP4</td>
+<td>4</td>
+<td><strong>oui</strong></td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>J1 (<a class="gl" href="/glossaire/#bornier" data-gl="bornier">bornier</a>)</td>
+<td>5</td>
+<td><strong>oui</strong></td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>J10, J11, J12, J18, J19, J25, J29, J30, J31 à J34 (borniers)</td>
+<td>5</td>
+<td>non</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>Q7, Q12, U1</td>
+<td>6</td>
+<td><strong>oui</strong></td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>C1, C11, C12, C14</td>
+<td>7</td>
+<td><strong>oui</strong></td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>C2</td>
+<td>7</td>
+<td>non</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>Supports du DevKit (2 × 19 <a class="gl" href="/glossaire/#broche" data-gl="broche">broches</a>)</td>
+<td>8</td>
+<td>non</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td><a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">Cavaliers</a> (capuchons)</td>
+<td>8</td>
+<td>non</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>Vis M3 et <a class="gl" href="/glossaire/#entretoise" data-gl="entretoise">entretoises</a> (6)</td>
+<td>8</td>
+<td>non</td>
+<td><span class="case" aria-hidden="true"></span></td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+</tbody>
+</table></div>
+<p> La colonne « touche à l'alimentation » reprend la liste du Guide commun (section 8), à valider. C2 est marqué « non » : il est derrière Q7, du côté des <a class="gl" href="/glossaire/#servo" data-gl="servo">servos</a>.</p>
+<ul>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Une ligne <strong>oui</strong> reste non posée : je ne branche pas.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Toutes les lignes <strong>oui</strong> sont posées : je passe aux <a class="gl" href="/glossaire/#controles" data-gl="controles">contrôles</a> C1 à C9.</li>
+</ul>
+<p><a class="image-etape" href="/img/msp1/etape-1-a-reprendre-1600.webp"><img src="/img/msp1/etape-1-a-reprendre-1600.webp" srcset="/img/msp1/etape-1-a-reprendre-800.webp 800w, /img/msp1/etape-1-a-reprendre-1600.webp 1600w" sizes="(min-width: 900px) 860px, 100vw" alt="À reprendre : emplacements restés vides, repérés en pointillé" loading="lazy" width="1600" height="618"></a></p>
+
+</section>
+
+
+</main>
+<footer class="pied">
+  <div class="in">
+    Carte n3-universal rev 0.3.0 ·
+    données <code>oliviera999/n3_firmwires</code> @ f84a971 (2026-12-09) ·
+    projet n³, lycée Lyautey.
+    Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
+  </div>
+</footer>
+<script src="/js/habillage.js" defer></script>
+<script src="/js/glossaire.js" defer></script>
+
+</body>
+</html>

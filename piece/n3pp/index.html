@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pièces n3pp · buildiot n³</title>
+<meta name="description" content="Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).">
+<link rel="icon" href="/img/logos/n3-n3pp.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/glossaire.css">
+
+<link rel="stylesheet" href="/css/imprimer.css" media="print">
+</head>
+<body data-guide="n3pp">
+<header class="entete">
+  <div class="in">
+    <a class="marque" href="/">
+      <img src="/img/logos/n3-n3pp.png" alt="Logo n³" width="36" height="39">
+      <span><b>buildiot</b><span>Guides de soudure n3-universal</span></span>
+    </a>
+    
+    
+    <nav aria-label="Modes">
+      <a href="/souder/" aria-current="page">Souder</a>
+      <a href="/imprimer/" >Imprimer</a>
+      <a href="/composants/" >Composants</a>
+      <a href="/explorer/" >Explorer</a>
+      
+      <a href="/glossaire/" >Glossaire</a>
+    </nav>
+    
+    
+<link rel="stylesheet" href="/css/compte.css">
+<div class="connexion" id="connexion" data-api="https://foretmap.olution.info" hidden>
+  <div data-hors>
+    <button type="button" class="btn connexion-bouton" data-action="connecter">Se connecter avec ForêtMap</button>
+  </div>
+  <div data-dedans hidden>
+    <span class="connexion-nom" title="Connecté avec ForêtMap : l'avancement des cartes se synchronise"><span class="connexion-temoin" aria-hidden="true"></span><span data-prenom></span></span>
+    <a class="connexion-lien" href="/compte/cartes/" data-enseignant hidden>Cartes</a>
+    <button type="button" class="connexion-lien" data-action="deconnecter">Se déconnecter</button>
+  </div>
+  <form data-code hidden>
+    <label for="connexion-code">Code de double authentification</label>
+    <input id="connexion-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+    <button type="submit" class="btn">Valider</button>
+    <button type="button" class="connexion-lien" data-action="annuler-code">Annuler</button>
+  </form>
+  <p class="connexion-message" data-message role="status" hidden></p>
+</div>
+<script defer src="/js/compte.js"></script>
+
+  </div>
+</header>
+<main class="page" id="contenu">
+<link rel="stylesheet" href="/css/piece.css">
+<p class="fiche-fil"><a href="/souder/n3pp/">← Revenir au mode Souder</a> · <a href="/piece/">Fiches des autres profils</a></p>
+<h1>Les pièces de n3pp</h1>
+<p>Une fiche par pièce posée (78 sur 78), rangées par étape : à quoi elle sert, puis « Pour aller plus loin ».</p>
+
+<section class="carnet fiches-etape" id="etape-1">
+  <h2>Étape 1 · Résistances et diodes</h2>
+  <ul class="fiches-liste">
+  
+    <li><a href="/piece/n3pp/D5/"><b>D5</b> <span class="fiches-valeur">1N5822</span> <span class="etiquette fiche-polarisee">polarisée</span> <span class="etiquette fiche-alim">alimentation</span></a></li>
+  
+    <li><a href="/piece/n3pp/D11/"><b>D11</b> <span class="fiches-valeur">BAT85</span> <span class="etiquette fiche-polarisee">polarisée</span></a></li>
+  
+    <li><a href="/piece/n3pp/D12/"><b>D12</b> <span class="fiches-valeur">1.5KE6.8A</span> <span class="etiquette fiche-polarisee">polarisée</span> <span class="etiquette fiche-alim">alimentation</span></a></li>
+  
+    <li><a href="/piece/n3pp/R1/"><b>R1</b> <span class="fiches-valeur">470</span> <span class="fiches-tol tol-tolerant">(tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé])</span></a></li>
+  
+    <li><a href="/piece/n3pp/R5/"><b>R5</b> <span class="fiches-valeur">10k</span> <span class="fiches-tol tol-tolerant">(tolérant : 4,7–22 kΩ [estimé])</span></a></li>
+  
+    <li><a href="/piece/n3pp/R23/"><b>R23</b> <span class="fiches-valeur">10k</span> <span class="fiches-tol tol-tolerant">(tolérant : 4,7–10 kΩ [estimé])</span></a></li>
+  
+    <li><a href="/piece/n3pp/R25/"><b>R25</b> <span class="fiches-valeur">4.7k</span> <span class="fiches-tol tol-tolerant">(tolérant : 2,2–10 kΩ, ne pas descendre sous 2,2 kΩ [estimé])</span></a></li>
+  
+    <li><a href="/piece/n3pp/R26/"><b>R26</b> <span class="fiches-valeur">4.7k</span> <span class="fiches-tol tol-tolerant">(tolérant : 2,2–10 kΩ, ne pas descendre sous 2,2 kΩ [estimé])</span></a></li>
+  
+    <li><a href="/piece/n3pp/R27/"><b>R27</b> <span class="fiches-valeur">10k</span> <span class="fiches-tol tol-precis">(précis : 10 kΩ, 5 % suffit [à vérifier])</span></a></li>
+  
+    <li><a href="/piece/n3pp/R34/"><b>R34</b> <span class="fiches-valeur">1k</span> <span class="fiches-tol tol-tolerant">(tolérant : 470 Ω–4,7 kΩ [estimé])</span> <span class="etiquette fiche-alim">alimentation</span></a></li>
+  
+    <li><a href="/piece/n3pp/R35/"><b>R35</b> <span class="fiches-valeur">100k</span> <span class="fiches-tol tol-tolerant">(tolérant : 47–220 kΩ [estimé])</span> <span class="etiquette fiche-alim">alimentation</span></a></li>
+  
+    <li><a href="/piece/n3pp/R38/"><b>R38</b> <span class="fiches-valeur">100k</span> <span class="fiches-tol tol-precis">(précis : 100 kΩ ±1 % conseillé [calculé])</span></a></li>
+  
+    <li><a href="/piece/n3pp/R39/"><b>R39</b> <span class="fiches-valeur">18k</span> <span class="fiches-tol tol-tolerant">(tolérant : toute valeur, hors circuit, quand JP12 est en 2-3 [calculé])</span></a></li>
+  
+    <li><a href="/piece/n3pp/R48/"><b>R48</b> <span class="fiches-valeur">10k</span> <span class="fiches-tol tol-tolerant">(tolérant : 4,7–47 kΩ [estimé])</span> <span class="etiquette fiche-alim">alimentation</span></a></li>
+  
+    <li><a href="/piece/n3pp/R49/"><b>R49</b> <span class="fiches-valeur">1k</span> <span class="fiches-tol tol-tolerant">(tolérant : 470 Ω–2,2 kΩ [estimé])</span></a></li>
+  
+    <li><a href="/piece/n3pp/R50/"><b>R50</b> <span class="fiches-valeur">1k</span> <span class="fiches-tol tol-tolerant">(tolérant : 470 Ω–2,2 kΩ [estimé])</span></a></li>
+  
+    <li><a href="/piece/n3pp/R51/"><b>R51</b> <span class="fiches-valeur">1k</span> <span class="fiches-tol tol-tolerant">(tolérant : 470 Ω–2,2 kΩ [estimé])</span></a></li>
+  
+    <li><a href="/piece/n3pp/R52/"><b>R52</b> <span class="fiches-valeur">1k</span> <span class="fiches-tol tol-tolerant">(tolérant : 470 Ω–2,2 kΩ [estimé])</span></a></li>
+  
+    <li><a href="/piece/n3pp/R53/"><b>R53</b> <span class="fiches-valeur">1k</span> <span class="fiches-tol tol-tolerant">(tolérant : 470 Ω–2,2 kΩ [estimé])</span></a></li>
+  
+    <li><a href="/piece/n3pp/R54/"><b>R54</b> <span class="fiches-valeur">1k</span> <span class="fiches-tol tol-tolerant">(tolérant : 470 Ω–2,2 kΩ [estimé])</span></a></li>
+  
+    <li><a href="/piece/n3pp/R57/"><b>R57</b> <span class="fiches-valeur">100k</span> <span class="fiches-tol tol-tolerant">(tolérant : 47–470 kΩ [estimé])</span> <span class="etiquette fiche-alim">alimentation</span></a></li>
+  
+    <li><a href="/piece/n3pp/R58/"><b>R58</b> <span class="fiches-valeur">100k</span> <span class="fiches-tol tol-precis">(précis : 100 kΩ ±1 % conseillé, quand JP12 est en 2-3 [calculé])</span></a></li>
+  
+  </ul>
+</section>
+
+<section class="carnet fiches-etape" id="etape-2">
+  <h2>Étape 2 · Condensateurs céramiques 100 nF</h2>
+  <ul class="fiches-liste">
+  
+    <li><a href="/piece/n3pp/C3/"><b>C3</b> <span class="fiches-valeur">100n</span> <span class="fiches-tol tol-tolerant">(tolérant : 47 nF–1 µF [estimé])</span></a></li>
+  
+    <li><a href="/piece/n3pp/C4/"><b>C4</b> <span class="fiches-valeur">100n</span> <span class="fiches-tol tol-tolerant">(tolérant : 47 nF–1 µF [estimé])</span></a></li>
+  
+    <li><a href="/piece/n3pp/C6/"><b>C6</b> <span class="fiches-valeur">100n</span> <span class="fiches-tol tol-tolerant">(tolérant : 100–470 nF [estimé])</span></a></li>
+  
+    <li><a href="/piece/n3pp/C7/"><b>C7</b> <span class="fiches-valeur">100n</span> <span class="fiches-tol tol-tolerant">(tolérant : 100–470 nF [estimé])</span></a></li>
+  
+    <li><a href="/piece/n3pp/C8/"><b>C8</b> <span class="fiches-valeur">100n</span> <span class="fiches-tol tol-tolerant">(tolérant : 100–470 nF [estimé])</span></a></li>
+  
+    <li><a href="/piece/n3pp/C9/"><b>C9</b> <span class="fiches-valeur">100n</span> <span class="fiches-tol tol-tolerant">(tolérant : 100–470 nF [estimé])</span></a></li>
+  
+    <li><a href="/piece/n3pp/C10/"><b>C10</b> <span class="fiches-valeur">100n</span> <span class="fiches-tol tol-tolerant">(tolérant : 100–470 nF [estimé])</span></a></li>
+  
+    <li><a href="/piece/n3pp/C13/"><b>C13</b> <span class="fiches-valeur">100n</span> <span class="fiches-tol tol-tolerant">(tolérant : 100–470 nF [estimé])</span></a></li>
+  
+  </ul>
+</section>
+
+<section class="carnet fiches-etape" id="etape-3">
+  <h2>Étape 3 · Barrettes, embases de cavaliers et supports femelles</h2>
+  <ul class="fiches-liste">
+  
+    <li><a href="/piece/n3pp/J13/"><b>J13</b> <span class="fiches-valeur">Support OLED</span></a></li>
+  
+    <li><a href="/piece/n3pp/J17/"><b>J17</b> <span class="fiches-valeur">Header service</span></a></li>
+  
+    <li><a href="/piece/n3pp/J20/"><b>J20</b> <span class="fiches-valeur">Header alim</span></a></li>
+  
+    <li><a href="/piece/n3pp/J21/"><b>J21</b> <span class="fiches-valeur">Support I2C libre</span></a></li>
+  
+    <li><a href="/piece/n3pp/JP1/"><b>JP1</b> <span class="fiches-valeur">Jumper BYPASS</span> <span class="etiquette fiche-alim">alimentation</span></a></li>
+  
+    <li><a href="/piece/n3pp/JP5/"><b>JP5</b> <span class="fiches-valeur">Jumper ON/OFF</span></a></li>
+  
+    <li><a href="/piece/n3pp/JP12/"><b>JP12</b> <span class="fiches-valeur">Jumper profil</span></a></li>
+  
+    <li><a href="/piece/n3pp/JP13/"><b>JP13</b> <span class="fiches-valeur">Jumper profil</span></a></li>
+  
+    <li><a href="/piece/n3pp/JP14/"><b>JP14</b> <span class="fiches-valeur">Jumper profil</span></a></li>
+  
+    <li><a href="/piece/n3pp/JP15/"><b>JP15</b> <span class="fiches-valeur">Jumper profil</span></a></li>
+  
+    <li><a href="/piece/n3pp/JP16/"><b>JP16</b> <span class="fiches-valeur">Jumper profil</span></a></li>
+  
+    <li><a href="/piece/n3pp/JP17/"><b>JP17</b> <span class="fiches-valeur">Jumper profil</span></a></li>
+  
+    <li><a href="/piece/n3pp/JP18/"><b>JP18</b> <span class="fiches-valeur">Jumper profil</span></a></li>
+  
+    <li><a href="/piece/n3pp/JP19/"><b>JP19</b> <span class="fiches-valeur">Jumper profil</span></a></li>
+  
+    <li><a href="/piece/n3pp/JP20/"><b>JP20</b> <span class="fiches-valeur">Jumper profil</span></a></li>
+  
+    <li><a href="/piece/n3pp/JP21/"><b>JP21</b> <span class="fiches-valeur">Jumper profil</span></a></li>
+  
+    <li><a href="/piece/n3pp/JP22/"><b>JP22</b> <span class="fiches-valeur">Jumper USB SEUL</span> <span class="etiquette fiche-alim">alimentation</span></a></li>
+  
+  </ul>
+</section>
+
+<section class="carnet fiches-etape" id="etape-4">
+  <h2>Étape 4 · Transistor Q8 et points de test</h2>
+  <ul class="fiches-liste">
+  
+    <li><a href="/piece/n3pp/Q8/"><b>Q8</b> <span class="fiches-valeur">BC337-40</span> <span class="etiquette fiche-polarisee">polarisée</span> <span class="etiquette fiche-alim">alimentation</span></a></li>
+  
+    <li><a href="/piece/n3pp/TP1/"><b>TP1</b> <span class="fiches-valeur">GND</span> <span class="etiquette fiche-alim">alimentation</span></a></li>
+  
+    <li><a href="/piece/n3pp/TP2/"><b>TP2</b> <span class="fiches-valeur">+5V</span> <span class="etiquette fiche-alim">alimentation</span></a></li>
+  
+    <li><a href="/piece/n3pp/TP3/"><b>TP3</b> <span class="fiches-valeur">+3V3_SW</span> <span class="etiquette fiche-alim">alimentation</span></a></li>
+  
+    <li><a href="/piece/n3pp/TP4/"><b>TP4</b> <span class="fiches-valeur">+3V3</span> <span class="etiquette fiche-alim">alimentation</span></a></li>
+  
+  </ul>
+</section>
+
+<section class="carnet fiches-etape" id="etape-5">
+  <h2>Étape 5 · Borniers à vis et jack</h2>
+  <ul class="fiches-liste">
+  
+    <li><a href="/piece/n3pp/J1/"><b>J1</b> <span class="fiches-valeur">Bornier_5.08</span> <span class="etiquette fiche-alim">alimentation</span></a></li>
+  
+    <li><a href="/piece/n3pp/J2/"><b>J2</b> <span class="fiches-valeur">Jack 5.5/2.1</span> <span class="etiquette fiche-alim">alimentation</span></a></li>
+  
+    <li><a href="/piece/n3pp/J10/"><b>J10</b> <span class="fiches-valeur">Bornier_5.08</span></a></li>
+  
+    <li><a href="/piece/n3pp/J12/"><b>J12</b> <span class="fiches-valeur">Bornier_5.08</span></a></li>
+  
+    <li><a href="/piece/n3pp/J18/"><b>J18</b> <span class="fiches-valeur">Bornier_5.08</span></a></li>
+  
+    <li><a href="/piece/n3pp/J19/"><b>J19</b> <span class="fiches-valeur">Bornier_5.08</span></a></li>
+  
+    <li><a href="/piece/n3pp/J25/"><b>J25</b> <span class="fiches-valeur">Bornier_5.08</span></a></li>
+  
+    <li><a href="/piece/n3pp/J31/"><b>J31</b> <span class="fiches-valeur">Bornier_5.08</span></a></li>
+  
+    <li><a href="/piece/n3pp/J32/"><b>J32</b> <span class="fiches-valeur">Bornier_5.08</span></a></li>
+  
+    <li><a href="/piece/n3pp/J33/"><b>J33</b> <span class="fiches-valeur">Bornier_5.08</span></a></li>
+  
+    <li><a href="/piece/n3pp/J34/"><b>J34</b> <span class="fiches-valeur">Bornier_5.08</span></a></li>
+  
+    <li><a href="/piece/n3pp/J39/"><b>J39</b> <span class="fiches-valeur">Bornier_5.08</span></a></li>
+  
+  </ul>
+</section>
+
+<section class="carnet fiches-etape" id="etape-6">
+  <h2>Étape 6 · Q7, Q12 et U1 (boîtiers TO-220)</h2>
+  <ul class="fiches-liste">
+  
+    <li><a href="/piece/n3pp/Q7/"><b>Q7</b> <span class="fiches-valeur">IRF4905</span> <span class="etiquette fiche-polarisee">polarisée</span> <span class="etiquette fiche-alim">alimentation</span></a></li>
+  
+    <li><a href="/piece/n3pp/Q12/"><b>Q12</b> <span class="fiches-valeur">IRF4905</span> <span class="etiquette fiche-polarisee">polarisée</span> <span class="etiquette fiche-alim">alimentation</span></a></li>
+  
+    <li><a href="/piece/n3pp/U1/"><b>U1</b> <span class="fiches-valeur">LD1117V33</span> <span class="etiquette fiche-polarisee">polarisée</span> <span class="etiquette fiche-alim">alimentation</span></a></li>
+  
+  </ul>
+</section>
+
+<section class="carnet fiches-etape" id="etape-7">
+  <h2>Étape 7 · Condensateurs électrolytiques</h2>
+  <ul class="fiches-liste">
+  
+    <li><a href="/piece/n3pp/C1/"><b>C1</b> <span class="fiches-valeur">1000u/16V</span> <span class="fiches-tol tol-tolerant">(tolérant : 470–1000 µF [estimé])</span> <span class="etiquette fiche-polarisee">polarisée</span> <span class="etiquette fiche-alim">alimentation</span></a></li>
+  
+    <li><a href="/piece/n3pp/C11/"><b>C11</b> <span class="fiches-valeur">10u/25V</span> <span class="fiches-tol tol-tolerant">(tolérant : 10–100 µF [estimé])</span> <span class="etiquette fiche-polarisee">polarisée</span> <span class="etiquette fiche-alim">alimentation</span></a></li>
+  
+    <li><a href="/piece/n3pp/C12/"><b>C12</b> <span class="fiches-valeur">100u/16V</span> <span class="fiches-tol tol-tolerant">(tolérant : 22–470 µF, ≥ 10 µF imposé [estimé])</span> <span class="etiquette fiche-polarisee">polarisée</span> <span class="etiquette fiche-alim">alimentation</span></a></li>
+  
+    <li><a href="/piece/n3pp/C14/"><b>C14</b> <span class="fiches-valeur">220u/16V</span> <span class="fiches-tol tol-tolerant">(tolérant : 100–470 µF [estimé])</span> <span class="etiquette fiche-polarisee">polarisée</span> <span class="etiquette fiche-alim">alimentation</span></a></li>
+  
+  </ul>
+</section>
+
+<section class="carnet fiches-etape" id="etape-8">
+  <h2>Étape 8 · Supports du DevKit, cavaliers, entretoises</h2>
+  <ul class="fiches-liste">
+  
+    <li><a href="/piece/n3pp/A1/"><b>A1</b> <span class="fiches-valeur">ESP32 DevKitC 38 broches</span></a></li>
+  
+    <li><a href="/piece/n3pp/H1/"><b>H1</b> <span class="fiches-valeur">M3</span></a></li>
+  
+    <li><a href="/piece/n3pp/H2/"><b>H2</b> <span class="fiches-valeur">M3</span></a></li>
+  
+    <li><a href="/piece/n3pp/H3/"><b>H3</b> <span class="fiches-valeur">M3</span></a></li>
+  
+    <li><a href="/piece/n3pp/H4/"><b>H4</b> <span class="fiches-valeur">M3</span></a></li>
+  
+    <li><a href="/piece/n3pp/H6/"><b>H6</b> <span class="fiches-valeur">M3</span></a></li>
+  
+    <li><a href="/piece/n3pp/H7/"><b>H7</b> <span class="fiches-valeur">M3</span></a></li>
+  
+  </ul>
+</section>
+
+
+<section class="carnet fiches-non-posees">
+  <h2>Non posées sur n3pp</h2>
+  <p>Ces emplacements de la carte restent vides sur ce profil : pas de fiche ici.</p>
+  <p class="fiches-refs">A2, C2, C5, D8, D9, J7, J8, J9, J11, J14, J15, J16, J22, J26, J28, J29, J30, J35, J36, J37, J40, J41, J42, J43, J44, JP2, JP3, JP4, JP6, JP7, JP8, JP9, JP10, JP11, <a class="gl" href="/glossaire/#led" data-gl="led">LED5</a>, Q11, R2, R3, R4, R6, R7, R8, R13, R14, R15, R16, R17, R18, R19, R20, R21, R24, R28, R29, R31, R32, R40, R43, R44, R45, R46, R47</p>
+</section>
+
+
+</main>
+<footer class="pied">
+  <div class="in">
+    Carte n3-universal rev 0.3.0 ·
+    données <code>oliviera999/n3_firmwires</code> @ f84a971 (2026-12-09) ·
+    projet n³, lycée Lyautey.
+    Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
+  </div>
+</footer>
+<script src="/js/habillage.js" defer></script>
+<script src="/js/glossaire.js" defer></script>
+
+</body>
+</html>

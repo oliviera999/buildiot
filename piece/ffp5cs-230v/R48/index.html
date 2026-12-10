@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R48 · ffp5cs 230 V · buildiot n³</title>
+<meta name="description" content="Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).">
+<link rel="icon" href="/img/logos/n3-ffp5cs-230v.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/glossaire.css">
+
+<link rel="stylesheet" href="/css/imprimer.css" media="print">
+</head>
+<body data-guide="ffp5cs-230v">
+<header class="entete">
+  <div class="in">
+    <a class="marque" href="/">
+      <img src="/img/logos/n3-ffp5cs-230v.png" alt="Logo n³" width="36" height="39">
+      <span><b>buildiot</b><span>Guides de soudure n3-universal</span></span>
+    </a>
+    
+    
+    <nav aria-label="Modes">
+      <a href="/souder/" aria-current="page">Souder</a>
+      <a href="/imprimer/" >Imprimer</a>
+      <a href="/composants/" >Composants</a>
+      <a href="/explorer/" >Explorer</a>
+      
+      <a href="/glossaire/" >Glossaire</a>
+    </nav>
+    
+    
+<link rel="stylesheet" href="/css/compte.css">
+<div class="connexion" id="connexion" data-api="https://foretmap.olution.info" hidden>
+  <div data-hors>
+    <button type="button" class="btn connexion-bouton" data-action="connecter">Se connecter avec ForêtMap</button>
+  </div>
+  <div data-dedans hidden>
+    <span class="connexion-nom" title="Connecté avec ForêtMap : l'avancement des cartes se synchronise"><span class="connexion-temoin" aria-hidden="true"></span><span data-prenom></span></span>
+    <a class="connexion-lien" href="/compte/cartes/" data-enseignant hidden>Cartes</a>
+    <button type="button" class="connexion-lien" data-action="deconnecter">Se déconnecter</button>
+  </div>
+  <form data-code hidden>
+    <label for="connexion-code">Code de double authentification</label>
+    <input id="connexion-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+    <button type="submit" class="btn">Valider</button>
+    <button type="button" class="connexion-lien" data-action="annuler-code">Annuler</button>
+  </form>
+  <p class="connexion-message" data-message role="status" hidden></p>
+</div>
+<script defer src="/js/compte.js"></script>
+
+  </div>
+</header>
+<main class="page" id="contenu">
+<link rel="stylesheet" href="/css/piece.css">
+<article class="fiche" data-ref="R48">
+  <p class="fiche-fil"><a href="/souder/ffp5cs-230v/">← Revenir au mode Souder</a> · <a href="/piece/ffp5cs-230v/">Toutes les pièces ffp5cs 230 V</a></p>
+
+  <header class="carnet fiche-tete">
+    <h1><span class="fiche-ref">R48</span> <span class="fiche-valeur">10k</span> <span class="fiche-valeur-tol tol-tolerant">(tolérant : 4,7–47 kΩ [estimé])</span></h1>
+    <p class="fiche-infos">
+      <a class="gl" href="/glossaire/#ffp5cs-230v" data-gl="ffp5cs-230v">ffp5cs 230 V</a> · <a href="/guide/ffp5cs-230v/#etape-1">étape 1 : Résistances et diodes</a>
+    </p>
+    <p class="fiche-etiquettes">
+      
+      <span class="etiquette fiche-alim"><a class="gl" href="/glossaire/#alimentation" data-gl="alimentation">alimentation</a></span>
+      
+    </p>
+    
+    
+    <div class="fiche-tolerance tol-tolerant">
+      <p><span class="etiquette tol-tolerant">Valeur tolérante</span>
+        <span class="fiche-tol-legende">Une valeur voisine, dans la plage ci-dessous, fait le même travail.</span></p>
+      <p><b>Plage acceptée :</b> 4,7–47 kΩ <span class="preuve">estimé</span></p>
+            <p><b><a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">Bagues</a> de la valeur posée</b> (4 <a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">bagues</a>, 5 %) : marron, noir, orange, or.</p>
+    </div>
+    
+    <details class="alt fiche-alt"><summary>Alternatives</summary><p>12 kΩ (bonne), 8,2 kΩ (bonne), 6,8 kΩ (correcte), 15 kΩ (correcte), 5,6 kΩ (correcte) [estimé]</p><p><small>bonne = équivalente ou voisine de la valeur posée ; correcte = convient, avec la réserve écrite ; limite = au bord de la plage ou à défaut ; à éviter = déconseillée.</small></p></details>
+  </header>
+
+
+  <section class="carnet fiche-generique">
+    <h2>À quoi sert R48 ?</h2>
+    <p>R48 est une <a class="gl" href="/glossaire/#resistance" data-gl="resistance">résistance</a> de 10 kΩ (tolérant : 4,7–47 kΩ <span class="preuve">estimé</span>). Elle relie l'entrée de <a class="gl" href="/glossaire/#commande" data-gl="commande">commande</a> (la « base ») du petit <a class="gl" href="/glossaire/#transistor" data-gl="transistor">transistor</a> Q8 à la <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a> : c'est un rappel à la masse. Elle garde Q8 éteint tant que la <a class="gl" href="/glossaire/#broche" data-gl="broche">broche</a> de commande du <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a> ne dit rien. Sur ffp5cs, les <a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteurs</a> restent toujours alimentés, mais R48 se pose quand même, car la carte est la même pour tous les profils. Valeur tolérante : elle doit rester bien plus grande que R34 (1 kΩ) et tenir la base de Q8 à la masse, donc une valeur voisine convient <span class="preuve">estimé</span>.</p>
+
+  </section>
+
+  
+  <aside class="fiche-avertissement" aria-label="Avertissement du guide">
+    <h2>Pièce d'alimentation : l'avertissement du guide</h2>
+    <p><strong>Règle.</strong> Si une <a class="gl" href="/glossaire/#piece-d-alimentation" data-gl="piece-d-alimentation">pièce d'alimentation</a> est dans la liste « <a class="gl" href="/glossaire/#a-reprendre" data-gl="a-reprendre">À reprendre</a> », <strong>la <a class="gl" href="/glossaire/#mise-sous-tension" data-gl="mise-sous-tension">mise sous tension</a> est interdite</strong>. Pas de source branchée, pas de <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a> enfiché, pas d'<a class="gl" href="/glossaire/#usb" data-gl="usb">USB</a>. La liste ci-dessous est une proposition à valider.</p>
+
+    
+    <h3>Le 230 V : ce que tu fais, ce que tu ne fais pas (ffp5cs 230 V)</h3>
+    <p><strong>Il n'y a aucun <a class="gl" href="/glossaire/#secteur-230v" data-gl="secteur-230v">230 V</a> sur la carte.</strong> Le <a class="gl" href="/glossaire/#secteur-230v" data-gl="secteur-230v">230 V</a> ne passe que par les contacts des <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">modules relais</a>, qui sont hors de la carte, dans un <a class="gl" href="/glossaire/#coffret" data-gl="coffret">coffret isolant</a> fermé.</p>
+<ul>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span><strong>Tu ne câbles jamais de <a class="gl" href="/glossaire/#secteur-230v" data-gl="secteur-230v">230 V</a>.</strong> Ni toi, ni un autre élève. C'est un adulte compétent qui le fait, une fois ta carte terminée et contrôlée.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Toi, tu soudes la carte. Tu visses seulement des fils de <a class="gl" href="/glossaire/#commande" data-gl="commande">commande</a> en 0 / 3,3 V et 5 V sur les <a class="gl" href="/glossaire/#bornier" data-gl="bornier">borniers</a> des canaux.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Le <a class="gl" href="/glossaire/#secteur-230v" data-gl="secteur-230v">230 V</a> est protégé en amont (<a class="gl" href="/glossaire/#fusible-lame" data-gl="fusible-lame">fusible</a> ou disjoncteur, <a class="gl" href="/glossaire/#differentiel-30ma" data-gl="differentiel-30ma">différentiel 30 mA</a>). La carte ne protège aucune charge.</li>
+</ul>
+<aside class="olu"><img class="olu-portrait" src="/img/olu/grave.png" alt="Olu grave" width="96" height="119" loading="lazy"><div class="olu-texte"><b class="olu-nom">Olu</b>
+<p>Consigne : la carte reste hors <a class="gl" href="/glossaire/#tension" data-gl="tension">tension</a> tant que tu n'as pas fini les <a class="gl" href="/glossaire/#controles" data-gl="controles">contrôles</a>. Le <a class="gl" href="/glossaire/#secteur-230v" data-gl="secteur-230v">230 V</a> n'est jamais près de ton <a class="gl" href="/glossaire/#fer-a-souder" data-gl="fer-a-souder">fer à souder</a>.</p>
+</div></aside>
+
+    
+    <h3>Les cavaliers de ffp5cs 230 V (ffp5cs 230 V)</h3>
+    <p>Les <a class="gl" href="/glossaire/#embase" data-gl="embase">embases</a> de <a class="gl" href="/glossaire/#jp1" data-gl="jp1">JP1</a>, JP5 à JP10 et JP13 à <a class="gl" href="/glossaire/#jp22" data-gl="jp22">JP22</a> se soudent toutes. Les <a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">capuchons</a> se posent selon ce tableau, à la dernière étape.</p>
+<div class="tableau"><table>
+<thead>
+<tr>
+<th>Cavalier</th>
+<th>Position</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JP1</td>
+<td>fermé (1-2)</td>
+<td>le <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> <a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteurs</a> et <a class="gl" href="/glossaire/#servo" data-gl="servo">servos</a> reste alimenté en permanence</td>
+</tr>
+<tr>
+<td>JP13, JP14, JP15</td>
+<td>fermés (1-2)</td>
+<td>les <a class="gl" href="/glossaire/#pont-d-echo" data-gl="pont-d-echo">ponts d'écho</a> des trois <a class="gl" href="/glossaire/#sonde" data-gl="sonde">sondes</a> <a class="gl" href="/glossaire/#hc-sr04" data-gl="hc-sr04">HC-SR04</a> sont en circuit</td>
+</tr>
+<tr>
+<td>JP20</td>
+<td>fermé (1-2)</td>
+<td>le <a class="gl" href="/glossaire/#bas-de-pont" data-gl="bas-de-pont">bas de pont</a> de la cellule de lumière sur J12 est en circuit</td>
+</tr>
+<tr>
+<td>JP5 à JP10</td>
+<td><a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a></td>
+<td><a class="gl" href="/glossaire/#auto" data-gl="auto">AUTO</a> : le <a class="gl" href="/glossaire/#firmware" data-gl="firmware">firmware</a> <a class="gl" href="/glossaire/#commande" data-gl="commande">commande</a> les <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a>. Un cavalier force un <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a>, sans le <a class="gl" href="/glossaire/#firmware" data-gl="firmware">firmware</a>.</td>
+</tr>
+<tr>
+<td>JP16 à JP19, JP21</td>
+<td>sans cavalier</td>
+<td><a class="gl" href="/glossaire/#sans-objet" data-gl="sans-objet">sans objet</a> sur ffp5cs</td>
+</tr>
+<tr>
+<td>JP22</td>
+<td><strong>à décider après une mesure du bloc</strong></td>
+<td>voir ci-dessous</td>
+</tr>
+</tbody>
+</table></div>
+<p>JP7 (chauffage) et JP10 (AUX2) n'ont jamais de cavalier en position 1-2 : la <a class="gl" href="/glossaire/#broche" data-gl="broche">broche</a> 1 n'est pas câblée et on ne force pas un chauffage. Une barrette sans capuchon est une position valide, pas un oubli.</p>
+
+    
+    <h3>Sécurité (ffp5cs 230 V)</h3>
+    <ul>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Le <a class="gl" href="/glossaire/#jack" data-gl="jack">jack</a> J2 reçoit du <strong>5 V</strong> seulement. Un <a class="gl" href="/glossaire/#pas-de-12v" data-gl="pas-de-12v">bloc 12 V</a> a la même fiche : lis l'étiquette avant de brancher.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Le bloc ne se branche qu'après les <a class="gl" href="/glossaire/#controles" data-gl="controles">contrôles</a> du Guide commun : C1 à C7 d'abord, carte débranchée ; puis le bloc est branché pour C8 et C9, sous la <a class="gl" href="/glossaire/#adulte-encadrant" data-gl="adulte-encadrant">surveillance d'un adulte</a>.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Jamais deux sources 5 V en même temps (J1 et J2 ensemble, ou bloc et <a class="gl" href="/glossaire/#usb" data-gl="usb">USB</a> sans <a class="gl" href="/glossaire/#jp22" data-gl="jp22">JP22</a> ôté).</li>
+</ul>
+
+    
+    <p class="fiche-renvoi">La liste dont parle la règle est dans le guide commun. Voir le <a href="/guide/commun/#8-pieces-d-alimentation-et-page-a-reprendre">guide commun, section « 8. Pièces d&#39;alimentation et page « À reprendre » »</a> et l'<a href="/guide/ffp5cs-230v/#ouverture-ce-que-tu-poses-sur-ffp5cs-230-v">ouverture du guide ffp5cs 230 V</a>.</p>
+  </aside>
+  
+
+  <details class="carnet fiche-plus-loin">
+    <summary>Pour aller plus loin</summary>
+    <div class="fiche-plus-loin-corps">
+      <p><strong>À quoi elle est reliée.</strong> Une <a class="gl" href="/glossaire/#patte" data-gl="patte">patte</a> de R48 va à <code>GATE_B</code>, la base de Q8, juste après R34. L'autre patte va à la <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a> (<code>GND</code>). Q8 est relié à la grille de Q7, que R35 tire vers le <code>+5V</code>.</p>
+<p><strong>Sur ffp5cs.</strong> Le <a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">cavalier</a> <a class="gl" href="/glossaire/#jp1" data-gl="jp1">JP1</a> est fermé en 1-2 : il court-circuite Q7, donc le <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> des <a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteurs</a> est alimenté en permanence quoi que fasse Q8. D'après les notes de conception, le <a class="gl" href="/glossaire/#firmware" data-gl="firmware">firmware</a> ffp5cs ne pilote pas la <a class="gl" href="/glossaire/#broche" data-gl="broche">broche</a> <code>GATE</code> aujourd'hui : elle flotterait sans R48, qui garde donc Q8 éteint.</p>
+<p><strong>Pourquoi elle compte quand même.</strong> Le guide commun la classe parmi les <a class="gl" href="/glossaire/#piece-d-alimentation" data-gl="piece-d-alimentation">pièces d'alimentation</a> sur les quatre profils. Si JP1 est un jour ôté, R48 garantit que le rail est coupé tant que le <a class="gl" href="/glossaire/#firmware" data-gl="firmware">firmware</a> ne le demande pas, comme sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a> et <a class="gl" href="/glossaire/#n3pp" data-gl="n3pp">n3pp</a>.</p>
+<p><strong>Pourquoi 10 kΩ.</strong> Elle est dix fois plus grande que R34 : elle ne détourne presque rien du <a class="gl" href="/glossaire/#courant" data-gl="courant">courant</a> de <a class="gl" href="/glossaire/#commande" data-gl="commande">commande</a>, et tient quand même la base à la masse face aux petites fuites.</p>
+<p><strong><a class="gl" href="/glossaire/#precise-tolerante" data-gl="precise-tolerante">Précise ou tolérante</a> ?</strong> Tolérante. R48 doit rester nettement plus grande que R34, pour ne pas détourner le courant de commande de Q8, tout en tenant sa base à la masse face aux petites fuites. Toute valeur de 4,7–47 kΩ convient <span class="preuve">estimé</span>.</p>
+
+      
+      <h3>Brochage (données de la carte)</h3>
+      <div class="tableau"><table class="fiche-nets">
+        <thead><tr><th>Pastille</th><th>Reliée à</th></tr></thead>
+        <tbody><tr><td>1</td><td><code>GATE_B</code></td></tr><tr><td>2</td><td><code>GND</code></td></tr></tbody>
+      </table></div>
+      
+      <p class="fiche-donnees"><a class="gl" href="/glossaire/#empreinte" data-gl="empreinte">Empreinte</a> <code>R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</code></p>
+    </div>
+  </details>
+
+  
+  <nav class="carnet fiche-voir" aria-label="Voir aussi">
+    <h2>Voir aussi</h2>
+    <ul><li><a href="/piece/ffp5cs-230v/Q8/"><b>Q8</b> BC337-40</a></li><li><a href="/piece/ffp5cs-230v/Q7/"><b>Q7</b> IRF4905</a></li><li><a href="/piece/ffp5cs-230v/R34/"><b>R34</b> 1k <small class="tol-tolerant">(tolérant : 470 Ω–4,7 kΩ [estimé])</small></a></li><li><a href="/piece/ffp5cs-230v/R35/"><b>R35</b> 100k <small class="tol-tolerant">(tolérant : 47–220 kΩ [estimé])</small></a></li><li><a href="/piece/ffp5cs-230v/U1/"><b>U1</b> LD1117V33</a></li><li><a href="/piece/ffp5cs-230v/JP1/"><b>JP1</b> Jumper BYPASS</a></li></ul>
+  </nav>
+  
+
+  
+  <figure class="carnet fiche-pastille">
+    <a href="/guide/ffp5cs-230v/#etape-1">
+      <img src="/img/ffp5cs-230v/etape-1-resistances-diodes-800.webp" alt="Image de l'étape 1 : Résistances et diodes" width="800" height="309" loading="lazy">
+    </a>
+    <figcaption>R48 se pose à l'étape 1. <a href="/guide/ffp5cs-230v/#etape-1">Ouvrir l'étape dans le guide</a></figcaption>
+  </figure>
+  
+
+  <p class="fiche-retour"><a class="btn plein grand" href="/souder/ffp5cs-230v/">Revenir au mode Souder</a></p>
+</article>
+
+</main>
+<footer class="pied">
+  <div class="in">
+    Carte n3-universal rev 0.3.0 ·
+    données <code>oliviera999/n3_firmwires</code> @ f84a971 (2026-12-09) ·
+    projet n³, lycée Lyautey.
+    Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
+  </div>
+</footer>
+<script src="/js/habillage.js" defer></script>
+<script src="/js/glossaire.js" defer></script>
+
+</body>
+</html>

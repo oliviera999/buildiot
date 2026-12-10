@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R38 · msp1 · buildiot n³</title>
+<meta name="description" content="Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).">
+<link rel="icon" href="/img/logos/n3-msp1.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/glossaire.css">
+
+<link rel="stylesheet" href="/css/imprimer.css" media="print">
+</head>
+<body data-guide="msp1">
+<header class="entete">
+  <div class="in">
+    <a class="marque" href="/">
+      <img src="/img/logos/n3-msp1.png" alt="Logo n³" width="36" height="39">
+      <span><b>buildiot</b><span>Guides de soudure n3-universal</span></span>
+    </a>
+    
+    
+    <nav aria-label="Modes">
+      <a href="/souder/" aria-current="page">Souder</a>
+      <a href="/imprimer/" >Imprimer</a>
+      <a href="/composants/" >Composants</a>
+      <a href="/explorer/" >Explorer</a>
+      
+      <a href="/glossaire/" >Glossaire</a>
+    </nav>
+    
+    
+<link rel="stylesheet" href="/css/compte.css">
+<div class="connexion" id="connexion" data-api="https://foretmap.olution.info" hidden>
+  <div data-hors>
+    <button type="button" class="btn connexion-bouton" data-action="connecter">Se connecter avec ForêtMap</button>
+  </div>
+  <div data-dedans hidden>
+    <span class="connexion-nom" title="Connecté avec ForêtMap : l'avancement des cartes se synchronise"><span class="connexion-temoin" aria-hidden="true"></span><span data-prenom></span></span>
+    <a class="connexion-lien" href="/compte/cartes/" data-enseignant hidden>Cartes</a>
+    <button type="button" class="connexion-lien" data-action="deconnecter">Se déconnecter</button>
+  </div>
+  <form data-code hidden>
+    <label for="connexion-code">Code de double authentification</label>
+    <input id="connexion-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+    <button type="submit" class="btn">Valider</button>
+    <button type="button" class="connexion-lien" data-action="annuler-code">Annuler</button>
+  </form>
+  <p class="connexion-message" data-message role="status" hidden></p>
+</div>
+<script defer src="/js/compte.js"></script>
+
+  </div>
+</header>
+<main class="page" id="contenu">
+<link rel="stylesheet" href="/css/piece.css">
+<article class="fiche" data-ref="R38">
+  <p class="fiche-fil"><a href="/souder/msp1/">← Revenir au mode Souder</a> · <a href="/piece/msp1/">Toutes les pièces msp1</a></p>
+
+  <header class="carnet fiche-tete">
+    <h1><span class="fiche-ref">R38</span> <span class="fiche-valeur">100k</span> <span class="fiche-valeur-tol tol-precis">(précis : 100 kΩ ±1 % conseillé [calculé])</span></h1>
+    <p class="fiche-infos">
+      <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a> · <a href="/guide/msp1/#etape-1">étape 1 : Résistances et diodes</a>
+    </p>
+    <p class="fiche-etiquettes">
+      
+      
+      <span class="etiquette fiche-neutre">sans sens</span>
+    </p>
+    
+    
+    <div class="fiche-tolerance tol-precis">
+      <p><span class="etiquette tol-precis">Valeur précise</span>
+        <span class="fiche-tol-legende">Respecte cette valeur : c'est elle, ou le rapport avec une autre <a class="gl" href="/glossaire/#resistance" data-gl="resistance">résistance</a>, qui fixe une mesure ou une <a class="gl" href="/glossaire/#tension" data-gl="tension">tension</a>.</span></p>
+      <p><b>À respecter :</b> 100 kΩ ±1 % conseillé <span class="preuve">calculé</span></p>
+            <p><b><a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">Bagues</a> de la valeur posée</b> (4 <a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">bagues</a>, 5 %) : marron, noir, jaune, or. <b>En 1 %</b> (5 <a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">bagues</a>) : marron, noir, noir, orange, marron.</p>
+    </div>
+    
+    <details class="alt fiche-alt"><summary>Alternatives</summary><p>aucune valeur voisine ; une résistance à 5 % marche aussi, avec une erreur plus grande (5 % au lieu de 1 %) [calculé]</p></details>
+  </header>
+
+
+  <section class="carnet fiche-generique">
+    <h2>À quoi sert R38 ?</h2>
+    <p>R38 est une <a class="gl" href="/glossaire/#resistance" data-gl="resistance">résistance</a> de 100 kΩ (précis : 100 kΩ ±1 % conseillé <span class="preuve">calculé</span>). Avec R58, elle forme un « <a class="gl" href="/glossaire/#pont-diviseur" data-gl="pont-diviseur">diviseur de tension</a> » : un pont de deux résistances qui ramène la <a class="gl" href="/glossaire/#tension" data-gl="tension">tension</a> de la cellule pleine (4,2 V <span class="preuve">estimé</span>) à la moitié, pour que l'<a class="gl" href="/glossaire/#adc" data-gl="adc">entrée analogique</a> du <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a> puisse la mesurer. R38 est la résistance du haut. Une résistance n'a pas de sens. Valeur précise : le pont R38 / R58 doit diviser exactement par deux, donc on garde 100 kΩ, de préférence à 1 % ; à 5 %, le rapport peut être faussé de 5 %, soit environ 0,2 V sur une cellule à 4,2 V <span class="preuve">calculé</span>.</p>
+
+  </section>
+
+  
+
+  <details class="carnet fiche-plus-loin">
+    <summary>Pour aller plus loin</summary>
+    <div class="fiche-plus-loin-corps">
+      <p><strong>À quoi elle est reliée.</strong> Une <a class="gl" href="/glossaire/#patte" data-gl="patte">patte</a> de R38 va à <code>VBAT_SENSE</code>, le plus de la cellule <a class="gl" href="/glossaire/#pile-18650" data-gl="pile-18650">18650</a> amené par le <a class="gl" href="/glossaire/#bornier" data-gl="bornier">bornier</a> J25. L'autre va à <code>VBAT_DIV</code>, la <a class="gl" href="/glossaire/#broche" data-gl="broche">broche</a> du milieu du <a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">cavalier</a> <a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a>, d'où part R49 vers l'entrée <code>ADC_VBAT</code>.</p>
+<p><strong>Comment ça marche.</strong> <a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a> est en 2-3 sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a> : il relie <code>VBAT_DIV</code> à R58 (100 kΩ), qui descend à la <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a>. Les deux <a class="gl" href="/glossaire/#resistance" data-gl="resistance">résistances</a> sont égales, donc la <a class="gl" href="/glossaire/#tension" data-gl="tension">tension</a> est divisée par deux : 4,2 V à la cellule donnent 2,10 V à l'entrée <span class="preuve">calculé</span>. Le pont reste branché en permanence : il tire environ 21 µA de la cellule pleine <span class="preuve">calculé</span>, négligeable pour la veille.</p>
+<p><strong>Sans elle.</strong> La cellule ne serait plus reliée à l'entrée : R58 tirerait l'entrée à la masse et la lecture tomberait vers zéro. Et l'entrée du <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a> ne doit pas voir plus de 3,3 V.</p>
+<p><strong>Pourquoi 100 kΩ.</strong> Le pont est le même sur les profils. Sa pleine échelle sur msp1 est d'environ 6,2 V <span class="preuve">simulé</span>, bien au-dessus des 4,2 V de la cellule. Une grande valeur limite le <a class="gl" href="/glossaire/#courant" data-gl="courant">courant</a> permanent. Le clamp D11 protège l'entrée si une tension trop haute arrive par erreur sur J25.</p>
+<p><strong>Attention.</strong> Le <a class="gl" href="/glossaire/#panneau-solaire" data-gl="panneau-solaire">panneau</a> ne se branche jamais sur J25 : J25 lit la tension de la pile, il ne la charge pas. La <a class="gl" href="/glossaire/#diode" data-gl="diode">diode</a> D11 limite les dégâts d'une erreur, elle ne l'autorise pas.</p>
+<p><strong><a class="gl" href="/glossaire/#precise-tolerante" data-gl="precise-tolerante">Précise ou tolérante</a> ?</strong> Précise. Le <a class="gl" href="/glossaire/#firmware" data-gl="firmware">firmware</a> suppose que le pont divise par deux : R38 doit rester égale à R58, donc on garde 100 kΩ, de préférence à 1 %. Avec des résistances à 5 %, le rapport peut être faussé de 5 % au pire ; avec du 1 %, de 1 % seulement <span class="preuve">calculé</span>. Sur une cellule pleine à 4,2 V, 5 % représentent environ 0,2 V <span class="preuve">calculé</span>. Une résistance à 1 % a cinq <a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">bagues</a>, la dernière est marron : marron-noir-noir-orange-marron pour 100 kΩ.</p>
+
+      
+      <h3>Brochage (données de la carte)</h3>
+      <div class="tableau"><table class="fiche-nets">
+        <thead><tr><th>Pastille</th><th>Reliée à</th></tr></thead>
+        <tbody><tr><td>1</td><td><code>VBAT_SENSE</code></td></tr><tr><td>2</td><td><code>VBAT_DIV</code></td></tr></tbody>
+      </table></div>
+      
+      <p class="fiche-donnees"><a class="gl" href="/glossaire/#empreinte" data-gl="empreinte">Empreinte</a> <code>R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</code></p>
+    </div>
+  </details>
+
+  
+  <nav class="carnet fiche-voir" aria-label="Voir aussi">
+    <h2>Voir aussi</h2>
+    <ul><li><a href="/piece/msp1/R58/"><b>R58</b> 100k <small class="tol-precis">(précis : 100 kΩ ±1 % conseillé, quand JP12 est en 2-3 [calculé])</small></a></li><li><a href="/piece/msp1/R39/"><b>R39</b> 18k <small class="tol-tolerant">(tolérant : toute valeur, hors circuit, quand JP12 est en 2-3 [calculé])</small></a></li><li><a href="/piece/msp1/R49/"><b>R49</b> 1k <small class="tol-tolerant">(tolérant : 470 Ω–2,2 kΩ [estimé])</small></a></li><li><a href="/piece/msp1/JP12/"><b>JP12</b> Jumper profil</a></li><li><a href="/piece/msp1/J25/"><b>J25</b> Bornier_5.08</a></li><li><a href="/piece/msp1/D11/"><b>D11</b> BAT85</a></li></ul>
+  </nav>
+  
+
+  
+  <figure class="carnet fiche-pastille">
+    <a href="/guide/msp1/#etape-1">
+      <img src="/img/msp1/etape-1-resistances-diodes-800.webp" alt="Image de l'étape 1 : Résistances et diodes" width="800" height="309" loading="lazy">
+    </a>
+    <figcaption>R38 se pose à l'étape 1. <a href="/guide/msp1/#etape-1">Ouvrir l'étape dans le guide</a></figcaption>
+  </figure>
+  
+
+  <p class="fiche-retour"><a class="btn plein grand" href="/souder/msp1/">Revenir au mode Souder</a></p>
+</article>
+
+</main>
+<footer class="pied">
+  <div class="in">
+    Carte n3-universal rev 0.3.0 ·
+    données <code>oliviera999/n3_firmwires</code> @ f84a971 (2026-12-09) ·
+    projet n³, lycée Lyautey.
+    Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
+  </div>
+</footer>
+<script src="/js/habillage.js" defer></script>
+<script src="/js/glossaire.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imprimer · buildiot n³</title>
+<meta name="description" content="Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).">
+<link rel="icon" href="/img/logos/n3-commun.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/glossaire.css">
+
+<link rel="stylesheet" href="/css/imprimer.css" media="print">
+</head>
+<body data-guide="commun">
+<header class="entete">
+  <div class="in">
+    <a class="marque" href="/">
+      <img src="/img/logos/n3-commun.png" alt="Logo n³" width="36" height="39">
+      <span><b>buildiot</b><span>Guides de soudure n3-universal</span></span>
+    </a>
+    
+    
+    <nav aria-label="Modes">
+      <a href="/souder/" >Souder</a>
+      <a href="/imprimer/" aria-current="page">Imprimer</a>
+      <a href="/composants/" >Composants</a>
+      <a href="/explorer/" >Explorer</a>
+      
+      <a href="/glossaire/" >Glossaire</a>
+    </nav>
+    
+    
+<link rel="stylesheet" href="/css/compte.css">
+<div class="connexion" id="connexion" data-api="https://foretmap.olution.info" hidden>
+  <div data-hors>
+    <button type="button" class="btn connexion-bouton" data-action="connecter">Se connecter avec ForêtMap</button>
+  </div>
+  <div data-dedans hidden>
+    <span class="connexion-nom" title="Connecté avec ForêtMap : l'avancement des cartes se synchronise"><span class="connexion-temoin" aria-hidden="true"></span><span data-prenom></span></span>
+    <a class="connexion-lien" href="/compte/cartes/" data-enseignant hidden>Cartes</a>
+    <button type="button" class="connexion-lien" data-action="deconnecter">Se déconnecter</button>
+  </div>
+  <form data-code hidden>
+    <label for="connexion-code">Code de double authentification</label>
+    <input id="connexion-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+    <button type="submit" class="btn">Valider</button>
+    <button type="button" class="connexion-lien" data-action="annuler-code">Annuler</button>
+  </form>
+  <p class="connexion-message" data-message role="status" hidden></p>
+</div>
+<script defer src="/js/compte.js"></script>
+
+  </div>
+</header>
+<main class="page" id="contenu">
+<h1>Imprimer un guide</h1>
+<p>Chaque guide existe en page à lire et en PDF A4 à imprimer. Le PDF est fabriqué à partir des mêmes données que le site : mêmes étapes, même ordre, mêmes avertissements. Les cases ☐ se cochent au crayon.</p>
+<div class="tuiles">
+
+  <div class="tuile" data-guide="commun">
+    <img src="/img/logos/n3-commun.png" alt="" width="48" height="52">
+    <span><b>Guide commun</b>
+      <span class="actions-tuile"><a class="lien-pastille" href="/pdf/guide-commun.pdf">PDF<span class="sr"> : Guide commun</span></a><a class="lien-pastille" href="/guide/commun/">Lire en ligne<span class="sr"> : Guide commun</span></a></span></span>
+  </div>
+
+  <div class="tuile" data-guide="msp1">
+    <img src="/img/logos/n3-msp1.png" alt="" width="48" height="52">
+    <span><b><a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a></b>
+      <span class="actions-tuile"><a class="lien-pastille" href="/pdf/guide-msp1.pdf">PDF<span class="sr"> : msp1</span></a><a class="lien-pastille" href="/guide/msp1/">Lire en ligne<span class="sr"> : msp1</span></a></span></span>
+  </div>
+
+  <div class="tuile" data-guide="n3pp">
+    <img src="/img/logos/n3-n3pp.png" alt="" width="48" height="52">
+    <span><b><a class="gl" href="/glossaire/#n3pp" data-gl="n3pp">n3pp</a></b>
+      <span class="actions-tuile"><a class="lien-pastille" href="/pdf/guide-n3pp.pdf">PDF<span class="sr"> : n3pp</span></a><a class="lien-pastille" href="/guide/n3pp/">Lire en ligne<span class="sr"> : n3pp</span></a></span></span>
+  </div>
+
+  <div class="tuile" data-guide="ffp5cs-230v">
+    <img src="/img/logos/n3-ffp5cs-230v.png" alt="" width="48" height="52">
+    <span><b><a class="gl" href="/glossaire/#ffp5cs-230v" data-gl="ffp5cs-230v">ffp5cs 230 V</a></b>
+      <span class="actions-tuile"><a class="lien-pastille" href="/pdf/guide-ffp5cs-230v.pdf">PDF<span class="sr"> : ffp5cs 230 V</span></a><a class="lien-pastille" href="/guide/ffp5cs-230v/">Lire en ligne<span class="sr"> : ffp5cs 230 V</span></a></span></span>
+  </div>
+
+  <div class="tuile" data-guide="ffp5cs-12v">
+    <img src="/img/logos/n3-ffp5cs-12v.png" alt="" width="48" height="52">
+    <span><b><a class="gl" href="/glossaire/#ffp5cs-12v" data-gl="ffp5cs-12v">ffp5cs 12 V</a></b>
+      <span class="actions-tuile"><a class="lien-pastille" href="/pdf/guide-ffp5cs-12v.pdf">PDF<span class="sr"> : ffp5cs 12 V</span></a><a class="lien-pastille" href="/guide/ffp5cs-12v/">Lire en ligne<span class="sr"> : ffp5cs 12 V</span></a></span></span>
+  </div>
+
+</div>
+<p>Commence toujours par le guide commun : les guides de chaque carte y renvoient pour les gestes et les <a class="gl" href="/glossaire/#controles" data-gl="controles">contrôles</a>.</p>
+
+</main>
+<footer class="pied">
+  <div class="in">
+    Carte n3-universal rev 0.3.0 ·
+    données <code>oliviera999/n3_firmwires</code> @ f84a971 (2026-12-09) ·
+    projet n³, lycée Lyautey.
+    Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
+  </div>
+</footer>
+<script src="/js/habillage.js" defer></script>
+<script src="/js/glossaire.js" defer></script>
+
+</body>
+</html>

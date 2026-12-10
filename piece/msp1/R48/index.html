@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R48 · msp1 · buildiot n³</title>
+<meta name="description" content="Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).">
+<link rel="icon" href="/img/logos/n3-msp1.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/glossaire.css">
+
+<link rel="stylesheet" href="/css/imprimer.css" media="print">
+</head>
+<body data-guide="msp1">
+<header class="entete">
+  <div class="in">
+    <a class="marque" href="/">
+      <img src="/img/logos/n3-msp1.png" alt="Logo n³" width="36" height="39">
+      <span><b>buildiot</b><span>Guides de soudure n3-universal</span></span>
+    </a>
+    
+    
+    <nav aria-label="Modes">
+      <a href="/souder/" aria-current="page">Souder</a>
+      <a href="/imprimer/" >Imprimer</a>
+      <a href="/composants/" >Composants</a>
+      <a href="/explorer/" >Explorer</a>
+      
+      <a href="/glossaire/" >Glossaire</a>
+    </nav>
+    
+    
+<link rel="stylesheet" href="/css/compte.css">
+<div class="connexion" id="connexion" data-api="https://foretmap.olution.info" hidden>
+  <div data-hors>
+    <button type="button" class="btn connexion-bouton" data-action="connecter">Se connecter avec ForêtMap</button>
+  </div>
+  <div data-dedans hidden>
+    <span class="connexion-nom" title="Connecté avec ForêtMap : l'avancement des cartes se synchronise"><span class="connexion-temoin" aria-hidden="true"></span><span data-prenom></span></span>
+    <a class="connexion-lien" href="/compte/cartes/" data-enseignant hidden>Cartes</a>
+    <button type="button" class="connexion-lien" data-action="deconnecter">Se déconnecter</button>
+  </div>
+  <form data-code hidden>
+    <label for="connexion-code">Code de double authentification</label>
+    <input id="connexion-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+    <button type="submit" class="btn">Valider</button>
+    <button type="button" class="connexion-lien" data-action="annuler-code">Annuler</button>
+  </form>
+  <p class="connexion-message" data-message role="status" hidden></p>
+</div>
+<script defer src="/js/compte.js"></script>
+
+  </div>
+</header>
+<main class="page" id="contenu">
+<link rel="stylesheet" href="/css/piece.css">
+<article class="fiche" data-ref="R48">
+  <p class="fiche-fil"><a href="/souder/msp1/">← Revenir au mode Souder</a> · <a href="/piece/msp1/">Toutes les pièces msp1</a></p>
+
+  <header class="carnet fiche-tete">
+    <h1><span class="fiche-ref">R48</span> <span class="fiche-valeur">10k</span> <span class="fiche-valeur-tol tol-tolerant">(tolérant : 4,7–47 kΩ [estimé])</span></h1>
+    <p class="fiche-infos">
+      <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a> · <a href="/guide/msp1/#etape-1">étape 1 : Résistances et diodes</a>
+    </p>
+    <p class="fiche-etiquettes">
+      
+      <span class="etiquette fiche-alim"><a class="gl" href="/glossaire/#alimentation" data-gl="alimentation">alimentation</a></span>
+      
+    </p>
+    
+    
+    <div class="fiche-tolerance tol-tolerant">
+      <p><span class="etiquette tol-tolerant">Valeur tolérante</span>
+        <span class="fiche-tol-legende">Une valeur voisine, dans la plage ci-dessous, fait le même travail.</span></p>
+      <p><b>Plage acceptée :</b> 4,7–47 kΩ <span class="preuve">estimé</span></p>
+            <p><b><a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">Bagues</a> de la valeur posée</b> (4 <a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">bagues</a>, 5 %) : marron, noir, orange, or.</p>
+    </div>
+    
+    <details class="alt fiche-alt"><summary>Alternatives</summary><p>12 kΩ (bonne), 8,2 kΩ (bonne), 6,8 kΩ (correcte), 15 kΩ (correcte), 5,6 kΩ (correcte) [estimé]</p><p><small>bonne = équivalente ou voisine de la valeur posée ; correcte = convient, avec la réserve écrite ; limite = au bord de la plage ou à défaut ; à éviter = déconseillée.</small></p></details>
+  </header>
+
+
+  <section class="carnet fiche-generique">
+    <h2>À quoi sert R48 ?</h2>
+    <p>R48 est une <a class="gl" href="/glossaire/#resistance" data-gl="resistance">résistance</a> de 10 kΩ (tolérant : 4,7–47 kΩ <span class="preuve">estimé</span>). Elle relie l'entrée de <a class="gl" href="/glossaire/#commande" data-gl="commande">commande</a> (la « base ») du petit <a class="gl" href="/glossaire/#transistor" data-gl="transistor">transistor</a> Q8 à la <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a> : c'est un rappel à la masse. Elle garde Q8 éteint tant que la <a class="gl" href="/glossaire/#broche" data-gl="broche">broche</a> <a class="gl" href="/glossaire/#gpio" data-gl="gpio">GPIO13</a> du <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a> ne dit rien, et le <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> des <a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteurs</a> reste alors coupé. Une résistance n'a pas de sens. Valeur tolérante : elle doit rester bien plus grande que R34 (1 kΩ) et tenir la base de Q8 à la masse, donc une valeur voisine convient <span class="preuve">estimé</span>.</p>
+
+  </section>
+
+  
+  <aside class="fiche-avertissement" aria-label="Avertissement du guide">
+    <h2>Pièce d'alimentation : l'avertissement du guide</h2>
+    <p><strong>Règle.</strong> Si une <a class="gl" href="/glossaire/#piece-d-alimentation" data-gl="piece-d-alimentation">pièce d'alimentation</a> est dans la liste « <a class="gl" href="/glossaire/#a-reprendre" data-gl="a-reprendre">À reprendre</a> », <strong>la <a class="gl" href="/glossaire/#mise-sous-tension" data-gl="mise-sous-tension">mise sous tension</a> est interdite</strong>. Pas de source branchée, pas de <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a> enfiché, pas d'<a class="gl" href="/glossaire/#usb" data-gl="usb">USB</a>. La liste ci-dessous est une proposition à valider.</p>
+
+    
+    <h3>Sécurité (msp1)</h3>
+    <ul>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Seule la sortie du <a class="gl" href="/glossaire/#boost" data-gl="boost">boost</a> réglé à <a class="gl" href="/glossaire/#v5-2" data-gl="v5-2">5,2 V</a> va sur J1.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Le <a class="gl" href="/glossaire/#boost" data-gl="boost">boost</a> n'est branché sur J1 qu'après le réglage à <a class="gl" href="/glossaire/#v5-2" data-gl="v5-2">5,2 V</a> et après les <a class="gl" href="/glossaire/#controles" data-gl="controles">contrôles</a> du guide commun : C1 à C7 d'abord, carte débranchée ; puis le <a class="gl" href="/glossaire/#boost" data-gl="boost">boost</a> est branché pour C8 et C9, sous la <a class="gl" href="/glossaire/#adulte-encadrant" data-gl="adulte-encadrant">surveillance d'un adulte</a>.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Le <a class="gl" href="/glossaire/#panneau-solaire" data-gl="panneau-solaire">panneau</a> ne se branche jamais sur J25 : J25 lit la <a class="gl" href="/glossaire/#tension" data-gl="tension">tension</a> de la pile, il ne la charge pas. La <a class="gl" href="/glossaire/#diode" data-gl="diode">diode</a> D11 limite les dégâts d'une erreur, elle ne l'autorise pas.</li>
+</ul>
+
+    
+    <p class="fiche-renvoi">La liste dont parle la règle est dans le guide commun. Voir le <a href="/guide/commun/#8-pieces-d-alimentation-et-page-a-reprendre">guide commun, section « 8. Pièces d&#39;alimentation et page « À reprendre » »</a> et l'<a href="/guide/msp1/#ouverture-ce-que-tu-poses-sur-msp1">ouverture du guide msp1</a>.</p>
+  </aside>
+  
+
+  <details class="carnet fiche-plus-loin">
+    <summary>Pour aller plus loin</summary>
+    <div class="fiche-plus-loin-corps">
+      <p><strong>À quoi elle est reliée.</strong> Une <a class="gl" href="/glossaire/#patte" data-gl="patte">patte</a> de R48 va à <code>GATE_B</code>, la base de Q8, juste après R34. L'autre patte va à la <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a> (<code>GND</code>). Q8 <a class="gl" href="/glossaire/#commande" data-gl="commande">commande</a> la grille de Q7, qui coupe ou rétablit le <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> des <a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteurs</a> <code>+3V3_SW</code>.</p>
+<p><strong>Comment ça marche.</strong> Quand <a class="gl" href="/glossaire/#gpio" data-gl="gpio">GPIO13</a> est à l'<a class="gl" href="/glossaire/#etat-haut-bas" data-gl="etat-haut-bas">état haut</a>, le <a class="gl" href="/glossaire/#courant" data-gl="courant">courant</a> qui traverse R34 entre dans Q8, et R48 n'en détourne qu'une toute petite part, environ 70 µA <span class="preuve">estimé</span>. Quand <a class="gl" href="/glossaire/#gpio" data-gl="gpio">GPIO13</a> flotte (démarrage, réinitialisation, <a class="gl" href="/glossaire/#mode-sommeil" data-gl="mode-sommeil">sommeil</a> profond du <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a>), R48 ramène la base à la masse : Q8 se bloque, R35 remonte la grille de Q7, le rail reste coupé.</p>
+<p><strong>Sans elle.</strong> Une base laissée « en l'air » capte le <a class="gl" href="/glossaire/#bruit-parasites" data-gl="bruit-parasites">bruit</a> : Q8 pourrait conduire au hasard, et les capteurs seraient alimentés pendant le <a class="gl" href="/glossaire/#mode-sommeil" data-gl="mode-sommeil">sommeil</a>. R48 compte comme <a class="gl" href="/glossaire/#piece-d-alimentation" data-gl="piece-d-alimentation">pièce d'alimentation</a> parce qu'elle garantit l'état éteint par défaut. C'est la même idée que le rappel à la masse des <a class="gl" href="/glossaire/#canal-relais" data-gl="canal-relais">canaux de relais</a>.</p>
+<p><strong>Pourquoi 10 kΩ.</strong> Elle est dix fois plus grande que R34, donc elle laisse presque tout le courant aller à la base de Q8. Et elle est assez petite pour tenir la base à la masse face aux petites fuites.</p>
+<p><strong><a class="gl" href="/glossaire/#precise-tolerante" data-gl="precise-tolerante">Précise ou tolérante</a> ?</strong> Tolérante. R48 doit rester nettement plus grande que R34, pour ne pas détourner le courant de commande de Q8, tout en tenant sa base à la masse face aux petites fuites. Toute valeur de 4,7–47 kΩ convient <span class="preuve">estimé</span>.</p>
+
+      
+      <h3>Brochage (données de la carte)</h3>
+      <div class="tableau"><table class="fiche-nets">
+        <thead><tr><th>Pastille</th><th>Reliée à</th></tr></thead>
+        <tbody><tr><td>1</td><td><code>GATE_B</code></td></tr><tr><td>2</td><td><code>GND</code></td></tr></tbody>
+      </table></div>
+      
+      <p class="fiche-donnees"><a class="gl" href="/glossaire/#empreinte" data-gl="empreinte">Empreinte</a> <code>R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</code></p>
+    </div>
+  </details>
+
+  
+  <nav class="carnet fiche-voir" aria-label="Voir aussi">
+    <h2>Voir aussi</h2>
+    <ul><li><a href="/piece/msp1/Q8/"><b>Q8</b> BC337-40</a></li><li><a href="/piece/msp1/Q7/"><b>Q7</b> IRF4905</a></li><li><a href="/piece/msp1/R34/"><b>R34</b> 1k <small class="tol-tolerant">(tolérant : 470 Ω–4,7 kΩ [estimé])</small></a></li><li><a href="/piece/msp1/R35/"><b>R35</b> 100k <small class="tol-tolerant">(tolérant : 47–220 kΩ [estimé])</small></a></li><li><a href="/piece/msp1/U1/"><b>U1</b> LD1117V33</a></li><li><a href="/piece/msp1/JP1/"><b>JP1</b> Jumper BYPASS</a></li></ul>
+  </nav>
+  
+
+  
+  <figure class="carnet fiche-pastille">
+    <a href="/guide/msp1/#etape-1">
+      <img src="/img/msp1/etape-1-resistances-diodes-800.webp" alt="Image de l'étape 1 : Résistances et diodes" width="800" height="309" loading="lazy">
+    </a>
+    <figcaption>R48 se pose à l'étape 1. <a href="/guide/msp1/#etape-1">Ouvrir l'étape dans le guide</a></figcaption>
+  </figure>
+  
+
+  <p class="fiche-retour"><a class="btn plein grand" href="/souder/msp1/">Revenir au mode Souder</a></p>
+</article>
+
+</main>
+<footer class="pied">
+  <div class="in">
+    Carte n3-universal rev 0.3.0 ·
+    données <code>oliviera999/n3_firmwires</code> @ f84a971 (2026-12-09) ·
+    projet n³, lycée Lyautey.
+    Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
+  </div>
+</footer>
+<script src="/js/habillage.js" defer></script>
+<script src="/js/glossaire.js" defer></script>
+
+</body>
+</html>

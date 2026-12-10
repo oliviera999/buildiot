@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H2 · n3pp · buildiot n³</title>
+<meta name="description" content="Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).">
+<link rel="icon" href="/img/logos/n3-n3pp.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/glossaire.css">
+
+<link rel="stylesheet" href="/css/imprimer.css" media="print">
+</head>
+<body data-guide="n3pp">
+<header class="entete">
+  <div class="in">
+    <a class="marque" href="/">
+      <img src="/img/logos/n3-n3pp.png" alt="Logo n³" width="36" height="39">
+      <span><b>buildiot</b><span>Guides de soudure n3-universal</span></span>
+    </a>
+    
+    
+    <nav aria-label="Modes">
+      <a href="/souder/" aria-current="page">Souder</a>
+      <a href="/imprimer/" >Imprimer</a>
+      <a href="/composants/" >Composants</a>
+      <a href="/explorer/" >Explorer</a>
+      
+      <a href="/glossaire/" >Glossaire</a>
+    </nav>
+    
+    
+<link rel="stylesheet" href="/css/compte.css">
+<div class="connexion" id="connexion" data-api="https://foretmap.olution.info" hidden>
+  <div data-hors>
+    <button type="button" class="btn connexion-bouton" data-action="connecter">Se connecter avec ForêtMap</button>
+  </div>
+  <div data-dedans hidden>
+    <span class="connexion-nom" title="Connecté avec ForêtMap : l'avancement des cartes se synchronise"><span class="connexion-temoin" aria-hidden="true"></span><span data-prenom></span></span>
+    <a class="connexion-lien" href="/compte/cartes/" data-enseignant hidden>Cartes</a>
+    <button type="button" class="connexion-lien" data-action="deconnecter">Se déconnecter</button>
+  </div>
+  <form data-code hidden>
+    <label for="connexion-code">Code de double authentification</label>
+    <input id="connexion-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+    <button type="submit" class="btn">Valider</button>
+    <button type="button" class="connexion-lien" data-action="annuler-code">Annuler</button>
+  </form>
+  <p class="connexion-message" data-message role="status" hidden></p>
+</div>
+<script defer src="/js/compte.js"></script>
+
+  </div>
+</header>
+<main class="page" id="contenu">
+<link rel="stylesheet" href="/css/piece.css">
+<article class="fiche" data-ref="H2">
+  <p class="fiche-fil"><a href="/souder/n3pp/">← Revenir au mode Souder</a> · <a href="/piece/n3pp/">Toutes les pièces n3pp</a></p>
+
+  <header class="carnet fiche-tete">
+    <h1><span class="fiche-ref">H2</span> <span class="fiche-valeur">M3</span></h1>
+    <p class="fiche-infos">
+      <a class="gl" href="/glossaire/#n3pp" data-gl="n3pp">n3pp</a> · <a href="/guide/n3pp/#etape-8">étape 8 : Supports du DevKit, cavaliers, entretoises</a>
+    </p>
+    <p class="fiche-etiquettes">
+      
+      
+      <span class="etiquette fiche-neutre">sans sens</span>
+    </p>
+    
+    
+    
+  </header>
+
+
+  <section class="carnet fiche-generique">
+    <h2>À quoi sert H2 ?</h2>
+    <p>H2 est un trou de fixation : un simple trou rond dans la carte, sans cuivre à souder. Il reçoit une vis M3 (3 mm de diamètre) et une <a class="gl" href="/glossaire/#entretoise" data-gl="entretoise">entretoise</a>, un petit cylindre qui écarte la carte de son support. Avec les cinq autres, il tient la carte dans le boîtier.</p>
+
+  </section>
+
+  
+
+  <details class="carnet fiche-plus-loin">
+    <summary>Pour aller plus loin</summary>
+    <div class="fiche-plus-loin-corps">
+      <p><strong>Où il est.</strong> H2 est le deuxième trou du haut de la carte, dans le coin opposé à H1. H3 et H4 sont ses équivalents en bas, H6 et H7 sont plus au milieu. Le numéro H5 n'existe plus : le trou qui portait ce repère a disparu quand la carte a perdu sa zone du <a class="gl" href="/glossaire/#secteur-230v" data-gl="secteur-230v">secteur</a> (révision 0.3).</p>
+<p><strong>À quoi il est relié.</strong> À rien : les données de la carte ne lui donnent aucun <a class="gl" href="/glossaire/#signal" data-gl="signal">signal</a>. Ce n'est pas une pièce électronique, juste de la mécanique.</p>
+<p><strong>Sans lui.</strong> La carte serait moins bien tenue dans le boîtier : le poids des <a class="gl" href="/glossaire/#bornier" data-gl="bornier">borniers</a> et des câbles tirerait sur les soudures. Les six trous répartissent l'effort sur toute la surface.</p>
+<p><strong>Pourquoi M3.</strong> C'est le diamètre de vis prévu par la conception : l'<a class="gl" href="/glossaire/#empreinte" data-gl="empreinte">empreinte</a> est un trou de 3,2 mm pour une vis M3. Aucune vis en nylon n'est imposée depuis la révision 0.3. La vis et l'<a class="gl" href="/glossaire/#entretoise" data-gl="entretoise">entretoise</a> sont de la visserie à acheter à part, sans lien avec les autres pièces.</p>
+
+      
+      <p class="fiche-donnees"><a class="gl" href="/glossaire/#empreinte" data-gl="empreinte">Empreinte</a> <code>MountingHole_3.2mm_M3</code></p>
+    </div>
+  </details>
+
+  
+
+  
+  <figure class="carnet fiche-pastille">
+    <a href="/guide/n3pp/#etape-8">
+      <img src="/img/n3pp/etape-8-devkit-cavaliers-entretoises-800.webp" alt="Image de l'étape 8 : Supports du DevKit, cavaliers, entretoises" width="800" height="309" loading="lazy">
+    </a>
+    <figcaption>H2 se pose à l'étape 8. <a href="/guide/n3pp/#etape-8">Ouvrir l'étape dans le guide</a></figcaption>
+  </figure>
+  
+
+  <p class="fiche-retour"><a class="btn plein grand" href="/souder/n3pp/">Revenir au mode Souder</a></p>
+</article>
+
+</main>
+<footer class="pied">
+  <div class="in">
+    Carte n3-universal rev 0.3.0 ·
+    données <code>oliviera999/n3_firmwires</code> @ f84a971 (2026-12-09) ·
+    projet n³, lycée Lyautey.
+    Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
+  </div>
+</footer>
+<script src="/js/habillage.js" defer></script>
+<script src="/js/glossaire.js" defer></script>
+
+</body>
+</html>

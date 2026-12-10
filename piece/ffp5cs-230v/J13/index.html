@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J13 · ffp5cs 230 V · buildiot n³</title>
+<meta name="description" content="Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).">
+<link rel="icon" href="/img/logos/n3-ffp5cs-230v.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/glossaire.css">
+
+<link rel="stylesheet" href="/css/imprimer.css" media="print">
+</head>
+<body data-guide="ffp5cs-230v">
+<header class="entete">
+  <div class="in">
+    <a class="marque" href="/">
+      <img src="/img/logos/n3-ffp5cs-230v.png" alt="Logo n³" width="36" height="39">
+      <span><b>buildiot</b><span>Guides de soudure n3-universal</span></span>
+    </a>
+    
+    
+    <nav aria-label="Modes">
+      <a href="/souder/" aria-current="page">Souder</a>
+      <a href="/imprimer/" >Imprimer</a>
+      <a href="/composants/" >Composants</a>
+      <a href="/explorer/" >Explorer</a>
+      
+      <a href="/glossaire/" >Glossaire</a>
+    </nav>
+    
+    
+<link rel="stylesheet" href="/css/compte.css">
+<div class="connexion" id="connexion" data-api="https://foretmap.olution.info" hidden>
+  <div data-hors>
+    <button type="button" class="btn connexion-bouton" data-action="connecter">Se connecter avec ForêtMap</button>
+  </div>
+  <div data-dedans hidden>
+    <span class="connexion-nom" title="Connecté avec ForêtMap : l'avancement des cartes se synchronise"><span class="connexion-temoin" aria-hidden="true"></span><span data-prenom></span></span>
+    <a class="connexion-lien" href="/compte/cartes/" data-enseignant hidden>Cartes</a>
+    <button type="button" class="connexion-lien" data-action="deconnecter">Se déconnecter</button>
+  </div>
+  <form data-code hidden>
+    <label for="connexion-code">Code de double authentification</label>
+    <input id="connexion-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+    <button type="submit" class="btn">Valider</button>
+    <button type="button" class="connexion-lien" data-action="annuler-code">Annuler</button>
+  </form>
+  <p class="connexion-message" data-message role="status" hidden></p>
+</div>
+<script defer src="/js/compte.js"></script>
+
+  </div>
+</header>
+<main class="page" id="contenu">
+<link rel="stylesheet" href="/css/piece.css">
+<article class="fiche" data-ref="J13">
+  <p class="fiche-fil"><a href="/souder/ffp5cs-230v/">← Revenir au mode Souder</a> · <a href="/piece/ffp5cs-230v/">Toutes les pièces ffp5cs 230 V</a></p>
+
+  <header class="carnet fiche-tete">
+    <h1><span class="fiche-ref">J13</span> <span class="fiche-valeur">Support OLED</span></h1>
+    <p class="fiche-infos">
+      <a class="gl" href="/glossaire/#ffp5cs-230v" data-gl="ffp5cs-230v">ffp5cs 230 V</a> · <a href="/guide/ffp5cs-230v/#etape-3">étape 3 : Barrettes, embases de cavaliers et supports femelles</a>
+    </p>
+    <p class="fiche-etiquettes">
+      
+      
+      <span class="etiquette fiche-neutre">sans sens</span>
+    </p>
+    
+    
+    <details class="alt fiche-alt"><summary>Alternatives</summary><p><a class="gl" href="/glossaire/#embase" data-gl="embase">barrette</a> femelle sécable 2,54 mm coupée à la longueur (bonne) — d&#39;après <a class="gl" href="/glossaire/#commande" data-gl="commande">COMMANDE</a>.md et achats/prix.py de la carte [à vérifier]</p><p><small>bonne = équivalente ou voisine de la valeur posée ; correcte = convient, avec la réserve écrite ; limite = au bord de la plage ou à défaut ; à éviter = déconseillée.</small></p></details>
+  </header>
+
+
+  <section class="carnet fiche-generique">
+    <h2>À quoi sert J13 ?</h2>
+    <p>J13 est un <a class="gl" href="/glossaire/#support-femelle" data-gl="support-femelle">support femelle</a> à 4 trous, une petite prise où s'enfiche l'écran <a class="gl" href="/glossaire/#oled" data-gl="oled">OLED</a>. Le support se soude à la carte, l'écran se branche dessus et s'enlève sans <a class="gl" href="/glossaire/#fer-a-souder" data-gl="fer-a-souder">fer à souder</a>. L'écran affiche des informations. Il utilise le <a class="gl" href="/glossaire/#bus" data-gl="bus">bus</a> <a class="gl" href="/glossaire/#i2c" data-gl="i2c">I2C</a>, une liaison à deux fils (SCL et SDA) qui sert à plusieurs petits <a class="gl" href="/glossaire/#module" data-gl="module">modules</a>. L'ordre des <a class="gl" href="/glossaire/#broche" data-gl="broche">broches</a> des écrans <a class="gl" href="/glossaire/#oled" data-gl="oled">OLED</a> varie d'un fournisseur à l'autre : compare avant de brancher.</p>
+
+  </section>
+
+  
+
+  <details class="carnet fiche-plus-loin">
+    <summary>Pour aller plus loin</summary>
+    <div class="fiche-plus-loin-corps">
+      <p><strong>À quoi il est relié.</strong> <a class="gl" href="/glossaire/#broche" data-gl="broche">Broche</a> 1 : <code>GND</code>. Broche 2 : <code>+3V3_SW</code>, le 3,3 V des <a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteurs</a>. Broche 3 : <code>I2C_SCL</code>, l'horloge du <a class="gl" href="/glossaire/#bus" data-gl="bus">bus</a>. Broche 4 : <code>I2C_SDA</code>, les données. Les mêmes quatre <a class="gl" href="/glossaire/#signal" data-gl="signal">signaux</a> arrivent sur les autres supports <a class="gl" href="/glossaire/#i2c" data-gl="i2c">I2C</a> de la carte. Les <a class="gl" href="/glossaire/#resistance" data-gl="resistance">résistances</a> de rappel R25 (4,7 kΩ) et R26 (4,7 kΩ) tiennent SDA et SCL à <code>+3V3_SW</code> ; C4 découple ce <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a>.</p>
+<p><strong>Comment ça marche.</strong> L'écran est un SSD1306, 128 × 64 points, à l'adresse <a class="gl" href="/glossaire/#i2c" data-gl="i2c">I2C</a> 0x3C. Le <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a> parle au bus, l'écran répond à son adresse seulement.</p>
+<p><strong>Sur ce profil.</strong> <a class="gl" href="/glossaire/#jp1" data-gl="jp1">JP1</a> est fermé en 1-2 : <code>+3V3_SW</code> est alimenté en permanence, sans <a class="gl" href="/glossaire/#mode-sommeil" data-gl="mode-sommeil">sommeil</a> profond. L'écran reste donc allumé tant que la carte est sous <a class="gl" href="/glossaire/#tension" data-gl="tension">tension</a>.</p>
+<p><strong>Sans lui.</strong> Il n'y aurait pas d'endroit où brancher l'écran. La carte fonctionnerait quand même.</p>
+<p><strong>Pourquoi un support.</strong> Il se remplace sans dessouder. Le guide impose de vérifier l'ordre des broches du <a class="gl" href="/glossaire/#module" data-gl="module">module</a> reçu <mark class="a-verifier">à vérifier avec tes modules réels</mark> : un module à l'ordre différent peut recevoir le 3,3 V sur la mauvaise broche.</p>
+
+      
+      <h3>Brochage (données de la carte)</h3>
+      <div class="tableau"><table class="fiche-nets">
+        <thead><tr><th>Pastille</th><th>Reliée à</th></tr></thead>
+        <tbody><tr><td>1</td><td><code>GND</code></td></tr><tr><td>2</td><td><code>+3V3_SW</code></td></tr><tr><td>3</td><td><code>I2C_SCL</code></td></tr><tr><td>4</td><td><code>I2C_SDA</code></td></tr></tbody>
+      </table></div>
+      
+      <p class="fiche-donnees"><a class="gl" href="/glossaire/#empreinte" data-gl="empreinte">Empreinte</a> <code>PinSocket_1x04_P2.54mm_Vertical</code></p>
+    </div>
+  </details>
+
+  
+  <nav class="carnet fiche-voir" aria-label="Voir aussi">
+    <h2>Voir aussi</h2>
+    <ul><li><a href="/piece/ffp5cs-230v/R25/"><b>R25</b> 4.7k <small class="tol-tolerant">(tolérant : 2,2–10 kΩ, ne pas descendre sous 2,2 kΩ [estimé])</small></a></li><li><a href="/piece/ffp5cs-230v/R26/"><b>R26</b> 4.7k <small class="tol-tolerant">(tolérant : 2,2–10 kΩ, ne pas descendre sous 2,2 kΩ [estimé])</small></a></li><li><a href="/piece/ffp5cs-230v/C4/"><b>C4</b> 100n <small class="tol-tolerant">(tolérant : 47 nF–1 µF [estimé])</small></a></li><li><a href="/piece/ffp5cs-230v/J14/"><b>J14</b> Support I2C ext</a></li></ul>
+  </nav>
+  
+
+  
+  <figure class="carnet fiche-pastille">
+    <a href="/guide/ffp5cs-230v/#etape-3">
+      <img src="/img/ffp5cs-230v/etape-3-barrettes-800.webp" alt="Image de l'étape 3 : Barrettes, embases de cavaliers et supports femelles" width="800" height="309" loading="lazy">
+    </a>
+    <figcaption>J13 se pose à l'étape 3. <a href="/guide/ffp5cs-230v/#etape-3">Ouvrir l'étape dans le guide</a></figcaption>
+  </figure>
+  
+
+  <p class="fiche-retour"><a class="btn plein grand" href="/souder/ffp5cs-230v/">Revenir au mode Souder</a></p>
+</article>
+
+</main>
+<footer class="pied">
+  <div class="in">
+    Carte n3-universal rev 0.3.0 ·
+    données <code>oliviera999/n3_firmwires</code> @ f84a971 (2026-12-09) ·
+    projet n³, lycée Lyautey.
+    Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
+  </div>
+</footer>
+<script src="/js/habillage.js" defer></script>
+<script src="/js/glossaire.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide commun · buildiot n³</title>
+<meta name="description" content="Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).">
+<link rel="icon" href="/img/logos/n3-commun.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/glossaire.css">
+
+<link rel="stylesheet" href="/css/imprimer.css" media="print">
+</head>
+<body data-guide="commun">
+<header class="entete">
+  <div class="in">
+    <a class="marque" href="/">
+      <img src="/img/logos/n3-commun.png" alt="Logo n³" width="36" height="39">
+      <span><b>buildiot</b><span>Guides de soudure n3-universal</span></span>
+    </a>
+    
+    
+    <nav aria-label="Modes">
+      <a href="/souder/" >Souder</a>
+      <a href="/imprimer/" aria-current="page">Imprimer</a>
+      <a href="/composants/" >Composants</a>
+      <a href="/explorer/" >Explorer</a>
+      
+      <a href="/glossaire/" >Glossaire</a>
+    </nav>
+    
+    
+<link rel="stylesheet" href="/css/compte.css">
+<div class="connexion" id="connexion" data-api="https://foretmap.olution.info" hidden>
+  <div data-hors>
+    <button type="button" class="btn connexion-bouton" data-action="connecter">Se connecter avec ForêtMap</button>
+  </div>
+  <div data-dedans hidden>
+    <span class="connexion-nom" title="Connecté avec ForêtMap : l'avancement des cartes se synchronise"><span class="connexion-temoin" aria-hidden="true"></span><span data-prenom></span></span>
+    <a class="connexion-lien" href="/compte/cartes/" data-enseignant hidden>Cartes</a>
+    <button type="button" class="connexion-lien" data-action="deconnecter">Se déconnecter</button>
+  </div>
+  <form data-code hidden>
+    <label for="connexion-code">Code de double authentification</label>
+    <input id="connexion-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+    <button type="submit" class="btn">Valider</button>
+    <button type="button" class="connexion-lien" data-action="annuler-code">Annuler</button>
+  </form>
+  <p class="connexion-message" data-message role="status" hidden></p>
+</div>
+<script defer src="/js/compte.js"></script>
+
+  </div>
+</header>
+<main class="page" id="contenu">
+<div class="guide-entete">
+  <img src="/img/logos/n3-commun.png" alt="Logo n³ Guide commun" width="64" height="69">
+  <div>
+    <h1>Guide commun de soudure — n3-universal rev 0.3</h1>
+    <p>Carte <a class="gl" href="/glossaire/#n3-universal" data-gl="n3-universal">n3-universal</a> rev 0.3<span class="ecran-seul"> ·
+      <a href="/pdf/guide-commun.pdf">PDF à imprimer</a></span></p>
+    <p class="provenance-pdf">buildiot.olution.info · données oliviera999/n3_firmwires @ f84a971 · texte : révision  du guide</p>
+  </div>
+</div>
+<nav class="carnet" aria-label="Sommaire">
+  <b>Sommaire</b>
+  <ol class="sommaire">
+  <li><a href="#1-comment-lire-ce-guide">1. Comment lire ce guide</a></li><li><a href="#2-outillage-et-securite-de-l-atelier">2. Outillage et sécurité de l&#39;atelier</a></li><li><a href="#3-les-gestes-de-soudure">3. Les gestes de soudure</a></li><li><a href="#4-lire-une-resistance-et-un-condensateur">4. Lire une résistance et un condensateur</a></li><li><a href="#5-les-pieces-qui-ont-un-sens">5. Les pièces qui ont un sens</a></li><li><a href="#6-cavaliers-borniers-et-supports">6. Cavaliers, borniers et supports</a></li><li><a href="#7-controles-avant-mise-sous-tension">7. Contrôles avant mise sous tension</a></li><li><a href="#8-pieces-d-alimentation-et-page-a-reprendre">8. Pièces d&#39;alimentation et page « À reprendre »</a></li>
+  </ol>
+</nav>
+
+<section class="section-guide" id="1-comment-lire-ce-guide">
+  <h2>1. Comment lire ce guide</h2>
+  <p>Ce guide sert à toutes les cartes. Chaque profil (<a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a>, <a class="gl" href="/glossaire/#n3pp" data-gl="n3pp">n3pp</a>, <a class="gl" href="/glossaire/#ffp5cs-230v" data-gl="ffp5cs-230v">ffp5cs 230 V</a>, <a class="gl" href="/glossaire/#ffp5cs-12v" data-gl="ffp5cs-12v">ffp5cs 12 V</a>) a son propre guide, qui te dit quelles pièces poser et quelles pièces laisser vides. Ici, tu trouves ce qui est commun : l'<a class="gl" href="/glossaire/#outillage" data-gl="outillage">outillage</a>, les gestes, les pièces qui ont un sens, les <a class="gl" href="/glossaire/#controles" data-gl="controles">contrôles</a>.</p>
+<p><strong>Les cases <span class="case" aria-hidden="true"></span>.</strong> Chaque étape est découpée en petits gestes. Coche chaque case quand le geste est fait. Les cases ne servent pas à avoir une note : elles servent à vérifier que chaque geste est bien fait.</p>
+<p><strong>Une pièce manque ? Ce n'est pas grave.</strong> Chaque pièce a une case « <span class="case" aria-hidden="true"></span><a class="gl" href="/glossaire/#pas-encore-recue" data-gl="pas-encore-recue">Pas encore reçue</a>, je reviens plus tard ». Coche-la et passe à la pièce suivante. La page « <a class="gl" href="/glossaire/#a-reprendre" data-gl="a-reprendre">À reprendre</a> » (en fin de guide) liste les pièces qui restent à poser.</p>
+<p><strong>L'ordre.</strong> Tu peux faire les étapes dans le désordre sans risque, sauf quand le guide le dit. Exemple : les supports du <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a> se soudent en dernier, parce qu'ils gênent l'accès aux autres soudures.</p>
+<p><strong>Une règle qui ne se négocie pas.</strong> Les contrôles avant <a class="gl" href="/glossaire/#mise-sous-tension" data-gl="mise-sous-tension">mise sous tension</a> (section 7) ne se sautent pas. Tant qu'une <a class="gl" href="/glossaire/#piece-d-alimentation" data-gl="piece-d-alimentation">pièce d'alimentation</a> est dans « <a class="gl" href="/glossaire/#a-reprendre" data-gl="a-reprendre">À reprendre</a> », on ne branche pas la carte (section 8).</p>
+<p><strong>Les étiquettes.</strong> <span class="preuve">mesuré</span> : mesuré sur une vraie pièce. <span class="preuve">simulé</span> : calculé par <a class="gl" href="/glossaire/#simule" data-gl="simule">simulation</a>. <span class="preuve">estimé</span> : ordre de grandeur. <mark class="a-verifier">à vérifier</mark> : pas encore contrôlé. et sont des marques de relecture pour l'enseignant : elles disparaîtront du guide imprimé.</p>
+<aside class="olu"><img class="olu-portrait" src="/img/olu/point.png" alt="Olu montre du doigt" width="96" height="119" loading="lazy"><div class="olu-texte"><b class="olu-nom">Olu</b>
+<p>Une case, un geste. Quand tout est coché, tu avances ; quand une pièce manque, tu la notes et tu continues.</p>
+</div></aside>
+<figure class="a-venir bloc"><span class="a-venir-t">Image à venir</span> étape 0 : vue d'ensemble de la carte, avec les repères des zones</figure>
+
+</section>
+
+<section class="section-guide" id="2-outillage-et-securite-de-l-atelier">
+  <h2>2. Outillage et sécurité de l&#39;atelier</h2>
+  <p> Liste de départ, à compléter avec le matériel réel de l'atelier.</p>
+<div class="tableau"><table>
+<thead>
+<tr>
+<th>Outil</th>
+<th>À quoi il sert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="gl" href="/glossaire/#fer-a-souder" data-gl="fer-a-souder">Fer à souder</a> réglable avec son support</td>
+<td>Chauffer la <a class="gl" href="/glossaire/#patte" data-gl="patte">patte</a> et la <a class="gl" href="/glossaire/#pastille" data-gl="pastille">pastille</a>. Réglage de départ 330 à 350 °C <span class="preuve">estimé</span></td>
+</tr>
+<tr>
+<td><a class="gl" href="/glossaire/#etain" data-gl="etain">Étain</a> 0,8 mm avec <a class="gl" href="/glossaire/#flux" data-gl="flux">flux</a></td>
+<td>Faire la soudure</td>
+</tr>
+<tr>
+<td><a class="gl" href="/glossaire/#eponge-laine" data-gl="eponge-laine">Éponge humide</a> ou <a class="gl" href="/glossaire/#eponge-laine" data-gl="eponge-laine">laine de laiton</a></td>
+<td>Nettoyer <a class="gl" href="/glossaire/#panne" data-gl="panne">la panne</a> entre deux soudures</td>
+</tr>
+<tr>
+<td><a class="gl" href="/glossaire/#pince-coupante" data-gl="pince-coupante">Pince coupante</a> fine</td>
+<td>Couper les pattes après soudure</td>
+</tr>
+<tr>
+<td><a class="gl" href="/glossaire/#pince-plate" data-gl="pince-plate">Pince plate</a></td>
+<td>Plier les pattes des <a class="gl" href="/glossaire/#resistance" data-gl="resistance">résistances</a> et des <a class="gl" href="/glossaire/#diode" data-gl="diode">diodes</a></td>
+</tr>
+<tr>
+<td><a class="gl" href="/glossaire/#lunettes" data-gl="lunettes">Lunettes de protection</a></td>
+<td>Les pattes coupées sautent</td>
+</tr>
+<tr>
+<td><a class="gl" href="/glossaire/#multimetre" data-gl="multimetre">Multimètre</a></td>
+<td>Les <a class="gl" href="/glossaire/#controles" data-gl="controles">contrôles</a> de la section 7</td>
+</tr>
+<tr>
+<td><a class="gl" href="/glossaire/#loupe" data-gl="loupe">Loupe</a> ou lampe</td>
+<td>Vérifier les soudures</td>
+</tr>
+<tr>
+<td>Petit <a class="gl" href="/glossaire/#tournevis" data-gl="tournevis">tournevis</a> plat</td>
+<td>Visser les <a class="gl" href="/glossaire/#bornier" data-gl="bornier">borniers</a></td>
+</tr>
+<tr>
+<td><a class="gl" href="/glossaire/#tournevis" data-gl="tournevis">Embouts</a> de câblage et <a class="gl" href="/glossaire/#tournevis" data-gl="tournevis">pince à sertir</a></td>
+<td>Fils souples sur borniers à vis</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="a-venir"><span class="a-venir-t">À compléter</span> outils réels de l'atelier</span></p>
+<p><strong>Règles d'atelier</strong></p>
+<ul>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Le fer est toujours reposé sur son support, jamais sur la table.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span><a class="gl" href="/glossaire/#panne" data-gl="panne">La panne</a> chauffe : on ne la touche pas, même quand le fer est éteint depuis peu.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>On porte les <a class="gl" href="/glossaire/#lunettes" data-gl="lunettes">lunettes</a> quand on coupe des pattes.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>La pièce reste ventilée : on ne respire pas la fumée du <a class="gl" href="/glossaire/#flux" data-gl="flux">flux</a>.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>On se lave les mains en fin de séance.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Un adulte est présent dans la pièce.</li>
+</ul>
+<aside class="olu"><img class="olu-portrait" src="/img/olu/vigilant.png" alt="Olu vigilant" width="96" height="119" loading="lazy"><div class="olu-texte"><b class="olu-nom">Olu</b>
+<p>Consigne de sécurité : le <a class="gl" href="/glossaire/#fer-a-souder" data-gl="fer-a-souder">fer à souder</a> brûle. Repose-le sur son support à chaque pause.</p>
+</div></aside>
+<figure class="a-venir bloc"><span class="a-venir-t">Image à venir</span> étape 0 bis : poste de soudure rangé, outils nommés</figure>
+
+</section>
+
+<section class="section-guide" id="3-les-gestes-de-soudure">
+  <h2>3. Les gestes de soudure</h2>
+  <p>Toutes les pièces de cette carte sont « <a class="gl" href="/glossaire/#traversante" data-gl="traversante">traversantes</a> » : la <a class="gl" href="/glossaire/#patte" data-gl="patte">patte</a> passe dans un trou, on soude de l'autre côté. Les gestes sont les mêmes pour toutes. Dans chaque étape des guides de profil, tu retrouveras ces <a class="gl" href="/glossaire/#gestes-de-soudure" data-gl="gestes-de-soudure">six gestes</a>.</p>
+<ol>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span><strong>Enfiler.</strong> La pièce se pose du côté des dessins blancs (la <a class="gl" href="/glossaire/#serigraphie" data-gl="serigraphie">sérigraphie</a>). Les pattes sortent de l'autre côté, <a class="gl" href="/glossaire/#cote-serigraphie-cuivre" data-gl="cote-serigraphie-cuivre">côté cuivre</a>.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span><strong>Plaquer.</strong> Retourne la carte. Maintiens la pièce avec un doigt ou plie légèrement les pattes pour qu'elle ne tombe pas.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span><strong>Chauffer.</strong> Pose <a class="gl" href="/glossaire/#panne" data-gl="panne">la panne</a> sur la patte et sur la <a class="gl" href="/glossaire/#pastille" data-gl="pastille">pastille</a> en même temps. Compte jusqu'à 2.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span><strong><a class="gl" href="/glossaire/#etain" data-gl="etain">Étain</a>.</strong> Touche la patte et la <a class="gl" href="/glossaire/#pastille" data-gl="pastille">pastille</a> avec l'<a class="gl" href="/glossaire/#etain" data-gl="etain">étain</a>, pas <a class="gl" href="/glossaire/#panne" data-gl="panne">la panne</a>. L'<a class="gl" href="/glossaire/#etain" data-gl="etain">étain</a> coule et forme un petit cône brillant. Retire l'<a class="gl" href="/glossaire/#etain" data-gl="etain">étain</a>, puis le fer.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span><strong>Couper.</strong> Coupe la patte juste au-dessus de la soudure, <a class="gl" href="/glossaire/#lunettes" data-gl="lunettes">lunettes</a> sur le nez.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span><strong>Vérifier.</strong> Regarde la soudure à la <a class="gl" href="/glossaire/#loupe" data-gl="loupe">loupe</a>.</li>
+</ol>
+<p><strong>Une <a class="gl" href="/glossaire/#soudure-bonne" data-gl="soudure-bonne">bonne soudure</a></strong> est brillante, en forme de petit cône, et couvre toute la <a class="gl" href="/glossaire/#pastille" data-gl="pastille">pastille</a>. <strong>Une <a class="gl" href="/glossaire/#soudure-mauvaise" data-gl="soudure-mauvaise">mauvaise soudure</a></strong> est une boule terne, ou un tas qui ne touche pas la <a class="gl" href="/glossaire/#pastille" data-gl="pastille">pastille</a>, ou un <a class="gl" href="/glossaire/#pont-d-etain" data-gl="pont-d-etain">pont d'étain</a> qui relie deux <a class="gl" href="/glossaire/#pastille" data-gl="pastille">pastilles</a> voisines. Une <a class="gl" href="/glossaire/#soudure-mauvaise" data-gl="soudure-mauvaise">mauvaise soudure</a> se refait : chauffe-la, retire l'excès avec la <a class="gl" href="/glossaire/#eponge-laine" data-gl="eponge-laine">laine de laiton</a> ou une <a class="gl" href="/glossaire/#pompe-a-dessouder" data-gl="pompe-a-dessouder">pompe à dessouder</a>, puis recommence.</p>
+<p><span class="a-venir"><span class="a-venir-t">Photo à venir</span> à prendre par Oliv : une bonne soudure, une soudure terne, un pont d'étain</span></p>
+<aside class="olu"><img class="olu-portrait" src="/img/olu/travail.png" alt="Olu au travail" width="96" height="119" loading="lazy"><div class="olu-texte"><b class="olu-nom">Olu</b>
+<p><a class="gl" href="/glossaire/#gestes-de-soudure" data-gl="gestes-de-soudure">Six gestes</a>. Le plus important est le troisième : chauffer la patte ET la <a class="gl" href="/glossaire/#pastille" data-gl="pastille">pastille</a>, pas seulement l'une des deux.</p>
+</div></aside>
+<figure class="a-venir bloc"><span class="a-venir-t">Image à venir</span> étape 3 : les six gestes en vignettes</figure>
+
+</section>
+
+<section class="section-guide" id="4-lire-une-resistance-et-un-condensateur">
+  <h2>4. Lire une résistance et un condensateur</h2>
+  <p>Les <a class="gl" href="/glossaire/#resistance" data-gl="resistance">résistances</a> n'ont pas de sens : tu peux les enfiler dans les deux directions. Mais elles ont une valeur, et la carte en utilise huit. Elles sont toutes à 4 <a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">bagues</a> colorées (1/4 W, 5 %, <a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">bague dorée</a> à droite). Lis de gauche à droite, la <a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">bague dorée</a> à droite.</p>
+<div class="tableau"><table>
+<thead>
+<tr>
+<th>Valeur</th>
+<th>Bagues</th>
+<th>Où sur la carte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>220 Ω</td>
+<td>rouge, rouge, marron</td>
+<td>R20, R21 (<a class="gl" href="/glossaire/#servo" data-gl="servo">servos</a>)</td>
+</tr>
+<tr>
+<td>470 Ω</td>
+<td>jaune, violet, marron</td>
+<td>R1 à R4, R28, R31 (<a class="gl" href="/glossaire/#commande" data-gl="commande">commande</a> des <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">modules relais</a>)</td>
+</tr>
+<tr>
+<td>1 kΩ</td>
+<td>marron, noir, rouge</td>
+<td>R13 à R16, R34, R49 à R54</td>
+</tr>
+<tr>
+<td>2 kΩ</td>
+<td>rouge, noir, rouge</td>
+<td>R17 à R19 (<a class="gl" href="/glossaire/#hc-sr04" data-gl="hc-sr04">HC-SR04</a>)</td>
+</tr>
+<tr>
+<td>4,7 kΩ</td>
+<td>jaune, violet, rouge</td>
+<td>R24 à R26 (<a class="gl" href="/glossaire/#bus" data-gl="bus">bus</a> <a class="gl" href="/glossaire/#i2c" data-gl="i2c">I2C</a> et <a class="gl" href="/glossaire/#ds18b20" data-gl="ds18b20">DS18B20</a>)</td>
+</tr>
+<tr>
+<td>10 kΩ</td>
+<td>marron, noir, orange</td>
+<td>R5 à R8, R23, R27, R29, R32, R43 à R48</td>
+</tr>
+<tr>
+<td>18 kΩ</td>
+<td>marron, gris, orange</td>
+<td>R39</td>
+</tr>
+<tr>
+<td>100 kΩ</td>
+<td>marron, noir, jaune</td>
+<td>R35, R38, R40, R57, R58</td>
+</tr>
+</tbody>
+</table></div>
+<p> Les codes couleur sont ceux du standard à 4 <a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">bagues</a>. Si une bague te paraît douteuse, mesure la résistance au <a class="gl" href="/glossaire/#multimetre" data-gl="multimetre">multimètre</a> (<a class="gl" href="/glossaire/#calibre-ohm" data-gl="calibre-ohm">calibre Ω</a>) : la valeur doit tomber à 5 % près.</p>
+<p><strong>Pourquoi la valeur compte.</strong> Une 470 Ω au lieu d'une 10 kΩ ne fait pas le même travail. Le guide de ton profil t'explique le rôle des valeurs importantes. Les valeurs banales sont regroupées en une phrase.</p>
+<p><strong><a class="gl" href="/glossaire/#precise-tolerante" data-gl="precise-tolerante">Précise ou tolérante</a> ?</strong> Sur cette carte, chaque résistance et chaque <a class="gl" href="/glossaire/#condensateur" data-gl="condensateur">condensateur</a> est de l'une de ces deux sortes. Une valeur <strong>précise</strong> se respecte : c'est elle (ou le rapport entre deux résistances) qui fixe une mesure ou une <a class="gl" href="/glossaire/#tension" data-gl="tension">tension</a>, et une valeur voisine fausserait le résultat. Une valeur <strong>tolérante</strong> accepte une plage : toute valeur voisine, dans la plage écrite entre parenthèses à côté de la valeur principale, fait le même travail. Exemple : « 470 Ω (tolérant : 330–560 Ω <span class="preuve">estimé</span>) » veut dire que 330, 390, 470 ou 560 Ω conviennent ; « 2 kΩ (précis : 2 kΩ, pas 2,2 kΩ <span class="preuve">calculé</span>) » veut dire que la valeur voisine ne convient pas. Chaque plage porte son <a class="gl" href="/glossaire/#etiquette-de-preuve" data-gl="etiquette-de-preuve">étiquette de preuve</a> (<span class="preuve">estimé</span>, <span class="preuve">simulé</span>, <span class="preuve">calculé</span>, <mark class="a-verifier">à vérifier</mark>). Pour une résistance précise « ±1 % », prends de préférence une résistance à 1 %, qui a cinq <a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">bagues</a> au lieu de quatre. Le tableau des <a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">bagues</a> de couleur est sur la <a href="/img/couleurs-resistances.svg">planche à imprimer</a>.</p>
+<p><strong><a class="gl" href="/glossaire/#ceramique" data-gl="ceramique">Condensateurs céramiques</a> 100 nF</strong> (C3, C4, C6 à C10, C13) : petits disques, aucun sens. Ils sont tolérants : 47 nF–1 µF pour C3 et C4, 100–470 nF pour C6 à C10 et C13 <span class="preuve">estimé</span>. Ils sont souvent marqués « 104 ». <mark class="a-verifier">à vérifier sur les pièces réelles</mark></p>
+<p><strong>Condensateurs <a class="gl" href="/glossaire/#electrolytique" data-gl="electrolytique">électrolytiques</a></strong> : ils ont un sens. Voir la section 5.</p>
+<p><span class="a-venir"><span class="a-venir-t">Photo à venir</span> à prendre par Oliv : une résistance de chaque valeur posée côte à côte, un condensateur céramique marqué « 104 »</span></p>
+<aside class="olu"><img class="olu-portrait" src="/img/olu/loupe.png" alt="Olu cherche, loupe en main" width="96" height="119" loading="lazy"><div class="olu-texte"><b class="olu-nom">Olu</b>
+<p>Une résistance, trois <a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">bagues</a> de valeur, une <a class="gl" href="/glossaire/#code-couleur" data-gl="code-couleur">bague dorée</a>. Si tu hésites, le <a class="gl" href="/glossaire/#multimetre" data-gl="multimetre">multimètre</a> tranche.</p>
+</div></aside>
+<figure class="a-venir bloc"><span class="a-venir-t">Image à venir</span> étape 4 : résistances et leurs bagues</figure>
+
+</section>
+
+<section class="section-guide" id="5-les-pieces-qui-ont-un-sens">
+  <h2>5. Les pièces qui ont un sens</h2>
+  <p> Toute cette section. Les repères de la carte viennent des <a class="gl" href="/glossaire/#empreinte" data-gl="empreinte">empreintes</a> du <a class="gl" href="/glossaire/#depot" data-gl="depot">dépôt</a> ; les marques des pièces sont les conventions habituelles. Rien n'est encore vérifié sur les pièces et la carte réelles : chaque ligne marquée <mark class="a-verifier">à vérifier</mark> attend une photo d'Oliv.</p>
+<p>Une pièce « <a class="gl" href="/glossaire/#polarite" data-gl="polarite">polarisée</a> » ne marche pas à l'envers, et elle peut être abîmée. Pour chaque pièce de cette section, fais trois gestes avant de souder : <span class="case" aria-hidden="true"></span>repérer la marque sur la carte, <span class="case" aria-hidden="true"></span>repérer la marque sur la pièce, <span class="case" aria-hidden="true"></span>enfiler la pièce pour que les deux marques soient du même côté.</p>
+<aside class="olu"><img class="olu-portrait" src="/img/olu/vigilant.png" alt="Olu vigilant" width="96" height="119" loading="lazy"><div class="olu-texte"><b class="olu-nom">Olu</b>
+<p>Consigne : avant chaque soudure d'une pièce de cette section, <a class="gl" href="/glossaire/#controles" data-gl="controles">contrôle</a> le sens. Une fois soudée, elle est difficile à retirer.</p>
+</div></aside>
+<h3>5.1 Les diodes</h3>
+<p>Une <a class="gl" href="/glossaire/#diode" data-gl="diode">diode</a> laisse passer le <a class="gl" href="/glossaire/#courant" data-gl="courant">courant</a> dans un seul sens. Une bague (une barre) sur le corps marque la <strong><a class="gl" href="/glossaire/#anode-cathode" data-gl="anode-cathode">cathode</a></strong>, notée <strong>K</strong>. La carte porte aussi la lettre K du côté de la cathode. <mark class="a-verifier">à vérifier sur la carte réelle</mark> Exception : D9, posée debout, n'a pas de lettre K sur la carte. Elle a un cercle autour du trou de la cathode (le corps se pose dessus, bague en bas) et la lettre A à côté du trou de l'anode.</p>
+<div class="tableau"><table>
+<thead>
+<tr>
+<th>Réf.</th>
+<th>Pièce</th>
+<th>Profils</th>
+<th>Cathode (K) reliée à</th>
+<th>Photo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D5</td>
+<td><a class="gl" href="/glossaire/#schottky" data-gl="schottky">1N5822</a> (grosse, bague claire)</td>
+<td>les quatre</td>
+<td><a class="gl" href="/glossaire/#plus-5v" data-gl="plus-5v">VIN_5V</a>, c'est-à-dire la <a class="gl" href="/glossaire/#broche" data-gl="broche">broche</a> 5 V du <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a>. L'anode va au +5V de la carte.</td>
+<td><span class="a-venir"><span class="a-venir-t">Photo à venir</span> D5 sur la carte</span> <span class="a-venir"><span class="a-venir-t">Photo à venir</span> 1N5822</span></td>
+</tr>
+<tr>
+<td>D12</td>
+<td><a class="gl" href="/glossaire/#tvs" data-gl="tvs">TVS</a> <a class="gl" href="/glossaire/#tvs" data-gl="tvs">1.5KE6.8A</a> (grosse)</td>
+<td>les quatre</td>
+<td>le <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> +5V</td>
+<td><span class="a-venir"><span class="a-venir-t">Photo à venir</span> D12 sur la carte</span> <span class="a-venir"><span class="a-venir-t">Photo à venir</span> 1.5KE6.8A</span></td>
+</tr>
+<tr>
+<td>D11</td>
+<td><a class="gl" href="/glossaire/#bat85" data-gl="bat85">BAT85</a> (petite, en verre)</td>
+<td><a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a>, <a class="gl" href="/glossaire/#n3pp" data-gl="n3pp">n3pp</a>, <a class="gl" href="/glossaire/#ffp5cs-12v" data-gl="ffp5cs-12v">ffp5cs 12 V</a></td>
+<td>voir la lettre K de la carte <mark class="a-verifier">à vérifier</mark></td>
+<td><span class="a-venir"><span class="a-venir-t">Photo à venir</span> D11 sur la carte</span> <span class="a-venir"><span class="a-venir-t">Photo à venir</span> BAT85</span></td>
+</tr>
+<tr>
+<td>D8</td>
+<td><a class="gl" href="/glossaire/#tvs" data-gl="tvs">TVS</a> <a class="gl" href="/glossaire/#tvs" data-gl="tvs">1.5KE18A</a> (grosse)</td>
+<td><a class="gl" href="/glossaire/#ffp5cs-12v" data-gl="ffp5cs-12v">ffp5cs 12 V</a> seulement</td>
+<td>voir la lettre K de la carte <mark class="a-verifier">à vérifier</mark></td>
+<td><span class="a-venir"><span class="a-venir-t">Photo à venir</span> D8 sur la carte</span> <span class="a-venir"><span class="a-venir-t">Photo à venir</span> 1.5KE18A</span></td>
+</tr>
+<tr>
+<td>D9</td>
+<td><a class="gl" href="/glossaire/#zener" data-gl="zener">zener</a> <a class="gl" href="/glossaire/#zener" data-gl="zener">1N4744A</a>, posée debout</td>
+<td><a class="gl" href="/glossaire/#ffp5cs-12v" data-gl="ffp5cs-12v">ffp5cs 12 V</a> seulement</td>
+<td>la source de Q11 (l'anode va à la grille)</td>
+<td><span class="a-venir"><span class="a-venir-t">Photo à venir</span> D9 sur la carte</span> <span class="a-venir"><span class="a-venir-t">Photo à venir</span> 1N4744A</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>D11 a deux <a class="gl" href="/glossaire/#empreinte" data-gl="empreinte">empreintes</a> sur la carte : une pour une diode <a class="gl" href="/glossaire/#traversante" data-gl="traversante">traversante</a> (<a class="gl" href="/glossaire/#bat85" data-gl="bat85">BAT85</a>) et une pour une diode <a class="gl" href="/glossaire/#cms" data-gl="cms">CMS</a>. Tu poses seulement la diode <a class="gl" href="/glossaire/#traversante" data-gl="traversante">traversante</a>. Les deux petites <a class="gl" href="/glossaire/#pastille" data-gl="pastille">pastilles</a> <a class="gl" href="/glossaire/#cms" data-gl="cms">CMS</a> restent vides.</p>
+<p>D9 se pose debout : une <a class="gl" href="/glossaire/#patte" data-gl="patte">patte</a> reste droite, l'autre se plie sur le corps. Le détail est dans le guide du profil <a class="gl" href="/glossaire/#ffp5cs-12v" data-gl="ffp5cs-12v">ffp5cs 12 V</a>. <mark class="a-verifier">à vérifier</mark></p>
+<h3>5.2 Les condensateurs électrolytiques</h3>
+<p>Un <a class="gl" href="/glossaire/#electrolytique" data-gl="electrolytique">électrolytique</a> a un <strong>+</strong> et un <strong>−</strong>. Une bande claire avec le signe − marque la patte négative sur le corps. La patte positive est la plus longue sur une pièce neuve. Sur la carte, la <a class="gl" href="/glossaire/#repere-de-sens" data-gl="repere-de-sens">pastille carrée</a> est le plus. <mark class="a-verifier">à vérifier sur la carte réelle</mark></p>
+<p>La <strong><a class="gl" href="/glossaire/#tension" data-gl="tension">tension</a></strong> inscrite sur le corps compte aussi : ne remplace pas un 16 V par un 10 V, ni un 25 V par un 16 V.</p>
+<div class="tableau"><table>
+<thead>
+<tr>
+<th>Réf.</th>
+<th>Valeur</th>
+<th>Profils</th>
+<th>Rôle en une phrase</th>
+<th>Photo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>1000 µF / 16 V (tolérant : 470–1000 µF <span class="preuve">estimé</span>)</td>
+<td>les quatre</td>
+<td><a class="gl" href="/glossaire/#reservoir" data-gl="reservoir">réservoir</a> du rail 5 V</td>
+<td><span class="a-venir"><span class="a-venir-t">Photo à venir</span> C1 sur la carte</span></td>
+</tr>
+<tr>
+<td>C2</td>
+<td>470 µF / 16 V (tolérant : 220–680 µF <span class="preuve">estimé</span>) ; sur msp1 : 100 µF / 16 V (précis : 100 µF, ne pas augmenter <span class="preuve">simulé</span>), validé par Oliv le 07/12/2026</td>
+<td>msp1, ffp5cs</td>
+<td><a class="gl" href="/glossaire/#reservoir" data-gl="reservoir">réservoir</a> des <a class="gl" href="/glossaire/#servo" data-gl="servo">servos</a></td>
+<td><span class="a-venir"><span class="a-venir-t">Photo à venir</span> C2 sur la carte</span></td>
+</tr>
+<tr>
+<td>C5</td>
+<td>470 µF / 25 V (tolérant : 220–1000 µF, ≥ 25 V obligatoire <span class="preuve">estimé</span>)</td>
+<td><a class="gl" href="/glossaire/#ffp5cs-12v" data-gl="ffp5cs-12v">ffp5cs 12 V</a> seulement</td>
+<td><a class="gl" href="/glossaire/#reservoir" data-gl="reservoir">réservoir</a> du <a class="gl" href="/glossaire/#bus-12v" data-gl="bus-12v">bus 12 V</a></td>
+<td><span class="a-venir"><span class="a-venir-t">Photo à venir</span> C5 sur la carte</span></td>
+</tr>
+<tr>
+<td>C11</td>
+<td>10 µF / 25 V (tolérant : 10–100 µF <span class="preuve">estimé</span>)</td>
+<td>les quatre</td>
+<td>entrée du régulateur 3,3 V (U1)</td>
+<td><span class="a-venir"><span class="a-venir-t">Photo à venir</span> C11 sur la carte</span></td>
+</tr>
+<tr>
+<td>C12</td>
+<td>100 µF / 16 V (tolérant : 22–470 µF, ≥ 10 µF imposé <span class="preuve">estimé</span>)</td>
+<td>les quatre</td>
+<td>sortie du régulateur 3,3 V (U1)</td>
+<td><span class="a-venir"><span class="a-venir-t">Photo à venir</span> C12 sur la carte</span></td>
+</tr>
+<tr>
+<td>C14</td>
+<td>220 µF / 16 V (tolérant : 100–470 µF <span class="preuve">estimé</span>)</td>
+<td>les quatre</td>
+<td>tient le DevKit pendant les creux du rail 5 V <span class="preuve">simulé</span></td>
+<td><span class="a-venir"><span class="a-venir-t">Photo à venir</span> C14 sur la carte</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="a-venir"><span class="a-venir-t">Photo à venir</span> à prendre par Oliv : un électrolytique avec sa bande − et ses pattes de longueurs différentes</span></p>
+<h3>5.3 Les pièces à trois pattes</h3>
+<p>Quatre pièces différentes ont trois pattes. Deux boîtiers se ressemblent beaucoup.</p>
+<div class="tableau"><table>
+<thead>
+<tr>
+<th>Réf.</th>
+<th>Pièce</th>
+<th>Boitier</th>
+<th>Ordre des pattes sur la carte</th>
+<th>Profils</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q8</td>
+<td><a class="gl" href="/glossaire/#transistor" data-gl="transistor">BC337-40</a> (transistor)</td>
+<td>petit, demi-cylindre</td>
+<td>C – B – E, <a class="gl" href="/glossaire/#serigraphie" data-gl="serigraphie">sérigraphié</a> sur la carte</td>
+<td>les quatre</td>
+</tr>
+<tr>
+<td>Q7, Q12</td>
+<td><a class="gl" href="/glossaire/#mosfet" data-gl="mosfet">IRF4905</a> (<a class="gl" href="/glossaire/#mosfet" data-gl="mosfet">MOSFET</a>)</td>
+<td>gros, en T avec une <a class="gl" href="/glossaire/#to-220" data-gl="to-220">languette</a> métal</td>
+<td>G – D – S (pattes 1, 2, 3)</td>
+<td>les quatre</td>
+</tr>
+<tr>
+<td>Q11</td>
+<td><a class="gl" href="/glossaire/#mosfet" data-gl="mosfet">IRF4905</a> (<a class="gl" href="/glossaire/#mosfet" data-gl="mosfet">MOSFET</a>)</td>
+<td>idem</td>
+<td>G – D – S</td>
+<td><a class="gl" href="/glossaire/#ffp5cs-12v" data-gl="ffp5cs-12v">ffp5cs 12 V</a> seulement</td>
+</tr>
+<tr>
+<td>U1</td>
+<td>LD1117V33 (régulateur 3,3 V)</td>
+<td><strong>même forme que l'<a class="gl" href="/glossaire/#mosfet" data-gl="mosfet">IRF4905</a></strong></td>
+<td><strong>1 = <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">GND</a>, 2 = OUT, 3 = IN</strong>. Ce n'est pas un 78xx. La <a class="gl" href="/glossaire/#to-220" data-gl="to-220">languette</a> est reliée à OUT.</td>
+<td>les quatre</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Attention.</strong> Q7, Q11, Q12 et U1 se ressemblent. Lis le texte imprimé sur chaque pièce avant de la poser : « <a class="gl" href="/glossaire/#mosfet" data-gl="mosfet">IRF4905</a> » pour les trois <a class="gl" href="/glossaire/#mosfet" data-gl="mosfet">MOSFET</a>, « <a class="gl" href="/glossaire/#regulateur" data-gl="regulateur">LD1117</a> » pour U1. La référence de la carte (Q7, Q12, Q11, U1) est écrite en blanc à côté de chaque emplacement. Une erreur d'échange est possible et se voit mal une fois soudée.</p>
+<p>Les pièces se posent debout, comme l'<a class="gl" href="/glossaire/#empreinte" data-gl="empreinte">empreinte</a> l'indique, sans plier les pattes. Le sens vient de la face plate du boîtier et du dessin de la <a class="gl" href="/glossaire/#to-220" data-gl="to-220">languette</a> sur la carte. <mark class="a-verifier">à vérifier sur la carte réelle</mark></p>
+<ul>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai lu le texte imprimé sur la pièce.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai comparé avec la référence de la carte.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>J'ai orienté la face plate comme le dessin de la carte.</li>
+</ul>
+<p><span class="a-venir"><span class="a-venir-t">Photo à venir</span> à prendre par Oliv : Q8 sur la carte, face plate visible ; un IRF4905 et un LD1117 côte à côte avec leur texte lisible ; la languette de chaque TO-220 sur la carte</span></p>
+<h3>5.4 La LED de présence 5 V (LED5)</h3>
+<p>Posée sur ffp5cs seulement (avec R13, 1 kΩ). Une <a class="gl" href="/glossaire/#led" data-gl="led">LED</a> a un <strong>+</strong> (anode, patte longue) et un <strong>−</strong> (cathode, côté plat du bord) <mark class="a-verifier">à vérifier sur la pièce reçue</mark>. <mark class="a-verifier">à vérifier : quel côté de la carte correspond à la cathode</mark></p>
+<p><span class="a-venir"><span class="a-venir-t">Photo à venir</span> LED5 sur la carte</span> <span class="a-venir"><span class="a-venir-t">Photo à venir</span> d'une LED neuve, patte longue et côté plat</span></p>
+<figure class="a-venir bloc"><span class="a-venir-t">Image à venir</span> étape 5 : vue de la carte avec les repères D5, D12, D11, C1 à C14, Q7, Q8, Q12, U1, LED5</figure>
+
+</section>
+
+<section class="section-guide" id="6-cavaliers-borniers-et-supports">
+  <h2>6. Cavaliers, borniers et supports</h2>
+  <p><strong>Les <a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">cavaliers</a> (<a class="gl" href="/glossaire/#jp1" data-gl="jp1">JP1</a> à <a class="gl" href="/glossaire/#jp22" data-gl="jp22">JP22</a>).</strong> Un cavalier est un petit capuchon noir qui relie deux <a class="gl" href="/glossaire/#broche" data-gl="broche">broches</a> voisines d'une <a class="gl" href="/glossaire/#embase" data-gl="embase">barrette</a>. On soude la barrette sur la carte ; le capuchon se pose à la fin, selon le tableau de ton profil. Une barrette soudée <a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans capuchon</a> reste normale : « sans cavalier » est une position comme une autre. Les barrettes de trois broches (JP1, JP5 à <a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a>) ont trois positions : 1-2, 2-3, ou sans cavalier.</p>
+<ul>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Je soude une seule broche de la barrette.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Je vérifie que la barrette est droite et bien plaquée. Sinon, je rechauffe cette broche et je redresse.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Je soude les autres broches.</li>
+</ul>
+<p><strong>Les <a class="gl" href="/glossaire/#bornier" data-gl="bornier">borniers à vis</a> (5,08 mm).</strong> Le trou de chaque fil est tourné vers le bord de la carte indiqué par la <a class="gl" href="/glossaire/#serigraphie" data-gl="serigraphie">sérigraphie</a>. <mark class="a-verifier">à vérifier sur la carte réelle</mark> Les borniers se soudent comme les autres pièces. Les fils souples reçoivent un <a class="gl" href="/glossaire/#tournevis" data-gl="tournevis">embout</a> serti avant d'être visés : un fil nu s'effiloche. Visse sans forcer.</p>
+<ul>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Le trou des fils est tourné vers le bord.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Le bornier est bien plaqué sur la carte.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Je soude les broches des deux extrémités, puis les autres.</li>
+</ul>
+<p><strong>Les supports du <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a></strong> (A1) : deux barrettes femelles de 19 broches, qui se soudent en dernier. Le DevKit s'enfiche dedans, il n'est jamais soudé. La rangée de droite existe en deux positions sur la carte, selon la largeur du <a class="gl" href="/glossaire/#module" data-gl="module">module</a> (25,4 mm ou 22,86 mm entre les rangées). Le guide de ton profil te dit laquelle utiliser : pour le DevKit d'Oliv, c'est 25,4 mm <span class="preuve">mesuré par Oliv, 07/12/2026</span>. Un DevKit d'un autre modèle se mesure d'abord.</p>
+<aside class="olu"><img class="olu-portrait" src="/img/olu/travail.png" alt="Olu au travail" width="96" height="119" loading="lazy"><div class="olu-texte"><b class="olu-nom">Olu</b>
+<p>Une barrette est bien soudée quand elle est droite. Soude une broche, regarde, puis fais les autres.</p>
+</div></aside>
+<figure class="a-venir bloc"><span class="a-venir-t">Image à venir</span> étape 6 : barrette JP, bornier et supports du DevKit sur la carte</figure>
+
+</section>
+
+<section class="section-guide" id="7-controles-avant-mise-sous-tension">
+  <h2>7. Contrôles avant mise sous tension</h2>
+  <p><strong>Ces <a class="gl" href="/glossaire/#controles" data-gl="controles">contrôles</a> ne se sautent pas.</strong> Tant que tous ne sont pas cochés, la carte n'est reliée à aucune source et le <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a> n'est pas enfiché. pour C2, C3, C4 et C7.</p>
+<p><strong>Dans quel ordre.</strong> C1 à C7 se font carte débranchée, sans DevKit : ils sont tous cochés avant la première <a class="gl" href="/glossaire/#mise-sous-tension" data-gl="mise-sous-tension">mise sous tension</a>. C8 et C9 se font ensuite, carte branchée, sous la <a class="gl" href="/glossaire/#adulte-encadrant" data-gl="adulte-encadrant">surveillance d'un adulte</a> : ce sont les deux seuls contrôles faits carte branchée (C8 sans DevKit, C9 avec le DevKit), dans les conditions décrites plus bas.</p>
+<aside class="olu"><img class="olu-portrait" src="/img/olu/grave.png" alt="Olu grave" width="96" height="119" loading="lazy"><div class="olu-texte"><b class="olu-nom">Olu</b>
+<p>Consigne : on ne branche pas la carte tant que les contrôles C1 à C9 ne sont pas cochés. Pas d'exception. Dans l'ordre : C1 à C7 carte débranchée, puis C8 et C9 carte branchée, sous la <a class="gl" href="/glossaire/#adulte-encadrant" data-gl="adulte-encadrant">surveillance d'un adulte</a>.</p>
+</div></aside>
+<h3>Hors tension, sans DevKit</h3>
+<p><strong>C1. Soudures.</strong> <span class="case" aria-hidden="true"></span>Je regarde chaque soudure à la <a class="gl" href="/glossaire/#loupe" data-gl="loupe">loupe</a>. <span class="case" aria-hidden="true"></span>Aucun <a class="gl" href="/glossaire/#pont-d-etain" data-gl="pont-d-etain">pont d'étain</a> entre deux <a class="gl" href="/glossaire/#pastille" data-gl="pastille">pastilles</a> voisines. <span class="case" aria-hidden="true"></span>Aucune pièce ne bouge.</p>
+<p><strong>C2. Sens des <a class="gl" href="/glossaire/#diode" data-gl="diode">diodes</a>.</strong> <span class="case" aria-hidden="true"></span>D5 : bague côté K de la carte. <span class="case" aria-hidden="true"></span>D12 : bague côté K. <span class="case" aria-hidden="true"></span>D11 : bague côté K (profils qui la posent). <span class="case" aria-hidden="true"></span>D8, D9 : sens vérifié (<a class="gl" href="/glossaire/#ffp5cs-12v" data-gl="ffp5cs-12v">ffp5cs 12 V</a> seulement). Au <a class="gl" href="/glossaire/#multimetre" data-gl="multimetre">multimètre</a> en position « diode », une diode saine affiche une valeur dans un sens et rien dans l'autre. <mark class="a-verifier">à vérifier : valeurs attendues à relever sur la première carte</mark></p>
+<p><strong>C3. Sens des <a class="gl" href="/glossaire/#electrolytique" data-gl="electrolytique">électrolytiques</a>.</strong> <span class="case" aria-hidden="true"></span>Pour chaque <a class="gl" href="/glossaire/#condensateur" data-gl="condensateur">condensateur</a> (C1, C2, C5, C11, C12, C14 selon le profil), la bande − est du côté opposé à la <a class="gl" href="/glossaire/#repere-de-sens" data-gl="repere-de-sens">pastille carrée</a>. <mark class="a-verifier">à vérifier sur la carte réelle</mark></p>
+<p><strong>C4. Pièces à trois <a class="gl" href="/glossaire/#patte" data-gl="patte">pattes</a>.</strong> <span class="case" aria-hidden="true"></span>Q7, Q11, Q12 portent « <a class="gl" href="/glossaire/#mosfet" data-gl="mosfet">IRF4905</a> ». <span class="case" aria-hidden="true"></span>U1 porte « <a class="gl" href="/glossaire/#regulateur" data-gl="regulateur">LD1117</a> ». <span class="case" aria-hidden="true"></span>Q8 porte « <a class="gl" href="/glossaire/#transistor" data-gl="transistor">BC337</a> ».</p>
+<p><strong>C5. <a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">Cavaliers</a>.</strong> <span class="case" aria-hidden="true"></span>Chaque cavalier est dans la position du tableau de ton profil. <span class="case" aria-hidden="true"></span><a class="gl" href="/glossaire/#jp22" data-gl="jp22">JP22</a> : voir le guide de ton profil.</p>
+<p><strong>C6. Pas de <a class="gl" href="/glossaire/#court-circuit" data-gl="court-circuit">court-circuit</a>.</strong> <a class="gl" href="/glossaire/#multimetre" data-gl="multimetre">Multimètre</a> en position bip ou en ohms, carte non alimentée. <span class="case" aria-hidden="true"></span>Entre <a class="gl" href="/glossaire/#point-de-test" data-gl="point-de-test">TP2</a> (+5V) et TP1 (<a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">GND</a>) : pas de <a class="gl" href="/glossaire/#mode-bip" data-gl="mode-bip">bip continu</a>. <span class="case" aria-hidden="true"></span>Entre TP3 (<a class="gl" href="/glossaire/#rail-3v3-sw" data-gl="rail-3v3-sw">+3V3_SW</a>) et TP1 : pas de <a class="gl" href="/glossaire/#mode-bip" data-gl="mode-bip">bip continu</a>. Les valeurs en ohms à attendre sont à relever sur la première carte <mark class="a-verifier">à vérifier</mark>.</p>
+<h3>La source</h3>
+<p><strong>C7. <a class="gl" href="/glossaire/#polarite" data-gl="polarite">Polarité</a> et <a class="gl" href="/glossaire/#tension" data-gl="tension">tension</a>.</strong> <span class="case" aria-hidden="true"></span>La source est une <a class="gl" href="/glossaire/#alimentation" data-gl="alimentation">alimentation</a> 5 V. <strong>Jamais un <a class="gl" href="/glossaire/#pas-de-12v" data-gl="pas-de-12v">bloc 12 V</a></strong> : sa prise est la même, et il détruirait la carte. La carte porte « <a class="gl" href="/glossaire/#pas-de-12v" data-gl="pas-de-12v">PAS DE 12V</a> » près du <a class="gl" href="/glossaire/#jack" data-gl="jack">jack</a>. <span class="case" aria-hidden="true"></span>Le centre de la fiche est le +. <span class="case" aria-hidden="true"></span>Avec le <a class="gl" href="/glossaire/#multimetre" data-gl="multimetre">multimètre</a>, la source mesurée seule, hors de la carte, donne la tension demandée par le guide de ton profil (<a class="gl" href="/glossaire/#v5-2" data-gl="v5-2">5,2 V</a> pour <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a> et <a class="gl" href="/glossaire/#ffp5cs-12v" data-gl="ffp5cs-12v">ffp5cs 12 V</a>). Mesure-la avant de la brancher.</p>
+<h3>Première mise sous tension</h3>
+<p><strong>C8. Sans DevKit.</strong> Seulement quand C1 à C7 sont tous cochés, sous la <a class="gl" href="/glossaire/#adulte-encadrant" data-gl="adulte-encadrant">surveillance d'un adulte</a>. <span class="case" aria-hidden="true"></span>J'ai fermé la liste « <a class="gl" href="/glossaire/#a-reprendre" data-gl="a-reprendre">À reprendre</a> » des <a class="gl" href="/glossaire/#piece-d-alimentation" data-gl="piece-d-alimentation">pièces d'alimentation</a> (section 8). <span class="case" aria-hidden="true"></span>Je branche la source. <span class="case" aria-hidden="true"></span>TP2 (+5V) mesure un peu moins que la source (la chute dans Q12 est de quelques dixièmes de volt au plus <span class="preuve">simulé</span>). <span class="case" aria-hidden="true"></span>TP3 (<a class="gl" href="/glossaire/#rail-3v3-sw" data-gl="rail-3v3-sw">+3V3_SW</a>) : 3,30 V si <a class="gl" href="/glossaire/#jp1" data-gl="jp1">JP1</a> est fermé (ffp5cs) <mark class="a-verifier">à vérifier : non simulé pour ffp5cs</mark>, 0 V si JP1 est <a class="gl" href="/glossaire/#parque" data-gl="parque">parké</a> en 2-3 (msp1, <a class="gl" href="/glossaire/#n3pp" data-gl="n3pp">n3pp</a>) <span class="preuve">simulé</span>. <span class="case" aria-hidden="true"></span>Rien ne chauffe, aucune odeur. <span class="case" aria-hidden="true"></span>Je coupe la source.</p>
+<p><strong>C9. Avec le DevKit.</strong> Après C8, toujours sous la <a class="gl" href="/glossaire/#adulte-encadrant" data-gl="adulte-encadrant">surveillance d'un adulte</a>. <span class="case" aria-hidden="true"></span>Source coupée, j'enfiche le DevKit sur ses supports, ses <a class="gl" href="/glossaire/#broche" data-gl="broche">broches</a> dans les bons trous. <span class="case" aria-hidden="true"></span>Je rebranche la source. <span class="case" aria-hidden="true"></span>TP2 ≈ 5,1 V et TP4 (3V3 du DevKit) ≈ 3,30 V <span class="preuve">simulé, source 5,2 V, JP22 ôté</span>. <span class="case" aria-hidden="true"></span>Rien ne chauffe.</p>
+<p><strong><a class="gl" href="/glossaire/#regle-usb" data-gl="regle-usb">Règle USB</a>.</strong> Le câble <a class="gl" href="/glossaire/#usb" data-gl="usb">USB</a> du DevKit ne se branche pas en même temps que la source quand JP22 est posé. <span class="preuve">simulé</span> Dans ce cas, les deux sources se retrouvent reliées à travers la seule diode du DevKit. Quand JP22 est ôté et la source à <a class="gl" href="/glossaire/#v5-2" data-gl="v5-2">5,2 V</a>, l'USB est permis en même temps. Le guide de ton profil dit lequel des deux cas s'applique.</p>
+<p><span class="a-venir"><span class="a-venir-t">Photo à venir</span> à prendre par Oliv : points de test TP1 à TP4 sur la carte avec le multimètre</span></p>
+<figure class="a-venir bloc"><span class="a-venir-t">Image à venir</span> étape 7 : points de test TP1 à TP4 et JP22</figure>
+
+</section>
+
+<section class="section-guide" id="8-pieces-d-alimentation-et-page-a-reprendre">
+  <h2>8. Pièces d&#39;alimentation et page « À reprendre »</h2>
+  <p><strong>Règle.</strong> Si une <a class="gl" href="/glossaire/#piece-d-alimentation" data-gl="piece-d-alimentation">pièce d'alimentation</a> est dans la liste « <a class="gl" href="/glossaire/#a-reprendre" data-gl="a-reprendre">À reprendre</a> », <strong>la <a class="gl" href="/glossaire/#mise-sous-tension" data-gl="mise-sous-tension">mise sous tension</a> est interdite</strong>. Pas de source branchée, pas de <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a> enfiché, pas d'<a class="gl" href="/glossaire/#usb" data-gl="usb">USB</a>. La liste ci-dessous est une proposition à valider.</p>
+<div class="tableau"><table>
+<thead>
+<tr>
+<th>Pièces d'alimentation</th>
+<th>Profils</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J1 ou J2 (entrée 5 V), Q12, R57, D12, C1</td>
+<td>les quatre</td>
+</tr>
+<tr>
+<td>D5, C14, l'<a class="gl" href="/glossaire/#embase" data-gl="embase">embase</a> <a class="gl" href="/glossaire/#jp22" data-gl="jp22">JP22</a></td>
+<td>les quatre</td>
+</tr>
+<tr>
+<td>Q7, Q8, R34, R35, R48, <a class="gl" href="/glossaire/#jp1" data-gl="jp1">JP1</a></td>
+<td>les quatre</td>
+</tr>
+<tr>
+<td>U1, C11, C12</td>
+<td>les quatre</td>
+</tr>
+<tr>
+<td><a class="gl" href="/glossaire/#point-de-test" data-gl="point-de-test">TP1</a> à TP4 (points de test)</td>
+<td>les quatre</td>
+</tr>
+<tr>
+<td>J26, Q11, D8, D9, R40, C5, J36, J37</td>
+<td><a class="gl" href="/glossaire/#ffp5cs-12v" data-gl="ffp5cs-12v">ffp5cs 12 V</a> seulement</td>
+</tr>
+</tbody>
+</table></div>
+<p>Les autres pièces (<a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteurs</a>, <a class="gl" href="/glossaire/#bornier" data-gl="bornier">borniers</a> de <a class="gl" href="/glossaire/#signal" data-gl="signal">signaux</a>, <a class="gl" href="/glossaire/#resistance" data-gl="resistance">résistances</a> de pont) peuvent attendre : la carte reste sûre sans elles.</p>
+<p><strong>Modèle de la page « <a class="gl" href="/glossaire/#a-reprendre" data-gl="a-reprendre">À reprendre</a> »</strong> (recopiée en fin de chaque guide de profil) :</p>
+<div class="tableau"><table>
+<thead>
+<tr>
+<th>Pièce (réf.)</th>
+<th>Valeur</th>
+<th>Page de l'étape</th>
+<th>Touche à l'alimentation ?</th>
+<th>Reçue et posée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td><span class="case" aria-hidden="true"></span>oui <span class="case" aria-hidden="true"></span>non</td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td><span class="case" aria-hidden="true"></span>oui <span class="case" aria-hidden="true"></span>non</td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td><span class="case" aria-hidden="true"></span>oui <span class="case" aria-hidden="true"></span>non</td>
+<td><span class="case" aria-hidden="true"></span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Une ligne « oui » reste non cochée dans la dernière colonne : je ne branche pas.</li>
+<li class="a-cocher"><span class="case" aria-hidden="true"></span>Toutes les lignes « oui » sont cochées : je passe aux <a class="gl" href="/glossaire/#controles" data-gl="controles">contrôles</a> de la section 7.</li>
+</ul>
+<aside class="olu"><img class="olu-portrait" src="/img/olu/content.png" alt="Olu content" width="96" height="119" loading="lazy"><div class="olu-texte"><b class="olu-nom">Olu</b>
+<p>Une pièce manque ? Note-la ici, continue avec les autres. Tout ce qui reste à poser tient sur cette page.</p>
+</div></aside>
+<figure class="a-venir bloc"><span class="a-venir-t">Image à venir</span> étape 8 : page « À reprendre » remplie en exemple</figure>
+
+</section>
+
+
+</main>
+<footer class="pied">
+  <div class="in">
+    Carte n3-universal rev 0.3.0 ·
+    données <code>oliviera999/n3_firmwires</code> @ f84a971 (2026-12-09) ·
+    projet n³, lycée Lyautey.
+    Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
+  </div>
+</footer>
+<script src="/js/habillage.js" defer></script>
+<script src="/js/glossaire.js" defer></script>
+
+</body>
+</html>

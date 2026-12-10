@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorer · buildiot n³</title>
+<meta name="description" content="Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).">
+<link rel="icon" href="/img/logos/n3-commun.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/glossaire.css">
+
+<link rel="stylesheet" href="/css/imprimer.css" media="print">
+</head>
+<body data-guide="commun">
+<header class="entete">
+  <div class="in">
+    <a class="marque" href="/">
+      <img src="/img/logos/n3-commun.png" alt="Logo n³" width="36" height="39">
+      <span><b>buildiot</b><span>Guides de soudure n3-universal</span></span>
+    </a>
+    
+    
+    <nav aria-label="Modes">
+      <a href="/souder/" >Souder</a>
+      <a href="/imprimer/" >Imprimer</a>
+      <a href="/composants/" >Composants</a>
+      <a href="/explorer/" aria-current="page">Explorer</a>
+      
+      <a href="/glossaire/" >Glossaire</a>
+    </nav>
+    
+    
+<link rel="stylesheet" href="/css/compte.css">
+<div class="connexion" id="connexion" data-api="https://foretmap.olution.info" hidden>
+  <div data-hors>
+    <button type="button" class="btn connexion-bouton" data-action="connecter">Se connecter avec ForêtMap</button>
+  </div>
+  <div data-dedans hidden>
+    <span class="connexion-nom" title="Connecté avec ForêtMap : l'avancement des cartes se synchronise"><span class="connexion-temoin" aria-hidden="true"></span><span data-prenom></span></span>
+    <a class="connexion-lien" href="/compte/cartes/" data-enseignant hidden>Cartes</a>
+    <button type="button" class="connexion-lien" data-action="deconnecter">Se déconnecter</button>
+  </div>
+  <form data-code hidden>
+    <label for="connexion-code">Code de double authentification</label>
+    <input id="connexion-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+    <button type="submit" class="btn">Valider</button>
+    <button type="button" class="connexion-lien" data-action="annuler-code">Annuler</button>
+  </form>
+  <p class="connexion-message" data-message role="status" hidden></p>
+</div>
+<script defer src="/js/compte.js"></script>
+
+  </div>
+</header>
+<main class="page" id="contenu">
+<link rel="stylesheet" href="/css/explorer.css">
+<h1>Explorer la carte en 3D</h1>
+<p>Tourne la carte, zoome, touche une pièce : tu vois sa référence, sa valeur, à quoi elle sert et à quelle étape elle se pose. Tu peux aussi allumer toutes les pièces d'une étape, ou ne montrer que celles qui ont un sens ou qui touchent à l'<a class="gl" href="/glossaire/#alimentation" data-gl="alimentation">alimentation</a>.</p>
+<p class="note-explorer">Ce mode est facultatif : pour souder, le mode <a href="/souder/">Souder</a> et les <a href="/imprimer/">guides à imprimer</a> n'en ont pas besoin. Le modèle 3D (quelques Mo) ne se charge que lorsque tu ouvres la carte, et il faut un navigateur récent avec WebGL.</p>
+<h2>Choisis le modèle de ta carte</h2>
+<div class="tuiles">
+
+  <a class="tuile" data-guide="msp1" href="/explorer/msp1/">
+    <img src="/img/logos/n3-msp1.png" alt="" width="48" height="52">
+    <span><b>msp1</b>Station météo et tracker solaire, pile 18650 et boost 5,2 V. 86 pièces posées.</span>
+  </a>
+
+  <a class="tuile" data-guide="n3pp" href="/explorer/n3pp/">
+    <img src="/img/logos/n3-n3pp.png" alt="" width="48" height="52">
+    <span><b>n3pp</b>Serre, chargeur 5 V sur le jack. 78 pièces posées.</span>
+  </a>
+
+  <a class="tuile" data-guide="ffp5cs-230v" href="/explorer/ffp5cs-230v/">
+    <img src="/img/logos/n3-ffp5cs-230v.png" alt="" width="48" height="52">
+    <span><b>ffp5cs 230 V</b>Aquaponie, bloc 5 V externe, modules relais (le 230 V reste hors de la carte). 96 pièces posées.</span>
+  </a>
+
+  <a class="tuile" data-guide="ffp5cs-12v" href="/explorer/ffp5cs-12v/">
+    <img src="/img/logos/n3-ffp5cs-12v.png" alt="" width="48" height="52">
+    <span><b>ffp5cs 12 V</b>Aquaponie sur batterie AGM 12 V, buck 5,2 V, régulateur solaire PWM. 114 pièces posées.</span>
+  </a>
+
+</div>
+
+</main>
+<footer class="pied">
+  <div class="in">
+    Carte n3-universal rev 0.3.0 ·
+    données <code>oliviera999/n3_firmwires</code> @ f84a971 (2026-12-09) ·
+    projet n³, lycée Lyautey.
+    Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
+  </div>
+</footer>
+<script src="/js/habillage.js" defer></script>
+<script src="/js/glossaire.js" defer></script>
+
+</body>
+</html>

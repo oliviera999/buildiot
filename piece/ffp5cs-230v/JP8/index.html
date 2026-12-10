@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JP8 · ffp5cs 230 V · buildiot n³</title>
+<meta name="description" content="Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).">
+<link rel="icon" href="/img/logos/n3-ffp5cs-230v.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/glossaire.css">
+
+<link rel="stylesheet" href="/css/imprimer.css" media="print">
+</head>
+<body data-guide="ffp5cs-230v">
+<header class="entete">
+  <div class="in">
+    <a class="marque" href="/">
+      <img src="/img/logos/n3-ffp5cs-230v.png" alt="Logo n³" width="36" height="39">
+      <span><b>buildiot</b><span>Guides de soudure n3-universal</span></span>
+    </a>
+    
+    
+    <nav aria-label="Modes">
+      <a href="/souder/" aria-current="page">Souder</a>
+      <a href="/imprimer/" >Imprimer</a>
+      <a href="/composants/" >Composants</a>
+      <a href="/explorer/" >Explorer</a>
+      
+      <a href="/glossaire/" >Glossaire</a>
+    </nav>
+    
+    
+<link rel="stylesheet" href="/css/compte.css">
+<div class="connexion" id="connexion" data-api="https://foretmap.olution.info" hidden>
+  <div data-hors>
+    <button type="button" class="btn connexion-bouton" data-action="connecter">Se connecter avec ForêtMap</button>
+  </div>
+  <div data-dedans hidden>
+    <span class="connexion-nom" title="Connecté avec ForêtMap : l'avancement des cartes se synchronise"><span class="connexion-temoin" aria-hidden="true"></span><span data-prenom></span></span>
+    <a class="connexion-lien" href="/compte/cartes/" data-enseignant hidden>Cartes</a>
+    <button type="button" class="connexion-lien" data-action="deconnecter">Se déconnecter</button>
+  </div>
+  <form data-code hidden>
+    <label for="connexion-code">Code de double authentification</label>
+    <input id="connexion-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+    <button type="submit" class="btn">Valider</button>
+    <button type="button" class="connexion-lien" data-action="annuler-code">Annuler</button>
+  </form>
+  <p class="connexion-message" data-message role="status" hidden></p>
+</div>
+<script defer src="/js/compte.js"></script>
+
+  </div>
+</header>
+<main class="page" id="contenu">
+<link rel="stylesheet" href="/css/piece.css">
+<article class="fiche" data-ref="JP8">
+  <p class="fiche-fil"><a href="/souder/ffp5cs-230v/">← Revenir au mode Souder</a> · <a href="/piece/ffp5cs-230v/">Toutes les pièces ffp5cs 230 V</a></p>
+
+  <header class="carnet fiche-tete">
+    <h1><span class="fiche-ref">JP8</span> <span class="fiche-valeur">Jumper ON/OFF</span></h1>
+    <p class="fiche-infos">
+      <a class="gl" href="/glossaire/#ffp5cs-230v" data-gl="ffp5cs-230v">ffp5cs 230 V</a> · <a href="/guide/ffp5cs-230v/#etape-3">étape 3 : Barrettes, embases de cavaliers et supports femelles</a>
+    </p>
+    <p class="fiche-etiquettes">
+      
+      
+      <span class="etiquette fiche-neutre">sans sens</span>
+    </p>
+    
+    
+    <details class="alt fiche-alt"><summary>Alternatives</summary><p><a class="gl" href="/glossaire/#embase" data-gl="embase">barrette</a> mâle sécable 2,54 mm coupée à la longueur (bonne) — d&#39;après <a class="gl" href="/glossaire/#commande" data-gl="commande">COMMANDE</a>.md et achats/prix.py de la carte [à vérifier]</p><p><small>bonne = équivalente ou voisine de la valeur posée ; correcte = convient, avec la réserve écrite ; limite = au bord de la plage ou à défaut ; à éviter = déconseillée.</small></p></details>
+  </header>
+
+
+  <section class="carnet fiche-generique">
+    <h2>À quoi sert JP8 ?</h2>
+    <p>JP8 est une <a class="gl" href="/glossaire/#embase" data-gl="embase">embase</a> à trois <a class="gl" href="/glossaire/#broche" data-gl="broche">broches</a> : une petite rangée de <a class="gl" href="/glossaire/#picot-boucle" data-gl="picot-boucle">picots</a> sur laquelle on peut enfoncer un <a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">cavalier</a>, un capuchon noir qui relie deux broches voisines. Elle permet de forcer à la main le <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> K4 (la lumière), sans passer par le <a class="gl" href="/glossaire/#firmware" data-gl="firmware">firmware</a>, le programme du <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a>. <a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">Sans capuchon</a>, c'est le <a class="gl" href="/glossaire/#firmware" data-gl="firmware">firmware</a> qui <a class="gl" href="/glossaire/#commande" data-gl="commande">commande</a> le <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> : c'est la position « <a class="gl" href="/glossaire/#auto" data-gl="auto">AUTO</a> », et c'est celle que le guide demande. Sur ffp5cs, JP8 est l'un des six sélecteurs de forçage (JP5 à JP10), tous laissés sans cavalier par le guide.</p>
+
+  </section>
+
+  
+
+  <details class="carnet fiche-plus-loin">
+    <summary>Pour aller plus loin</summary>
+    <div class="fiche-plus-loin-corps">
+      <p><strong>À quoi elle est reliée.</strong> La <a class="gl" href="/glossaire/#broche" data-gl="broche">broche</a> 2 est la ligne <code>CMD4</code> : elle va du GPIO du canal K4, à travers R4 (470 Ω), à la <a class="gl" href="/glossaire/#bornier" data-gl="bornier">borne</a> S du bornier J42, où se branche le <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">module relais</a>. R8 (10 kΩ) la tient à la <a class="gl" href="/glossaire/#masse-gnd" data-gl="masse-gnd">masse</a> tant que rien ne la <a class="gl" href="/glossaire/#commande" data-gl="commande">commande</a>. La broche 3 est sur <code>GND</code>. La broche 1 est sur <code>+3V3</code>.</p>
+<p><strong>Comment ça marche.</strong> <a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">Sans cavalier</a>, rien ne touche la ligne : le <a class="gl" href="/glossaire/#firmware" data-gl="firmware">firmware</a> commande le <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">module relais</a> (<a class="gl" href="/glossaire/#auto" data-gl="auto">AUTO</a>). <a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">Cavalier</a> en 1-2 : la ligne est reliée au <code>+3V3</code>, le <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> colle quoi que fasse le <a class="gl" href="/glossaire/#firmware" data-gl="firmware">firmware</a> (ON forcé). Cavalier en 2-3 : la ligne est reliée à la masse, le <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> reste au repos (OFF forcé). Le cavalier relie la ligne directement, sans <a class="gl" href="/glossaire/#resistance" data-gl="resistance">résistance</a> : R4 protège alors le GPIO si le forçage contredit le <a class="gl" href="/glossaire/#firmware" data-gl="firmware">firmware</a> (6,5 mA <span class="preuve">simulé</span>).</p>
+<p><strong>Pourquoi elle reste sans cavalier.</strong> Le guide le dit ainsi : « un cavalier ici force un <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a>, donc une pompe, une lumière ou un chauffage. »</p>
+<p><strong>Sans elle.</strong> Tu ne pourrais plus forcer ce <a class="gl" href="/glossaire/#module-relais" data-gl="module-relais">relais</a> à la main pour dépanner sans ordinateur. Le <a class="gl" href="/glossaire/#firmware" data-gl="firmware">firmware</a> garderait la commande du canal.</p>
+
+      
+      <h3>Brochage (données de la carte)</h3>
+      <div class="tableau"><table class="fiche-nets">
+        <thead><tr><th>Pastille</th><th>Reliée à</th></tr></thead>
+        <tbody><tr><td>1</td><td><code>+3V3</code></td></tr><tr><td>2</td><td><code>CMD4</code></td></tr><tr><td>3</td><td><code>GND</code></td></tr></tbody>
+      </table></div>
+      
+      <p class="fiche-donnees"><a class="gl" href="/glossaire/#empreinte" data-gl="empreinte">Empreinte</a> <code>PinHeader_1x03_P2.54mm_Vertical</code></p>
+    </div>
+  </details>
+
+  
+  <nav class="carnet fiche-voir" aria-label="Voir aussi">
+    <h2>Voir aussi</h2>
+    <ul><li><a href="/piece/ffp5cs-230v/J42/"><b>J42</b> Bornier_5.08</a></li><li><a href="/piece/ffp5cs-230v/R4/"><b>R4</b> 470 <small class="tol-tolerant">(tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé])</small></a></li><li><a href="/piece/ffp5cs-230v/R8/"><b>R8</b> 10k <small class="tol-tolerant">(tolérant : 4,7–22 kΩ [estimé])</small></a></li></ul>
+  </nav>
+  
+
+  
+  <figure class="carnet fiche-pastille">
+    <a href="/guide/ffp5cs-230v/#etape-3">
+      <img src="/img/ffp5cs-230v/etape-3-barrettes-800.webp" alt="Image de l'étape 3 : Barrettes, embases de cavaliers et supports femelles" width="800" height="309" loading="lazy">
+    </a>
+    <figcaption>JP8 se pose à l'étape 3. <a href="/guide/ffp5cs-230v/#etape-3">Ouvrir l'étape dans le guide</a></figcaption>
+  </figure>
+  
+
+  <p class="fiche-retour"><a class="btn plein grand" href="/souder/ffp5cs-230v/">Revenir au mode Souder</a></p>
+</article>
+
+</main>
+<footer class="pied">
+  <div class="in">
+    Carte n3-universal rev 0.3.0 ·
+    données <code>oliviera999/n3_firmwires</code> @ f84a971 (2026-12-09) ·
+    projet n³, lycée Lyautey.
+    Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
+  </div>
+</footer>
+<script src="/js/habillage.js" defer></script>
+<script src="/js/glossaire.js" defer></script>
+
+</body>
+</html>
