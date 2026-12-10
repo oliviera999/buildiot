@@ -1,0 +1,44 @@
+---
+layout: base.njk
+permalink: /glossaire/
+titre: Glossaire
+mode: glossaire
+---
+<header class="carnet gl-tete">
+  <h1>Glossaire</h1>
+  <p>Les mots des guides de soudure, expliqués en une phrase, puis « pourquoi ça compte », puis « pour aller plus loin ». Dans les guides et les fiches, un mot souligné en pointillés s'explique <b>sur place</b> : un clic ou un appui ouvre sa définition sans quitter la page.</p>
+  <p class="gl-compte">{{ glossaire.nbEntrees }} termes · <a href="#references">Index des références de la carte</a></p>
+  <p class="gl-filtre"><label for="gl-filtre">Chercher un mot</label> <input id="gl-filtre" type="search" placeholder="cavalier, MOSFET, TP2…" autocomplete="off"></p>
+  <p class="gl-rubriques" aria-label="Rubriques">{% for r in glossaire.rubriques %}<a href="#r-{{ r.id }}">{{ r.titre }}</a>{% endfor %}</p>
+</header>
+
+{% for r in glossaire.rubriques %}
+<section class="gl-rubrique" id="r-{{ r.id }}" aria-labelledby="t-{{ r.id }}">
+  <h2 id="t-{{ r.id }}">{{ r.titre }}</h2>
+  {% for e in r.entrees %}
+  <article class="carnet gl-entree" id="{{ e.id }}" data-prio="{{ e.prio }}">
+    <h3>{{ e.terme }}{% if e.aussi.length %} <small class="gl-aussi">aussi : {{ e.aussi | join(', ') }}</small>{% endif %}</h3>
+    <p class="gl-court">{{ e.h.court | safe }}</p>
+    {% if e.h.confondre %}<p class="gl-confondre"><b>Ne pas confondre.</b> {{ e.h.confondre | safe }}</p>{% endif %}
+    {% if e.h.pourquoi %}<details class="gl-niveau"><summary>Pourquoi ça compte</summary>{{ e.h.pourquoi | safe }}</details>{% endif %}
+    {% if e.h.plus %}<details class="gl-niveau"><summary>Pour aller plus loin</summary>{{ e.h.plus | safe }}</details>{% endif %}
+    <p class="gl-pied">{% if e.voirListe.length %}Voir aussi : {% for v in e.voirListe %}<a href="#{{ v.id }}">{{ v.terme }}</a>{% if not loop.last %}, {% endif %}{% endfor %} · {% endif %}<span class="gl-source">Sur le site : {{ e.h.source | safe }}</span></p>
+  </article>
+  {% endfor %}
+</section>
+{% endfor %}
+<p class="gl-aucun" hidden>Aucun terme ne correspond. Essaie un mot plus court.</p>
+
+{% set derniere = glossaire.rubriques | last %}
+<section class="gl-rubrique" id="references" aria-labelledby="t-references">
+  <h2 id="t-references">Index des références de la carte</h2>
+  <p>Cette liste est <b>générée</b> à partir des données de la carte importées de <code>n3_firmwires</code> : elle n'est pas saisie à la main. Chaque référence renvoie à sa fiche sur chaque profil qui la pose. Le sens des préfixes (R, C, D…) est expliqué dans la rubrique « {{ derniere.titre }} ».</p>
+  <div class="tableau"><table class="gl-index">
+    <thead><tr><th>Référence</th><th>Sur chaque profil (valeur)</th></tr></thead>
+    <tbody>
+    {% for r in glossaire.index %}
+      <tr><th scope="row">{{ r.ref }}</th><td>{% for p in r.profils %}{% if p.url %}<a href="{{ p.url }}">{{ p.nom }}</a>{% else %}{{ p.nom }}{% endif %} <small>({{ p.valeur }})</small>{% if not loop.last %} · {% endif %}{% endfor %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</section>

@@ -15,6 +15,10 @@ Trois modes :
 - **Explorer** (`/explorer/`) : la carte en 3D pour chaque profil ; toucher une pièce donne sa
   référence, son rôle, son étape et son sens.
 
+Un **glossaire** (`/glossaire/`, 204 termes) explique les mots des guides. Dans les guides et les fiches, un mot souligné en
+pointillés s'explique **sur place** : un clic ouvre sa définition dans la page en cours, sans la quitter ; sans JavaScript, le
+lien mène à l'entrée du glossaire. Un index des références (R, C, D, Q, J, JP, TP…) est généré depuis les données de la carte.
+
 Chaque pièce a aussi sa fiche (`/piece/<profil>/<ref>/`), à deux niveaux : un texte court, puis
 « Pour aller plus loin ». Une connexion facultative par ForêtMap synchronise l'avancement entre
 appareils ; sans compte, tout reste dans le navigateur.
@@ -61,6 +65,7 @@ npm run chrono     # nombre de touches du mode Souder, par profil
 | Modèles 3D | `source/n3u/<profil>/n3u-<profil>.glb` et `*.boites.json` | GLB de `n3_firmwires` compressés en meshopt (sans simplification), empreintes dans `PROVENANCE.json`. `--glb-seulement` ne refait que les modèles. |
 | Fiches pièces | `data/fiches/<famille>.yml` | Schéma dans `data/fiches/LISEZMOI.md`. Valeur, brochage, sens et étape ne sont pas recopiés : ils viennent de `source/n3u/`. |
 | Textes des guides | `data/guides/<id>.md` | Importés une fois des Docs (avec leur révision), puis modifiés ici. Encadrés d'Olu : `:::olu <portrait>`. |
+| Glossaire | `data/glossaire/*.yml` | Une seule source : page `/glossaire/`, `/glossaire.json` et liens automatiques dans les textes. Schéma dans `data/glossaire/LISEZMOI.md`. Chaque chiffre porte son étiquette (contrôle bloquant). |
 | Profils, couleurs, choix d'entrée | `data/profils.yml` | |
 | Points à trancher ou à vérifier | `data/a-trancher.yml` | Restent affichés tant qu'ils ne sont pas tranchés. |
 

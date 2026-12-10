@@ -1,0 +1,96 @@
+/* Glossaire : mots soulignés dans les textes, fenêtre de définition, page /glossaire/.
+   Les mots soulignés restent du texte ordinaire à l'impression et dans les PDF. */
+
+a.gl {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--guide-fonce, #00695a);
+  text-underline-offset: 3px;
+  cursor: help;
+}
+a.gl:hover, a.gl:focus-visible, a.gl[aria-expanded='true'] { background: var(--guide-pale, #e3f3ef); text-decoration-style: solid; }
+a.gl:focus-visible { outline: 3px solid var(--guide-fonce, #00695a); outline-offset: 1px; border-radius: 3px; }
+
+/* ---------- fenêtre de définition ---------- */
+.gl-pop {
+  position: absolute;
+  z-index: 60;
+  width: min(26rem, calc(100vw - 16px));
+  max-height: min(70vh, 32rem);
+  overflow: auto;
+  background: #fff;
+  color: var(--encre, #1f1e1b);
+  border: 2px solid var(--guide-fonce, #00695a);
+  border-radius: 12px;
+  box-shadow: 0 14px 40px -10px rgba(40, 30, 10, 0.45);
+  padding: 0.7rem 0.95rem 0.8rem;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.gl-pop[hidden] { display: none; }
+.gl-pop:focus { outline: none; }
+.gl-pop-tete { display: flex; align-items: center; gap: 0.5rem; }
+.gl-pop-titre { font-family: Raleway, Cabin, sans-serif; font-size: 1.15rem; flex: 1; }
+.gl-pop-fermer, .gl-pop-retour {
+  font: inherit;
+  border: 1px solid var(--trait, #ddd5c4);
+  background: var(--papier, #f7f3ea);
+  color: inherit;
+  border-radius: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.gl-pop-fermer { min-width: 44px; font-size: 1.5rem; line-height: 1; }
+.gl-pop-retour { padding: 0 0.7rem; font-size: 0.9rem; }
+.gl-pop-fermer:focus-visible, .gl-pop-retour:focus-visible, .gl-pop summary:focus-visible { outline: 3px solid var(--guide-fonce, #00695a); outline-offset: 2px; }
+.gl-pop p { margin: 0.5rem 0; }
+.gl-pop-aussi { color: var(--encre-2, #57524a); font-size: 0.9rem; }
+.gl-pop-confondre { background: var(--jaune-fond, #fff6c2); border-left: 4px solid var(--jaune, #ffe14d); padding: 0.35rem 0.6rem; border-radius: 4px; }
+.gl-pop-niveau { margin: 0.4rem 0; border-top: 1px solid var(--trait, #ddd5c4); padding-top: 0.35rem; }
+.gl-pop-niveau summary { cursor: pointer; font-weight: 700; min-height: 32px; }
+.gl-pop-corps p:first-child { margin-top: 0.3rem; }
+.gl-pop-voir, .gl-pop-pied { font-size: 0.92rem; color: var(--encre-2, #57524a); }
+.gl-pop-pied a { color: var(--guide-fonce, #00695a); }
+
+/* Téléphone : volet qui monte du bas de l'écran. */
+@media (max-width: 679px) {
+  .gl-pop {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto !important;
+    width: auto;
+    max-height: 72vh;
+    border-radius: 16px 16px 0 0;
+    border-width: 2px 0 0;
+    padding-bottom: calc(0.8rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ---------- page /glossaire/ ---------- */
+.gl-tete h1 { margin-top: 0; }
+.gl-compte { color: var(--encre-2, #57524a); }
+.gl-filtre label { font-weight: 700; margin-right: 0.4rem; }
+.gl-filtre input { font: inherit; padding: 0.5rem 0.7rem; min-height: 44px; border: 2px solid var(--trait, #ddd5c4); border-radius: 8px; width: min(24rem, 100%); }
+.gl-rubriques { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.gl-rubriques a { padding: 0.3rem 0.7rem; border: 1px solid var(--trait, #ddd5c4); border-radius: 999px; background: #fff; text-decoration: none; color: inherit; font-size: 0.92rem; }
+.gl-rubriques a:hover { background: var(--guide-pale, #e3f3ef); }
+.gl-entree { margin: 0 0 0.8rem; scroll-margin-top: 1rem; }
+.gl-entree:target { outline: 3px solid var(--guide-fonce, #00695a); outline-offset: 2px; }
+.gl-entree h3 { margin: 0 0 0.3rem; }
+.gl-aussi { font-weight: 400; color: var(--encre-2, #57524a); font-size: 0.82rem; }
+.gl-court { margin: 0.3rem 0; font-size: 1.05rem; }
+.gl-confondre { background: var(--jaune-fond, #fff6c2); border-left: 4px solid var(--jaune, #ffe14d); padding: 0.35rem 0.6rem; border-radius: 4px; }
+.gl-niveau { margin: 0.35rem 0; border-top: 1px solid var(--trait, #ddd5c4); padding-top: 0.3rem; }
+.gl-niveau summary { cursor: pointer; font-weight: 700; min-height: 32px; }
+.gl-pied { color: var(--encre-2, #57524a); font-size: 0.9rem; margin-bottom: 0; }
+.gl-index th[scope='row'] { white-space: nowrap; text-align: left; }
+.gl-aucun { font-weight: 700; }
+
+/* ---------- impression et PDF : du texte ordinaire ---------- */
+@media print {
+  a.gl { text-decoration: none; background: none; cursor: auto; }
+  .gl-pop { display: none !important; }
+}

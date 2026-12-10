@@ -1,0 +1,63 @@
+# Bus, signaux et sigles informatiques.
+- id: i2c
+  terme: I2C (SDA, SCL)
+  aussi: [I2C, SDA, SCL, bus I2C]
+  lier: ["I2C"]
+  prio: 2
+  court: "Un bus à deux fils (SDA pour les données, SCL pour l'horloge) sur lequel plusieurs modules (OLED, horloge, capteurs) se partagent la même liaison, chacun avec son adresse."
+  pourquoi: "Deux résistances de rappel (R25 et R26) ramènent les deux fils à 3,3 V au repos."
+  voir: [rappel, oled, ds3231, ina226]
+  source: "guides de profil, étape 1 (R25, R26)"
+
+- id: un-fil
+  terme: 1-Wire (« un fil »)
+  aussi: [1-Wire, un fil]
+  lier: ["1-Wire"]
+  prio: 2
+  court: "Un bus qui n'utilise qu'un seul fil de données, avec une résistance de rappel. Sur la carte, il sert à la sonde DS18B20 (R24)."
+  voir: [ds18b20, rappel]
+  source: "guides ffp5cs et msp1, étape 1 (R24)"
+
+- id: gpio
+  terme: GPIO (GPIO13)
+  aussi: [GPIO, GPIO13, broche]
+  lier: ["GPIO13"]
+  prio: 3
+  court: "Une broche du DevKit que le programme peut mettre à l'état haut ou bas, ou lire. GPIO13, par exemple, commande Q8, qui commande à son tour Q7."
+  voir: [esp32, transistor]
+  source: "guides de profil, étape 1 (R34, R48)"
+
+- id: adc
+  terme: ADC (entrée analogique)
+  aussi: [ADC, entrée analogique, entrées A à E, ADC_A]
+  lier: ["entrée analogique", "entrées analogiques"]
+  prio: 2
+  court: "Une entrée du DevKit qui mesure une tension (de 0 à 3,3 V) et la convertit en nombre. La carte en offre cinq, A à D (LDR du tracker) et E (module d'humidité du sol)."
+  pourquoi: "L'entrée ne doit jamais recevoir plus de 3,3 V : c'est pourquoi on divise la tension de la pile (pont diviseur) et on place une résistance en série avant chaque entrée."
+  confondre: "« A1 » désigne le support du DevKit ; « entrée A » (ADC_A) est une entrée de mesure. Aucun rapport."
+  voir: [pont-diviseur, resistance-serie, filtre, ldr, devkit]
+  source: "guide msp1, étapes 1 et 2"
+
+- id: broches-service
+  terme: EN, RX0, TX0 (broches de service)
+  aussi: [EN, RX0, TX0]
+  prio: 3
+  court: "Les broches du header de service (J17) : EN redémarre le DevKit, RX0 et TX0 servent à lui parler par la liaison série (téléversement, messages)."
+  voir: [dupont, esp32]
+  source: "données de la carte (J17) [à vérifier : intitulés exacts des broches]"
+
+- id: signaux
+  terme: DATA, SIG, TRIG, ECHO
+  aussi: [DATA, SIG, TRIG, ECHO]
+  prio: 3
+  court: "Les noms des fils de signal sur les borniers de capteurs : DATA (donnée), SIG (signal), TRIG et ECHO (sondes ultrasons)."
+  voir: [hc-sr04]
+  source: "guides de profil, étape 5"
+
+- id: niveau-logique
+  terme: niveau logique 3,3 V
+  aussi: [niveau logique]
+  prio: 3
+  court: "Le DevKit fonctionne en 3,3 V : une entrée qui reçoit 5 V peut être abîmée. C'est pourquoi la carte divise ou limite certains signaux."
+  voir: [adc, pont-d-echo]
+  source: "guides msp1 et ffp5cs"

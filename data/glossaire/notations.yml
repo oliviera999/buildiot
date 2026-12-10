@@ -1,0 +1,107 @@
+# Préfixes de référence et notations. L'index des références est généré sur /glossaire/#references.
+- id: notation-r
+  terme: R (résistance)
+  aussi: [R1, R57]
+  prio: 1
+  court: "R suivi d'un numéro désigne une résistance de la carte : R57 est une résistance, jamais un autre composant."
+  voir: [resistance, notation-reference]
+  source: "toutes les pages"
+
+- id: notation-c
+  terme: C (condensateur)
+  aussi: [C1, C14]
+  prio: 1
+  court: "C suivi d'un numéro désigne un condensateur de la carte : C1 est le réservoir du rail 5 V."
+  confondre: "C1 à C9 désignent aussi les neuf contrôles avant la mise sous tension. « Condensateur C1 » et « contrôle C1 » sont deux choses différentes : le contexte (« le condensateur C1 », « au contrôle C1 ») le dit."
+  voir: [condensateur, controles, notation-reference]
+  source: "guide commun, sections 5 et 7"
+
+- id: notation-d
+  terme: D (diode)
+  aussi: [D5]
+  prio: 1
+  court: "D suivi d'un numéro désigne une diode (D5, D8, D9, D11, D12)."
+  voir: [diode]
+  source: "guide commun, section 5.1"
+
+- id: notation-q
+  terme: Q (transistor, MOSFET)
+  aussi: [Q7, Q8]
+  prio: 1
+  court: "Q suivi d'un numéro désigne un transistor ou un MOSFET (Q7, Q8, Q11, Q12)."
+  voir: [transistor, mosfet]
+  source: "guide commun, section 5.3"
+
+- id: notation-u
+  terme: U (circuit intégré)
+  aussi: [U1]
+  prio: 2
+  court: "U désigne un circuit intégré. Sur cette carte, il n'y en a qu'un : U1, le régulateur de 3,3 V."
+  voir: [regulateur]
+  source: "guide commun, section 5.3"
+
+- id: notation-j
+  terme: J (connecteur)
+  aussi: [J2, J26]
+  prio: 2
+  court: "J suivi d'un numéro désigne un connecteur : jack (J2), bornier (J1, J10…), support de module (J13), header (J17)."
+  voir: [bornier, jack, connecteur-j]
+  source: "données de la carte"
+
+- id: notation-jp
+  terme: JP (cavalier)
+  aussi: [JP1, JP22]
+  prio: 1
+  court: "JP suivi d'un numéro désigne l'emplacement d'un cavalier (JP1 à JP22) : une embase soudée sur la carte, sur laquelle se pose un capuchon ou non."
+  voir: [cavalier, embase]
+  source: "guide commun, section 6"
+
+- id: notation-tp
+  terme: TP (point de test)
+  aussi: [TP1, TP2, TP3, TP4]
+  prio: 1
+  court: "TP suivi d'un numéro désigne un point de test : TP1 (GND), TP2 (+5V), TP3 (+3V3_SW), TP4 (+3V3)."
+  voir: [point-de-test]
+  source: "guide commun, section 7"
+
+- id: notation-h
+  terme: H (trou de fixation)
+  aussi: [H1, H2]
+  prio: 2
+  court: "H suivi d'un numéro désigne un trou de fixation M3 de la carte (pour une entretoise)."
+  voir: [entretoise]
+  source: "données de la carte"
+
+- id: notation-a
+  terme: A (support du DevKit)
+  aussi: [A1]
+  prio: 2
+  court: "A1 désigne l'emplacement du DevKit sur la carte (ses deux supports femelles)."
+  confondre: "« A1 » n'a aucun rapport avec l'entrée analogique « A » (ADC_A, l'une des cinq entrées de mesure A à E)."
+  voir: [devkit, adc]
+  source: "guide commun, section 6 ; données de la carte"
+
+- id: notation-led
+  terme: LED (voyant)
+  aussi: [LED5]
+  prio: 2
+  court: "LED suivi d'un numéro désigne un voyant : LED5 est la LED de présence du 5 V (ffp5cs)."
+  voir: [led]
+  source: "guide commun, section 5.4"
+
+- id: notation-k
+  terme: K (cathode ou canal de relais)
+  aussi: [K]
+  prio: 1
+  court: "La lettre K a deux sens sans rapport : sur une diode, K marque la cathode ; dans K1 à K6, c'est un canal de relais."
+  voir: [anode-cathode, canal-relais]
+  source: "guide commun, section 5.1 ; guides ffp5cs, étape 5"
+
+- id: notation-reference
+  terme: référence (repère sur la carte)
+  aussi: [référence, repère, préfixe]
+  prio: 1
+  court: "Le nom d'une pièce sur la carte, fait d'une lettre (ou deux) et d'un numéro : R12, C3, D5, JP22. La lettre dit le type de pièce, le numéro la distingue des autres."
+  pourquoi: "La même référence peut avoir un rôle ou une valeur différents d'un profil à l'autre : R12 de msp1 et R12 de n3pp sont deux fiches. L'index des références est généré, sur cette page, à partir des données de la carte."
+  voir: [notation-r, notation-c, notation-d, notation-q, notation-jp, notation-tp, fiche-piece]
+  source: "toutes les pages"

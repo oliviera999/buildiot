@@ -6,6 +6,7 @@ Lit _site/guide/<id>/index.html et écrit _site/pdf/guide-<id>.pdf. Les adresses
 Usage : npm run build && npm run pdf
 """
 import mimetypes
+import re
 import sys
 from pathlib import Path
 from urllib.parse import urlparse, unquote
@@ -48,7 +49,9 @@ def main():
             erreurs += 1
             continue
         cible = sortie / f"guide-{gid}.pdf"
-        doc = HTML(filename=str(page), base_url=f"{HOTE}/guide/{gid}/", url_fetcher=FichiersDuSite(), media_type="print").render()
+        # Les mots du glossaire sont du texte ordinaire sur papier : on retire le lien (il pointerait vers l'hôte fictif du PDF).
+        html = re.sub(r'<a class="gl"[^>]*>(.*?)</a>', r"\1", page.read_text(encoding="utf-8"), flags=re.S)
+        doc = HTML(string=html, base_url=f"{HOTE}/guide/{gid}/", url_fetcher=FichiersDuSite(), media_type="print").render()
         doc.metadata.title = f"Guide de soudure n3-universal · {gid}"
         doc.metadata.authors = ["Projet n³, lycée Lyautey"]
         doc.write_pdf(cible, optimize_images=True, jpeg_quality=85, dpi=200)

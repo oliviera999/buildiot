@@ -1,0 +1,189 @@
+# Alimentation et énergie.
+- id: rail
+  terme: rail (d'alimentation)
+  aussi: [rails]
+  lier: ["rail", "rails"]
+  prio: 1
+  court: "Un fil ou une piste de cuivre qui distribue une tension à plusieurs pièces (le rail +5V, le rail +3V3_SW). Le nom du rail dit sa tension et son rôle."
+  pourquoi: "Un rail qui reçoit la mauvaise tension ou un court-circuit touche toutes les pièces qu'il alimente. C'est pourquoi les points de test se mesurent rail par rail."
+  voir: [plus-5v, rail-3v3-sw, masse-gnd, point-de-test]
+  source: "guide commun, sections 5 et 7"
+
+- id: plus-5v
+  terme: +5V, VIN_5V
+  aussi: [+5V, VIN_5V, 5 V]
+  prio: 1
+  court: "+5V est le rail principal de la carte, qui reçoit la source. VIN_5V est la broche 5 V du DevKit : D5 sépare les deux (son anode côté +5V, sa cathode côté VIN_5V)."
+  pourquoi: "D5 empêche l'USB du DevKit de remonter dans la source de la carte, mais coûte un peu de tension : c'est pour cela que le rail +5V et VIN_5V ne sont pas exactement à la même tension."
+  confondre: "Sur le rail +5V, TP2 doit lire un peu moins que la source au contrôle C8, à cause de la chute de Q12."
+  voir: [schottky, point-de-test, rail]
+  source: "guide commun, sections 5.1 et 7"
+
+- id: v5-2
+  terme: 5,2 V (réglage de la source)
+  aussi: [5,2 V]
+  prio: 1
+  court: "La tension à laquelle on règle le boost (msp1) ou le buck (ffp5cs 12 V) avant de le brancher : un peu plus que 5 V pour compenser la chute de la diode D5."
+  pourquoi: "Se règle au multimètre, hors de la carte. Brancher un module non réglé peut envoyer une tension trop forte au DevKit."
+  voir: [chute-de-tension, schottky, boost, buck]
+  source: "guides msp1 et ffp5cs 12 V, ouverture ; guide commun (C7)"
+
+- id: rail-3v3-sw
+  terme: +3V3_SW, +3V3 (3,3 V)
+  aussi: [+3V3_SW, +3V3, 3V3, 3,3 V commuté]
+  prio: 1
+  court: "+3V3_SW est le 3,3 V « commuté » des capteurs, fabriqué par U1 : il peut être coupé pendant le sommeil. +3V3 (TP4) est le 3,3 V propre du DevKit, toujours présent quand il est enfiché."
+  pourquoi: "Sur msp1 et n3pp, JP1 parqué en 2-3 laisse Q7 couper ce rail : au contrôle C8 (sans DevKit), TP3 lit donc 0 V [simulé]. Ce n'est pas une panne. Sur ffp5cs, JP1 est fermé : le rail reste alimenté."
+  voir: [regulateur, interrupteur-de-rail, mode-sommeil, jp1, point-de-test]
+  source: "guide commun, section 7 (C8) ; données de la carte"
+
+- id: masse-gnd
+  terme: GND (masse)
+  aussi: [GND, masse, 0 V]
+  lier: ["GND"]
+  prio: 1
+  court: "Le zéro de la carte : le point de référence de toutes les tensions. TP1 est le point de test GND ; on mesure presque toujours « par rapport à TP1 »."
+  pourquoi: "Toutes les mesures des contrôles C6 à C9 se font entre un point de test et TP1. Si la pince noire du multimètre n'est pas sur GND, le résultat est faux."
+  voir: [point-de-test, tension, rail]
+  source: "guide commun, section 7"
+
+- id: bus-12v
+  terme: bus 12 V (bus batterie)
+  aussi: [bus batterie, 12 V]
+  prio: 2
+  court: "Sur ffp5cs 12 V seulement : le 12 V qui entre par J26, traverse Q11 et ressort par J36 vers l'entrée du buck. Il alimente aussi les pompes, par les relais."
+  pourquoi: "Aucune pièce 5 V ou 3,3 V de la carte ne supporte ce 12 V : il ne va jamais sur J1, J37 ni le jack."
+  voir: [ffp5cs-12v, batterie-agm, buck, fusible-lame, tvs]
+  source: "guide ffp5cs 12 V, ouverture"
+
+- id: bloc-5v
+  terme: bloc 5 V externe (chargeur 5 V)
+  aussi: [chargeur 5 V, bloc d'alimentation, alimentation 5 V]
+  prio: 1
+  court: "Le bloc d'alimentation secteur qui donne 5 V à la carte par le jack (n3pp et ffp5cs 230 V). Il fournit 2 A au moins (3 A de préférence) [à vérifier : valeurs du guide ffp5cs]."
+  pourquoi: "Lis l'étiquette du bloc : 5 V seulement. La tension réellement donnée sous charge se mesure : le guide ffp5cs 230 V s'en sert pour décider de JP22."
+  voir: [jack, jp22, pas-de-12v, source-unique]
+  source: "guides n3pp et ffp5cs 230 V, « La source »"
+
+- id: jack
+  terme: jack (5,5 × 2,1 mm)
+  aussi: [J2, prise ronde, centre positif]
+  lier: ["jack"]
+  prio: 1
+  court: "La prise ronde d'alimentation (J2), pour une fiche de 5,5 × 2,1 mm dont le centre est le +. Le même modèle existe en 12 V : seule l'étiquette du bloc le distingue."
+  pourquoi: "Un jack 12 V se branche sur le même connecteur que le 5 V mais détruirait la carte. La carte porte « PAS DE 12V » près du jack ; on lit l'étiquette du bloc avant de le brancher."
+  voir: [pas-de-12v, bloc-5v, bornier]
+  source: "fiches pièces (J2) ; guide commun, C7"
+
+- id: boost
+  terme: boost (module hors carte)
+  aussi: [module boost]
+  prio: 2
+  court: "Un petit module qui élève la tension d'une pile (une cellule) en 5,2 V. Sur msp1, il est hors de la carte et se règle au multimètre avant d'être branché sur J1."
+  voir: [msp1, v5-2, pile-18650]
+  source: "guide msp1, ouverture"
+
+- id: buck
+  terme: buck (module hors carte)
+  aussi: [module buck]
+  prio: 2
+  court: "Un petit module qui abaisse la tension du bus 12 V en 5,2 V pour la carte (ffp5cs 12 V). Il est hors de la carte, se règle au multimètre avant d'être relié à J37."
+  voir: [ffp5cs-12v, v5-2, bus-12v]
+  source: "guide ffp5cs 12 V, ouverture"
+
+- id: tp4056
+  terme: TP4056 (chargeur de pile)
+  aussi: [TP4056]
+  prio: 3
+  court: "Le petit module qui recharge la pile 18650 de msp1 à partir du panneau solaire. Il est hors de la carte."
+  voir: [pile-18650]
+  source: "guide msp1, « La source »"
+
+- id: pile-18650
+  terme: pile 18650 (cellule 1S)
+  aussi: [18650, cellule 1S, cellule]
+  prio: 2
+  court: "L'accumulateur rechargeable de msp1 : une seule cellule lithium. Sa tension monte à 4,2 V quand elle est pleine : c'est pourquoi sa mesure passe par un diviseur."
+  nominal: ["4,2 V"]
+  pourquoi: "Elle se branche hors de la carte, sur le module de charge. Le panneau ne se branche jamais sur J25, qui sert uniquement à lire la tension de la pile."
+  voir: [pont-diviseur, jp12, tp4056, vbat]
+  source: "guide msp1, ouverture et étape 5"
+
+- id: vbat
+  terme: VBAT, VBAT+, ADC_VBAT
+  aussi: [VBAT, VBAT+, ADC_VBAT]
+  prio: 3
+  court: "Les noms de la tension de la batterie sur la carte : VBAT+ est le + de la pile (sur J25) et ADC_VBAT est la version divisée qui arrive sur l'entrée de mesure."
+  voir: [pile-18650, adc, pont-diviseur]
+  source: "guide msp1, étape 5"
+
+- id: batterie-agm
+  terme: batterie AGM 12 V
+  aussi: [AGM, batterie]
+  prio: 2
+  court: "La batterie au plomb scellée du profil ffp5cs 12 V. Elle peut fournir un courant très fort : une erreur de fil fait chauffer. C'est un adulte qui la branche, après contrôle de la carte."
+  voir: [fusible-lame, bus-12v, regulateur-solaire-pwm]
+  source: "guide ffp5cs 12 V, ouverture"
+
+- id: regulateur-solaire-pwm
+  terme: régulateur solaire PWM
+  aussi: [PWM, régulateur solaire]
+  prio: 3
+  court: "Le module hors carte qui charge la batterie AGM à partir du panneau solaire. Il ne fait pas partie de la carte."
+  voir: [batterie-agm]
+  source: "guide ffp5cs 12 V, ouverture"
+
+- id: panneau-solaire
+  terme: panneau solaire
+  prio: 3
+  court: "Le panneau qui recharge la pile (msp1) ou la batterie (ffp5cs 12 V). Il ne se branche jamais directement sur la carte."
+  voir: [pile-18650, batterie-agm]
+  source: "guide msp1, sécurité"
+
+- id: fusible-lame
+  terme: fusible lame
+  aussi: [fusible]
+  prio: 2
+  court: "Un fusible plat, hors de la carte, posé au plus près de la batterie : il coupe le circuit en cas de courant trop fort. Le guide ffp5cs 12 V demande 7,5 à 10 A [à vérifier : calibre à confirmer par Oliv]."
+  pourquoi: "Il est en place avant que tu visses le moindre fil 12 V sur J26, et il se place avant la carte, jamais après."
+  voir: [batterie-agm, bus-12v]
+  source: "guide ffp5cs 12 V, ouverture"
+
+- id: diode-roue-libre
+  terme: diode de roue libre
+  prio: 3
+  court: "Une diode posée côté pompe, hors de la carte : elle absorbe la brusque tension que produit une pompe quand on la coupe, pour protéger le relais."
+  voir: [module-relais, diode]
+  source: "guide ffp5cs 12 V, sécurité [à vérifier]"
+
+- id: surtension
+  terme: surtension
+  prio: 2
+  court: "Une tension plus forte que prévue, brève (transitoire) ou durable. Une diode TVS écrête les surtensions brèves."
+  voir: [tvs]
+  source: "guide ffp5cs 12 V, étape 1 (D8)"
+
+- id: marge-regulateur
+  terme: marge du régulateur
+  prio: 3
+  court: "L'écart disponible entre la tension qui arrive au régulateur du DevKit et celle dont il a besoin. Une marge négative veut dire qu'il manque de tension. Les guides n3pp et ffp5cs donnent les marges [simulé]."
+  voir: [ldo, schottky, jp22]
+  source: "guides n3pp et ffp5cs, « La source »"
+
+- id: regle-usb
+  terme: règle USB
+  aussi: [USB]
+  prio: 1
+  court: "Le câble USB du DevKit ne se branche jamais en même temps que la source quand JP22 est posé : les deux sources se retrouveraient reliées à travers la seule diode du DevKit. Quand JP22 est ôté et la source à 5,2 V, l'USB est permis [simulé]."
+  pourquoi: "Le guide de ton profil dit lequel des deux cas s'applique. Dans le doute, une seule source à la fois."
+  voir: [jp22, source-unique, devkit]
+  source: "guide commun, section 7"
+
+- id: piece-d-alimentation
+  terme: pièce d'alimentation
+  aussi: [pièces d'alimentation, touche à l'alimentation]
+  prio: 1
+  court: "Une pièce qui participe à l'alimentation de la carte (entrée 5 V, protections, régulateur, points de test, cavaliers JP1 et JP22…). La liste est donnée dans le guide commun, section 8."
+  pourquoi: "Tant qu'une de ces pièces reste « à reprendre », la mise sous tension est interdite : une carte à moitié protégée est plus dangereuse qu'une carte non alimentée."
+  voir: [a-reprendre, verrou, mise-sous-tension]
+  source: "guide commun, section 8"

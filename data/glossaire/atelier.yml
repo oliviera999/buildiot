@@ -1,0 +1,174 @@
+# Outillage, atelier et sécurité d'atelier.
+- id: outillage
+  terme: outillage
+  aussi: [outils]
+  prio: 2
+  court: "Les outils de la soudure : fer, étain, pince, multimètre, loupe, lunettes. Le guide commun, section 2, en donne la liste et ce à quoi chacun sert."
+  voir: [fer-a-souder, multimetre, lunettes]
+  source: "guide commun, section 2"
+
+- id: fer-a-souder
+  terme: fer à souder
+  aussi: [fer]
+  prio: 1
+  court: "L'outil qui chauffe la patte et la pastille assez pour que l'étain fonde et s'y accroche. Il se règle (réglage de départ 330 à 350 °C [estimé]) et se repose toujours sur son support."
+  pourquoi: "Il brûle, même éteint depuis peu. Le poser sur la table, ou toucher la panne, sont les deux accidents les plus fréquents."
+  voir: [panne, support-de-fer, etain]
+  source: "guide commun, section 2"
+
+- id: support-de-fer
+  terme: support de fer
+  prio: 2
+  court: "Le petit support métallique où le fer se repose. Il évite de brûler la table, la carte ou ta main."
+  voir: [fer-a-souder]
+  source: "guide commun, section 2"
+
+- id: panne
+  terme: panne (du fer)
+  aussi: [panne chaude]
+  prio: 1
+  court: "L'extrémité métallique du fer qui chauffe. On la nettoie sur l'éponge humide ou la laine de laiton entre deux soudures ; on ne la touche jamais."
+  pourquoi: "Elle reste chaude après l'arrêt du fer. Une panne propre (brillante) transmet mieux la chaleur : une panne sale donne des soudures ternes."
+  voir: [fer-a-souder, eponge-laine]
+  source: "guide commun, sections 2 et 3"
+
+- id: etain
+  terme: étain (fil d'apport)
+  aussi: [étain 0,8 mm, fil d'étain]
+  prio: 1
+  court: "Le fil de métal qui fond pour faire la soudure. Il contient un flux, une substance qui nettoie le métal et aide l'étain à couler."
+  pourquoi: "On touche la patte et la pastille avec l'étain, jamais la panne : l'étain fond au contact du métal chaud, il ne se fond pas « sur le fer »."
+  voir: [flux, soudure-bonne]
+  source: "guide commun, sections 2 et 3"
+
+- id: flux
+  terme: flux (fumée de flux)
+  aussi: [fumée]
+  prio: 2
+  court: "La substance qui nettoie le métal pendant la soudure. Elle dégage une fumée qu'on ne respire pas : la pièce reste ventilée."
+  voir: [etain, ventilation]
+  source: "guide commun, section 2"
+
+- id: ventilation
+  terme: ventilation
+  prio: 2
+  court: "Pièce aérée, fenêtre ouverte ou aspiration : la fumée du flux ne se respire pas."
+  voir: [flux]
+  source: "guide commun, section 2, règles d'atelier"
+
+- id: eponge-laine
+  terme: éponge humide, laine de laiton
+  aussi: [laine de laiton, éponge]
+  prio: 2
+  court: "Deux façons de nettoyer la panne entre deux soudures. La laine de laiton sert aussi à retirer l'excès d'étain quand on refait une soudure."
+  voir: [panne, pompe-a-dessouder]
+  source: "guide commun, sections 2 et 3"
+
+- id: pompe-a-dessouder
+  terme: pompe à dessouder
+  lier: ["pompe à dessouder"]
+  prio: 2
+  court: "Un petit tube à piston qui aspire l'étain fondu. On chauffe la soudure à refaire, on aspire l'excès, puis on recommence proprement."
+  voir: [soudure-mauvaise, eponge-laine]
+  source: "guide commun, section 3"
+
+- id: pince-coupante
+  terme: pince coupante fine
+  aussi: [pince coupante]
+  prio: 2
+  court: "La pince qui coupe les pattes juste au-dessus de la soudure. On porte les lunettes : le bout coupé saute."
+  voir: [lunettes, geste-couper]
+  source: "guide commun, sections 2 et 3"
+
+- id: pince-plate
+  terme: pince plate
+  prio: 2
+  court: "La pince qui plie les pattes des résistances et des diodes avant de les enfiler."
+  source: "guide commun, section 2"
+
+- id: loupe
+  terme: loupe, lampe
+  aussi: [loupe, lampe]
+  prio: 2
+  court: "Pour vérifier chaque soudure : sans elle, un pont d'étain ou une soudure terne se voit mal."
+  voir: [soudure-bonne, pont-d-etain]
+  source: "guide commun, sections 2 et 3"
+
+- id: tournevis
+  terme: tournevis plat, embout de câblage, pince à sertir
+  aussi: [embout, embout serti, pince à sertir]
+  prio: 2
+  court: "Le tournevis visse les fils dans les borniers. L'embout de câblage, serti à la pince sur un fil souple, l'empêche de s'effilocher quand on visse."
+  voir: [bornier]
+  source: "guide commun, sections 2 et 6"
+
+- id: lunettes
+  terme: lunettes de protection
+  aussi: [lunettes]
+  prio: 1
+  court: "Obligatoires quand on coupe des pattes : les bouts coupés sautent."
+  pourquoi: "Un morceau de patte coupée part vite et peut atteindre l'œil. Les lunettes se portent à chaque coupe, pas seulement au début de la séance."
+  voir: [pince-coupante]
+  source: "guide commun, section 2"
+
+- id: multimetre
+  terme: multimètre
+  lier: ["multimètre"]
+  prio: 1
+  court: "L'appareil qui mesure une tension (V), une résistance (Ω) ou teste une continuité (bip). Il sert à tous les contrôles : sans lui, on ne vérifie ni la source ni l'absence de court-circuit."
+  pourquoi: "Un multimètre ne remplace pas la vérification visuelle, mais il tranche quand une bague de couleur est douteuse ou quand on veut savoir si deux points sont reliés."
+  voir: [calibre-ohm, mode-diode, mode-bip, continuite, tension]
+  source: "guide commun, sections 2, 4 et 7"
+
+- id: adulte-encadrant
+  terme: adulte encadrant (présence obligatoire)
+  aussi: [adulte, surveillance d'un adulte]
+  prio: 1
+  court: "Une personne adulte présente dans la pièce quand tu soudes, et obligatoirement à côté de toi pour les contrôles C8 et C9, qui se font carte branchée."
+  pourquoi: "Carte branchée, un défaut peut chauffer ou provoquer une étincelle. Un adulte coupe la source et sait quoi faire : c'est la raison de la règle, pas un manque de confiance."
+  voir: [controles, mise-sous-tension, secteur-230v]
+  source: "guide commun, sections 2 et 7"
+
+- id: secteur-230v
+  terme: 230 V (secteur)
+  aussi: [secteur, 230 V]
+  lier: ["230 V"]
+  prio: 1
+  court: "La tension de la prise murale. Elle est dangereuse : jamais sur la carte, jamais près du fer à souder. Seul un adulte compétent la câble, hors de la carte, dans un coffret fermé."
+  pourquoi: "La carte n3-universal fonctionne en 5 V ou en 12 V, pas en 230 V. Les modules relais commutent le 230 V par leurs contacts, qui restent hors carte. Une erreur sur le 230 V n'est pas une panne de carte, c'est un risque pour les personnes."
+  confondre: "Le nom « ffp5cs 230 V » du profil ne veut pas dire que la carte reçoit du 230 V : il dit seulement que les relais commutent du 230 V à l'extérieur."
+  voir: [module-relais, contacts-de-relais, differentiel-30ma, ffp5cs-230v]
+  source: "guide ffp5cs 230 V, ouverture ; guide n3pp"
+
+- id: pas-de-12v
+  terme: « PAS DE 12V » (bloc 12 V interdit)
+  aussi: [bloc 12 V]
+  prio: 1
+  court: "Un bloc d'alimentation 12 V a la même prise (jack) qu'un bloc 5 V, mais il détruirait la carte sur le jack. La carte porte l'inscription « PAS DE 12V » près du jack."
+  pourquoi: "Lis l'étiquette du bloc avant de le brancher : 5 V seulement. Sur le profil ffp5cs 12 V, le 12 V n'entre jamais par le jack, qui n'est pas posé, mais par le bornier J26."
+  voir: [jack, bloc-5v, bus-12v, source-unique]
+  source: "guide commun, section 7 (C7) ; guide n3pp"
+
+- id: pas-chauffer-devkit
+  terme: ne jamais chauffer le DevKit
+  prio: 1
+  court: "Une consigne du guide, à l'étape des supports : on soude les supports femelles sur la carte, et on ne chauffe jamais le DevKit lui-même. Le DevKit s'enfiche, il ne se soude pas."
+  pourquoi: "Une méthode possible pour aligner les deux supports est de les enfiler sur les broches du DevKit, d'y souder une broche de chaque support, puis de retirer le DevKit pour finir : le fer ne touche alors que les supports."
+  voir: [devkit, support-femelle, souder-en-dernier]
+  source: "guides de profil, étape 8 (« Ne chauffe jamais le DevKit lui-même »)"
+
+- id: source-unique
+  terme: source unique
+  aussi: [une seule source à la fois]
+  prio: 1
+  court: "La carte reçoit son énergie d'une seule source à la fois : jack ou bornier, jamais les deux ; et pas l'USB du DevKit en même temps que la source quand JP22 est posé."
+  pourquoi: "Deux sources reliées l'une à l'autre à travers la seule diode du DevKit peuvent abîmer l'une d'elles ou chauffer."
+  voir: [regle-usb, jp22, jack]
+  source: "guide commun, section 7 ; guides n3pp et ffp5cs"
+
+- id: differentiel-30ma
+  terme: différentiel 30 mA, fusible ou disjoncteur amont
+  aussi: [différentiel, disjoncteur, fusible amont]
+  prio: 3
+  court: "La protection de l'installation 230 V, placée avant le coffret des relais : elle coupe le courant en cas de fuite ou de surintensité. La carte ne protège aucune charge."
+  source: "guide ffp5cs 230 V, ouverture"

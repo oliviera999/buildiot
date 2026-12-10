@@ -1,0 +1,105 @@
+# Gestes et qualité de soudure.
+- id: gestes-de-soudure
+  terme: les six gestes de soudure
+  aussi: [enfiler, plaquer, chauffer, étain (geste), couper, vérifier]
+  prio: 1
+  court: "Enfiler, plaquer, chauffer, étain, couper, vérifier : les six gestes de chaque soudure, dans cet ordre, pour toutes les pièces de la carte."
+  pourquoi: "Le plus important est le troisième : chauffer la patte et la pastille en même temps, pas seulement l'une des deux. Une soudure qui ne chauffe qu'une des deux parties tient mal."
+  voir: [geste, patte, pastille, soudure-bonne, geste-couper]
+  source: "guide commun, section 3"
+
+- id: geste-couper
+  terme: couper (la patte)
+  prio: 2
+  court: "Le cinquième geste : couper la patte juste au-dessus de la soudure, lunettes sur le nez."
+  voir: [pince-coupante, lunettes]
+  source: "guide commun, section 3"
+
+- id: patte
+  terme: patte
+  aussi: [pattes, broche]
+  prio: 1
+  court: "Le fil de métal d'une pièce qui passe dans un trou de la carte. On le soude à la pastille de l'autre côté."
+  pourquoi: "Une patte mal chauffée ou mal coupée donne une soudure fragile. C'est la patte qu'on chauffe en même temps que la pastille."
+  voir: [pastille, traversante]
+  source: "guide commun, section 3"
+
+- id: pastille
+  terme: pastille
+  aussi: [pastilles, pad]
+  lier: ["pastille", "pastilles"]
+  prio: 1
+  court: "L'anneau de cuivre autour d'un trou, côté cuivre : c'est là que l'étain se colle à la patte pour faire le contact électrique."
+  pourquoi: "La pastille carrée, quand il y en a une, marque souvent le plus (+) d'une pièce polarisée ou la broche 1 d'une barrette."
+  voir: [patte, cote-serigraphie-cuivre, serigraphie]
+  source: "guide commun, sections 3 et 5"
+
+- id: serigraphie
+  terme: sérigraphie
+  lier: ["sérigraphie", "sérigraphiée", "sérigraphié"]
+  prio: 1
+  court: "Les dessins et les lettres blancs imprimés sur la carte : références des pièces, repères de sens (K, +, −, A), contours."
+  pourquoi: "Tu enfiles la pièce du côté de la sérigraphie. Avant de souder, tu compares le repère de la pièce avec celui de la sérigraphie."
+  voir: [cote-serigraphie-cuivre, repere-de-sens]
+  source: "guide commun, sections 3 et 5"
+
+- id: cote-serigraphie-cuivre
+  terme: côté sérigraphie, côté cuivre
+  aussi: [côté cuivre, côté sérigraphie]
+  prio: 1
+  court: "La face de la carte qui porte les dessins blancs reçoit les pièces ; la face opposée, cuivrée, reçoit les soudures. Les pattes ressortent côté cuivre."
+  pourquoi: "Enfiler une pièce du mauvais côté est une erreur classique : la pièce se retrouve du côté cuivre et ne se plaque plus. Le repère de sens se compare toujours du côté sérigraphie."
+  voir: [serigraphie, pastille]
+  source: "guide commun, section 3"
+
+- id: traversante
+  terme: pièce traversante
+  aussi: [traversantes]
+  prio: 2
+  court: "Une pièce dont les pattes traversent la carte et se soudent de l'autre côté. Toutes les pièces de la carte n3-universal sont traversantes ; les CMS (soudées en surface) n'en font pas partie."
+  voir: [cms, patte]
+  source: "guide commun, section 3"
+
+- id: soudure-bonne
+  terme: bonne soudure
+  aussi: [soudure brillante]
+  prio: 1
+  court: "Une bonne soudure est brillante, en forme de petit cône, et couvre toute la pastille."
+  pourquoi: "Une soudure qui n'a pas ce cône brillant est souvent une soudure « collée » : elle conduit mal, ou lâche plus tard. À la loupe, on cherche cet aspect."
+  voir: [soudure-mauvaise, loupe]
+  source: "guide commun, section 3"
+
+- id: soudure-mauvaise
+  terme: mauvaise soudure (terne, boule)
+  aussi: [soudure terne, boule d'étain]
+  prio: 1
+  court: "Une boule terne, ou un tas qui ne touche pas la pastille, ou un pont d'étain. Ça se refait : on chauffe, on retire l'excès, on recommence."
+  pourquoi: "Une soudure ternie ou en boule est le plus souvent une soudure où la patte ou la pastille n'a pas été assez chauffée. La refaire coûte moins cher qu'un défaut découvert à la mise sous tension."
+  voir: [pont-d-etain, pompe-a-dessouder, eponge-laine]
+  source: "guide commun, section 3"
+
+- id: pont-d-etain
+  terme: pont d'étain (défaut)
+  lier: ["pont d'étain", "ponts d'étain"]
+  prio: 1
+  court: "Un petit trait d'étain qui relie par erreur deux pastilles voisines. C'est un court-circuit : il se cherche à la loupe au contrôle C1 et se retire avant la mise sous tension."
+  pourquoi: "Un pont d'étain peut passer inaperçu à l'œil nu : c'est pour cela que le contrôle C1 se fait à la loupe, avant toute mise sous tension."
+  confondre: "Le mot « pont » désigne quatre choses différentes sur ce site : le [[pont-diviseur]] (deux résistances qui divisent une tension), le [[bas-de-pont]] (la résistance du bas d'un tel diviseur, pour une LDR), le [[pont-d-echo]] (une résistance d'adaptation du capteur HC-SR04) et ce défaut de soudure, le pont d'étain."
+  voir: [court-circuit, loupe, pont-diviseur]
+  source: "guide commun, sections 3 et 7"
+
+- id: soudure-d-essai
+  terme: soudure d'essai (barrette)
+  aussi: [une seule broche d'abord]
+  prio: 2
+  court: "Pour une barrette de broches : on ne soude d'abord qu'une seule broche, on vérifie que la barrette est droite et bien plaquée, et seulement ensuite on soude les autres."
+  pourquoi: "Une barrette soudée de travers est difficile à redresser une fois toutes ses broches soudées. Avec une seule broche soudée, il suffit de la rechauffer pour redresser la barrette."
+  voir: [embase, cavalier]
+  source: "guide commun, section 6 ; guides de profil, étape 3"
+
+- id: souder-en-dernier
+  terme: souder en dernier (supports du DevKit)
+  prio: 2
+  court: "Les supports femelles du DevKit se soudent en dernier, parce que, hauts, ils gênent l'accès aux autres soudures."
+  voir: [devkit, support-femelle]
+  source: "guide commun, section 1"

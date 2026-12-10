@@ -1,0 +1,155 @@
+# Lecture, mesure et contrôle.
+- id: code-couleur
+  terme: code couleur (bagues d'une résistance)
+  aussi: [bagues, bague dorée, code de couleurs]
+  lier: ["bagues", "bague dorée"]
+  prio: 1
+  court: "Les anneaux colorés d'une résistance donnent sa valeur. Sur cette carte, toutes sont à quatre bagues : les trois premières donnent la valeur, la bague dorée donne la tolérance. On lit de gauche à droite, la bague dorée à droite."
+  pourquoi: "Une 470 Ω et une 10 kΩ ne font pas le même travail. Si une bague te paraît douteuse, mesure la résistance au multimètre (calibre Ω)."
+  plus: "Une résistance précise « à 1 % » a cinq bagues au lieu de quatre. Le tableau des bagues pour chaque valeur de la carte est sur la planche à imprimer du guide commun."
+  voir: [resistance, tolerance-5pc, calibre-ohm, precise-tolerante]
+  source: "guide commun, section 4"
+
+- id: tolerance-5pc
+  terme: tolérance 5 % (bague dorée)
+  aussi: [tolérance]
+  prio: 2
+  court: "La marge d'écart entre la valeur écrite par les bagues et la vraie valeur de la résistance. Une résistance à 5 % de tolérance peut valoir 5 % de plus ou de moins que sa valeur annoncée."
+  pourquoi: "Sur la carte, on distingue les valeurs précises (qu'on respecte) et les valeurs tolérantes (où des valeurs voisines conviennent). Ce n'est pas la même idée : la tolérance de fabrication est un écart de la pièce par rapport à sa valeur annoncée, la valeur tolérante est une souplesse du circuit."
+  voir: [code-couleur, precise-tolerante]
+  source: "guide commun, section 4"
+
+- id: puissance-quart-de-watt
+  terme: puissance 1/4 W
+  prio: 3
+  court: "La puissance maximale (un quart de watt) que supportent les résistances de la carte sans chauffer excessivement."
+  source: "guide commun, section 4"
+
+- id: unites
+  terme: "unités : Ω, kΩ, nF, µF, V, A, mV, µA, ms, mm"
+  aussi: [ohm, kilo-ohm, nanofarad, microfarad, volt, ampère, milliseconde]
+  prio: 2
+  court: "Ω (ohm) mesure une résistance, V (volt) une tension, A (ampère) un courant, F (farad) une capacité. Les préfixes ajoutent un facteur : k (kilo, mille), m (milli, millième), µ (micro, millionième), n (nano, milliardième)."
+  pourquoi: "Par exemple, 4,7 kΩ valent 4700 Ω, et 100 nF valent 0,1 µF. Une confusion entre µF et nF est une erreur d'un facteur mille."
+  voir: [resistance, condensateur, tension]
+  source: "guides, tableaux des pièces"
+
+- id: code-104
+  terme: « 104 » (code du condensateur 100 nF)
+  aussi: [104]
+  prio: 2
+  court: "Le marquage « 104 » des petits condensateurs céramiques se lit « 10 » suivi de quatre zéros, en picofarads : c'est un condensateur de 100 nF."
+  pourquoi: "C'est la manière la plus courante d'écrire 100 nF sur un petit disque. [à vérifier sur les pièces réelles] : le guide demande de contrôler ce marquage sur les pièces reçues."
+  voir: [ceramique, condensateur]
+  source: "guide commun, section 4"
+
+- id: calibre-ohm
+  terme: calibre Ω (mesure de résistance)
+  aussi: [calibre ohms]
+  prio: 1
+  court: "La position du multimètre qui mesure une résistance. On l'utilise hors tension, pièce ou carte non alimentée : elle doit tomber à 5 % près de la valeur attendue."
+  pourquoi: "Mesurer une résistance sur une carte alimentée donne une valeur fausse, et peut abîmer le multimètre. On coupe toujours la source avant de passer au calibre Ω."
+  voir: [multimetre, tolerance-5pc]
+  source: "guide commun, section 4"
+
+- id: mode-diode
+  terme: mode diode (multimètre)
+  prio: 2
+  court: "La position du multimètre qui teste une diode : une diode saine affiche une valeur dans un sens et rien dans l'autre."
+  pourquoi: "Elle sert au contrôle C2, pour vérifier une diode sans l'arracher. Les valeurs attendues sont à relever sur la première carte [à vérifier]."
+  voir: [diode, multimetre]
+  source: "guide commun, section 7 (C2)"
+
+- id: mode-bip
+  terme: mode bip (continuité)
+  aussi: [bip continu]
+  prio: 1
+  court: "La position du multimètre qui bipe quand deux points sont reliés. Un « bip continu » entre le +5V et la masse (au contrôle C6, carte débranchée) révèle un court-circuit : on ne branche pas."
+  pourquoi: "C'est le test le plus rapide pour attraper un court-circuit avant de brancher : un bip continu entre +5V et la masse veut dire « ne branche pas »."
+  voir: [continuite, court-circuit, point-de-test]
+  source: "guide commun, section 7 (C6)"
+
+- id: continuite
+  terme: continuité
+  prio: 2
+  court: "Deux points sont « en continuité » quand le courant peut passer de l'un à l'autre sans résistance notable, comme par un fil. Le multimètre le dit par un bip."
+  voir: [mode-bip, court-circuit]
+  source: "guide commun, section 7"
+
+- id: court-circuit
+  terme: court-circuit
+  aussi: [court-circuiter]
+  lier: ["court-circuit", "court-circuits"]
+  prio: 1
+  court: "Une liaison directe, sans résistance, entre deux points qui ne doivent pas être reliés (comme le +5V et la masse). Le courant devient très fort : il chauffe et peut détruire des pièces."
+  pourquoi: "Les causes les plus fréquentes à l'atelier : un pont d'étain, une pièce posée à l'envers ou un fil dénudé qui touche un autre fil. Le contrôle C6 le cherche carte débranchée."
+  voir: [pont-d-etain, mode-bip, point-de-test]
+  source: "guide commun, sections 3 et 7"
+
+- id: tension
+  terme: tension
+  aussi: [volt, différence de potentiel]
+  prio: 1
+  court: "L'écart « de pression électrique » entre deux points, en volts (V). On mesure toujours une tension entre deux points, par exemple entre un point de test et la masse."
+  pourquoi: "Presque toutes les valeurs des contrôles sont des tensions (TP2, TP3, TP4). Une tension sans point de référence ne veut rien dire : on pose la pointe noire sur TP1 (GND)."
+  voir: [multimetre, rail, masse-gnd, tension-nominale]
+  source: "guide commun, section 7"
+
+- id: tension-nominale
+  terme: tension nominale (valeur inscrite sur la pièce)
+  aussi: [tension d'isolement, 16 V, 25 V]
+  prio: 2
+  court: "La tension maximale qu'un condensateur électrolytique supporte, inscrite sur son corps. On ne remplace jamais une pièce par une pièce de tension inférieure (un 25 V ne se remplace pas par un 16 V, par exemple)."
+  voir: [electrolytique, tension]
+  source: "guide commun, section 5.2"
+
+- id: chute-de-tension
+  terme: chute de tension
+  prio: 2
+  court: "La perte de tension d'un composant que le courant traverse. Une diode en fait toujours un peu (D5 : 0,3 à 0,45 V [simulé]), c'est pourquoi la source de la carte est réglée à 5,2 V."
+  voir: [diode, schottky, v5-2]
+  source: "guides msp1 et ffp5cs 12 V, ouverture"
+
+- id: polarite
+  terme: polarité (+ / −)
+  aussi: [polarisée, pièce polarisée]
+  lier: ["polarité", "polarisée", "polarisées", "polarisé"]
+  prio: 1
+  court: "Le sens dans lequel une pièce se branche. Une pièce polarisée ne marche pas à l'envers, et peut être abîmée : les diodes, les électrolytiques, les LED, les transistors et les régulateurs en font partie."
+  pourquoi: "Avant de souder, trois gestes : repérer la marque sur la carte, repérer la marque sur la pièce, enfiler pour que les deux marques soient du même côté. Une pièce polarisée soudée à l'envers est difficile à retirer."
+  voir: [repere-de-sens, diode, electrolytique]
+  source: "guide commun, section 5"
+
+- id: repere-de-sens
+  terme: repère de sens
+  aussi: [marque K, bague, méplat, pastille carrée, bande −]
+  prio: 1
+  court: "Ce qui indique le sens d'une pièce : la bague d'une diode (côté K), la bande − d'un électrolytique, le côté plat d'une LED ou d'un boîtier, la pastille carrée de la carte."
+  pourquoi: "Chaque pièce polarisée a un repère sur la pièce et un repère sur la carte. Il faut qu'ils soient du même côté."
+  voir: [polarite, serigraphie, anode-cathode]
+  source: "guide commun, section 5"
+
+- id: point-de-test
+  terme: points de test (TP1 à TP4)
+  aussi: [TP, TP1, TP2, TP3, TP4]
+  prio: 1
+  court: "Quatre pastilles de la carte où on pose la pointe du multimètre : TP1 (la masse GND), TP2 (+5V), TP3 (+3V3_SW, le rail des capteurs) et TP4 (+3V3, le 3,3 V du DevKit)."
+  pourquoi: "Ils servent aux contrôles C6 (pas de court-circuit), C8 et C9 (tensions attendues). On mesure toujours par rapport à TP1."
+  voir: [masse-gnd, rail, rail-3v3-sw, multimetre]
+  source: "guide commun, section 7"
+
+- id: picot-boucle
+  terme: picot, boucle de fil (point de test)
+  aussi: [picot, boucle]
+  prio: 3
+  court: "Un petit fil ou une broche soudée dans un point de test pour accrocher la pince du multimètre."
+  voir: [point-de-test]
+  source: "guides de profil, étape 4 [à vérifier : picot ou boucle selon le profil]"
+
+- id: essai-sur-table
+  terme: essai sur table
+  aussi: [mise hors tension]
+  prio: 3
+  court: "Un essai d'un module (relais, par exemple) sur la table, hors de la carte, pour vérifier son comportement avant de le brancher."
+  voir: [module-relais]
+  source: "guide ffp5cs 230 V, étape 5 (fiche MODULES_RELAIS) [à vérifier : essai pas encore fait]"

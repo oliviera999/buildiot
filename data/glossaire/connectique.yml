@@ -1,0 +1,112 @@
+# Connectique et mécanique.
+- id: cavalier
+  terme: cavalier (capuchon, jumper)
+  aussi: [capuchon, jumper, cavaliers, JP]
+  lier: ["cavalier", "cavaliers", "capuchon", "capuchons", "jumper"]
+  prio: 1
+  court: "Un petit capuchon noir qui relie deux broches voisines d'une barrette. On soude la barrette sur la carte ; le capuchon se pose à la fin, selon le tableau de ton profil."
+  pourquoi: "C'est un réglage, sans soudure : on peut le changer. Mais un cavalier de trop ou de moins change le comportement de la carte, parfois sa sécurité (JP22, JP7, JP10)."
+  voir: [embase, sans-cavalier, parque, position-cavalier]
+  source: "guide commun, section 6"
+
+- id: embase
+  terme: embase, barrette
+  aussi: [embase pour cavalier, barrette mâle, barrette]
+  lier: ["embase", "embases", "barrette", "barrettes"]
+  prio: 1
+  court: "La rangée de broches soudée sur la carte, sur laquelle se pose un cavalier (embase de cavalier) ou se branche un fil (barrette mâle). Elle reste normale sans capuchon."
+  pourquoi: "Une embase soudée de travers est difficile à redresser une fois toutes ses broches soudées : on soude une broche d'abord, on vérifie, puis les autres."
+  voir: [cavalier, soudure-d-essai]
+  source: "guide commun, section 6 ; guides de profil, étape 3"
+
+- id: position-cavalier
+  terme: position 1-2, position 2-3
+  aussi: [1-2, 2-3, fermé, ouvert]
+  prio: 1
+  court: "Pour une barrette de trois broches, le cavalier relie les broches 1 et 2, ou 2 et 3. « Fermé (1-2) » est la position où il relie les deux premières. Les barrettes à trois broches (JP1, JP5 à JP12) ont aussi une troisième position : sans cavalier."
+  pourquoi: "Un cavalier posé en 1-2 au lieu de 2-3 peut court-circuiter une pièce ou laisser un rail alimenté en permanence. Le tableau des cavaliers de ton profil donne la bonne position."
+  voir: [cavalier, sans-cavalier, parque]
+  source: "guide commun, section 6"
+
+- id: sans-cavalier
+  terme: sans cavalier (ôté)
+  aussi: [ôté, ôter, sans capuchon]
+  prio: 1
+  court: "Une barrette soudée sans capuchon. C'est une position valide, pas un oubli : sur beaucoup de cavaliers, c'est la position normale du profil."
+  pourquoi: "Sur les relais, « sans cavalier » veut dire AUTO (le firmware commande). Pour JP22, « ôté » veut dire que la diode D5 n'est pas contournée."
+  voir: [cavalier, auto, jp22, parque]
+  source: "guides de profil, tableau des cavaliers"
+
+- id: parque
+  terme: parqué (en 2-3)
+  aussi: [parqué, parké]
+  prio: 2
+  court: "Se dit d'un cavalier rangé en position 2-3 d'une barrette à trois broches. Sur msp1 et n3pp, JP1 est parqué en 2-3, ce qui laisse Q7 couper le rail des capteurs pendant le sommeil."
+  confondre: "« Parqué en 2-3 » n'est pas « sans cavalier » : le cavalier est bien présent, mais pas dans la position 1-2 qui court-circuiterait Q7."
+  voir: [jp1, sans-cavalier, mode-sommeil]
+  source: "guides msp1 et n3pp (JP1) ; guide commun C8 écrit « parké » [à vérifier : graphie à unifier, « parqué » est la forme correcte]"
+
+- id: jp1
+  terme: JP1
+  prio: 2
+  court: "Le cavalier qui contourne le MOSFET Q7. Fermé (1-2) sur ffp5cs : le rail des capteurs reste alimenté en permanence. Parqué en 2-3 sur msp1 et n3pp : Q7 peut le couper pendant le sommeil."
+  voir: [interrupteur-de-rail, parque, mode-sommeil, rail-3v3-sw]
+  source: "guides de profil, tableau des cavaliers ; données de la carte (« BYPASS gate »)"
+
+- id: jp12
+  terme: JP12
+  prio: 3
+  court: "Le cavalier qui choisit le rapport du diviseur de la mesure de tension : 2-3 (100 k) pour une cellule (msp1, n3pp), 1-2 (18 k) pour le bus 12 V (ffp5cs 12 V)."
+  voir: [pont-diviseur, profil-1s]
+  source: "guides de profil, tableau des cavaliers"
+
+- id: jp22
+  terme: JP22
+  prio: 1
+  court: "Le cavalier qui court-circuite la diode D5. Posé quand la source est trop basse (n3pp : 5,0 V) ; ôté quand la source est à 5,2 V. Posé, il interdit l'USB du DevKit en même temps que la source."
+  pourquoi: "Sur ffp5cs 230 V, la décision attend la mesure du bloc : en attendant, JP22 reste sans cavalier et l'USB ne se branche jamais avec le bloc."
+  voir: [schottky, regle-usb, source-unique, bloc-5v]
+  source: "guides n3pp, ffp5cs 230 V, ffp5cs 12 V, ouverture"
+
+- id: support-femelle
+  terme: support femelle
+  aussi: [supports du DevKit, support, barrette femelle]
+  lier: ["supports femelles", "support femelle"]
+  prio: 1
+  court: "Une barrette creuse dans laquelle un module s'enfiche. Le DevKit se pose sur deux supports de 19 broches. La rangée de droite existe en deux positions, selon la largeur du module."
+  pourquoi: "Ils se soudent en dernier. Pour le DevKit d'Oliv, l'écart est de 25,4 mm [mesuré par Oliv, 07/12/2026]. Un autre modèle de DevKit se mesure d'abord."
+  voir: [devkit, souder-en-dernier, pas-chauffer-devkit]
+  source: "guide commun, section 6"
+
+- id: bornier
+  terme: bornier à vis (5,08 mm)
+  aussi: [borne, borniers, bornier, plot]
+  lier: ["bornier", "borniers", "bornier à vis", "borniers à vis"]
+  prio: 1
+  court: "Un connecteur à vis : on glisse un fil dans le trou, on le visse. Le trou de chaque fil est tourné vers le bord de la carte indiqué par la sérigraphie. Les fils souples reçoivent un embout serti avant d'être vissés."
+  pourquoi: "Visse sans forcer. Les borniers de commande des relais sont notés GND, +5V, S (signal) dans cet ordre."
+  voir: [tournevis, serigraphie, canal-relais]
+  source: "guide commun, section 6"
+
+- id: dupont
+  terme: Dupont, header de service, rail Dupont
+  aussi: [J17, J20, header de service, rail Dupont]
+  prio: 3
+  court: "J17 (header de service) et J20 (rail Dupont) sont des rangées de broches où l'on branche des fils Dupont, par exemple pour des essais ou une extension."
+  source: "données de la carte (J17, J20)"
+
+- id: entretoise
+  terme: entretoise M3, trous de fixation (H)
+  aussi: [entretoise, H1, H2, H3, H4, H6, H7, trou de fixation]
+  prio: 2
+  court: "Un petit pilier (entretoise) vissé dans un trou M3 pour fixer la carte dans son boîtier ou la tenir surélevée. Les trous de fixation sont H1 à H4, H6 et H7 dans les données de la carte."
+  pourquoi: "On ne soude rien dans ces trous. [à vérifier : H5 n'existe pas dans les données de la carte, vérifier dans le dépôt si c'est voulu]"
+  voir: [notation-h]
+  source: "données de la carte ; guides de profil, étape 8"
+
+- id: connecteur-j
+  terme: connecteur (J)
+  prio: 3
+  court: "Toute prise de la carte désignée par un J : jack, bornier, header ou support de module."
+  voir: [notation-j]
+  source: "données de la carte"

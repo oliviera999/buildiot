@@ -7,6 +7,7 @@
 <meta name="description" content="Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).">
 <link rel="icon" href="/img/logos/n3-{{ guide or 'commun' }}.png">
 <link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/glossaire.css">
 {% if souder %}<link rel="stylesheet" href="/css/souder.css">{% endif %}
 <link rel="stylesheet" href="/css/imprimer.css" media="print">
 </head>
@@ -24,6 +25,7 @@
       <a href="/imprimer/" {% if mode == 'imprimer' %}aria-current="page"{% endif %}>Imprimer</a>
       {% if _explorer.length %}<a href="/explorer/" {% if mode == 'explorer' %}aria-current="page"{% endif %}>Explorer</a>
       {% else %}<span class="nav-bientot" aria-disabled="true">Explorer <small>bientôt</small></span>{% endif %}
+      <a href="/glossaire/" {% if mode == 'glossaire' %}aria-current="page"{% endif %}>Glossaire</a>
     </nav>
     {# Accroche J4 : bouton de connexion ForêtMap, fourni par src/_includes/connexion.njk quand il existe. #}
     {% include "connexion.njk" ignore missing %}
@@ -41,6 +43,7 @@
   </div>
 </footer>
 <script src="/js/habillage.js" defer></script>
+<script src="/js/glossaire.js" defer></script>
 {% if souder %}<script src="/js/avancement.js"></script><script src="/js/souder.js"></script><script defer src="/js/alpine.min.js"></script>{% endif %}
 </body>
 </html>

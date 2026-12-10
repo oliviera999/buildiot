@@ -1,0 +1,240 @@
+# Projet, site et navigation. Schéma : voir LISEZMOI.md.
+- id: n3
+  terme: n³ (Nature · Numérique · Nomade)
+  aussi: [n3, projet n³]
+  prio: 1
+  court: "Le projet du lycée Lyautey dont ces cartes font partie : de petits systèmes électroniques (station météo, serre, aquaponie) qui mesurent la nature, le numérique les relie, et qui se déplacent ou fonctionnent sans prise de courant fixe."
+  pourquoi: "Quand un guide dit « le projet n³ », il parle de cet ensemble de cartes et de leurs usages, pas d'une seule carte. On écrit « n³ » avec l'exposant dans les titres, et « n3 » dans les noms de fichiers et de cartes (n3-universal, n3pp)."
+  confondre: "« N3 » sans exposant, dans d'autres documents du projet, peut aussi désigner un niveau de formation. Dans ces guides, il s'agit toujours du projet."
+  voir: [n3-universal, profil]
+  source: "toutes les pages (pied de page, accueil)"
+
+- id: n3-universal
+  terme: n3-universal
+  aussi: [la carte n3-universal]
+  prio: 1
+  court: "Le nom de la carte électronique que tu soudes : une seule carte, la même pour tous les usages, dont on ne pose pas les mêmes pièces selon le profil choisi."
+  pourquoi: "Comme la carte est commune, certaines pièces et embases sont soudées même quand elles ne servent pas sur ton profil. Le guide de ton profil te dit quoi poser et quoi laisser vide."
+  plus: "Les guides ne se rapportent qu'à la révision 0.3 de cette carte. Une autre révision peut avoir d'autres pièces ou d'autres repères."
+  voir: [carte, profil, revision]
+  source: "accueil, pied de page, guide commun"
+
+- id: carte
+  terme: carte (circuit imprimé)
+  aussi: [PCB, carte électronique]
+  prio: 1
+  court: "La plaque verte sur laquelle on soude les pièces : des pistes de cuivre relient les pastilles entre elles, à la place de fils."
+  pourquoi: "On soude la carte n3-universal, pas le module qui s'enfiche dessus. Ne confonds pas la carte et le DevKit, qui est une autre carte, déjà montée, posée sur la tienne."
+  confondre: "La carte n3-universal (celle que tu soudes) et le [[devkit]] (le module ESP32 qui s'enfiche dessus) sont deux cartes différentes."
+  voir: [n3-universal, devkit, pastille]
+  source: "guide commun, section 3"
+
+- id: profil
+  terme: profil (de carte)
+  aussi: [variante]
+  prio: 1
+  court: "Le choix d'usage de la carte : msp1 (station météo), n3pp (serre), ffp5cs 230 V ou ffp5cs 12 V (aquaponie). Le profil décide des pièces à poser, des cavaliers à mettre et de la source d'énergie."
+  pourquoi: "Chaque profil a son propre guide. Le guide commun sert à tous. Si tu ne sais pas quel profil tu soudes, demande-le avant de commencer : poser les pièces d'un autre profil peut abîmer la carte ou les modules branchés ensuite."
+  voir: [msp1, n3pp, ffp5cs-230v, ffp5cs-12v, guide]
+  source: "accueil, ouverture de chaque guide de profil"
+
+- id: revision
+  terme: révision (rev 0.3)
+  aussi: [rev, version de la carte]
+  prio: 2
+  court: "Le numéro de version du dessin de la carte. Les guides de ce site correspondent à la révision 0.3 (écrite en pied de page)."
+  pourquoi: "Une nouvelle révision peut déplacer une pièce ou changer une valeur : un guide d'une autre révision ne suffit pas pour souder celle-ci."
+  voir: [n3-universal]
+  source: "pied de page, en-tête de chaque guide"
+
+- id: buildiot
+  terme: buildiot
+  prio: 2
+  court: "Le nom du site : les guides de soudure de la carte n3-universal, en trois modes (Souder, Imprimer, Explorer)."
+  voir: [mode, souder, imprimer, explorer]
+  source: "en-tête de toutes les pages"
+
+- id: guide
+  terme: guide (commun, de profil)
+  aussi: [guide commun, guide de carte]
+  prio: 1
+  court: "Le texte qui te dit quoi faire. Le guide commun explique l'outillage, les gestes, les pièces qui ont un sens et les contrôles ; le guide d'un profil dit quelles pièces poser sur cette carte-là."
+  pourquoi: "Lis d'abord le guide commun, puis celui de ton profil. Les règles de sécurité sont dans les deux : elles ne se lisent pas en diagonale."
+  voir: [profil, etape, controles]
+  source: "accueil, guide commun section 1"
+
+- id: mode
+  terme: mode (Souder, Imprimer, Explorer)
+  prio: 1
+  court: "Trois façons d'utiliser le site avec le même contenu : Souder pour avancer pas à pas à l'établi, Imprimer pour lire ou imprimer un guide complet, Explorer pour regarder la carte en 3D."
+  pourquoi: "Le contenu est le même dans les trois modes ; seule la présentation change. Les règles de sécurité sont les mêmes partout : choisir un mode ne dispense d'aucun contrôle."
+  voir: [souder, imprimer, explorer]
+  source: "accueil, barre du haut"
+
+- id: souder
+  terme: Souder (mode)
+  prio: 1
+  court: "Le mode où une étape s'affiche à la fois, avec une touche par lot de pièces identiques, une barre d'avancement et un bouton « Annuler » après chaque geste."
+  pourquoi: "C'est le mode prévu pour l'établi, téléphone posé à côté du fer. Ton avancement reste dans ton navigateur, rangé sous le numéro de ta carte."
+  voir: [lot, avancement, verrou, a-reprendre]
+  source: "accueil, README du site"
+
+- id: imprimer
+  terme: Imprimer (mode)
+  prio: 1
+  court: "Le mode qui affiche chaque guide en entier, en page web ou en PDF A4, avec des cases à cocher au stylo."
+  pourquoi: "Utile quand on n'a pas d'écran à l'établi, ou pour garder une trace papier signée par un adulte."
+  voir: [pdf-a4, mode]
+  source: "accueil, page Imprimer"
+
+- id: explorer
+  terme: Explorer (mode)
+  prio: 1
+  court: "Le mode qui montre la carte en 3D, pour chaque profil : on touche une pièce pour lire sa référence, son rôle, son étape et son sens."
+  pourquoi: "Pour comprendre où va une pièce avant de la souder, ou retrouver une pièce sur la vraie carte."
+  voir: [modele-3d, mode, pieces-posees]
+  source: "accueil, page Explorer"
+
+- id: etape
+  terme: étape
+  prio: 1
+  court: "Un groupe de pièces qu'on soude ensemble. Chaque guide de profil compte huit étapes, des pièces les plus basses (résistances, diodes) aux plus hautes (supports du DevKit, cavaliers)."
+  pourquoi: "L'ordre est choisi pour que les pièces hautes ne gênent pas l'accès aux basses. On ne le change que si le guide le dit."
+  voir: [geste, lot]
+  source: "guide commun section 1, guides de profil"
+
+- id: geste
+  terme: geste
+  aussi: [gestes, case à cocher]
+  prio: 1
+  court: "Une petite action à faire et à cocher (☐) : enfiler la pièce, chauffer, mettre l'étain, couper, vérifier. Une case, un geste."
+  pourquoi: "Les cases ne servent pas à avoir une note : elles servent à ne pas oublier un geste, surtout ceux qu'on ne voit plus une fois la carte refermée."
+  voir: [gestes-de-soudure, etape]
+  source: "guide commun, section 1"
+
+- id: lot
+  terme: lot (de pièces identiques)
+  prio: 1
+  court: "Des pièces de même valeur et de même boîtier que le mode Souder te fait poser d'une seule touche (par exemple toutes les résistances de 10 kΩ de l'étape)."
+  pourquoi: "Une pièce qui a un sens, ou qui touche à l'alimentation, n'est jamais dans un lot : elle se valide toute seule, avec le rappel du sens."
+  voir: [souder, polarite, piece-d-alimentation]
+  source: "page d'accueil du mode Souder [à vérifier : intitulé exact dans l'interface]"
+
+- id: controles
+  terme: contrôles (C1 à C9)
+  aussi: [contrôle]
+  prio: 1
+  court: "Neuf vérifications à faire avant et pendant la première mise sous tension. C1 à C7 se font carte débranchée, C8 et C9 carte branchée, sous la surveillance d'un adulte."
+  pourquoi: "Ils ne se sautent pas : chacun attrape une erreur qui pourrait abîmer la carte. Le verrou du mode Souder ne se lève que lorsque les pièces d'alimentation sont posées et C1 à C7 sont faits."
+  confondre: "« C1 » désigne à la fois le contrôle C1 (les soudures) et le condensateur C1 de la carte. Le contexte (« contrôle C1 » ou « le condensateur C1 ») le dit."
+  voir: [mise-sous-tension, verrou, notation-c, adulte-encadrant]
+  source: "guide commun, section 7"
+
+- id: mise-sous-tension
+  terme: mise sous tension
+  lier: ["mise sous tension"]
+  prio: 1
+  court: "Le moment où on branche une source d'énergie à la carte pour la première fois. Elle n'a lieu qu'après les contrôles C1 à C7, sous la surveillance d'un adulte."
+  pourquoi: "Une erreur de soudure ou de sens, sans conséquence carte débranchée, peut chauffer ou détruire une pièce dès qu'un courant passe. Les contrôles servent à ne pas le découvrir ainsi."
+  voir: [controles, verrou, a-reprendre, regle-usb]
+  source: "guide commun, sections 7 et 8"
+
+- id: verrou
+  terme: verrouillage de la mise sous tension
+  aussi: [verrou]
+  prio: 1
+  court: "Un blocage du mode Souder : tant qu'une pièce d'alimentation reste à poser, ou qu'un contrôle de C1 à C7 n'est pas fait, le site ne te laisse pas passer à la mise sous tension."
+  pourquoi: "Il applique la règle du guide : « tant qu'une pièce d'alimentation est dans À reprendre, on ne branche pas la carte »."
+  voir: [mise-sous-tension, a-reprendre, controles]
+  source: "README du site ; guide commun, section 8 [à vérifier : intitulé exact dans l'interface]"
+
+- id: a-reprendre
+  terme: À reprendre
+  lier: ["À reprendre"]
+  prio: 1
+  court: "La liste, en fin de guide, des pièces que tu n'as pas pu poser (parce qu'elles manquent, par exemple) avec une colonne « touche à l'alimentation ? »."
+  pourquoi: "Une pièce qui manque n'est pas un échec : on la note et on continue. Mais tant qu'une pièce d'alimentation y figure, la carte reste débranchée."
+  voir: [pas-encore-recue, piece-d-alimentation, verrou]
+  source: "guide commun, section 8 ; fin de chaque guide de profil"
+
+- id: pas-encore-recue
+  terme: Pas encore reçue (pièce)
+  prio: 2
+  court: "Une case à cocher, à côté de chaque pièce, pour la mettre de côté quand elle n'est pas encore arrivée, et passer à la suivante."
+  voir: [a-reprendre]
+  source: "guide commun, section 1 [à vérifier : présence de la même touche dans le mode Souder]"
+
+- id: avancement
+  terme: avancement
+  aussi: [barre d'avancement]
+  prio: 1
+  court: "Le compte des pièces déjà posées (par exemple « 18/86 ») avec la prochaine pièce à poser. Il se garde dans ton navigateur, rangé sous le numéro de ta carte."
+  pourquoi: "Tu peux fermer l'onglet et reprendre. Si tu changes de téléphone, l'avancement ne suit pas, sauf si tu t'es connecté (voir « Compte »)."
+  voir: [numero-de-carte, compte]
+  source: "accueil, mode Souder"
+
+- id: numero-de-carte
+  terme: numéro de carte (suivi)
+  prio: 2
+  court: "Le numéro que tu donnes à ta carte physique pour que le site retrouve son avancement. Deux cartes soudées sur le même appareil ont deux numéros."
+  voir: [avancement]
+  source: "mode Souder"
+
+- id: compte
+  terme: Compte (connexion ForêtMap)
+  aussi: [connexion]
+  prio: 3
+  court: "Une connexion facultative, par le site ForêtMap, qui synchronise ton avancement entre appareils. Sans compte, tout marche, dans le navigateur seulement."
+  source: "mode Souder, bouton de connexion"
+
+- id: olu
+  terme: Olu
+  prio: 3
+  court: "Le personnage-guide du site : il commente les étapes dans des encadrés, avec un portrait différent selon qu'il montre, prévient ou félicite."
+  source: "accueil, guides"
+
+- id: etabli
+  terme: établi
+  prio: 2
+  court: "Ta table de travail de soudure. Le site s'imagine posé dessus : un téléphone à côté du fer, la carte à plat, les outils rangés."
+  voir: [outillage]
+  source: "accueil"
+
+- id: pieces-posees
+  terme: pièces posées
+  prio: 2
+  court: "Les pièces à souder sur ton profil, par opposition aux pièces « laissées vides » (non posées) : certaines places de la carte ne servent pas selon l'usage."
+  pourquoi: "Dans Explorer, les pièces posées apparaissent en couleur et les pièces vides en gris."
+  voir: [profil, sans-objet]
+  source: "guides de profil, tableau « Ce qui est posé, ce qui reste vide »"
+
+- id: fiche-piece
+  terme: fiche pièce
+  aussi: [fiche]
+  prio: 2
+  court: "La page d'une pièce sur un profil : un texte court qui dit à quoi elle sert, puis « Pour aller plus loin » avec son rôle précis dans la carte."
+  voir: [pieces-posees, guide]
+  source: "mode Souder (lien « Fiche »), /piece/"
+
+- id: depot
+  terme: dépôt (n3_firmwires)
+  aussi: [commit]
+  prio: 3
+  court: "L'endroit en ligne où sont rangés les fichiers de la carte (dessins, données, firmware). Le « commit » en pied de page est la version précise de ces fichiers utilisée par le site."
+  source: "pied de page"
+
+- id: modele-3d
+  terme: modèle 3D (WebGL)
+  aussi: [WebGL, 3D]
+  prio: 3
+  court: "La carte dessinée en volume, que le navigateur affiche et que tu fais tourner. Si ton navigateur ne gère pas la 3D (WebGL), la page Explorer propose une liste à la place."
+  voir: [explorer]
+  source: "page Explorer"
+
+- id: pdf-a4
+  terme: PDF A4 (« Lire en ligne »)
+  aussi: [PDF]
+  prio: 3
+  court: "Le guide mis en page pour une feuille A4, à imprimer ou à lire en ligne : même texte que la page, avec des cases à cocher au stylo."
+  voir: [imprimer]
+  source: "page Imprimer"
