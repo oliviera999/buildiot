@@ -1,0 +1,70 @@
+---
+layout: base.njk
+titre: Composants
+mode: composants
+---
+<link rel="stylesheet" href="/css/composants.css">
+<h1>Composants des cartes</h1>
+<p>Tout ce qui se pose sur les cartes, avec la tolérance de chaque résistance et de chaque condensateur et les alternatives possibles. Par défaut : une carte de chaque modèle. Ajoute ou retire des cartes pour voir les quantités à se procurer.</p>
+
+<noscript><p class="carnet">Cette page a besoin de JavaScript pour changer le nombre de cartes. Chaque fiche pièce (<a href="/piece/">Fiches pièces</a>) donne déjà la tolérance et les alternatives.</p></noscript>
+
+<script type="application/json" id="donnees-composants">{{ composants | json | safe }}</script>
+
+<section class="carnet comp-filtres" id="composants" aria-labelledby="comp-titre-filtres">
+  <h2 id="comp-titre-filtres">Cartes à construire</h2>
+  <div class="comp-cartes">
+    {% for p in composants.profils %}
+    <label class="comp-carte" data-guide="{{ p.id }}">
+      <img src="/img/logos/n3-{{ p.id }}.png" alt="" width="32" height="35">
+      <span><b>{{ p.nom }}</b></span>
+      <input type="number" min="0" max="50" value="1" inputmode="numeric" data-carte="{{ p.id }}" aria-label="Nombre de cartes {{ p.nom }}">
+    </label>
+    {% endfor %}
+  </div>
+  <p class="comp-actions">
+    <button type="button" class="btn" data-action="toutes">Une de chaque</button>
+    <button type="button" class="btn" data-action="aucune">Aucune</button>
+  </p>
+
+  <h2>Filtrer</h2>
+  <div class="comp-outils">
+    <label>Famille
+      <select data-filtre="famille">
+        <option value="">Toutes</option>
+        {% for f in composants.familles %}<option value="{{ f.id }}">{{ f.titre }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Précis ou tolérant
+      <select data-filtre="classe">
+        <option value="">Tous</option>
+        <option value="precis">Précis seulement</option>
+        <option value="tolerant">Tolérant seulement</option>
+      </select>
+    </label>
+    <label>Rechercher
+      <input type="search" data-filtre="texte" placeholder="valeur, repère…">
+    </label>
+    <label class="comp-case"><input type="checkbox" data-filtre="manque"> Seulement ce qui manque</label>
+  </div>
+</section>
+
+<p class="comp-resume" id="comp-resume" role="status" aria-live="polite"></p>
+<div class="defile">
+  <table class="comp-table">
+    <thead>
+      <tr>
+        <th scope="col">Composant</th>
+        <th scope="col">Précis ou tolérant</th>
+        <th scope="col">Alternatives</th>
+        <th scope="col">Quantité</th>
+        <th scope="col">J'en ai déjà</th>
+        <th scope="col">À se fournir</th>
+      </tr>
+    </thead>
+    <tbody id="comp-corps"></tbody>
+  </table>
+</div>
+<p class="comp-legende"><b>Alternatives.</b> <i>bonne</i> : voisine de la valeur posée ; <i>correcte</i> : dans la plage, plus éloignée ; <i>limite</i> : au bord de la plage, à éviter si tu as mieux. Elles se déduisent de la plage, donc elles portent la même étiquette de preuve. Une valeur précise n'a pas d'alternative.</p>
+<p><button type="button" class="btn" data-action="csv">Télécharger la liste (CSV)</button></p>
+<script src="/js/composants.js" defer></script>

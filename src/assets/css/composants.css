@@ -1,0 +1,23 @@
+/* Page « Composants » : cartes à construire, filtres, tableau de synthèse. */
+.comp-cartes { display: flex; flex-wrap: wrap; gap: 10px; }
+.comp-carte { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 10px; background: var(--guide-pale); min-height: 44px; }
+.comp-carte input { width: 4.5em; min-height: 36px; font: inherit; }
+.comp-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.comp-outils { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: end; }
+.comp-outils label { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+.comp-outils select, .comp-outils input[type='search'] { min-height: 40px; font: inherit; }
+.comp-case { flex-direction: row !important; align-items: center; gap: 6px !important; min-height: 40px; }
+.comp-resume { font-weight: 700; }
+.comp-table { width: 100%; border-collapse: collapse; }
+.comp-table th, .comp-table td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--trait); }
+.comp-table td.num { text-align: right; white-space: nowrap; }
+.comp-table small { display: block; color: var(--encre-2); }
+.comp-table .comp-valeur { font-weight: 800; font-size: 17px; }
+.comp-table .comp-tol { margin: 0 0 6px; }
+.comp-table .comp-tol b { font-weight: 700; }
+.comp-table .comp-refs { color: var(--encre-2); font-size: 13px; }
+.comp-table .comp-alt { margin: 0 0 6px; font-size: 13px; color: var(--encre-2); }
+.comp-table input[type='number'] { width: 4.5em; min-height: 36px; font: inherit; }
+.comp-table tr.manque td.fournir { font-weight: 800; color: #9b1c1c; }
+.comp-legende { font-size: 14px; color: var(--encre-2); }
+.comp-profils { font-size: 13px; color: var(--encre-2); }

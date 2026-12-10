@@ -350,6 +350,25 @@
         barre.style.setProperty('--part', String(Math.round((100 * fait) / p.quantite)));
         tdFait.appendChild(barre);
         cellule(ouvert ? 'ouvert' : 'fermé', ouvert ? 'verrou ouvert' : 'verrou ferme');
+        // Pièces pas encore reçues : valeur, tolérance (précis / tolérant) et alternatives de chacune.
+        const tdReprendre = cellule('');
+        const manquantes = (c.etat.pasRecues || []).filter((r) => p.pieces.includes(r));
+        if (!manquantes.length) tdReprendre.textContent = '—';
+        for (const r of manquantes) {
+          const x = p.valeurs[r] || { v: '', t: '', al: '' };
+          const li = document.createElement('p');
+          li.className = 'reprendre-piece';
+          const ref = document.createElement('b');
+          ref.textContent = r;
+          li.appendChild(ref);
+          li.appendChild(document.createTextNode(` ${x.v}${x.t ? ` (${x.t})` : ''}`));
+          if (x.al) {
+            const alt = document.createElement('small');
+            alt.textContent = `Alternatives : ${x.al}`;
+            li.appendChild(alt);
+          }
+          tdReprendre.appendChild(li);
+        }
         const d = c.maj ? new Date(c.maj) : null;
         cellule(d && !isNaN(d) ? d.toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }) : '—');
         corps.appendChild(tr);

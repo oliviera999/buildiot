@@ -288,3 +288,13 @@ th { background: var(--papier-2); font-family: Raleway; font-weight: 700; }
   .lien-pastille:first-child { background: var(--guide-plein); border-color: var(--guide-plein); color: var(--guide-encre); }
   .tuile .actions-tuile { color: inherit; }
 }
+
+/* Alternatives à la valeur posée (bonne / correcte / limite) : texte petit, sous la valeur. */
+.lot-alt, .fiche-alt, .ex-alt { font-size: 13px; color: var(--encre-2); margin: 2px 0; }
+.depart-ligne .lot-alt, .depart-ligne .lot-tol-ref { flex-basis: 100%; font-size: 13px; color: var(--encre-2); }
+.depart-ligne .lot-tol { font-size: 13px; }
+.lot-detail .lot-tol-ref, .lot-detail .lot-alt { display: block; }
+.reprendre small.lot-alt { color: var(--encre-2); font-weight: 400; }
+.reprendre .lot-tol { font-size: 13px; }
+.reprendre-piece { margin: 0 0 6px; }
+.reprendre-piece small { display: block; color: var(--encre-2); font-size: 13px; }
