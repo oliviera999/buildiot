@@ -86,6 +86,16 @@ Après la fusion d'une PR, GitHub peut demander de mettre la suivante à jour av
     tolérante ? » dans le guide commun et dans chaque guide de profil ;
   - contrôle bloquant : la plage des données est dans la fiche et dans le guide du profil.
 
+- **Tolérances partout + page Composants** (rapport `docs/rapports/tolerances.md`, suite) :
+  - plage et classe (précis / tolérant) dans « Avant de commencer », « À reprendre », « Déjà posées »,
+    les fiches, « Voir aussi », Souder, l'Explorer et la colonne « À reprendre » de la vue enseignant ;
+  - alternatives (bonne / correcte / limite) déduites de la plage, partout où la tolérance s'affiche ;
+  - `/composants/` : synthèse de tous les composants des cartes choisies (une de chaque par défaut),
+    filtres (famille, précis ou tolérant, texte, ce qui manque), stock personnel gardé dans le
+    navigateur, export CSV ;
+  - correction d'un défaut de la PR n° 9 : « Toute valeur de 4 convient » (plage coupée à la virgule
+    décimale) dans 32 fiches de résistances.
+
 ## À faire par Oliv
 
 1. **Fusionner** dans l'ordre ci-dessus.

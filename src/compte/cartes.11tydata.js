@@ -5,6 +5,8 @@ const resumer = (p) => ({
   nom: p.nom,
   quantite: p.quantite,
   pieces: Object.keys(p.pieces),
+  // Valeur, tolérance et alternatives de chaque pièce : pour la colonne « À reprendre ».
+  valeurs: Object.fromEntries(Object.values(p.pieces).map((x) => [x.ref, { v: x.valeurLisible || x.valeur, t: x.tol?.texte || '', tp: !!x.tol?.precis, al: x.alt?.texte || '' }])),
   alimFixe: p.alimFixe,
   entree: {
     defaut_alim: p.entree?.defaut_alim || [],

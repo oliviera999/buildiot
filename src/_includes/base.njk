@@ -22,6 +22,7 @@
     <nav aria-label="Modes">
       <a href="/souder/" {% if mode == 'souder' %}aria-current="page"{% endif %}>Souder</a>
       <a href="/imprimer/" {% if mode == 'imprimer' %}aria-current="page"{% endif %}>Imprimer</a>
+      <a href="/composants/" {% if mode == 'composants' %}aria-current="page"{% endif %}>Composants</a>
       {% if _explorer.length %}<a href="/explorer/" {% if mode == 'explorer' %}aria-current="page"{% endif %}>Explorer</a>
       {% else %}<span class="nav-bientot" aria-disabled="true">Explorer <small>bientôt</small></span>{% endif %}
     </nav>
