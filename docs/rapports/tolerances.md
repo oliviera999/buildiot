@@ -39,3 +39,19 @@ Les identifiants de lots de Souder (`cle`) ne changent pas : l'avancement déjà
 La note de C2 (msp1) dit « 3V3 à 2,9 V avec 470 µF » ; la fiche C2 du site donne 3,05 à 3,10 V (boost à
 5,2 V) et 2,97 V (boost à 5,1 V) `[simulé]`. Le texte ajouté ne répète pas ce chiffre : il renvoie aux
 chiffres de la fiche.
+
+## Suite : tolérances partout, alternatives, page Composants
+
+- Les alternatives sont déduites de la plage des données (série E12 pour les résistances, E6 pour les
+  condensateurs) et classées : **bonne** (voisine de la valeur posée), **correcte** (dans la plage, plus
+  éloignée), **limite** (au bord de la plage). Une valeur précise n'a pas d'alternative ; « ±1 % conseillé »
+  accepte du 5 % avec une erreur plus grande, « hors circuit » accepte toute valeur. Elles portent
+  l'étiquette de la plage dont elles sortent (`lib/tolerances.mjs`, `alternatives()`).
+- Affichage : « Avant de commencer » et « À reprendre » (mode Souder), « Déjà posées », fiche (encadré et
+  « Voir aussi »), liste des pièces, Explorer (liste et panneau), colonne « À reprendre » du tableau
+  enseignant (`/compte/cartes/`, d'après les pièces « pas encore reçues » de chaque carte).
+- `/composants/` : une ligne par (famille, valeur, empreinte), avec les tolérances distinctes de ses
+  repères, les alternatives, la quantité selon le nombre de cartes de chaque modèle, « J'en ai déjà »
+  (mémorisé dans le navigateur) et « À se fournir » ; export CSV.
+- Défaut corrigé : la phrase « Toute valeur de … convient » des fiches de résistances à plage décimale
+  (4,7–22 kΩ…) était coupée à la virgule (« Toute valeur de 4 convient »). Les textes sont régénérés.

@@ -107,7 +107,7 @@ R5:
 
       **Pourquoi 10 kΩ.** Assez petite pour dominer les résistances de tirage internes de l'ESP32 au démarrage, assez grande pour ne presque rien prendre à la broche en fonctionnement normal. Ces chiffres supposent le module décrit dans MODULES_RELAIS.md, pas encore contrôlé sur un exemplaire [à vérifier].
 
-      **Précise ou tolérante ?** Tolérante. Un rappel à la masse n'a pas de valeur exacte à respecter : il doit seulement tenir la ligne à zéro quand rien ne la pilote. Toute valeur de 4 convient [estimé]. Trop petite, la résistance laisse passer plus de courant et pèse sur la broche qui commande la ligne ; trop grande, elle tient mal la ligne face aux parasites et aux petites fuites [estimé].
+      **Précise ou tolérante ?** Tolérante. Un rappel à la masse n'a pas de valeur exacte à respecter : il doit seulement tenir la ligne à zéro quand rien ne la pilote. Toute valeur de 4,7–22 kΩ convient [estimé]. Trop petite, la résistance laisse passer plus de courant et pèse sur la broche qui commande la ligne ; trop grande, elle tient mal la ligne face aux parasites et aux petites fuites [estimé].
     voir:
       - J39
       - R1
@@ -124,7 +124,7 @@ R5:
 
       **Pourquoi 10 kΩ.** Assez petite pour dominer les résistances de tirage internes de l'ESP32 au démarrage, assez grande pour ne presque rien prendre à la broche en fonctionnement normal. Ces chiffres supposent le module décrit dans MODULES_RELAIS.md, pas encore contrôlé sur un exemplaire [à vérifier].
 
-      **Précise ou tolérante ?** Tolérante. Un rappel à la masse n'a pas de valeur exacte à respecter : il doit seulement tenir la ligne à zéro quand rien ne la pilote. Toute valeur de 4 convient [estimé]. Trop petite, la résistance laisse passer plus de courant et pèse sur la broche qui commande la ligne ; trop grande, elle tient mal la ligne face aux parasites et aux petites fuites [estimé].
+      **Précise ou tolérante ?** Tolérante. Un rappel à la masse n'a pas de valeur exacte à respecter : il doit seulement tenir la ligne à zéro quand rien ne la pilote. Toute valeur de 4,7–22 kΩ convient [estimé]. Trop petite, la résistance laisse passer plus de courant et pèse sur la broche qui commande la ligne ; trop grande, elle tient mal la ligne face aux parasites et aux petites fuites [estimé].
     voir:
       - J39
       - R1
@@ -143,7 +143,7 @@ R6:
 
       **Pourquoi 10 kΩ.** Assez petite pour dominer les résistances de tirage internes de l'ESP32 au démarrage, assez grande pour ne presque rien prendre à la broche en fonctionnement normal. Ces chiffres supposent le module décrit dans MODULES_RELAIS.md, pas encore contrôlé sur un exemplaire [à vérifier].
 
-      **Précise ou tolérante ?** Tolérante. Un rappel à la masse n'a pas de valeur exacte à respecter : il doit seulement tenir la ligne à zéro quand rien ne la pilote. Toute valeur de 4 convient [estimé]. Trop petite, la résistance laisse passer plus de courant et pèse sur la broche qui commande la ligne ; trop grande, elle tient mal la ligne face aux parasites et aux petites fuites [estimé].
+      **Précise ou tolérante ?** Tolérante. Un rappel à la masse n'a pas de valeur exacte à respecter : il doit seulement tenir la ligne à zéro quand rien ne la pilote. Toute valeur de 4,7–22 kΩ convient [estimé]. Trop petite, la résistance laisse passer plus de courant et pèse sur la broche qui commande la ligne ; trop grande, elle tient mal la ligne face aux parasites et aux petites fuites [estimé].
     voir:
       - J40
       - R2
@@ -164,7 +164,7 @@ R7:
 
       Sur ffp5cs 12 V, le module de ce canal est facultatif (MODULES_RELAIS.md le range parmi les modules « en option »). La résistance se soude quand même : le guide pose les six canaux sur les deux profils ffp5cs.
 
-      **Précise ou tolérante ?** Tolérante. Un rappel à la masse n'a pas de valeur exacte à respecter : il doit seulement tenir la ligne à zéro quand rien ne la pilote. Toute valeur de 4 convient [estimé]. Trop petite, la résistance laisse passer plus de courant et pèse sur la broche qui commande la ligne ; trop grande, elle tient mal la ligne face aux parasites et aux petites fuites [estimé].
+      **Précise ou tolérante ?** Tolérante. Un rappel à la masse n'a pas de valeur exacte à respecter : il doit seulement tenir la ligne à zéro quand rien ne la pilote. Toute valeur de 4,7–22 kΩ convient [estimé]. Trop petite, la résistance laisse passer plus de courant et pèse sur la broche qui commande la ligne ; trop grande, elle tient mal la ligne face aux parasites et aux petites fuites [estimé].
     voir:
       - J41
       - R3
@@ -183,7 +183,7 @@ R8:
 
       **Pourquoi 10 kΩ.** Assez petite pour dominer les résistances de tirage internes de l'ESP32 au démarrage, assez grande pour ne presque rien prendre à la broche en fonctionnement normal. Ces chiffres supposent le module décrit dans MODULES_RELAIS.md, pas encore contrôlé sur un exemplaire [à vérifier].
 
-      **Précise ou tolérante ?** Tolérante. Un rappel à la masse n'a pas de valeur exacte à respecter : il doit seulement tenir la ligne à zéro quand rien ne la pilote. Toute valeur de 4 convient [estimé]. Trop petite, la résistance laisse passer plus de courant et pèse sur la broche qui commande la ligne ; trop grande, elle tient mal la ligne face aux parasites et aux petites fuites [estimé].
+      **Précise ou tolérante ?** Tolérante. Un rappel à la masse n'a pas de valeur exacte à respecter : il doit seulement tenir la ligne à zéro quand rien ne la pilote. Toute valeur de 4,7–22 kΩ convient [estimé]. Trop petite, la résistance laisse passer plus de courant et pèse sur la broche qui commande la ligne ; trop grande, elle tient mal la ligne face aux parasites et aux petites fuites [estimé].
     voir:
       - J42
       - R4
@@ -202,7 +202,7 @@ R13:
 
       **Pourquoi 1 kΩ.** Une LED témoin n'a pas besoin de beaucoup de courant pour se voir, et chaque milliampère s'ajoute à la consommation permanente de la carte. ALIMENTATION.md range cette branche parmi les fuites : 3 mA permanents, soit 0,4 Wh par jour [estimé]. C'est pour cela que LED5 et R13 ne sont pas posées sur msp1 et n3pp, et seulement sur ffp5cs.
 
-      **Précise ou tolérante ?** Tolérante. R13 limite le courant dans LED5 : plus la valeur monte, plus la LED est faible ; plus elle descend, plus elle est vive. Aucune mesure ne dépend d'elle. Toute valeur de 470 Ω–2 convient [estimé].
+      **Précise ou tolérante ?** Tolérante. R13 limite le courant dans LED5 : plus la valeur monte, plus la LED est faible ; plus elle descend, plus elle est vive. Aucune mesure ne dépend d'elle. Toute valeur de 470 Ω–2,2 kΩ convient [estimé].
     voir:
       - LED5
 
@@ -419,7 +419,7 @@ R23:
 
       **Pourquoi 10 kΩ.** Les sources ne justifient pas la valeur [à vérifier]. Une valeur de quelques kilo-ohms à 10 kΩ est usuelle pour ce type de capteur [à vérifier : fiche technique du DHT11 non consultée].
 
-      **Précise ou tolérante ?** Tolérante. Le rappel du DHT doit seulement remonter la ligne au 3,3 V entre deux messages. Toute valeur de 4 convient [estimé]. Plus petite, elle fait passer plus de courant quand le capteur tire la ligne à zéro ; plus grande, la ligne remonte plus lentement [estimé]. Les valeurs courantes de cette plage (série E12) sont 4,7 kΩ, 5,6 kΩ, 6,8 kΩ, 8,2 kΩ et 10 kΩ [calculé].
+      **Précise ou tolérante ?** Tolérante. Le rappel du DHT doit seulement remonter la ligne au 3,3 V entre deux messages. Toute valeur de 4,7–10 kΩ convient [estimé]. Plus petite, elle fait passer plus de courant quand le capteur tire la ligne à zéro ; plus grande, la ligne remonte plus lentement [estimé]. Les valeurs courantes de cette plage (série E12) sont 4,7 kΩ, 5,6 kΩ, 6,8 kΩ, 8,2 kΩ et 10 kΩ [calculé].
     voir:
       - J10
       - C3
@@ -437,7 +437,7 @@ R23:
 
       **Pourquoi 10 kΩ.** Les sources ne justifient pas la valeur [à vérifier]. Une valeur de quelques kilo-ohms à 10 kΩ est usuelle pour ce type de capteur [à vérifier : fiche technique du DHT non consultée].
 
-      **Précise ou tolérante ?** Tolérante. Le rappel du DHT doit seulement remonter la ligne au 3,3 V entre deux messages. Toute valeur de 4 convient [estimé]. Plus petite, elle fait passer plus de courant quand le capteur tire la ligne à zéro ; plus grande, la ligne remonte plus lentement [estimé]. Les valeurs courantes de cette plage (série E12) sont 4,7 kΩ, 5,6 kΩ, 6,8 kΩ, 8,2 kΩ et 10 kΩ [calculé].
+      **Précise ou tolérante ?** Tolérante. Le rappel du DHT doit seulement remonter la ligne au 3,3 V entre deux messages. Toute valeur de 4,7–10 kΩ convient [estimé]. Plus petite, elle fait passer plus de courant quand le capteur tire la ligne à zéro ; plus grande, la ligne remonte plus lentement [estimé]. Les valeurs courantes de cette plage (série E12) sont 4,7 kΩ, 5,6 kΩ, 6,8 kΩ, 8,2 kΩ et 10 kΩ [calculé].
     voir:
       - J10
       - C3
@@ -455,7 +455,7 @@ R24:
 
       **Pourquoi 4,7 kΩ.** C'est la valeur habituelle pour un bus 1-Wire avec un DS18B20 ; les sources de la carte ne la justifient pas [à vérifier].
 
-      **Précise ou tolérante ?** Tolérante. Le rappel du bus 1-Wire doit seulement remonter la ligne entre deux messages. Toute valeur de 2 convient [estimé]. Plus petite, elle fait passer plus de courant quand la sonde tire la ligne à zéro ; plus grande, la ligne remonte plus lentement [estimé]. Les valeurs courantes de cette plage (série E12) sont 2,2 kΩ, 2,7 kΩ, 3,3 kΩ, 3,9 kΩ et 4,7 kΩ [calculé].
+      **Précise ou tolérante ?** Tolérante. Le rappel du bus 1-Wire doit seulement remonter la ligne entre deux messages. Toute valeur de 2,2–4,7 kΩ convient [estimé]. Plus petite, elle fait passer plus de courant quand la sonde tire la ligne à zéro ; plus grande, la ligne remonte plus lentement [estimé]. Les valeurs courantes de cette plage (série E12) sont 2,2 kΩ, 2,7 kΩ, 3,3 kΩ, 3,9 kΩ et 4,7 kΩ [calculé].
     voir:
       - J11
   - profils:
@@ -471,7 +471,7 @@ R24:
 
       **Pourquoi 4,7 kΩ.** C'est la valeur habituelle pour un bus 1-Wire avec un DS18B20 ; les sources de la carte ne la justifient pas [à vérifier].
 
-      **Précise ou tolérante ?** Tolérante. Le rappel du bus 1-Wire doit seulement remonter la ligne entre deux messages. Toute valeur de 2 convient [estimé]. Plus petite, elle fait passer plus de courant quand la sonde tire la ligne à zéro ; plus grande, la ligne remonte plus lentement [estimé]. Les valeurs courantes de cette plage (série E12) sont 2,2 kΩ, 2,7 kΩ, 3,3 kΩ, 3,9 kΩ et 4,7 kΩ [calculé].
+      **Précise ou tolérante ?** Tolérante. Le rappel du bus 1-Wire doit seulement remonter la ligne entre deux messages. Toute valeur de 2,2–4,7 kΩ convient [estimé]. Plus petite, elle fait passer plus de courant quand la sonde tire la ligne à zéro ; plus grande, la ligne remonte plus lentement [estimé]. Les valeurs courantes de cette plage (série E12) sont 2,2 kΩ, 2,7 kΩ, 3,3 kΩ, 3,9 kΩ et 4,7 kΩ [calculé].
     voir:
       - J11
 
@@ -491,7 +491,7 @@ R25:
 
       **Pourquoi 4,7 kΩ.** C'est une valeur courante pour un bus I2C avec quelques modules ; les sources ne justifient pas ce choix précis [à vérifier].
 
-      **Précise ou tolérante ?** Tolérante, avec une limite basse. Un rappel I2C doit remonter la ligne assez vite sans faire passer trop de courant. Toute valeur de 2 convient [estimé]. Ne descends pas sous 2,2 kΩ : plusieurs modules I2C en parallèle chargent le bus [estimé]. Plus grande, la ligne remonte plus lentement et le bus devient moins fiable avec des fils longs [estimé].
+      **Précise ou tolérante ?** Tolérante, avec une limite basse. Un rappel I2C doit remonter la ligne assez vite sans faire passer trop de courant. Toute valeur de 2,2–10 kΩ convient [estimé]. Ne descends pas sous 2,2 kΩ : plusieurs modules I2C en parallèle chargent le bus [estimé]. Plus grande, la ligne remonte plus lentement et le bus devient moins fiable avec des fils longs [estimé].
     voir:
       - J13
       - C4
@@ -512,7 +512,7 @@ R26:
 
       **Pourquoi 4,7 kΩ.** C'est une valeur courante pour un bus I2C avec quelques modules ; les sources ne justifient pas ce choix précis [à vérifier].
 
-      **Précise ou tolérante ?** Tolérante, avec une limite basse. Un rappel I2C doit remonter la ligne assez vite sans faire passer trop de courant. Toute valeur de 2 convient [estimé]. Ne descends pas sous 2,2 kΩ : plusieurs modules I2C en parallèle chargent le bus [estimé]. Plus grande, la ligne remonte plus lentement et le bus devient moins fiable avec des fils longs [estimé].
+      **Précise ou tolérante ?** Tolérante, avec une limite basse. Un rappel I2C doit remonter la ligne assez vite sans faire passer trop de courant. Toute valeur de 2,2–10 kΩ convient [estimé]. Ne descends pas sous 2,2 kΩ : plusieurs modules I2C en parallèle chargent le bus [estimé]. Plus grande, la ligne remonte plus lentement et le bus devient moins fiable avec des fils longs [estimé].
     voir:
       - J13
       - C4
@@ -577,7 +577,7 @@ R29:
 
       Sur ffp5cs 12 V, le module de ce canal est facultatif (MODULES_RELAIS.md le range parmi les modules « en option »). La résistance se soude quand même : le guide pose les six canaux sur les deux profils ffp5cs.
 
-      **Précise ou tolérante ?** Tolérante. Un rappel à la masse n'a pas de valeur exacte à respecter : il doit seulement tenir la ligne à zéro quand rien ne la pilote. Toute valeur de 4 convient [estimé]. Trop petite, la résistance laisse passer plus de courant et pèse sur la broche qui commande la ligne ; trop grande, elle tient mal la ligne face aux parasites et aux petites fuites [estimé].
+      **Précise ou tolérante ?** Tolérante. Un rappel à la masse n'a pas de valeur exacte à respecter : il doit seulement tenir la ligne à zéro quand rien ne la pilote. Toute valeur de 4,7–22 kΩ convient [estimé]. Trop petite, la résistance laisse passer plus de courant et pèse sur la broche qui commande la ligne ; trop grande, elle tient mal la ligne face aux parasites et aux petites fuites [estimé].
     voir:
       - J43
       - R28
@@ -616,7 +616,7 @@ R32:
 
       **Pourquoi 10 kΩ.** Elle est bien plus grande que R31 : le niveau haut du DevKit n'est presque pas abaissé, et le courant gaspillé reste minuscule, environ 0,33 mA à 3,3 V [calculé]. Elle est assez petite pour tenir la ligne au niveau bas face aux petites fuites.
 
-      **Précise ou tolérante ?** Tolérante. Un rappel à la masse n'a pas de valeur exacte à respecter : il doit seulement tenir la ligne à zéro quand rien ne la pilote. Toute valeur de 4 convient [estimé]. Trop petite, la résistance laisse passer plus de courant et pèse sur la broche qui commande la ligne ; trop grande, elle tient mal la ligne face aux parasites et aux petites fuites [estimé].
+      **Précise ou tolérante ?** Tolérante. Un rappel à la masse n'a pas de valeur exacte à respecter : il doit seulement tenir la ligne à zéro quand rien ne la pilote. Toute valeur de 4,7–22 kΩ convient [estimé]. Trop petite, la résistance laisse passer plus de courant et pèse sur la broche qui commande la ligne ; trop grande, elle tient mal la ligne face aux parasites et aux petites fuites [estimé].
     voir:
       - R31
       - J44
@@ -638,7 +638,7 @@ R34:
 
       **Pourquoi 1 kΩ.** Q8 n'a qu'un très faible courant à tirer, celui de R35, environ 50 µA [calculé] : 2,6 mA [calculé] le saturent largement. Et ce courant reste modeste pour la broche. La valeur exacte n'est pas critique.
 
-      **Précise ou tolérante ?** Tolérante. R34 règle le courant dans la base de Q8 : il suffit qu'il soit bien plus grand que ce que Q8 doit tirer. Toute valeur de 470 Ω–4 convient [estimé]. Avec 4,7 kΩ, le courant de base serait d'environ 0,55 mA, avec 470 Ω d'environ 5,5 mA [calculé] : dans les deux cas Q8 sature largement, mais la broche fournit dix fois plus de courant dans le second [calculé].
+      **Précise ou tolérante ?** Tolérante. R34 règle le courant dans la base de Q8 : il suffit qu'il soit bien plus grand que ce que Q8 doit tirer. Toute valeur de 470 Ω–4,7 kΩ convient [estimé]. Avec 4,7 kΩ, le courant de base serait d'environ 0,55 mA, avec 470 Ω d'environ 5,5 mA [calculé] : dans les deux cas Q8 sature largement, mais la broche fournit dix fois plus de courant dans le second [calculé].
     voir:
       - Q8
       - Q7
@@ -660,7 +660,7 @@ R34:
 
       **Pourquoi 1 kΩ.** Q8 n'a qu'un très faible courant à tirer, celui de R35, environ 50 µA [calculé]. Avec 1 kΩ, la broche ne fournit que quelques milliampères.
 
-      **Précise ou tolérante ?** Tolérante. R34 règle le courant dans la base de Q8 : il suffit qu'il soit bien plus grand que ce que Q8 doit tirer. Toute valeur de 470 Ω–4 convient [estimé]. Avec 4,7 kΩ, le courant de base serait d'environ 0,55 mA, avec 470 Ω d'environ 5,5 mA [calculé] : dans les deux cas Q8 sature largement, mais la broche fournit dix fois plus de courant dans le second [calculé].
+      **Précise ou tolérante ?** Tolérante. R34 règle le courant dans la base de Q8 : il suffit qu'il soit bien plus grand que ce que Q8 doit tirer. Toute valeur de 470 Ω–4,7 kΩ convient [estimé]. Avec 4,7 kΩ, le courant de base serait d'environ 0,55 mA, avec 470 Ω d'environ 5,5 mA [calculé] : dans les deux cas Q8 sature largement, mais la broche fournit dix fois plus de courant dans le second [calculé].
     voir:
       - Q8
       - Q7
@@ -932,7 +932,7 @@ R47:
 
       **Pourquoi 10 kΩ.** C'est une valeur courante pour un rappel de ligne de données. Le guide la range parmi les usages courants.
 
-      **Précise ou tolérante ?** Tolérante. Le rappel du DHT doit seulement remonter la ligne au 3,3 V entre deux messages. Toute valeur de 4 convient [estimé]. Plus petite, elle fait passer plus de courant quand le capteur tire la ligne à zéro ; plus grande, la ligne remonte plus lentement [estimé]. Les valeurs courantes de cette plage (série E12) sont 4,7 kΩ, 5,6 kΩ, 6,8 kΩ, 8,2 kΩ et 10 kΩ [calculé].
+      **Précise ou tolérante ?** Tolérante. Le rappel du DHT doit seulement remonter la ligne au 3,3 V entre deux messages. Toute valeur de 4,7–10 kΩ convient [estimé]. Plus petite, elle fait passer plus de courant quand le capteur tire la ligne à zéro ; plus grande, la ligne remonte plus lentement [estimé]. Les valeurs courantes de cette plage (série E12) sont 4,7 kΩ, 5,6 kΩ, 6,8 kΩ, 8,2 kΩ et 10 kΩ [calculé].
     voir:
       - J30
       - JP21
@@ -952,7 +952,7 @@ R48:
 
       **Pourquoi 10 kΩ.** Elle est dix fois plus grande que R34, donc elle laisse presque tout le courant aller à la base de Q8. Et elle est assez petite pour tenir la base à la masse face aux petites fuites.
 
-      **Précise ou tolérante ?** Tolérante. R48 doit rester nettement plus grande que R34, pour ne pas détourner le courant de commande de Q8, tout en tenant sa base à la masse face aux petites fuites. Toute valeur de 4 convient [estimé].
+      **Précise ou tolérante ?** Tolérante. R48 doit rester nettement plus grande que R34, pour ne pas détourner le courant de commande de Q8, tout en tenant sa base à la masse face aux petites fuites. Toute valeur de 4,7–47 kΩ convient [estimé].
     voir:
       - Q8
       - Q7
@@ -973,7 +973,7 @@ R48:
 
       **Pourquoi 10 kΩ.** Elle est dix fois plus grande que R34 : elle ne détourne presque rien du courant de commande, et tient quand même la base à la masse face aux petites fuites.
 
-      **Précise ou tolérante ?** Tolérante. R48 doit rester nettement plus grande que R34, pour ne pas détourner le courant de commande de Q8, tout en tenant sa base à la masse face aux petites fuites. Toute valeur de 4 convient [estimé].
+      **Précise ou tolérante ?** Tolérante. R48 doit rester nettement plus grande que R34, pour ne pas détourner le courant de commande de Q8, tout en tenant sa base à la masse face aux petites fuites. Toute valeur de 4,7–47 kΩ convient [estimé].
     voir:
       - Q8
       - Q7
@@ -995,7 +995,7 @@ R49:
 
       **Pourquoi 1 kΩ.** C'est la valeur courante des résistances en série sur les entrées analogiques de la carte. Elle est petite devant le pont, donc elle ne fausse presque pas la mesure.
 
-      **Précise ou tolérante ?** Tolérante. R49 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C13, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2 convient [estimé]. Avec C13 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
+      **Précise ou tolérante ?** Tolérante. R49 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C13, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2,2 kΩ convient [estimé]. Avec C13 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
     voir:
       - R38
       - R58
@@ -1016,7 +1016,7 @@ R49:
 
       **Pourquoi 1 kΩ.** C'est la valeur courante des résistances en série sur les entrées analogiques de la carte.
 
-      **Précise ou tolérante ?** Tolérante. R49 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C13, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2 convient [estimé]. Avec C13 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
+      **Précise ou tolérante ?** Tolérante. R49 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C13, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2,2 kΩ convient [estimé]. Avec C13 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
     voir:
       - R38
       - R58
@@ -1035,7 +1035,7 @@ R49:
 
       **Pourquoi 1 kΩ.** C'est la valeur courante des résistances en série sur les entrées analogiques de la carte. Elle est petite devant le pont, donc elle ne fausse presque pas la mesure.
 
-      **Précise ou tolérante ?** Tolérante. R49 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C13, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2 convient [estimé]. Avec C13 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
+      **Précise ou tolérante ?** Tolérante. R49 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C13, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2,2 kΩ convient [estimé]. Avec C13 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
     voir:
       - R38
       - R39
@@ -1056,7 +1056,7 @@ R50:
 
       **Pourquoi 1 kΩ.** Assez grande pour limiter le courant, assez petite pour ne pas fausser la mesure d'une entrée qui consomme presque rien. Le guide la range parmi les usages courants.
 
-      **Précise ou tolérante ?** Tolérante. R50 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C6, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2 convient [estimé]. Avec C6 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
+      **Précise ou tolérante ?** Tolérante. R50 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C6, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2,2 kΩ convient [estimé]. Avec C6 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
     voir:
       - J31
       - JP16
@@ -1076,7 +1076,7 @@ R50:
 
       **Pourquoi 1 kΩ.** Assez grande pour limiter le courant, assez petite pour ne pas fausser la mesure d'une entrée qui consomme presque rien. Le guide la range parmi les usages courants.
 
-      **Précise ou tolérante ?** Tolérante. R50 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C6, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2 convient [estimé]. Avec C6 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
+      **Précise ou tolérante ?** Tolérante. R50 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C6, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2,2 kΩ convient [estimé]. Avec C6 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
     voir:
       - J31
       - JP16
@@ -1095,7 +1095,7 @@ R51:
 
       **Pourquoi 1 kΩ.** Assez grande pour limiter le courant, assez petite pour ne pas fausser la mesure d'une entrée qui consomme presque rien. Le guide la range parmi les usages courants.
 
-      **Précise ou tolérante ?** Tolérante. R51 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C7, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2 convient [estimé]. Avec C7 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
+      **Précise ou tolérante ?** Tolérante. R51 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C7, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2,2 kΩ convient [estimé]. Avec C7 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
     voir:
       - J32
       - JP17
@@ -1115,7 +1115,7 @@ R51:
 
       **Pourquoi 1 kΩ.** Assez grande pour limiter le courant, assez petite pour ne pas fausser la mesure d'une entrée qui consomme presque rien. Le guide la range parmi les usages courants.
 
-      **Précise ou tolérante ?** Tolérante. R51 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C7, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2 convient [estimé]. Avec C7 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
+      **Précise ou tolérante ?** Tolérante. R51 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C7, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2,2 kΩ convient [estimé]. Avec C7 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
     voir:
       - J32
       - JP17
@@ -1134,7 +1134,7 @@ R52:
 
       **Pourquoi 1 kΩ.** Assez grande pour limiter le courant, assez petite pour ne pas fausser la mesure d'une entrée qui consomme presque rien. Le guide la range parmi les usages courants.
 
-      **Précise ou tolérante ?** Tolérante. R52 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C8, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2 convient [estimé]. Avec C8 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
+      **Précise ou tolérante ?** Tolérante. R52 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C8, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2,2 kΩ convient [estimé]. Avec C8 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
     voir:
       - J33
       - JP18
@@ -1154,7 +1154,7 @@ R52:
 
       **Pourquoi 1 kΩ.** Assez grande pour limiter le courant, assez petite pour ne pas fausser la mesure d'une entrée qui consomme presque rien. Le guide la range parmi les usages courants.
 
-      **Précise ou tolérante ?** Tolérante. R52 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C8, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2 convient [estimé]. Avec C8 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
+      **Précise ou tolérante ?** Tolérante. R52 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C8, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2,2 kΩ convient [estimé]. Avec C8 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
     voir:
       - J33
       - JP18
@@ -1173,7 +1173,7 @@ R53:
 
       **Pourquoi 1 kΩ.** Assez grande pour limiter le courant, assez petite pour ne pas fausser la mesure d'une entrée qui consomme presque rien. Le guide la range parmi les usages courants.
 
-      **Précise ou tolérante ?** Tolérante. R53 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C9, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2 convient [estimé]. Avec C9 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
+      **Précise ou tolérante ?** Tolérante. R53 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C9, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2,2 kΩ convient [estimé]. Avec C9 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
     voir:
       - J34
       - JP19
@@ -1193,7 +1193,7 @@ R53:
 
       **Pourquoi 1 kΩ.** Assez grande pour limiter le courant, assez petite pour ne pas fausser la mesure d'une entrée qui consomme presque rien. Le guide la range parmi les usages courants.
 
-      **Précise ou tolérante ?** Tolérante. R53 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C9, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2 convient [estimé]. Avec C9 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
+      **Précise ou tolérante ?** Tolérante. R53 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C9, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2,2 kΩ convient [estimé]. Avec C9 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
     voir:
       - J34
       - JP19
@@ -1214,7 +1214,7 @@ R54:
 
       **Pourquoi 1 kΩ.** Assez grande pour limiter le courant, assez petite pour ne pas fausser la mesure. Le guide la range parmi les usages courants.
 
-      **Précise ou tolérante ?** Tolérante. R54 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C10, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2 convient [estimé]. Avec C10 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
+      **Précise ou tolérante ?** Tolérante. R54 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C10, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2,2 kΩ convient [estimé]. Avec C10 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
     voir:
       - J12
       - C10
@@ -1233,7 +1233,7 @@ R54:
 
       **Pourquoi 1 kΩ.** Assez grande pour limiter le courant, assez petite pour ne pas fausser la mesure. Le guide la range parmi les usages courants.
 
-      **Précise ou tolérante ?** Tolérante. R54 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C10, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2 convient [estimé]. Avec C10 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
+      **Précise ou tolérante ?** Tolérante. R54 fait deux métiers : protéger la broche du DevKit (fils longs) et former, avec C10, un filtre qui lisse la mesure. Aucune valeur exacte n'est exigée. Toute valeur de 470 Ω–2,2 kΩ convient [estimé]. Avec C10 (100 nF), la coupure du filtre est d'environ 3,4 kHz avec 470 Ω, 1,6 kHz avec 1 kΩ et 0,72 kHz avec 2,2 kΩ [calculé] : plus la valeur monte, plus la mesure est lissée et plus elle est lente.
     voir:
       - J12
       - R27
