@@ -46,3 +46,4 @@
 .compte-cartes .verrou { font-weight: 700; }
 .compte-cartes .verrou.ouvert { color: var(--vert, #1b6e45); }
 .compte-cartes .verrou.ferme { color: var(--rouge, #b71c1c); }
+.compte-cartes td a { display: inline-block; padding: 6px 0; }
