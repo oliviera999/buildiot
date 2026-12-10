@@ -1,0 +1,173 @@
+# Diodes, transistors, régulateur et boîtiers.
+- id: diode
+  terme: diode
+  lier: ["diode", "diodes"]
+  prio: 1
+  court: "Une pièce qui laisse passer le courant dans un seul sens. Une bague sur le corps marque la cathode (K). Posée à l'envers, elle ne fait pas son travail, et peut être abîmée."
+  pourquoi: "Sur la carte, les diodes protègent : D5 empêche l'USB de remonter dans la source, D12 écrête les surtensions, D11 protège une entrée de mesure. Elles ont toutes un sens à respecter (contrôle C2)."
+  voir: [anode-cathode, schottky, tvs, zener, led, mode-diode]
+  source: "guide commun, section 5.1"
+
+- id: anode-cathode
+  terme: anode, cathode (K)
+  aussi: [anode, cathode, K]
+  lier: ["cathode", "anode"]
+  prio: 1
+  court: "Les deux bornes d'une diode : le courant entre par l'anode (A) et sort par la cathode (K). La bague du corps marque la cathode, et la sérigraphie de la carte porte un K de ce côté."
+  pourquoi: "Les contrôles C2 et le guide parlent de « bague côté K » : la bague de la pièce doit se retrouver du côté du K de la carte. Une diode à l'envers ne protège plus ce qu'elle doit protéger."
+  confondre: "La lettre « K » désigne aussi un canal de relais (K1 à K6). Ici, K est la cathode d'une diode. D9 fait exception : la carte ne porte pas de K, mais un cercle autour du trou de la cathode et un A à côté de l'anode."
+  voir: [diode, repere-de-sens, canal-relais]
+  source: "guide commun, section 5.1"
+
+- id: schottky
+  terme: diode Schottky (D5, 1N5822)
+  aussi: [D5, 1N5822]
+  prio: 2
+  court: "Une diode à faible chute de tension. Sur la carte, D5 (1N5822) empêche l'USB du DevKit de remonter dans la source de la carte : elle coûte 0,3 à 0,45 V [simulé]."
+  pourquoi: "C'est pour compenser cette chute que la source de msp1 et du profil ffp5cs 12 V est réglée à 5,2 V. Le cavalier JP22 permet de la contourner quand la source est trop basse."
+  voir: [chute-de-tension, jp22, regle-usb, diode]
+  source: "guides msp1 et ffp5cs, ouverture ; guide commun, section 5.1"
+
+- id: tvs
+  terme: diode TVS (D12, D8)
+  aussi: [TVS, 1.5KE6.8A, 1.5KE18A, D12, D8]
+  prio: 2
+  court: "Une diode de protection contre les surtensions brèves : normalement elle ne fait rien, mais elle conduit si la tension dépasse son seuil, et détourne l'énergie vers la masse. D12 protège le rail +5V ; D8, le bus 12 V (ffp5cs 12 V seulement)."
+  voir: [diode, rail, bus-12v]
+  source: "guide commun, section 5.1 ; données de la carte"
+
+- id: zener
+  terme: diode zener (D9, 1N4744A)
+  aussi: [zener, D9, 1N4744A]
+  prio: 3
+  court: "Une diode qui laisse passer le courant à l'envers au-delà d'un seuil précis. D9 limite la tension entre la grille et la source de Q11 (15 V d'après le guide [à vérifier])."
+  voir: [diode, mosfet]
+  source: "guide ffp5cs 12 V, étape 1 (D9)"
+
+- id: bat85
+  terme: BAT85 (D11)
+  aussi: [D11]
+  prio: 3
+  court: "La petite diode en verre qui limite la tension qui arrive sur l'entrée de mesure de la pile si le panneau y est branché par erreur."
+  voir: [diode]
+  source: "guide msp1, étape 1 (D11)"
+
+- id: led
+  terme: LED (LED5)
+  aussi: [LED5, diode électroluminescente]
+  prio: 2
+  court: "Une diode qui s'allume. Elle a un + (anode, patte longue) et un − (cathode, côté plat du bord). Sur la carte, LED5 est le voyant de présence du 5 V (ffp5cs)."
+  pourquoi: "Quel côté de la carte correspond à la cathode est encore à vérifier sur la première carte reçue : on contrôle la pastille carrée et le bord plat du cercle."
+  voir: [diode, anode-cathode]
+  source: "guide commun, section 5.4 ; rapport de relecture de polarité"
+
+- id: transistor
+  terme: transistor (Q8, BC337-40)
+  aussi: [Q8, BC337-40, BC337]
+  prio: 2
+  court: "Un interrupteur commandé par un petit courant. Q8 (BC337-40), un petit boîtier noir à trois pattes, sert de pilote : le DevKit, par R34, le commande, et il commande à son tour Q7."
+  pourquoi: "Ses trois pattes ont chacune un rôle : collecteur (C), base (B), émetteur (E), dans l'ordre de gauche à droite sur la carte. Les mettre dans le mauvais ordre empêche le montage de marcher."
+  voir: [brochage-cbe, mosfet, to-92]
+  source: "guide commun, section 5.3 ; guide msp1, étape 4 [à vérifier : rôle de pilote de Q7]"
+
+- id: brochage-cbe
+  terme: brochage C-B-E
+  aussi: [C-B-E, collecteur, base, émetteur]
+  prio: 3
+  court: "L'ordre des trois pattes d'un transistor (collecteur, base, émetteur). Il peut changer d'un fabricant à l'autre : on le vérifie sur la fiche du lot acheté."
+  voir: [transistor]
+  source: "guide commun, section 5.3 ; ETAT.md (à vérifier sur la pièce reçue)"
+
+- id: mosfet
+  terme: MOSFET (Q7, Q11, Q12, IRF4905)
+  aussi: [IRF4905, Q7, Q11, Q12]
+  lier: ["MOSFET", "MOSFETs", "IRF4905"]
+  prio: 1
+  court: "Un interrupteur électronique de puissance, commandé par une tension sur sa grille. La carte en porte trois (IRF4905) : Q7 coupe le rail des capteurs, Q12 protège l'entrée 5 V, Q11 protège le bus 12 V (ffp5cs 12 V)."
+  pourquoi: "Un MOSFET se pose debout, sans plier ses pattes, dans le bon sens. Il ressemble à U1 : lis le texte imprimé sur la pièce avant de la souder."
+  confondre: "Q7, Q11, Q12 et U1 ont le même boîtier. « IRF4905 » est écrit sur les trois MOSFET, « LD1117 » sur U1 : une erreur d'échange se voit mal une fois soudée."
+  voir: [grille-drain-source, interrupteur-de-rail, protection-inversion, to-220, regulateur]
+  source: "guide commun, section 5.3"
+
+- id: grille-drain-source
+  terme: grille, drain, source (G-D-S)
+  aussi: [G-D-S, grille, drain, source]
+  prio: 3
+  court: "Les trois pattes d'un MOSFET. La grille commande, le courant circule entre le drain et la source. Sur la carte, l'ordre est G, D, S (pattes 1, 2, 3)."
+  voir: [mosfet]
+  source: "guide commun, section 5.3"
+
+- id: interrupteur-de-rail
+  terme: interrupteur de rail
+  prio: 2
+  court: "Un MOSFET qui coupe ou rétablit l'alimentation d'un rail. Sur msp1 et n3pp, Q7 coupe le rail des capteurs pendant le sommeil."
+  voir: [mosfet, mode-sommeil, rail-3v3-sw, jp1]
+  source: "guide msp1, étape 6"
+
+- id: protection-inversion
+  terme: protection contre l'inversion de polarité
+  aussi: [anti-inversion, inversion de polarité]
+  prio: 2
+  court: "Un montage qui empêche le courant de passer si la source est branchée à l'envers. Sur la carte, Q12 protège l'entrée 5 V, Q11 le bus 12 V."
+  pourquoi: "Q11 protège la carte si la batterie est branchée à l'envers, mais ne remplace pas ton contrôle de polarité."
+  voir: [mosfet, polarite, bus-12v]
+  source: "guide ffp5cs 12 V, sécurité"
+
+- id: regulateur
+  terme: régulateur de tension (U1, LD1117V33)
+  aussi: [U1, LD1117V33, LD1117, régulateur]
+  lier: ["régulateur de tension", "LD1117"]
+  prio: 1
+  court: "Un composant qui fabrique un 3,3 V stable à partir du 5 V. U1 (LD1117V33) alimente les capteurs. Son brochage : 1 = GND, 2 = OUT, 3 = IN. Ce n'est pas un 78xx."
+  pourquoi: "Il ressemble à un IRF4905 : même boîtier TO-220. La languette est reliée à OUT. Lis le texte imprimé (« LD1117 ») avant de le poser."
+  voir: [ldo, mosfet, to-220, rail-3v3-sw]
+  source: "guide commun, section 5.3"
+
+- id: ldo
+  terme: LDO (régulateur à faible chute)
+  aussi: [LDO]
+  prio: 3
+  court: "Un régulateur qui n'a besoin que d'une petite marge entre sa tension d'entrée et sa sortie. La « marge du régulateur » est cette marge disponible."
+  voir: [regulateur, marge-regulateur]
+  source: "guides n3pp et ffp5cs (marge du régulateur)"
+
+- id: to-92
+  terme: boîtier TO-92
+  aussi: [TO-92]
+  prio: 3
+  court: "Le petit boîtier noir en demi-cylindre de Q8."
+  voir: [transistor]
+  source: "guide msp1, étape 4"
+
+- id: to-220
+  terme: boîtier TO-220
+  aussi: [TO-220]
+  prio: 1
+  court: "Le gros boîtier en T à languette métallique de Q7, Q11, Q12 et U1. Il se pose debout, sans plier les pattes ; la languette indique le sens."
+  pourquoi: "Quatre pièces différentes partagent ce boîtier, dont trois MOSFET et un régulateur. Une erreur d'échange ne se voit presque plus une fois soudée : le contrôle C4 relit le texte imprimé sur chaque pièce."
+  confondre: "Quatre pièces de références différentes ont ce même boîtier : lis le texte imprimé dessus."
+  voir: [mosfet, regulateur]
+  source: "guide commun, section 5.3"
+
+- id: boitiers-diodes
+  terme: DO-35, DO-201 (boîtiers de diodes)
+  aussi: [DO-35, DO-201, DO-41]
+  prio: 3
+  court: "Les formes des diodes de la carte : DO-35 pour la petite diode en verre (D11), DO-201 pour les grosses (D5, D8, D12), DO-41 pour la zener D9."
+  voir: [diode]
+  source: "données de la carte (empreintes)"
+
+- id: cms
+  terme: CMS (composant monté en surface)
+  aussi: [CMS]
+  prio: 3
+  court: "Une pièce sans pattes traversantes, soudée à plat. Les pièces de ces guides sont traversantes : les pastilles CMS (par exemple pour D11) restent vides."
+  voir: [traversante]
+  source: "guide commun, section 5.1"
+
+- id: empreinte
+  terme: empreinte
+  prio: 3
+  court: "Le dessin sur la carte qui correspond au boîtier d'une pièce (nombre de pastilles, écartement). Certaines places ont deux empreintes pour deux boîtiers possibles."
+  voir: [pastille, serigraphie]
+  source: "guide commun, section 5.1"

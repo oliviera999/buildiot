@@ -1,0 +1,46 @@
+# Étiquettes de fiabilité : définies comme la règle du projet (chaque chiffre porte son étiquette).
+- id: etiquette-de-preuve
+  terme: étiquette de preuve
+  aussi: [étiquettes, étiquette]
+  prio: 1
+  court: "Le petit mot entre crochets qui suit un chiffre et dit d'où il vient : [mesuré], [simulé], [estimé], [calculé] ou [à vérifier]. Sans étiquette, un chiffre n'est pas fiable."
+  pourquoi: "C'est la règle du projet : on ne cache pas ce qu'on ne sait pas. Une valeur « à vérifier » attend encore une mesure ou une photo de la vraie carte."
+  voir: [mesure-etiquette, simule, estime, calcule, a-verifier]
+  source: "pied de page ; guide commun, section 1"
+
+- id: mesure-etiquette
+  terme: mesuré
+  prio: 1
+  court: "[mesuré] : relevé avec un instrument sur une vraie pièce ou une vraie carte."
+  voir: [etiquette-de-preuve]
+  source: "guide commun, section 1"
+
+- id: simule
+  terme: simulé
+  prio: 1
+  court: "[simulé] : calculé par une simulation du circuit, pas mesuré sur une carte réelle."
+  voir: [etiquette-de-preuve]
+  source: "guide commun, section 1"
+
+- id: estime
+  terme: estimé
+  prio: 1
+  court: "[estimé] : un ordre de grandeur, à prendre comme une indication et non comme une valeur garantie."
+  voir: [etiquette-de-preuve]
+  source: "guide commun, section 1"
+
+- id: calcule
+  terme: calculé
+  prio: 1
+  court: "[calculé] : obtenu par un calcul à partir de valeurs connues (par exemple un diviseur de tension), sans mesure."
+  pourquoi: "Cette étiquette est employée dans les guides et les fiches mais n'est pas expliquée dans la liste du guide commun. [à vérifier : à garder ou à fusionner avec [simulé] ?]"
+  voir: [etiquette-de-preuve]
+  source: "fiches pièces, guides de profil (section « Précise ou tolérante ? ») ; ETAT.md"
+
+- id: a-verifier
+  terme: à vérifier
+  aussi: [à vérifier sur la carte réelle, à vérifier sur la pièce]
+  prio: 1
+  court: "[à vérifier] : pas encore contrôlé. S'affiche surligné en jaune. « À vérifier sur la carte réelle » veut dire qu'il faut regarder la première carte soudée."
+  voir: [etiquette-de-preuve]
+  source: "guide commun, section 1"

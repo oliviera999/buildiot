@@ -1,0 +1,129 @@
+# Profils et usages.
+- id: msp1
+  terme: msp1 (station météo)
+  aussi: [station météo, tracker solaire]
+  prio: 1
+  court: "Le profil de la station météo avec tracker solaire. Elle tourne sur une pile 18650 rechargée par un panneau, dort presque tout le temps et se réveille pour mesurer. Elle n'a aucun relais."
+  pourquoi: "C'est la plus petite des quatre cartes. Sa source est hors carte (panneau, chargeur, pile, module boost). Les guides des autres profils renvoient parfois à msp1 comme point de comparaison."
+  plus: "Le tracker oriente un petit panneau avec deux servos, d'après quatre photorésistances. La station mesure température, humidité, pluie et lumière, et la tension de sa pile."
+  voir: [profil, mode-sommeil, boost, pile-18650, ldr]
+  source: "guide msp1, ouverture"
+
+- id: n3pp
+  terme: n3pp (serre)
+  aussi: [serre]
+  prio: 1
+  court: "Le profil de la serre : une carte alimentée par un chargeur 5 V sur le jack, qui lit des capteurs et commande une pompe d'arrosage par un seul module relais (canal K1)."
+  pourquoi: "Un seul des six canaux de relais est utilisé, les cinq autres restent vides. Le cavalier JP22 est posé ici, ce qui interdit de brancher l'USB du DevKit en même temps que le chargeur."
+  voir: [profil, canal-relais, jp22, regle-usb]
+  source: "guide n3pp, ouverture"
+
+- id: ffp5cs-230v
+  terme: ffp5cs 230 V (aquaponie)
+  aussi: [ffp5cs, aquaponie]
+  prio: 1
+  court: "Le profil de l'aquaponie alimenté par un bloc 5 V externe. Il lit des sondes (niveaux d'eau, température, lumière) et commande jusqu'à six modules relais. Il n'y a aucun 230 V sur la carte."
+  pourquoi: "Le 230 V ne passe que par les contacts des modules relais, hors de la carte, dans un coffret isolant fermé. Toi, tu soudes la carte et tu ne câbles jamais de 230 V : c'est un adulte compétent qui s'en occupe."
+  confondre: "« 230 V » dans le nom du profil désigne le secteur que les relais commutent, pas une tension présente sur la carte, qui fonctionne en 5 V."
+  voir: [secteur-230v, module-relais, canal-relais, bloc-5v]
+  source: "guide ffp5cs 230 V, ouverture"
+
+- id: ffp5cs-12v
+  terme: ffp5cs 12 V (aquaponie)
+  aussi: [aquaponie sur batterie]
+  prio: 1
+  court: "Le profil de l'aquaponie sur batterie AGM de 12 V rechargée par un régulateur solaire. Un module buck, hors carte, abaisse le 12 V en 5,2 V pour la carte. Ici, il y a un 12 V sur la carte."
+  pourquoi: "Une batterie AGM peut fournir un courant très fort : une erreur de fil fait chauffer, pas seulement planter. Le fusible se pose hors carte, au plus près de la batterie, avant tout fil 12 V. C'est un adulte qui branche la batterie."
+  voir: [batterie-agm, buck, fusible-lame, bus-12v]
+  source: "guide ffp5cs 12 V, ouverture"
+
+- id: devkit
+  terme: DevKit (A1)
+  aussi: [ESP32 DevKitC, module ESP32, A1]
+  lier: ["DevKit", "DevKits"]
+  prio: 1
+  court: "Le petit module ESP32 déjà monté (ESP32 DevKitC à 38 broches) qui s'enfiche sur la carte, sur deux supports femelles. C'est lui qui exécute le programme (le firmware). Il ne se soude jamais."
+  pourquoi: "On l'enfiche en dernier, après les contrôles C1 à C8, au contrôle C9. Les supports femelles se soudent à la fin parce qu'ils gênent l'accès aux autres soudures."
+  confondre: "La carte n3-universal (que tu soudes) et le DevKit (qui s'y enfiche) sont deux cartes différentes. Et « A1 » désigne ici le support du DevKit, pas les « entrées A à E » des mesures analogiques."
+  voir: [esp32, firmware, support-femelle, carte, regle-usb]
+  source: "guide commun, sections 6 et 7"
+
+- id: esp32
+  terme: ESP32
+  prio: 2
+  court: "Le microcontrôleur (la « puce programmable ») du DevKit : il lit les capteurs, commande les relais et les servos, et peut communiquer par Wi-Fi."
+  voir: [devkit, firmware, gpio]
+  source: "guides de profil ; données de la carte"
+
+- id: firmware
+  terme: firmware
+  aussi: [micrologiciel, programme]
+  prio: 2
+  court: "Le programme écrit dans le DevKit. C'est lui qui décide quand mesurer, quand dormir, quand allumer une pompe."
+  pourquoi: "La carte soudée sans firmware ne fait rien d'utile. Le firmware n'est pas écrit dans ces guides : il vient du dépôt n3_firmwires."
+  voir: [devkit, auto, depot]
+  source: "guide n3pp, ffp5cs"
+
+- id: auto
+  terme: AUTO (relais commandés par le firmware)
+  aussi: [AUTO]
+  prio: 2
+  court: "Un relais en mode AUTO est commandé par le firmware du DevKit. On obtient ce mode en laissant la barrette de son canal sans cavalier."
+  pourquoi: "Un cavalier posé sur un canal force son relais sans passer par le firmware : un chauffage forcé ou une pompe forcée continue de fonctionner même si le programme est arrêté."
+  voir: [canal-relais, cavalier, sans-cavalier, module-relais]
+  source: "guides n3pp et ffp5cs, tableau des cavaliers"
+
+- id: mode-sommeil
+  terme: sommeil, réveil, veille d'urgence
+  aussi: [sommeil, veille d'urgence, réveil]
+  prio: 2
+  court: "Pour économiser l'énergie, msp1 et n3pp coupent le rail des capteurs pendant le sommeil et ne l'alimentent que pendant les réveils. La veille d'urgence est le mode où le firmware se met en sommeil quand il juge la batterie trop faible [à vérifier : définition exacte, d'après la seule mention du guide n3pp]."
+  pourquoi: "C'est pour cela que le cavalier JP1 est parqué en 2-3 sur ces deux profils : il laisse Q7 couper le rail capteurs. Sur ffp5cs, le rail reste alimenté en permanence."
+  voir: [rail-3v3-sw, jp1, parque, mosfet]
+  source: "guides msp1 et n3pp, ouverture ; guide n3pp (J25)"
+
+- id: pose
+  terme: posé, non posé, laissé vide
+  aussi: [posée, non posée, vide]
+  prio: 1
+  court: "Une pièce « posée » se soude sur ton profil ; une pièce « non posée » ou « laissée vide » reste absente. La carte est la même pour tous les profils : certaines places ne servent pas."
+  pourquoi: "Poser une pièce d'un autre profil, ou oublier une pièce posée sur le tien, peut changer le comportement de la carte. Le tableau « Ce qui est posé, ce qui reste vide » de ton guide fait foi."
+  voir: [pieces-posees, sans-objet]
+  source: "guides de profil, tableau « Ce qui est posé, ce qui reste vide »"
+
+- id: sans-objet
+  terme: sans objet (pièce ou cavalier)
+  prio: 2
+  court: "Se dit d'une pièce ou d'un cavalier qui n'a aucune fonction sur ton profil. Les embases se soudent quand même (la carte reste identique), mais le capuchon ne se pose pas."
+  voir: [pose, sans-cavalier]
+  source: "guides ffp5cs, tableau des cavaliers"
+
+- id: canal-relais
+  terme: canal de relais (K1 à K6)
+  aussi: [K1, K2, K3, K4, K5, K6, canal]
+  prio: 2
+  court: "Chacune des six sorties de commande de la carte pour un module relais. Sur ffp5cs : K1 pompe de l'aquarium, K2 pompe du réservoir, K3 chauffage, K4 lumière, K5 et K6 réservés à des usages en option (AUX1 et AUX2)."
+  confondre: "« K » dans K1 à K6 désigne un canal de relais. La lettre « K » inscrite à côté d'une diode désigne sa cathode : ce sont deux choses sans rapport."
+  voir: [module-relais, auto, anode-cathode]
+  source: "guide ffp5cs 230 V, étape 5"
+
+- id: capteur-aqua-tank-pota
+  terme: AQUA, TANK, POTA (sondes de niveau)
+  aussi: [AQUA, TANK, POTA]
+  prio: 3
+  court: "Les noms des trois sondes à ultrasons HC-SR04 de l'aquaponie : l'aquarium (AQUA), le réservoir (TANK) et le bac de potager (POTA)."
+  source: "guide ffp5cs, étape 5 (J7, J8, J9) [à vérifier : sens exact des abréviations]"
+
+- id: cle-serveur-112
+  terme: clé serveur 112
+  prio: 3
+  court: "Un réglage du serveur du projet qui, sur n3pp, peut désactiver la surveillance de la tension de batterie (qui n'existe pas sur cette carte)."
+  source: "guide n3pp, étape 5 (J25) [à vérifier au premier allumage]"
+
+- id: profil-1s
+  terme: profil 1S (une cellule)
+  aussi: [1S]
+  prio: 3
+  court: "Le réglage de la mesure de tension pour une pile à une seule cellule (18650) : le cavalier JP12 en 2-3 sur msp1 et n3pp."
+  voir: [jp12, pile-18650]
+  source: "guides msp1 et n3pp, tableau des cavaliers"

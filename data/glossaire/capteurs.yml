@@ -1,0 +1,119 @@
+# Capteurs, modules et périphériques.
+- id: dht
+  terme: DHT11, DHT22 (température et humidité de l'air)
+  aussi: [DHT11, DHT22, DHT, J10]
+  lier: ["DHT11", "DHT22"]
+  prio: 2
+  court: "Un petit capteur qui mesure la température et l'humidité de l'air et les envoie sur un seul fil de données. Il se branche sur un bornier à trois bornes (J10)."
+  pourquoi: "Il ne sait que tirer la ligne vers le bas : c'est un rappel (R23) qui la ramène vers 3,3 V entre deux messages."
+  voir: [rappel, rail-3v3-sw, un-fil]
+  source: "guides de profil, étape 5 ; fiche R23"
+
+- id: ds18b20
+  terme: DS18B20 (sonde de température)
+  aussi: [DS18B20, sonde étanche, sonde de température]
+  lier: ["DS18B20"]
+  prio: 2
+  court: "Une sonde de température étanche, en bout de câble, qui parle sur le bus 1-Wire. Sur la carte, elle se branche sur J11 ; R24 est sa résistance de rappel."
+  voir: [un-fil, rappel]
+  source: "guide commun ; guides ffp5cs et msp1, étape 5"
+
+- id: ldr
+  terme: LDR (photorésistance, cellule de lumière)
+  aussi: [photorésistance, cellule de lumière, LDR]
+  lier: ["LDR", "LDR,"]
+  prio: 2
+  court: "Une résistance qui change de valeur avec la lumière. Associée à une résistance fixe (le bas de pont), elle donne une tension qui varie avec l'éclairement, lue par le DevKit."
+  pourquoi: "Quatre LDR placées autour du petit panneau permettent au tracker de msp1 de se tourner vers la lumière."
+  voir: [bas-de-pont, adc, msp1]
+  source: "guides msp1 et n3pp ; données de la carte (J12)"
+
+- id: sol-humidite
+  terme: module d'humidité du sol, sonde de sol
+  aussi: [sonde de sol, humidité du sol]
+  prio: 2
+  court: "Un petit module qui mesure l'humidité de la terre ; sa sortie analogique se branche sur une entrée de mesure (J12 sur msp1). Il n'a pas de borne GND : on prend la masse sur un bornier voisin."
+  voir: [adc, filtre]
+  source: "guide msp1, étape 5"
+
+- id: module-pluie
+  terme: module de pluie
+  aussi: [DO]
+  prio: 3
+  court: "Un petit module qui détecte la pluie et envoie un signal tout-ou-rien (DO) sur J29 (msp1)."
+  source: "guide msp1, étape 5"
+
+- id: hc-sr04
+  terme: HC-SR04 (ultrasons)
+  aussi: [HC-SR04, ultrasons, TRIG, ECHO]
+  lier: ["HC-SR04"]
+  prio: 2
+  court: "Un capteur qui mesure une distance avec des ultrasons, comme un sonar : TRIG déclenche l'émission, ECHO renvoie la durée de l'aller-retour. Sur ffp5cs, trois sondes (AQUA, TANK, POTA) mesurent le niveau d'eau."
+  voir: [pont-d-echo, capteur-aqua-tank-pota, resistance-serie]
+  source: "guides ffp5cs, étape 5"
+
+- id: servo
+  terme: servo (SG90)
+  aussi: [servomoteur, SG90]
+  lier: ["servo", "servos"]
+  prio: 2
+  court: "Un petit moteur dont on commande l'angle par un signal. Sur msp1, deux servos orientent le panneau du tracker (haut-bas, gauche-droite). Chacun se branche sur un header de trois broches (J15, J16)."
+  pourquoi: "Un servo consomme par à-coups : le réservoir C2 absorbe ces pics sur le rail 5 V."
+  voir: [reservoir, resistance-serie, msp1]
+  source: "guides msp1 et ffp5cs"
+
+- id: oled
+  terme: écran OLED (SSD1306)
+  aussi: [OLED, SSD1306, J13]
+  lier: ["OLED"]
+  prio: 2
+  court: "Un petit écran noir et blanc qui affiche des mesures. Il se branche sur le support J13 (bus I2C). [à vérifier : ordre des broches de l'OLED sur J13]"
+  voir: [i2c]
+  source: "données de la carte (J13) ; ETAT.md"
+
+- id: ds3231
+  terme: DS3231 (horloge)
+  aussi: [DS3231, horloge temps réel]
+  lier: ["DS3231"]
+  prio: 3
+  court: "Un module horloge qui garde l'heure et la date, même carte débranchée, grâce à une petite pile. Il se branche sur un port I2C."
+  voir: [i2c]
+  source: "guides ffp5cs"
+
+- id: ina226
+  terme: INA226 (mesure de courant)
+  aussi: [INA226]
+  lier: ["INA226"]
+  prio: 3
+  court: "Un module qui mesure le courant et la tension d'un circuit (banc énergie). Il se branche sur un port I2C."
+  voir: [i2c]
+  source: "guides ffp5cs ; fiches pièces"
+
+- id: bme280
+  terme: BME280
+  aussi: [BME280]
+  lier: ["BME280"]
+  prio: 3
+  court: "Un capteur de température, humidité et pression atmosphérique, sur I2C."
+  voir: [i2c]
+  source: "guide msp1, fiches pièces"
+
+- id: module-relais
+  terme: module relais (KY-019)
+  aussi: [module relais, relais, KY-019]
+  lier: ["module relais", "modules relais"]
+  prio: 1
+  court: "Une petite carte avec un interrupteur commandé (le relais), qui permet au DevKit de commander une pompe, un chauffage ou une lampe. La carte ne pilote que des modules actifs à l'état haut (type KY-019)."
+  pourquoi: "Le module reste hors de la carte. Sur ffp5cs 230 V, ses contacts commutent le 230 V : c'est un adulte compétent qui le câble, jamais toi. Avant de brancher un module, on l'essaie sur table."
+  confondre: "« Actif à l'état haut » veut dire que le relais colle quand le signal est à 3,3 V ; il retombe quand le signal est à l'état bas. C'est la raison des résistances de rappel à la masse."
+  voir: [contacts-de-relais, canal-relais, auto, secteur-230v, essai-sur-table]
+  source: "guides ffp5cs, étape 5"
+
+- id: contacts-de-relais
+  terme: contacts de relais (COM, NO)
+  aussi: [COM, NO, contacts]
+  prio: 1
+  court: "Les bornes de sortie d'un module relais : COM (commun) et NO (normalement ouvert). La charge (une pompe 12 V, par exemple) se branche entre COM et NO : le relais la ferme quand il est commandé."
+  pourquoi: "Ces contacts sont isolés du circuit de commande. Sur le profil 230 V, ils commutent le secteur : un coffret isolant fermé est obligatoire."
+  voir: [module-relais, secteur-230v, diode-roue-libre]
+  source: "guide ffp5cs 12 V, étape 5"

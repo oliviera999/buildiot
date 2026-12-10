@@ -141,6 +141,17 @@ Après la fusion d'une PR, GitHub peut demander de mettre la suivante à jour av
   garder ?).
 - **Marqueurs `[IMAGE …]` et `[PHOTO …]`** : affichés « à venir » ; à fournir ou à retirer.
 
+## À trancher, côté glossaire (Oliv)
+
+- **parqué / ôté / sans cavalier** : le glossaire distingue « sans cavalier (ôté) » et « parqué en 2-3 » (JP1 de msp1 et n3pp).
+  Confirmer. Le guide commun écrit « parké » au contrôle C8 : coquille probable.
+- **réservoir ou tampon** : le glossaire retient « réservoir » (mot des guides).
+- **H5** : absent des trous de fixation (H1 à H4, H6, H7) dans les données de la carte : voulu ?
+- **Étiquette `[calculé]`** : à garder ? (déjà ouverte plus haut)
+- **31 termes de priorité 1** sans « Pourquoi ça compte » : à rédiger ou à valider tels quels.
+- Interface réelle du mode Souder (lots, verrou, « Pas encore reçue ») : les définitions ont été écrites d'après les guides ;
+  à relire sur téléphone.
+
 ## À signaler à `n3_firmwires` (puis réimport ici)
 
 - D9 : retirer « repère K sérigraphié » de `orientation.marque`.
