@@ -15,7 +15,8 @@ export default function () {
       v: x.valeur,
       l: x.valeurLisible,
       e: x.empreinte,
-      ...(x.tol ? { t: x.tol.texte, c: x.tol.classe, tp: x.tol.precis, al: x.alt?.texte || '' } : {}),
+      ...(x.tol ? { t: x.tol.texte, c: x.tol.classe, tp: x.tol.precis } : {}),
+      ...(x.alt ? { al: x.alt.texte } : {}),
     })),
   }));
   return { familles: FAMILLES, profils };

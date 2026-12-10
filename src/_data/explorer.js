@@ -21,7 +21,8 @@ export default function () {
         p: x.polarise,
         s: x.sens,
         a: x.alim,
-        ...(x.tol ? { t: x.tol.texte, tp: x.tol.precis, al: x.alt?.texte || '' } : {}),
+        ...(x.tol ? { t: x.tol.texte, tp: x.tol.precis } : {}),
+        ...(x.alt ? { al: x.alt.texte } : {}),
         // Centre (x) et hauteur du dessus (h), en mètres dans le repère du modèle : absents
         // pour H* et TP*, qui ne sont pas dessinés dans le modèle 3D.
         ...(boites[x.ref] ? { x: boites[x.ref].centre, h: boites[x.ref].centre[1] + boites[x.ref].taille[1] / 2 } : {}),

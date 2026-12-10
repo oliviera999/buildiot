@@ -82,8 +82,8 @@ souder: true
             {% for r in l.refs %}<button type="button" class="ref-bascule" :class="estPasRecue('{{ r }}') ? 'manque' : (estPosee('{{ r }}') ? 'posee' : '')" :aria-pressed="estPasRecue('{{ r }}')" @click="basculerPasRecue('{{ r }}')">{{ r }}</button>{% endfor %}
             <span class="valeur">{{ l.valeur }}</span>
             {% if l.tol %}<span class="lot-tol">({{ l.tol }})</span>{% endif %}
-            {% if l.alt %}<small class="lot-alt"><b>Alternatives :</b> {{ l.alt }}</small>{% endif %}
-            {% if not l.tol %}{% for r in l.refs %}{% set x = p.pieces[r] %}{% if x.tol %}<small class="lot-tol-ref"><b>{{ r }}</b> ({{ x.tol.texte }}){% if x.alt %} · <b>alternatives :</b> {{ x.alt.texte }}{% endif %}</small>{% endif %}{% endfor %}{% endif %}
+            {% if l.alt %}<details class="alt lot-alt"><summary>Alternatives</summary><p>{{ l.alt }}</p></details>{% endif %}
+            {% if not l.tol %}{% for r in l.refs %}{% set x = p.pieces[r] %}{% if x.tol %}<small class="lot-tol-ref"><b>{{ r }}</b> ({{ x.tol.texte }})</small>{% endif %}{% if not l.alt and x.alt %}<details class="alt lot-alt"><summary>Alternatives {{ r }}</summary><p>{{ x.alt.texte }}</p></details>{% endif %}{% endfor %}{% endif %}
           </div>
           {% endfor %}
         </div>
@@ -138,7 +138,7 @@ souder: true
               <span class="lot-valeur" x-text="lot.valeur + (attente(lot).length > 1 ? ` × ${attente(lot).length}` : '')"></span>
               <span class="lot-tol" x-show="lot.tol" x-text="lot.tol ? `(${lot.tol})` : ''"></span>
             </div>
-            <p class="lot-alt" x-show="lot.alt"><b>Alternatives :</b> <span x-text="lot.alt"></span></p>
+            <details class="alt lot-alt" x-show="lot.alt"><summary>Alternatives</summary><p x-text="lot.alt"></p></details>
             <p class="lot-tol-mixte" x-show="!lot.tol && attente(lot).some(r => d.pieces[r].t)">Précis ou tolérant selon la pièce : voir « Rôle de chaque pièce ».</p>
             <p class="pastilles" x-show="d.pieces[lot.refs[0]].p || lot.refs.some(r => estAlim(r))">
               <span class="pastille sens" x-show="d.pieces[lot.refs[0]].p">Sens à respecter</span>
@@ -166,7 +166,7 @@ souder: true
                   <template x-for="r in attente(lot)" :key="r">
                     <li><b x-text="r"></b> <span x-html="d.pieces[r].r"></span>
                       <small class="lot-tol-ref" x-show="!lot.tol && d.pieces[r].t" x-text="d.pieces[r].t ? `(${d.pieces[r].t})` : ''"></small>
-                      <small class="lot-alt" x-show="!lot.alt && d.pieces[r].al"><b>Alternatives :</b> <span x-text="d.pieces[r].al"></span></small>
+                      <details class="alt lot-alt" x-show="!lot.alt && d.pieces[r].al"><summary>Alternatives</summary><p x-text="d.pieces[r].al"></p></details>
                       <template x-if="d.pieces[r].f"><a class="lien-fiche" :href="d.pieces[r].f">Fiche<span class="sr" x-text="` de ${r}`"></span></a></template>
                       <button class="lien" @click="poser([r])" x-show="attente(lot).length > 1" x-text="`Poser ${r} seule`"></button></li>
                   </template>
@@ -240,7 +240,7 @@ souder: true
         <template x-for="r in pasRecuesTriees" :key="r">
           <li :class="estAlim(r) ? 'alim' : ''">
             <span><b x-text="r"></b> <span x-text="d.pieces[r].v"></span> <span class="lot-tol" x-show="d.pieces[r].t" x-text="d.pieces[r].t ? `(${d.pieces[r].t})` : ''"></span> · étape <span x-text="d.pieces[r].e"></span>
-              <small class="lot-alt" x-show="d.pieces[r].al"><b>Alternatives :</b> <span x-text="d.pieces[r].al"></span></small>
+              <details class="alt lot-alt" x-show="d.pieces[r].al"><summary>Alternatives</summary><p x-text="d.pieces[r].al"></p></details>
               <small x-show="estAlim(r)">touche à l'alimentation</small></span>
             <button class="btn" @click="recue(r)">Reçue</button>
           </li>

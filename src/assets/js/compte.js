@@ -363,8 +363,13 @@
           li.appendChild(ref);
           li.appendChild(document.createTextNode(` ${x.v}${x.t ? ` (${x.t})` : ''}`));
           if (x.al) {
-            const alt = document.createElement('small');
-            alt.textContent = `Alternatives : ${x.al}`;
+            const alt = document.createElement('details');
+            alt.className = 'alt';
+            const titre = document.createElement('summary');
+            titre.textContent = 'Alternatives';
+            const texte = document.createElement('p');
+            texte.textContent = x.al;
+            alt.append(titre, texte);
             li.appendChild(alt);
           }
           tdReprendre.appendChild(li);

@@ -96,6 +96,12 @@ Après la fusion d'une PR, GitHub peut demander de mettre la suivante à jour av
   - correction d'un défaut de la PR n° 9 : « Toute valeur de 4 convient » (plage coupée à la virgule
     décimale) dans 32 fiches de résistances.
 
+- **Alternatives pour toutes les pièces, repliées par défaut** : diodes (1N5822, 1.5KE, BAT85, 1N4744A),
+  transistors, régulateur, LED, borniers, barrettes et DevKit ont leurs alternatives (niveaux bonne /
+  correcte / limite / à éviter, source : `COMMANDE.md` et `achats/prix.py` de `n3_firmwires`, sinon
+  `[à vérifier]`) ; partout, « Alternatives » est un bloc à déplier au clic (page Composants : bouton
+  « Déplier les alternatives »). Pas d'alternative pour M3, points de test et jack.
+
 ## À faire par Oliv
 
 1. **Fusionner** dans l'ordre ci-dessus.
