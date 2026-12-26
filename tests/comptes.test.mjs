@@ -78,6 +78,8 @@ function simulerApi(ctx, options = {}) {
       if (req.method() === 'GET') return json(200, { etat: api.cartes[cle] || null });
       const etat = JSON.parse(req.postData()).etat;
       api.puts.push(etat);
+      // Comme ForêtMap : plus de 2 minutes d'avance sur l'horloge du serveur, refus.
+      if (Date.parse(etat.maj) > Date.now() + 120000) return json(400, { error: 'horloge de l’appareil trop en avance' });
       const garde = api.cartes[cle];
       if (garde && garde.maj >= etat.maj) return json(409, { applique: false, etat: garde });
       api.cartes[cle] = etat;
@@ -215,6 +217,51 @@ test('dernier écrit gagne : un 409 remplace l’affichage par l’état du serv
   api.cartes['msp1:7'] = etatCarte({ posees: ['D5', 'D11', 'D12', 'R20'], maj: futur });
   await p.locator('.lots .lot button.btn.grand').first().click();
   assert.ok(await attendre(async () => /^4\//.test(await barre(p))), 'état du serveur repris');
+});
+
+test('appareil en avance : le site dit de régler l’heure, tant que l’envoi est refusé', async (t) => {
+  const { p, api } = await page(t, { connecte: true });
+  api.cartes['msp1:7'] = etatCarte({ posees: ['D5', 'D11', 'D12'], maj: new Date(Date.now() - 60000).toISOString() });
+  // L'horloge de l'appareil avance de dix minutes ; celle du serveur simulé est juste.
+  await p.addInitScript(() => {
+    const vraie = Date.now.bind(Date);
+    const D = Date;
+    window.__avance = 10 * 60000;
+    window.Date = class extends D {
+      constructor(...a) {
+        super(...(a.length ? a : [vraie() + window.__avance]));
+      }
+      static now() {
+        return vraie() + window.__avance;
+      }
+    };
+  });
+  await p.goto(`${base}/souder/msp1/?carte=7`);
+  assert.ok(await attendre(async () => /^3\//.test(await barre(p).catch(() => ''))), 'état du serveur affiché');
+  const parti = p.getByRole('button', { name: "C'est parti" });
+  if (await parti.waitFor({ state: 'visible', timeout: 3000 }).then(() => true, () => false)) await parti.click();
+  await p.locator('.lots .lot button.btn.grand').first().click();
+  const msg = p.locator('.alerte-sync');
+  await p.locator('.alerte-sync', { hasText: "L'heure de cet appareil est en avance" }).waitFor();
+  assert.deepEqual(api.cartes['msp1:7'].posees, ['D5', 'D11', 'D12'], 'poses du serveur intactes');
+  // Souder défile tout seul jusqu'à l'étape : le message doit rester à l'écran.
+  const aLEcran = () => msg.evaluate((el) => { const r = el.getBoundingClientRect(); return r.height > 0 && r.top >= 0 && r.bottom <= innerHeight; });
+  await p.waitForTimeout(1000);
+  assert.ok((await p.evaluate(() => scrollY)) > 200, 'page défilée');
+  assert.equal(await aLEcran(), true, 'message à l’écran');
+  // Heure réglée : le geste suivant part, et le message s'efface.
+  await p.evaluate(() => (window.__avance = 0));
+  await p.locator('.lots .lot button.btn.grand').first().click();
+  assert.ok(await attendre(() => api.cartes['msp1:7'].posees.length > 3), 'avancement envoyé');
+  assert.ok(await attendre(async () => (await msg.innerText()) === ''), 'message effacé');
+});
+
+test('heure corrigée depuis : le message ne dit plus que l’appareil est en avance', async (t) => {
+  const { p } = await page(t, { connecte: true });
+  const garde = etatCarte({ posees: ['D5'], maj: new Date(Date.now() + 10 * 60000).toISOString() });
+  await p.addInitScript((e) => localStorage.setItem('buildiot:v1:msp1:7', JSON.stringify(e)), garde);
+  await p.goto(`${base}/souder/msp1/?carte=7`);
+  await p.locator('.alerte-sync', { hasText: "L'heure est réglée" }).waitFor();
 });
 
 test('double authentification : code demandé sur le site, puis connecté', async (t) => {

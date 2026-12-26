@@ -10,6 +10,8 @@
 
 /* ---------- barre toujours visible ---------- */
 .barre { position: sticky; top: 0; z-index: 10; background: var(--carte); margin: 0 -16px 12px; padding: 8px 16px 6px; box-shadow: 0 6px 14px -12px rgba(0, 0, 0, 0.5); border-bottom: 1px solid var(--trait); }
+.alerte-sync { margin: 6px 0 0; padding: 6px 10px; border-radius: 8px; background: var(--jaune-fond, #fff6c2); color: var(--encre); font-size: 15px; line-height: 1.3; }
+.alerte-sync.vide { margin: 0; padding: 0; }
 .barre-ligne { display: flex; gap: 8px; align-items: center; }
 .barre-prog { flex: 1; text-align: left; background: none; border: 0; padding: 4px 0; min-height: 44px; font-size: 18px; color: var(--encre); }
 .barre-prog b { font-family: Raleway; font-weight: 800; }

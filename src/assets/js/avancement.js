@@ -5,7 +5,8 @@
  *   - à l'ouverture d'une carte (et à la connexion), on récupère l'état du serveur ;
  *   - après chaque enregistrement, on l'envoie, après 1,5 s sans nouveau geste ;
  *   - « dernier écrit gagne » sur maj : un état plus récent venu du serveur ou d'un autre
- *     onglet remplace l'état local, et l'évènement « avancement:maj » prévient la page.
+ *     onglet remplace l'état local, et l'évènement « avancement:maj » prévient la page ;
+ *   - appareil en avance sur l'heure : ForêtMap refuse, « avancement:alerte » dit quoi faire.
  *
  * État d'une carte — aucun nom, aucun identifiant de personne :
  *   { v: 1, profil, carte, depart: bool, entree: id | null,
@@ -72,6 +73,25 @@
 
   function signaler(etat) {
     if (window.CompteForetmap) window.CompteForetmap.signalerSync(etat);
+    if (etat === 'ok') alerter('');
+  }
+  // Problème que l'élève peut régler : la page l'affiche (évènement « avancement:alerte »)
+  // jusqu'au prochain échange réussi. Texte vide : plus rien à dire.
+  function alerter(texte) {
+    window.dispatchEvent(new CustomEvent('avancement:alerte', { detail: texte }));
+  }
+  // ForêtMap refuse (400) un maj en avance de plus de 2 minutes sur son horloge : l'état d'un
+  // appareil mal réglé effacerait sinon celui des autres. Si l'appareil est à l'heure, c'est que
+  // l'état gardé ici porte encore l'ancienne date : le prochain geste lui en donne une juste.
+  async function alerterHeure(r, etat) {
+    if (r.status !== 400) return;
+    const corps = await r.json().catch(() => null);
+    if (!/horloge/i.test((corps && corps.error) || '')) return;
+    alerter(
+      Date.parse(etat.maj) > Date.now() + 60000
+        ? "L'heure est réglée : note ta prochaine étape et ton avancement partira."
+        : "L'heure de cet appareil est en avance : ton avancement reste ici, il n'est pas envoyé. Règle l'heure, puis continue."
+    );
   }
   // Un état plus récent arrive d'ailleurs : on le range, puis on prévient la page.
   function adopter(etat) {
@@ -105,6 +125,7 @@
         throw new Error(`HTTP ${r.status}`);
       } else {
         signaler('erreur'); // refus définitif (état invalide) : on n'insiste pas
+        await alerterHeure(r, etat);
       }
     } catch (e) {
       // Hors ligne ou serveur indisponible : on renverra au prochain geste ou au retour du réseau.
@@ -146,6 +167,7 @@
 
   window.addEventListener('compte:change', (ev) => {
     if (ev.detail && ev.detail.connecte) recuperer();
+    else alerter(''); // déconnecté : plus d'envoi, plus d'alerte
   });
   window.addEventListener('online', () => {
     if (enAttente) envoyer();
@@ -182,6 +204,7 @@
     },
     charger(profil, carte) {
       courante = { profil, carte: String(carte) };
+      alerter('');
       recuperer();
       const garde = this.stockage.lire(profil, carte);
       // Carte jamais enregistrée ici : l'état vide porte une date nulle, pour qu'un état venu du

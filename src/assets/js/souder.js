@@ -10,6 +10,7 @@ document.addEventListener('alpine:init', () => {
     etape: 1,
     historique: [],
     message: '',
+    alerteSync: '', // envoi refusé que l'élève peut régler (avancement.js)
     minuteur: null,
     detail: {},
     stockageOk: true,
@@ -32,6 +33,8 @@ document.addEventListener('alpine:init', () => {
         if (recente) carte = recente.carte;
       }
       if (carte) this.ouvrirCarte(carte);
+      // Envoi refusé que l'élève peut régler (heure de l'appareil) : dit dans la barre.
+      window.addEventListener('avancement:alerte', (ev) => { this.alerteSync = ev.detail || ''; });
       // Accroche de synchronisation (J4) : avancement.js émet « avancement:maj » quand un état
       // plus récent arrive d'ailleurs (serveur, autre onglet) pour la carte ouverte.
       window.addEventListener('avancement:maj', (ev) => {

@@ -71,7 +71,8 @@ ForêtMap » en haut à droite.
 
 1. **Concurrence : dernier écrit gagne sur `maj`**, pas de fusion des pièces posées : une
    fusion empêcherait « Annuler » de se propager (une pièce retirée reviendrait). Un appareil
-   dont l'horloge avance de plus de 2 minutes est ramené à l'heure du serveur.
+   dont l'horloge avance de plus de 2 minutes est refusé par ForêtMap (400, ForêtMap n° 861) :
+   son avancement reste chez lui, et la barre du mode Souder dit à l'élève de régler l'heure.
 2. **Session de 12 heures** (une journée de cours), puis retour par Google. Téléphones et postes
    d'atelier sont partagés : « Se déconnecter » ferme tout de suite.
 3. **N'importe quel élève connecté peut écrire sur n'importe quelle carte** : la carte
