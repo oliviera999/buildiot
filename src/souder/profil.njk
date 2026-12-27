@@ -55,6 +55,7 @@ souder: true
           À reprendre <span x-show="pasRecuesTriees.length" x-text="`(${pasRecuesTriees.length})`"></span>
         </button>
       </nav>
+      <p class="alerte-sync" role="status" :class="alerteSync ? '' : 'vide'" x-text="alerteSync"></p>
     </div>
 
     <!-- ===== Départ : réglé une seule fois ===== -->
