@@ -446,3 +446,58 @@ test('lien d\'évitement : caché, premier Tab = « Aller au contenu », Entrée
     assert.equal(await p.evaluate(() => !!document.activeElement.closest('main') && document.activeElement.id !== 'contenu'), true, `${url} : Tab suivant = premier élément du contenu, pas le menu`);
   }
 });
+
+// État du chevron de chaque <summary> visible : texte de ::before, et marqueur natif encore affiché ou non.
+const chevrons = (p, sel = 'details > summary') => p.locator(sel).evaluateAll((l) => l.filter((s) => s.getClientRects().length).map((s) => {
+  const st = getComputedStyle(s);
+  return {
+    texte: s.textContent.trim().slice(0, 30),
+    ouvert: s.parentElement.open,
+    chevron: getComputedStyle(s, '::before').content.replace(/^"(.)".*$/, '$1'),
+    natif: st.display === 'list-item' && st.listStyleType !== 'none',
+  };
+}));
+
+test('blocs dépliables : un chevron ▸ (fermé) ou ▾ (ouvert) sur chaque <summary>, sans triangle en double', async (t) => {
+  const p = await page(t);
+  const verifier = async (ou, min) => {
+    const l = await chevrons(p);
+    assert.ok(l.length >= min, `${ou} : au moins ${min} bloc(s) dépliable(s) visible(s) (trouvé : ${l.length})`);
+    for (const c of l) {
+      assert.equal(c.chevron, c.ouvert ? '▾' : '▸', `${ou} : « ${c.texte} » montre qu'il s'ouvre`);
+      assert.equal(c.natif, false, `${ou} : « ${c.texte} » n'a pas en plus le triangle du navigateur`);
+    }
+  };
+  await p.goto(`${base}/piece/msp1/R24/`);
+  await verifier('fiche', 2); // « Alternatives » et « Pour aller plus loin »
+  await p.locator('.fiche-plus-loin > summary').click();
+  assert.equal(await p.locator('.fiche-plus-loin').evaluate((d) => d.open), true);
+  await verifier('fiche, bloc ouvert', 2);
+  await demarrer(p);
+  await verifier('Souder', 2); // consignes de l'étape, six gestes, alternatives
+  await p.goto(`${base}/glossaire/`);
+  await verifier('glossaire', 1);
+  await p.goto(`${base}/composants/`);
+  await p.locator('details.alt > summary').first().waitFor({ state: 'visible' });
+  await verifier('Composants', 1);
+});
+
+test('impression : les blocs repliés s\'ouvrent pour le papier, puis se referment (ceux qui étaient ouverts le restent)', async (t) => {
+  const p = await page(t);
+  await p.goto(`${base}/piece/msp1/R24/`);
+  const etat = () => p.locator('details').evaluateAll((l) => l.map((d) => d.open));
+  assert.deepEqual(await etat(), [false, false], 'fiche : « Alternatives » et « Pour aller plus loin » repliés au départ');
+  await p.locator('details.alt > summary').click(); // l'élève en ouvre un
+  assert.deepEqual(await etat(), [true, false]);
+  await p.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+  await p.emulateMedia({ media: 'print' });
+  assert.deepEqual(await etat(), [true, true], 'tout est ouvert pour l\'impression');
+  const hauteur = await p.locator('.fiche-plus-loin').evaluate((d) => [...d.children].filter((e) => e.tagName !== 'SUMMARY').reduce((h, e) => h + e.getBoundingClientRect().height, 0));
+  assert.ok(hauteur > 40, `le contenu de « Pour aller plus loin » s'imprime (hauteur : ${Math.round(hauteur)} px)`);
+  await p.emulateMedia({ media: 'screen' });
+  await p.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+  assert.deepEqual(await etat(), [true, false], 'après l\'impression : chacun retrouve son état');
+  // deux « beforeprint » de suite (certains navigateurs) : rien n'est oublié
+  await p.evaluate(() => { window.dispatchEvent(new Event('beforeprint')); window.dispatchEvent(new Event('beforeprint')); window.dispatchEvent(new Event('afterprint')); });
+  assert.deepEqual(await etat(), [true, false]);
+});

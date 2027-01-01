@@ -107,6 +107,14 @@ th { background: var(--papier-2); font-family: Raleway; font-weight: 700; }
 .image-etape { display: block; margin: 12px 0; background: #fff; padding: 6px; border-radius: 8px; box-shadow: var(--ombre); }
 .image-etape img { display: block; width: 100%; }
 
+/* ---------- blocs dépliables (<details>) ---------- */
+/* Un même chevron partout : ▸ fermé, ▾ ouvert. Il remplace le triangle du navigateur, qui disparaît
+   dès qu'un <summary> est en flex (on ne voyait plus que le bloc s'ouvre). « / '' » : non lu à voix haute. */
+details > summary { cursor: pointer; list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: '▸'; content: '▸' / ''; display: inline-block; flex: none; width: 1.1em; }
+details[open] > summary::before { content: '▾'; content: '▾' / ''; }
+
 /* ---------- boutons ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 12px; border: 2px solid var(--guide-fonce); background: var(--carte); color: var(--guide-fonce); font-weight: 700; text-decoration: none; }
 .btn.plein { background: var(--guide-plein); border-color: var(--guide-plein); color: var(--guide-encre); }
