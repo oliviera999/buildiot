@@ -1,5 +1,5 @@
 > **Document historique (08/12/2026).** Plan écrit avant le code (PR n° 1). Plusieurs choix ont été réalisés autrement : la structure réelle du dépôt est dans `docs/architecture.md`. Il ne décrit plus les règles en vigueur : voir
-> [`CLAUDE.md`](../../CLAUDE.md) et [`docs/architecture.md`](../architecture.md). Il est gardé pour mémoire et
+> [`CLAUDE.md`](../../../CLAUDE.md) et [`docs/architecture.md`](../../architecture.md). Il est gardé pour mémoire et
 > n'est pas tenu à jour. Les chemins `docs/orchestration.md`, `docs/briefs/` et `docs/plan-j0.md` qu'il cite
 > désignent aujourd'hui les fichiers de `docs/archives/2026-12-chantiers-paralleles/`.
 
