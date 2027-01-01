@@ -29,8 +29,9 @@ a { color: inherit; text-decoration: none; }
 .provenance-pdf { display: block !important; string-set: provenance content(); font-size: 9pt; color: #666; margin-top: 3mm; }
 
 /* ---------- sommaire avec numéros de page ---------- */
+/* Pas de numéro de liste : les titres portent déjà le leur (« 1. Comment lire… », « Étape 1 : … »). */
 nav.carnet { box-shadow: none; border: 0.4mm solid #ccc; border-radius: 2mm; padding: 4mm 6mm; margin: 8mm 0 0; }
-.sommaire { columns: 1; padding-left: 6mm; }
+.sommaire { columns: 1; list-style: none; padding-left: 0; }
 .sommaire a::after { content: leader('.') target-counter(attr(href), page); }
 
 /* ---------- sections ---------- */
