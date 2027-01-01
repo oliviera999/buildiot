@@ -40,17 +40,17 @@ const RC = [
   ['R14', '1k', 'PRÉCIS', 'rapport R17-19 / R14-16 entre 1,2 et 2,0', '', '[calculé]', '1 kΩ', 'précis : rapport R17-19 / R14-16 entre 1,2 et 2,0 [calculé]', 'aucune valeur seule : change la paire entière, en gardant le rapport indiqué [calculé]', ''],
   ['R17', '2k', 'PRÉCIS', '2k (pas 2,2k)', '', '[calculé]', '2 kΩ', 'précis : 2 kΩ, pas 2,2 kΩ [calculé]', 'aucune valeur voisine : on garde la valeur posée [calculé]', ''],
   ['C5', '470u/25V', 'TOLÉRANT', '220–1000 µF, ≥ 25 V obligatoire', 'Ø 10 mm, pas 5 mm', '[estimé]', '470 µF / 25 V', 'tolérant : 220–1000 µF, ≥ 25 V obligatoire [estimé]', '330 µF (bonne), 680 µF (bonne), 1000 µF (limite), 220 µF (limite) ; à respecter : ≥ 25 V obligatoire ; Ø 10 mm, pas 5 mm [estimé]', ''],
-  ['R39', '18k', 'PRÉCIS', '18k ±1 %', 'jamais plus que 18k', '[calculé]', '18 kΩ', 'précis : 18 kΩ ±1 %, jamais plus que 18 kΩ [calculé]', 'aucune valeur voisine ; une résistance à 5 % marche aussi, avec une erreur plus grande (5 % au lieu de 1 %) [calculé]', 'marron-gris-noir-rouge-marron'],
+  ['R39', '18k', 'PRÉCIS', '18k ±1 %', 'jamais plus que 18k', '[calculé]', '18 kΩ', 'précis : 18 kΩ ±1 %, jamais plus que 18 kΩ [calculé]', 'aucune valeur voisine : garde une résistance à 1 % [calculé]', 'marron-gris-noir-rouge-marron'],
   ['R58', '100k', 'TOLÉRANT', 'toute valeur, hors circuit', 'JP12 en 1-2', '[calculé]', '100 kΩ', 'tolérant : toute valeur, hors circuit, quand JP12 est en 1-2 [calculé]', 'toute valeur convient, la pièce étant hors circuit [calculé]', ''],
 ];
 // ref, valeur → alternatives (« '' » : aucune)
 const AUTRES = [
-  ['A1', 'ESP32 DevKitC 38 broches', 'clone de DevKitC 38 broches (correcte : même brochage attendu ; consommation de 9 à 15 mA selon les clones [mesuré]) ; DevKit 30 broches (à éviter : autre brochage) [à vérifier]'],
+  ['A1', 'ESP32 DevKitC 38 broches', 'clone de DevKitC 38 broches (correcte : même brochage attendu ; en veille profonde, 9 à 15 mA selon les clones, mesurés sur des DevKit V1 30 broches [mesuré] : à remesurer sur le 38 broches) ; DevKit 30 broches (à éviter : autre brochage) [à vérifier]'],
   ['D5', '1N5822', 'SR360 ou SB340 (bonne : Schottky 3 A, même boîtier DO-201) ; 1N4007 (à éviter : chute de 0,8 V trop forte) ; 1N5819 (à éviter : 1 A seulement) — une Schottky 3 A 40 V convient ; d\'après COMMANDE.md et achats/prix.py de la carte [estimé]'],
   ['D11', 'BAT85', 'BAT42 (DO-35) (bonne : se pose sur les trous) ; BAT43W (SOD-123, CMS) (correcte : se pose sur les pastilles centrales de l\'empreinte) — le BAT85 traversant est épuisé chez le fournisseur du colis ; d\'après COMMANDE.md et achats/prix.py de la carte [estimé]'],
-  ['D12', '1.5KE6.8A', 'P6KE6.8A (correcte : boîtier DO-15, pattes 0,8 mm, mêmes trous) — la 1.5KE6.8A est parfois en rupture : commander tôt ; d\'après COMMANDE.md et achats/prix.py de la carte [estimé]'],
+  ['D12', '1.5KE6.8A', 'P6KE6.8A (limite : en attente de décision : boîtier DO-15, pattes de 0,8 mm plus fines que les trous de la carte) — la 1.5KE6.8A est parfois en rupture : commander tôt ; d\'après COMMANDE.md et achats/prix.py de la carte [estimé]'],
   ['H1', 'M3', ''],
-  ['J1', 'Bornier_5.08', 'bornier à vis KF301 (pas 5,08 mm) (bonne : même pas, même nombre de plots) [à vérifier]'],
+  ['J1', 'Bornier_5.08', 'bornier à vis KF301 (2 ou 3 plots) ou KF128 (4 plots) (correcte : annoncé au pas de 5,0 mm, il se monte sur les trous au pas de 5,08 mm ; sur 4 plots l\'écart cumulé atteint 0,24 mm : présente le bornier avant de souder) — d\'après COMMANDE.md et achats/prix.py de la carte [estimé]'],
   ['J13', 'Support OLED', 'barrette femelle sécable 2,54 mm coupée à la longueur (bonne) [à vérifier]'],
   ['J15', 'Header servo', 'barrette mâle sécable 2,54 mm coupée à la longueur (bonne) [à vérifier]'],
   ['J17', 'Header service', 'barrette mâle sécable 2,54 mm coupée à la longueur (bonne) [à vérifier]'],
@@ -70,7 +70,7 @@ const AUTRES = [
   ['JP5', 'Jumper ON/OFF', 'barrette mâle sécable 2,54 mm coupée à la longueur (bonne) [à vérifier]'],
   ['J14', 'Support I2C ext', 'barrette femelle sécable 2,54 mm coupée à la longueur (bonne) [à vérifier]'],
   ['LED5', 'verte', 'LED 5 mm d\'une autre couleur (correcte : luminosité différente avec la même résistance R13) [à vérifier]'],
-  ['D8', '1.5KE18A', 'P6KE18A (correcte : boîtier DO-15, mêmes trous) ; TVS 15 V (à éviter : ne remplace pas la 18 V) — d\'après COMMANDE.md et achats/prix.py de la carte [estimé]'],
+  ['D8', '1.5KE18A', 'P6KE18A (limite : en attente de décision : boîtier DO-15, pattes plus fines que les trous de la carte ; le guide dit de ne pas la substituer) ; TVS 15 V (à éviter : ne remplace pas la 18 V) — d\'après COMMANDE.md et achats/prix.py de la carte [estimé]'],
   ['D9', '1N4744A', '1N4744 (sans A) (correcte : même zener 15 V 1 W, tolérance plus large) ; autre zener 15 V 1 W DO-41 (correcte) [à vérifier]'],
 ];
 const piece = ([ref, valeur, classe, plage, plageCondition, plageTag]) => ({ ref, valeur, classe, plage, plageCondition, plageTag });
@@ -105,7 +105,7 @@ test('alternatives des autres pièces : la source n’est citée que pour une é
     assert.equal(a.precis, false);
   }
   // Le chiffre [mesuré] du DevKit garde son étiquette.
-  assert.match(alternatives({ ref: 'A1', valeur: 'ESP32 DevKitC 38 broches' }).texte, /9 à 15 mA selon les clones \[mesuré\]/);
+  assert.match(alternatives({ ref: 'A1', valeur: 'ESP32 DevKitC 38 broches' }).texte, /9 à 15 mA selon les clones, mesurés sur des DevKit V1 30 broches \[mesuré\]/);
 });
 
 test('data/alternatives.yml : forme contrôlée à la lecture', () => {

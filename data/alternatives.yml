@@ -36,16 +36,19 @@ pieces:
   1.5KE6.8A:
     etiquette: '[estimé]'
     liste:
+      # En attente de décision (ETAT.md) : le dépôt de la carte l'accepte à un endroit (COMMANDE.md)
+      # et la refuse à deux autres (description de la BOM, audit d'août 2026 : pattes trop fines pour les trous).
       - piece: P6KE6.8A
-        niveau: correcte
-        detail: boîtier DO-15, pattes 0,8 mm, mêmes trous
+        niveau: limite
+        detail: 'en attente de décision : boîtier DO-15, pattes de 0,8 mm plus fines que les trous de la carte'
     note: 'la 1.5KE6.8A est parfois en rupture : commander tôt'
   1.5KE18A:
     etiquette: '[estimé]'
     liste:
+      # Même question que pour la P6KE6.8A ; le guide ffp5cs 12 V dit de ne pas la substituer.
       - piece: P6KE18A
-        niveau: correcte
-        detail: boîtier DO-15, mêmes trous
+        niveau: limite
+        detail: 'en attente de décision : boîtier DO-15, pattes plus fines que les trous de la carte ; le guide dit de ne pas la substituer'
       - piece: TVS 15 V
         niveau: à éviter
         detail: ne remplace pas la 18 V
@@ -95,11 +98,11 @@ pieces:
         niveau: correcte
         detail: luminosité différente avec la même résistance R13
   Bornier_5.08:
-    etiquette: '[à vérifier]'
+    etiquette: '[estimé]'
     liste:
-      - piece: bornier à vis KF301 (pas 5,08 mm)
-        niveau: bonne
-        detail: même pas, même nombre de plots
+      - piece: bornier à vis KF301 (2 ou 3 plots) ou KF128 (4 plots)
+        niveau: correcte
+        detail: 'annoncé au pas de 5,0 mm, il se monte sur les trous au pas de 5,08 mm ; sur 4 plots l''écart cumulé atteint 0,24 mm : présente le bornier avant de souder'
   Header servo:
     etiquette: '[à vérifier]'
     liste:
@@ -135,7 +138,7 @@ pieces:
     liste:
       - piece: clone de DevKitC 38 broches
         niveau: correcte
-        detail: même brochage attendu ; consommation de 9 à 15 mA selon les clones [mesuré]
+        detail: 'même brochage attendu ; en veille profonde, 9 à 15 mA selon les clones, mesurés sur des DevKit V1 30 broches [mesuré] : à remesurer sur le 38 broches'
       - piece: DevKit 30 broches
         niveau: à éviter
         detail: autre brochage

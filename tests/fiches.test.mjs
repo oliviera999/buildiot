@@ -228,10 +228,11 @@ test('fiche d’un condensateur précis : légende sans « résistance » ; rés
 
 test('alternatives : la source n’est citée que pour une étiquette « estimé »', async (t) => {
   const p = await page(t);
-  await p.goto(`${base}/piece/msp1/J1/`);
-  const bornier = await p.locator('details.fiche-alt p').first().textContent();
-  assert.match(bornier, /KF301/);
-  assert.doesNotMatch(bornier, /COMMANDE|prix\.py/);
+  // Embase de cavalier : alternative « à vérifier » (connaissance générale), donc sans source citée.
+  await p.goto(`${base}/piece/msp1/JP1/`);
+  const embase = await p.locator('details.fiche-alt p').first().textContent();
+  assert.match(embase, /barrette mâle sécable/);
+  assert.doesNotMatch(embase, /COMMANDE|prix\.py/);
   await p.goto(`${base}/piece/msp1/D5/`);
   assert.match(await p.locator('details.fiche-alt p').first().textContent(), /d'après COMMANDE\.md et achats\/prix\.py de la carte/);
 });
