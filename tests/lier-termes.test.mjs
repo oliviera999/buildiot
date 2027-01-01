@@ -151,3 +151,28 @@ test('contrôle des données : valeurs qui ne sont pas du texte, forme finie par
 test('les données du dépôt sont sans problème', () => {
   assert.deepEqual(lireGlossaire().problemes, []);
 });
+
+// ---------- Contrôle des pages construites (scripts/controles/glossaire.mjs) ----------
+
+test('contrôle : un lien dans une option, un libellé, un bouton, une pastille ou un attribut est repéré', async () => {
+  const { liensDePage, liensDuJson } = await import('../scripts/controles/glossaire.mjs');
+  const a = lien('cavalier', 'cavalier');
+  const ou = (html) => liensDePage(html).liens.map((l) => l.ou);
+  assert.deepEqual(ou(`<p>un ${a}</p>`), [''], 'bien placé');
+  assert.deepEqual(ou(`<select><option value="x">un ${a}</option></select>`), ['<option>']);
+  assert.deepEqual(ou(`<label class="option"><input type="radio"> un <b>${a}</b></label><p>${a}</p>`), ['<label>', '']);
+  assert.deepEqual(ou(`<fieldset><legend>${a}</legend></fieldset>`), ['<legend>']);
+  assert.deepEqual(ou(`<button>${a}</button><details><summary>${a}</summary>${a}</details>`), ['<button>', '<summary>', '']);
+  assert.deepEqual(ou(`<p><span class="pastille lot-alim">${a}</span> ${a}</p>`), ['une pastille', '']);
+  assert.deepEqual(ou(`<script>var x = "<label>";</script><p x-show="a > b">${a}</p>`), [''], 'le contenu d’un script est ignoré');
+  const l = liensDePage(`<p>${a}</p>`).liens[0];
+  assert.deepEqual([l.id, l.href, l.texte], ['cavalier', '/glossaire/#cavalier', 'cavalier']);
+  // Un attribut cassé par un lien (ce que l’ancien découpage produisait après un « > »).
+  assert.equal(liensDePage(`<p x-text="n > 1 ? '${lien('cavalier', 'cavaliers')}' : 'cavalier'"></p>`).attributs, 1);
+  assert.equal(liensDePage(`<p title="&lt;a class=&quot;gl&quot; href=&quot;/glossaire/#cavalier&quot;&gt;">x</p>`).attributs, 1);
+  // JSON embarqué de Souder et d’Explorer.
+  const json = JSON.stringify({ r: `A1 est la place du ${lien('devkit', 'DevKit')} : un « ${lien('module', 'module')} ».` }).replace(/</g, '\\u003c');
+  const j = liensDuJson(`<script>window.D = ${json};</script>`);
+  assert.equal(j.attendus, 2);
+  assert.deepEqual(j.liens.map((x) => `${x.id} ${x.href} ${x.texte}`), ['devkit /glossaire/#devkit DevKit', 'module /glossaire/#module module']);
+});
