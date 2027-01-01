@@ -21,7 +21,7 @@
 - id: ldr
   terme: LDR (photorésistance, cellule de lumière)
   aussi: [photorésistance, cellule de lumière, LDR]
-  lier: ["LDR", "LDR,"]
+  lier: ["LDR"]
   prio: 2
   court: "Une résistance qui change de valeur avec la lumière. Associée à une résistance fixe (le bas de pont), elle donne une tension qui varie avec l'éclairement, lue par le DevKit."
   pourquoi: "Quatre LDR placées autour du petit panneau permettent au tracker de msp1 de se tourner vers la lumière."

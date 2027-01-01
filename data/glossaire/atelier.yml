@@ -38,7 +38,7 @@
 - id: etain
   terme: étain (fil d'apport)
   lier: ["étain"]
-  aussi: [étain 0,8 mm, fil d'étain]
+  aussi: ["étain 0,8 mm", "fil d'étain"]
   prio: 1
   court: "Le fil de métal qui fond pour faire la soudure. Il contient un flux, une substance qui nettoie le métal et aide l'étain à couler."
   pourquoi: "On touche la patte et la pastille avec l'étain, jamais la panne : l'étain fond au contact du métal chaud, il ne se fond pas « sur le fer »."

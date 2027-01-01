@@ -36,7 +36,7 @@
 
 - id: code-104
   terme: « 104 » (code du condensateur 100 nF)
-  aussi: [104]
+  aussi: ["104"]
   prio: 2
   court: "Le marquage « 104 » des petits condensateurs céramiques se lit « 10 » suivi de quatre zéros, en picofarads : c'est un condensateur de 100 nF."
   pourquoi: "C'est la manière la plus courante d'écrire 100 nF sur un petit disque. [à vérifier sur les pièces réelles] : le guide demande de contrôler ce marquage sur les pièces reçues."
@@ -173,6 +173,7 @@
   terme: courant (électrique)
   aussi: [intensité, ampère]
   lier: ["courant"]
+  sauf: ["choix courant", "filtre courant", "NPN courant"]   # l'adjectif (habituel), pas le courant électrique
   une_fois: true
   prio: 1
   court: "Le débit d'électricité qui traverse un composant ou un fil, en ampères (A). La tension pousse, le courant circule : un courant trop fort fait chauffer."

@@ -101,7 +101,7 @@
   aussi: [une seule broche d'abord]
   prio: 2
   court: "Pour une barrette de broches : on ne soude d'abord qu'une seule broche, on vérifie que la barrette est droite et bien plaquée, et seulement ensuite on soude les autres."
-  pourquoi: "Une barrette soudée de travers est difficile à redresser une fois toutes ses broches soudées. Avec une seule broche soudée, il suffit de la rechauffer pour redresser la barrette."
+  pourquoi: "Une barrette soudée de travers est difficile à redresser une fois toutes ses broches soudées. Avec une seule broche soudée, il suffit de la réchauffer pour redresser la barrette."
   voir: [embase, cavalier]
   source: "guide commun, section 6 ; guides de profil, étape 3"
 
