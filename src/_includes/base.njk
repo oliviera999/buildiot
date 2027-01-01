@@ -45,9 +45,9 @@
 </main>
 <footer class="pied">
   <div class="in">
-    Carte n3-universal rev {{ modele.profils[0].revisionCarte }} ·
+    Carte n3-universal rev {{ modele.profils[0].revisionCarte | revision }} ·
     données <code>{{ modele.provenance.depot }}</code> @ {{ modele.provenance.commit | truncate(7, true, '') }} ({{ modele.provenance.date_commit | truncate(10, true, '') }}) ·
-    projet n³, lycée Lyautey.
+    projet n³, lycée Lyautey · <a href="/licences.txt">licences</a>.
     Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
   </div>
 </footer>

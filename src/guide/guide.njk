@@ -7,6 +7,7 @@ pagination:
 permalink: "/guide/{{ g.id }}/"
 eleventyComputed:
   titre: "{{ g.nom }}"
+  description: "{{ g.nom }} : {{ g.resume }}"
   guide: "{{ g.id }}"
 mode: imprimer
 ---

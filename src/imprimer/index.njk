@@ -15,3 +15,4 @@ mode: imprimer
 {% endfor %}
 </div>
 <p>Commence toujours par le guide commun : les guides de chaque carte y renvoient pour les gestes et les contrôles.</p>
+<p>À imprimer aussi, une page A4 par carte : le plan des cavaliers de {% for p in modele.profils %}<a href="/cavaliers/{{ p.id }}/">{{ p.nom }}</a>{% if not loop.last %}, {% endif %}{% endfor %} (bouton « Imprimer cette page »).</p>
