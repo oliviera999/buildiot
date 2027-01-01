@@ -360,6 +360,140 @@ test('sans JavaScript : le message et les liens vers le guide et son PDF sont vi
   assert.equal(await p.locator('main a[href="/pdf/guide-msp1.pdf"]').isVisible(), true);
 });
 
+// ---------- Annuler, « Reçue », barre (SOU-05, SOU-09, SOU-19) ----------
+test('« Annuler » : défait les poses une à une, revient à la bonne étape, ne touche pas aux cases', async (t) => {
+  const p = await page(t);
+  const d = donnees('msp1');
+  // étape 1 posée sauf son dernier lot (R39) : deux poses font passer à l'étape 2 puis la finissent
+  const posees = d.etapes[0].lots.slice(0, -1).flatMap((l) => l.refs);
+  await semer(p, { [cle('msp1', 7)]: etatCarte('msp1', 7, { posees }) });
+  await p.goto(`${base}/souder/msp1/?carte=7`);
+  assert.equal(await p.locator('.annonce:visible').count(), 0, 'rien à annuler : pas de barre noire');
+  await bouton(p).click(); // R39 : dernière de l'étape 1
+  assert.equal(await etapeVisible(p), '2');
+  await poser(p); // les huit condensateurs de l'étape 2
+  assert.match(await barre(p), /^35\/86/);
+  assert.equal(await etapeVisible(p), '3');
+  // une case cochée n'entre pas dans l'historique : « Annuler » défait toujours la dernière pose
+  await p.getByRole('button', { name: 'Contrôles', exact: true }).click();
+  await p.locator('.case-controle input').first().check();
+  await p.getByRole('button', { name: 'Annuler' }).click();
+  assert.match(await barre(p), /^27\/86/, 'la pose des huit condensateurs est défaite');
+  assert.equal(await etapeVisible(p), '2', 'retour à l’étape de la pose annulée');
+  assert.equal((await lire(p)).controles['C1.0'], true, 'la case reste cochée');
+  await p.getByRole('button', { name: 'Annuler' }).click();
+  assert.match(await barre(p), /^26\/86 · prochaine : R39/);
+  assert.equal(await etapeVisible(p), '1');
+  assert.equal(await p.getByRole('button', { name: 'Annuler' }).isVisible(), false, 'historique vide');
+  assert.deepEqual((await lire(p)).posees, posees);
+});
+
+test('cases des contrôles seules : aucune barre « Annuler » sans message', async (t) => {
+  const p = await page(t);
+  await semer(p, { [cle('msp1', 7)]: etatCarte('msp1', 7) });
+  await p.goto(`${base}/souder/msp1/?carte=7`);
+  await p.getByRole('button', { name: 'Contrôles', exact: true }).click();
+  const c = p.locator('.case-controle input');
+  await c.nth(0).check();
+  await c.nth(1).check();
+  assert.equal(await p.locator('.annonce:visible').count(), 0);
+  await c.nth(0).uncheck(); // une case se défait en la décochant
+  assert.deepEqual(await lire(p).then((e) => [e.controles['C1.0'], e.controles['C1.1']]), [false, true]);
+});
+
+test('« Reçue » : la pièce revient dans son étape, la barre y mène, « Annuler » la remet en attente', async (t) => {
+  const p = await page(t);
+  const d = donnees('msp1');
+  // tout est posé sauf U1 (étape 6), pas encore reçue ; la page est ouverte sur une autre étape
+  await semer(p, { [cle('msp1', 7)]: etatCarte('msp1', 7, { posees: refsDe(d).filter((r) => r !== 'U1'), pasRecues: ['U1'] }) });
+  await p.goto(`${base}/souder/msp1/?carte=7`);
+  assert.match(await barre(p), /^85\/86 · reste « à reprendre »/);
+  // la barre mène à la page « À reprendre » quand il ne reste que des pièces en attente
+  await p.locator('.barre-prog').click();
+  await p.locator('.reprendre li', { hasText: 'U1' }).getByRole('button', { name: 'Reçue' }).click();
+  assert.match(await p.locator('.annonce').innerText(), /U1 : reçue, elle revient à l'étape 6/);
+  assert.match(await barre(p), /^85\/86 · prochaine : U1/);
+  await p.getByRole('button', { name: 'Annuler' }).click();
+  assert.deepEqual((await lire(p)).pasRecues, ['U1'], '« Reçue » annulé');
+  await p.locator('.reprendre li', { hasText: 'U1' }).getByRole('button', { name: 'Reçue' }).click();
+  // la barre annonce « prochaine : U1 » : un appui dessus montre le lot U1
+  await p.locator('.barre-prog').click();
+  assert.equal(await etapeVisible(p), '6');
+  assert.match(await p.locator('.lots .lot .lot-refs').first().innerText(), /^U1$/);
+  await bouton(p).click();
+  assert.match(await barre(p), /^86\/86 · tout est posé/);
+});
+
+test('pas de doublon dans « pas reçues » : Reçue, remise en attente au départ, puis Annuler', async (t) => {
+  const p = await page(t);
+  await semer(p, { [cle('msp1', 7)]: etatCarte('msp1', 7, { pasRecues: ['D11'] }) });
+  await p.goto(`${base}/souder/msp1/?carte=7`);
+  await p.getByRole('button', { name: /À reprendre/ }).click();
+  await p.locator('.reprendre li', { hasText: 'D11' }).getByRole('button', { name: 'Reçue' }).click();
+  await p.getByRole('button', { name: 'Départ (entrée, pièces pas reçues)' }).click();
+  const bascule = p.locator('.ref-bascule', { hasText: /^D11$/ });
+  await bascule.click();
+  assert.deepEqual((await lire(p)).pasRecues, ['D11']);
+  await p.getByRole('button', { name: 'Annuler' }).click();
+  assert.deepEqual((await lire(p)).pasRecues, ['D11'], 'une seule fois');
+  await bascule.click();
+  assert.deepEqual((await lire(p)).pasRecues, [], 'un seul appui la remet dans la liste à poser');
+});
+
+// ---------- étape finie ou pièces à reprendre (SOU-08), dernière pièce (SOU-16) ----------
+test('étape dont des pièces attendent dans « À reprendre » : pas « finie », pas de coche', async (t) => {
+  const p = await page(t);
+  const d = donnees('msp1');
+  const [e1, e2] = d.etapes.map((e) => e.lots.flatMap((l) => l.refs));
+  // étape 1 : tout posé sauf R39 ; étape 2 : les huit condensateurs pas encore reçus
+  await semer(p, { [cle('msp1', 7)]: etatCarte('msp1', 7, { posees: e1.filter((r) => r !== 'R39'), pasRecues: e2 }) });
+  await p.goto(`${base}/souder/msp1/?carte=7`);
+  const puce = (n) => p.locator('.etapes-puces .puce', { hasText: new RegExp(`^${n}$`) });
+  assert.deepEqual(await puce(2).evaluate((b) => [b.classList.contains('finie'), b.classList.contains('attente'), b.getAttribute('aria-label')]), [false, true, 'Étape 2, des pièces à reprendre']);
+  assert.equal(await puce(1).getAttribute('aria-label'), 'Étape 1');
+  await puce(2).click();
+  assert.equal((await p.locator('.etape-reste:visible').innerText()).trim(), 'Plus rien à poser ici : 8 pièces dans « À reprendre ».');
+  assert.match(await p.locator('.fin-etape').innerText(), /Plus rien à poser ici : 8 pièces dans « À reprendre »\./);
+  // étape 1 vraiment finie après R39 : coche (le message d'Olu « Étape finie » est essayé dans habillage.test.mjs)
+  await puce(1).click();
+  await bouton(p).click();
+  assert.deepEqual(await puce(1).evaluate((b) => [b.classList.contains('finie'), b.classList.contains('attente'), b.getAttribute('aria-label')]), [true, false, 'Étape 1, finie']);
+  assert.equal(await etapeVisible(p), '3', 'l’étape 2, sans rien à poser, est sautée');
+  await p.waitForFunction(() => scrollY === 0); // la page remonte en douceur : on attend qu'elle soit en place
+  await puce(1).click();
+  await p.locator('.etape-reste:visible', { hasText: 'Étape finie.' }).waitFor();
+});
+
+test('dernier lot d’une étape où une pièce attend : le message le dit, Olu ne dit pas « Étape finie »', async (t) => {
+  const p = await page(t);
+  const d = donnees('msp1');
+  const e1 = d.etapes[0].lots.flatMap((l) => l.refs);
+  await semer(p, { [cle('msp1', 7)]: etatCarte('msp1', 7, { posees: e1.filter((r) => !['R39', 'R57'].includes(r)), pasRecues: ['R57'] }) });
+  await p.goto(`${base}/souder/msp1/?carte=7`);
+  await bouton(p).click(); // R39
+  assert.equal(await etapeVisible(p), '2');
+  assert.match(await p.locator('.annonce').innerText(), /R39 : posée\. Étape 1 : 1 pièce dans « À reprendre »/);
+  assert.equal(await p.locator('.olu-fin').count(), 0);
+});
+
+test('après la dernière pièce : pas de « Et hop, la suivante ! »', async (t) => {
+  const p = await page(t);
+  const d = donnees('msp1');
+  const toutes = refsDe(d);
+  const derniers = d.etapes.at(-1).lots.at(-1).refs; // dernier lot : hors alimentation
+  await semer(p, { [cle('msp1', 7)]: etatCarte('msp1', 7, { posees: toutes.filter((r) => !derniers.includes(r)) }) });
+  await p.goto(`${base}/souder/msp1/?carte=7`);
+  await p.evaluate(() => {
+    window.__bulles = 0;
+    new MutationObserver(() => { if (document.querySelector('.olu-bulle')) window.__bulles++; }).observe(document.body, { childList: true, subtree: true });
+  });
+  await bouton(p).click();
+  assert.match(await barre(p), /^86\/86 · tout est posé/);
+  await p.waitForTimeout(300);
+  assert.equal(await p.evaluate(() => window.__bulles), 0, 'aucune petite bulle');
+  assert.match(await p.locator('.fin-etape').innerText(), /Toutes les pièces reçues sont posées/);
+});
+
 // ---------- état incomplet ou abîmé (SOU-06) ----------
 for (const [nom, abime] of [
   ['posees: null', { posees: null }],

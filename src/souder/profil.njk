@@ -43,7 +43,7 @@ souder: true
     <!-- ===== Barre toujours visible ===== -->
     <div class="barre" role="region" aria-label="Avancement">
       <div class="barre-ligne">
-        <button class="barre-prog" @click="aller('souder')" :aria-label="`Avancement : ${fait} sur ${d.quantite}`">
+        <button class="barre-prog" @click="allerProchaine()" :aria-label="`Avancement : ${fait} sur ${d.quantite}`">
           <b x-text="`${fait}/${d.quantite}`"></b>
           <span x-show="prochaine">· prochaine : <b x-text="prochaine"></b></span>
           <span x-show="!prochaine && pasRecuesTriees.length">· reste « à reprendre »</span>
@@ -60,8 +60,8 @@ souder: true
       <nav class="etapes-puces" aria-label="Étapes">
         <template x-for="e in d.etapes" :key="e.n">
           <button class="puce" @click="changerEtape(e.n)"
-            :class="{ 'courante': vue === 'souder' && etape === e.n, 'finie': resteEtape(e.n) === 0 }"
-            :aria-label="`Étape ${e.n}${resteEtape(e.n) === 0 ? ', finie' : ''}`" x-text="e.n"></button>
+            :class="{ 'courante': vue === 'souder' && etape === e.n, 'finie': etapePosee(e.n), 'attente': resteEtape(e.n) === 0 && !etapePosee(e.n) }"
+            :aria-label="`Étape ${e.n}${etapePosee(e.n) ? ', finie' : (resteEtape(e.n) === 0 ? ', des pièces à reprendre' : '')}`" x-text="e.n"></button>
         </template>
         <button class="puce texte" :class="vue === 'controles' ? 'courante' : ''" @click="aller('controles')">Contrôles</button>
         <button class="puce texte" :class="vue === 'reprendre' ? 'courante' : ''" @click="aller('reprendre')">
@@ -125,7 +125,7 @@ souder: true
         <div x-show="etape === e.n">
           <div class="etape-tete">
             <h1><span class="etape-num" x-text="e.n"></span> <span x-text="e.titre"></span></h1>
-            <p class="etape-reste" x-text="resteEtape(e.n) ? `${resteEtape(e.n)} pièce${resteEtape(e.n) > 1 ? 's' : ''} à poser dans cette étape` : 'Étape finie.'"></p>
+            <p class="etape-reste" x-text="texteReste(e.n)"></p>
           </div>
           <template x-for="pt in pointsDe(e.lots.flatMap(l => l.refs))" :key="pt.id">
             <div class="bandeau-jaune" role="note"><b x-text="pt.statut === 'a-verifier' ? 'À vérifier' : 'À trancher'"></b> <span x-html="pt.question"></span> <span x-show="pt.provisoire" x-html="pt.provisoire"></span></div>
@@ -202,7 +202,7 @@ souder: true
       </div>
 
       <div class="carnet fin-etape" x-show="resteEtape(etape) === 0">
-        <p x-show="!toutPose">Étape finie. <button class="btn plein" @click="changerEtape(etapeCourante())">Étape suivante</button></p>
+        <p x-show="!toutPose"><span x-text="texteReste(etape)"></span> <button class="btn plein" @click="changerEtape(etapeCourante())">Étape suivante</button></p>
         <p x-show="toutPose">Toutes les pièces reçues sont posées. Passe aux <button class="btn plein" @click="aller('controles')">contrôles</button></p>
       </div>
 

@@ -160,6 +160,23 @@ document.addEventListener('alpine:init', () => {
       const e = this.d.etapes.find((x) => x.n === n);
       return e ? e.lots.flatMap((l) => l.refs).filter((r) => this.enAttente(r)).length : 0;
     },
+    // « Finie » : toutes les pièces de l'étape sont posées. Une étape où il ne reste rien à poser parce
+    // que des pièces attendent dans « À reprendre » n'est pas finie.
+    etapePosee(n) {
+      const e = this.d.etapes.find((x) => x.n === n);
+      return !!e && e.lots.every((l) => l.refs.every((r) => this.estPosee(r)));
+    },
+    aReprendreEtape(n) {
+      const e = this.d.etapes.find((x) => x.n === n);
+      return e ? e.lots.flatMap((l) => l.refs).filter((r) => this.estPasRecue(r)).length : 0;
+    },
+    texteReste(n) {
+      const reste = this.resteEtape(n);
+      if (reste) return `${reste} pièce${reste > 1 ? 's' : ''} à poser dans cette étape`;
+      if (this.etapePosee(n)) return 'Étape finie.';
+      const k = this.aReprendreEtape(n);
+      return `Plus rien à poser ici : ${k} pièce${k > 1 ? 's' : ''} dans « À reprendre ».`;
+    },
     etapeCourante() {
       const e = this.d.etapes.find((x) => this.resteEtape(x.n) > 0);
       return e ? e.n : this.d.etapes[this.d.etapes.length - 1].n;
@@ -282,15 +299,24 @@ document.addEventListener('alpine:init', () => {
       this.gardeMinuteur = setTimeout(() => (this.garde = false), 400);
       this.etat.posees.push(...nouvelles);
       this.sauver();
-      this.noter(`${this.plage(nouvelles)} : posée${nouvelles.length > 1 ? 's' : ''}`, { type: 'poser', refs: nouvelles, etape: this.etape });
+      const quittee = this.etape;
+      const suite = this.resteEtape(quittee) === 0 && !this.toutPose;
+      // étape quittée avec des pièces en attente : dit dans le message (pas par Olu, elle n'est pas finie)
+      const enAttente = suite && !this.etapePosee(quittee) ? this.aReprendreEtape(quittee) : 0;
+      this.noter(
+        `${this.plage(nouvelles)} : posée${nouvelles.length > 1 ? 's' : ''}` +
+          (enAttente ? `. Étape ${quittee} : ${enAttente} pièce${enAttente > 1 ? 's' : ''} dans « À reprendre »` : ''),
+        { type: 'poser', refs: nouvelles, etape: quittee },
+      );
       this.effacerOlu();
       const touchAlim = nouvelles.some((r) => this.estAlim(r));
-      if (this.resteEtape(this.etape) === 0 && !this.toutPose) {
+      if (suite) {
         this.etape = this.etapeCourante();
-        this.etapeFinie = `Étape finie. Prochaine : ${this.etape}.`;
+        if (!enAttente) this.etapeFinie = `Étape finie. Prochaine : ${this.etape}.`;
         this.$nextTick(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
-      } else if (!touchAlim) {
-        // pas de bulle réjouie sur une pièce d'alimentation : le verrou reste ce qu'on voit en premier
+      } else if (!touchAlim && !this.toutPose) {
+        // pas de bulle réjouie sur une pièce d'alimentation : le verrou reste ce qu'on voit en premier ;
+        // ni après la dernière pièce (« la suivante » n'existe plus)
         this.petiteBulle();
       }
     },
@@ -305,9 +331,8 @@ document.addEventListener('alpine:init', () => {
       } else if (a.type === 'deposer') {
         this.etat.posees.push(...a.refs.filter((r) => this.enAttente(r)));
       } else if (a.type === 'recue') {
-        this.etat.pasRecues.push(...a.refs);
-      } else if (a.type === 'case') {
-        this.etat.controles[a.cle] = a.avant;
+        // seulement si la pièce n'est ni posée ni déjà « pas reçue » (pas de doublon)
+        for (const r of a.refs) if (this.enAttente(r)) this.etat.pasRecues.push(r);
       }
       this.sauver();
       this.message = 'Annulé.';
@@ -325,31 +350,21 @@ document.addEventListener('alpine:init', () => {
       this.noter(`${this.plage(posees)} : remise${posees.length > 1 ? 's' : ''} à poser`, { type: 'deposer', refs: posees });
     },
     basculerPasRecue(r) {
-      const i = this.etat.pasRecues.indexOf(r);
-      if (i >= 0) this.etat.pasRecues.splice(i, 1);
+      if (this.estPasRecue(r)) this.etat.pasRecues = this.etat.pasRecues.filter((x) => x !== r);
       else if (!this.estPosee(r)) this.etat.pasRecues.push(r);
-      this.sauver();
-    },
-    basculerLigne(refs) {
-      const toutes = refs.every((r) => this.estPasRecue(r));
-      for (const r of refs) {
-        const i = this.etat.pasRecues.indexOf(r);
-        if (toutes && i >= 0) this.etat.pasRecues.splice(i, 1);
-        if (!toutes && i < 0 && !this.estPosee(r)) this.etat.pasRecues.push(r);
-      }
       this.sauver();
     },
     recue(r) {
       this.etat.pasRecues = this.etat.pasRecues.filter((x) => x !== r);
       this.sauver();
-      this.noter(`${r} : reçue, elle revient dans la liste à poser`, { type: 'recue', refs: [r] });
+      this.noter(`${r} : reçue, elle revient à l'étape ${this.d.pieces[r].e}`, { type: 'recue', refs: [r] });
     },
+    // Une case se défait en la décochant : elle n'entre pas dans l'historique d'« Annuler »,
+    // qui ne défait que des gestes nommés dans son message (pose, « reçue », « remettre à poser »).
     cocher(id, i) {
       const cle = `${id}.${i}`;
-      const avant = !!this.etat.controles[cle];
-      this.etat.controles[cle] = !avant;
+      this.etat.controles[cle] = !this.etat.controles[cle];
       this.sauver();
-      this.historique.push({ type: 'case', cle, avant });
     },
     demarrer() {
       this.etat.depart = true;
@@ -367,6 +382,13 @@ document.addEventListener('alpine:init', () => {
       this.effacerOlu();
       this.etape = n;
       this.vue = 'souder';
+      window.scrollTo({ top: 0 });
+    },
+    // Appui sur la barre : mène là où il reste quelque chose à faire.
+    allerProchaine() {
+      const r = this.prochaine;
+      if (r) this.changerEtape(this.d.pieces[r].e);
+      else this.aller(this.pasRecuesTriees.length ? 'reprendre' : 'souder');
     },
     get pasRecuesTriees() {
       return this.toutesRefs.filter((r) => this.estPasRecue(r));

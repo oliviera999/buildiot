@@ -32,6 +32,8 @@
 .puce.texte { padding: 0 12px; font-family: Cabin, sans-serif; font-weight: 600; }
 .puce.finie { background: var(--guide-pale); border-color: var(--guide); color: var(--guide-fonce); }
 .puce.finie:not(.texte)::after { content: ' ✓'; color: var(--vert); }
+/* plus rien à poser ici, mais des pièces attendent dans « À reprendre » : pas de coche */
+.puce.attente { border-style: dashed; border-color: var(--encre-2); }
 .puce.courante { background: var(--guide-plein); border-color: var(--guide-plein); color: var(--guide-encre); }
 
 /* ---------- étape ---------- */
