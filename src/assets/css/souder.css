@@ -43,6 +43,8 @@
 
 /* ---------- lots ---------- */
 .lots { display: grid; gap: 12px; margin: 12px 0; }
+/* juste après une pose (400 ms) : le lot qui remonte sous le doigt ne reçoit pas le second appui */
+.lots.garde { pointer-events: none; }
 .lot { background: var(--carte); border-radius: var(--rayon); box-shadow: var(--ombre); padding: 14px; border-left: 8px solid var(--guide); }
 .lot.polarise { border-left-color: #e67e22; }
 .lot.alim { border-left-color: var(--rouge); }

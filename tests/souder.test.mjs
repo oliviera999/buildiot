@@ -42,9 +42,11 @@ const refsDe = (d) => d.etapes.flatMap((e) => e.lots.flatMap((l) => l.refs));
 const etatCarte = (profil, carte, plus = {}) => ({ v: 1, profil, carte: String(carte), depart: true, entree: null, posees: [], pasRecues: [], controles: {}, maj: new Date().toISOString(), ...plus });
 const cle = (profil, carte) => `buildiot:v1:${profil}:${carte}`;
 
-async function page(t, opts = {}) {
+// horloge : vrai pour les essais qui posent beaucoup de lots (voir poserVite).
+async function page(t, { horloge = false, ...opts } = {}) {
   const ctx = await navigateur.newContext({ viewport: { width: 390, height: 844 }, ...opts });
   const p = await ctx.newPage();
+  if (horloge) await p.clock.install(); // le temps s'écoule normalement ; poserVite() l'avance
   const erreurs = [];
   p.on('pageerror', (e) => erreurs.push(e.message));
   // Alpine signale une expression cassée par un avertissement dans la console : c'est aussi une erreur.
@@ -63,11 +65,23 @@ async function semer(p, valeurs) {
 const lire = (p, profil = 'msp1', carte = '7') => p.evaluate((k) => JSON.parse(localStorage.getItem(k)), cle(profil, carte));
 const barre = (p) => p.locator('.barre-prog').innerText();
 const bouton = (p) => p.locator('.lots .lot button.btn.grand').first();
+// Après une pose, la liste ne reçoit plus les appuis pendant 400 ms (garde contre le double appui).
+// poser : attend la fin de cette garde, puis pose le premier lot affiché (temps réel).
+const poser = async (p) => {
+  await p.waitForFunction(() => !document.querySelector('.lots.garde'));
+  await bouton(p).click();
+};
+// poserVite : pour poser beaucoup de lots sans attendre 400 ms à chaque fois, l'horloge de la page
+// (page(t, { horloge: true })) est avancée d'une seconde après chaque pose.
+const poserVite = async (p) => {
+  await bouton(p).click();
+  await p.clock.fastForward(1000);
+};
 const etapeVisible = (p) => p.locator('.etape-tete:visible .etape-num').first().innerText();
 
 for (const profil of PROFILS) {
   test(`${profil} : carte 7, une étape avec une pièce pas reçue, rechargement`, async (t) => {
-    const p = await page(t);
+    const p = await page(t, { horloge: true });
     await p.goto(`${base}/souder/${profil}/?carte=7`);
     // dernière pièce de l'étape 1 (d'alimentation ou non) → « pas encore reçue »
     const bascule = p.locator('.depart-etape').first().locator('.ref-bascule').last();
@@ -82,7 +96,7 @@ for (const profil of PROFILS) {
     // poser toute l'étape 1 : tant que l'étape affichée est la 1, il reste un bouton de pose
     // (dès que le dernier lot est posé, la page passe seule à l'étape suivante)
     const lots = donnees(profil).etapes[0].lots.length;
-    for (let i = 0; i < lots && (await etapeVisible(p)) === '1'; i++) await bouton(p).click();
+    for (let i = 0; i < lots && (await etapeVisible(p)) === '1'; i++) await poserVite(p);
     assert.notEqual(await etapeVisible(p), '1', 'étape 1 quittée : plus rien à y poser');
     const apres = await barre(p);
     assert.notEqual(apres, avant);
@@ -192,6 +206,33 @@ test('retour d’une fiche : la même carte, la même vue et la même étape (m�
   await q.goto(`${base}/souder/msp1/`);
   await q.locator('.barre-prog').waitFor();
   assert.equal((await q.locator('.barre-carte').innerText()).trim(), 'carte r2');
+});
+
+// ---------- double appui (SOU-04) ----------
+test('double appui rapide : une seule pièce posée, même quand le lot suivant remonte sous le doigt', async (t) => {
+  const p = await page(t);
+  const d = donnees('msp1');
+  // étapes 1 à 3 et Q8 posés : restent TP1 à TP4, quatre lots de même hauteur (pièces d'alimentation)
+  const posees = [...d.etapes.filter((e) => e.n < 4).flatMap((e) => e.lots.flatMap((l) => l.refs)), 'Q8'];
+  await semer(p, { [cle('msp1', 7)]: etatCarte('msp1', 7, { posees }) });
+  await p.goto(`${base}/souder/msp1/?carte=7`);
+  await bouton(p).scrollIntoViewIfNeeded();
+  const avant = await barre(p);
+  assert.match(avant, /prochaine : TP1/);
+  const b = await bouton(p).boundingBox();
+  const [x, y] = [b.x + b.width / 2, b.y + b.height / 2];
+  await p.mouse.click(x, y);
+  await p.mouse.click(x, y); // second appui au même point, tout de suite
+  assert.match(await barre(p), /prochaine : TP2/, 'une seule pose : TP1');
+  assert.deepEqual((await lire(p)).posees.slice(posees.length), ['TP1']);
+  // 400 ms plus tard, un nouvel appui au même endroit pose bien la suivante
+  await p.waitForTimeout(450);
+  await p.mouse.click(x, y);
+  assert.match(await barre(p), /prochaine : TP3/);
+  // un appui normal (Playwright attend que le bouton reçoive l'appui) n'est jamais perdu
+  await bouton(p).click();
+  await poser(p);
+  assert.match(await barre(p), /prochaine : (?!TP)/, 'TP3 et TP4 posées');
 });
 
 // ---------- état incomplet ou abîmé (SOU-06) ----------

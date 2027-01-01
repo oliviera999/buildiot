@@ -143,7 +143,7 @@ souder: true
       </div>
       {% endfor %}
 
-      <div class="lots">
+      <div class="lots" :class="garde ? 'garde' : ''">
         <template x-for="lot in lotsRestants(etape)" :key="lot.cle">
           <article class="lot" :class="{ 'unitaire': lot.unitaire, 'polarise': d.pieces[lot.refs[0]].p, 'alim': lot.refs.some(r => estAlim(r)) }">
             <div class="lot-tete">

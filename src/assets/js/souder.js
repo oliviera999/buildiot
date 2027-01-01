@@ -18,6 +18,10 @@ document.addEventListener('alpine:init', () => {
     alerteSync: '', // envoi refusé que l'élève peut régler (avancement.js)
     minuteur: null,
     detail: {},
+    // Garde contre le double appui : après une pose, le lot suivant remonte sous le doigt. Pendant
+    // 400 ms, la liste ne reçoit plus les appuis (voir .lots.garde) et poser() ne fait rien.
+    garde: false,
+    gardeMinuteur: null,
     stockageOk: true,
     // Olu (habillage) : petite bulle brève après un lot posé, message « étape finie ».
     bulle: '',
@@ -265,7 +269,10 @@ document.addEventListener('alpine:init', () => {
     },
     poser(refs) {
       const nouvelles = refs.filter((r) => this.enAttente(r));
-      if (!nouvelles.length) return;
+      if (!nouvelles.length || this.garde) return;
+      this.garde = true;
+      clearTimeout(this.gardeMinuteur);
+      this.gardeMinuteur = setTimeout(() => (this.garde = false), 400);
       this.etat.posees.push(...nouvelles);
       this.sauver();
       this.noter(`${this.plage(nouvelles)} : posée${nouvelles.length > 1 ? 's' : ''}`, { type: 'poser', refs: nouvelles, etape: this.etape });
