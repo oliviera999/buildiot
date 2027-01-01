@@ -3,8 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{#- Variables de front matter facultatives : « description » (sinon le texte général du site)
+   et « robots » (par exemple noindex pour une page qui ne doit pas sortir dans un moteur de recherche). -#}
+{%- set _description = description or 'Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).' %}
 <title>{{ titre }} · buildiot n³</title>
-<meta name="description" content="Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).">
+<meta name="description" content="{{ _description }}">
+{% if robots %}<meta name="robots" content="{{ robots }}">
+{% endif %}<meta name="theme-color" content="#008b74">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="buildiot n³">
+<meta property="og:title" content="{{ titre }} · buildiot n³">
+<meta property="og:description" content="{{ _description }}">
+<meta property="og:image" content="https://buildiot.olution.info/img/logos/n3-{{ guide or 'commun' }}.png">
 <link rel="icon" href="/img/logos/n3-{{ guide or 'commun' }}.png">
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/glossaire.css">
@@ -12,34 +22,32 @@
 <link rel="stylesheet" href="/css/imprimer.css" media="print">
 </head>
 <body data-guide="{{ guide or 'commun' }}">
+<a class="evitement" href="#contenu">Aller au contenu</a>
 <header class="entete">
   <div class="in">
     <a class="marque" href="/">
       <img src="/img/logos/n3-{{ guide or 'commun' }}.png" alt="Logo n³" width="36" height="39">
       <span><b>buildiot</b><span>Guides de soudure n3-universal</span></span>
     </a>
-    {# Accroche Explorer (chantier X) : lien actif seulement si une page d'URL /explorer/ existe, sinon « bientôt » sans lien. #}
-    {% set _explorer = [] %}{% for p in collections.all %}{% if p.url == '/explorer/' %}{% set _ = _explorer.push(1) %}{% endif %}{% endfor %}
     <nav aria-label="Modes">
       <a href="/souder/" {% if mode == 'souder' %}aria-current="page"{% endif %}>Souder</a>
       <a href="/imprimer/" {% if mode == 'imprimer' %}aria-current="page"{% endif %}>Imprimer</a>
       <a href="/composants/" {% if mode == 'composants' %}aria-current="page"{% endif %}>Composants</a>
-      {% if _explorer.length %}<a href="/explorer/" {% if mode == 'explorer' %}aria-current="page"{% endif %}>Explorer</a>
-      {% else %}<span class="nav-bientot" aria-disabled="true">Explorer <small>bientôt</small></span>{% endif %}
+      <a href="/explorer/" {% if mode == 'explorer' %}aria-current="page"{% endif %}>Explorer</a>
       <a href="/glossaire/" {% if mode == 'glossaire' %}aria-current="page"{% endif %}>Glossaire</a>
     </nav>
-    {# Accroche J4 : bouton de connexion ForêtMap, fourni par src/_includes/connexion.njk quand il existe. #}
-    {% include "connexion.njk" ignore missing %}
+    {# Bouton de connexion ForêtMap (facultatif : masqué tant que l'API ne répond pas). #}
+    {% include "connexion.njk" %}
   </div>
 </header>
-<main class="page" id="contenu">
+<main class="page" id="contenu" tabindex="-1">
 {{ content | safe }}
 </main>
 <footer class="pied">
   <div class="in">
-    Carte n3-universal rev {{ modele.profils[0].revisionCarte | replace('kicad/n3-universal.kicad_pcb ', '') }} ·
+    Carte n3-universal rev {{ modele.profils[0].revisionCarte | revision }} ·
     données <code>{{ modele.provenance.depot }}</code> @ {{ modele.provenance.commit | truncate(7, true, '') }} ({{ modele.provenance.date_commit | truncate(10, true, '') }}) ·
-    projet n³, lycée Lyautey.
+    projet n³, lycée Lyautey · <a href="/licences.txt">licences</a>.
     Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
   </div>
 </footer>

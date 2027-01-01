@@ -1,3 +1,5 @@
 # PDF des guides (scripts/pdf.py). Versions épinglées, comme dans package.json.
 weasyprint==70.0
+# brotli : sert à lire les polices WOFF2 du site (Cabin, Raleway). Sans lui, WeasyPrint prend une police de la
+# machine sans le dire (« npm run verifier » le signale). Pillow, utilisé par pdf.py pour les images, vient avec WeasyPrint.
 brotli==1.2.1

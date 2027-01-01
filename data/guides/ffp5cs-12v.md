@@ -116,7 +116,7 @@ Coche la case de chaque résistance dans les tableaux. Une résistance qui manqu
 | 100 kΩ (tolérant : 47–220 kΩ [estimé]) | R40 | 1 | Tient la grille de Q11 vers la masse : limite le courant de D9 | ☐ | ☐ |
 | 100 kΩ (tolérant : 47–470 kΩ [estimé]) | R57 | 1 | Tient la grille de Q12 (protection contre l'inversion) à la masse | ☐ | ☐ |
 
-Total : 2 + 6 + 1 + 1 + 1 + 3 + 1 + 3 + 1 + 2 + 6 + 1 + 1 + 1 + 1 + 1 + 2 + 1 + 1 = 36 résistances. [RELIRE OLIV] pour les rôles.
+Total : 2 + 6 + 1 + 1 + 1 + 3 + 1 + 3 + 1 + 2 + 6 + 1 + 1 + 1 + 1 + 1 + 2 + 1 + 1 = 36 résistances. [RELIRE OLIV : pour les rôles]
 
 **Pourquoi ces valeurs ?** La sonde du bus 12 V utilise le rapport 118 / 18 : un bus à 14,4 V (charge d'une AGM) donne environ 2,2 V sur l'entrée analogique [calculé]. La sonde est facultative : aucun firmware ne la lit aujourd'hui. [RELIRE OLIV]
 
@@ -162,7 +162,7 @@ Rôle : elle écrase une surtension brève sur le rail 5 V. Elle ne retient pas 
 
 **D8 — TVS 1.5KE18A** (grosse diode, sur le bus 12 V)
 
-Rôle : elle écrase les surtensions brusques du bus batterie. La carte attend une 1.5KE18A en boîtier DO-201 (une P6KE est trop fine pour l'empreinte). Il n'y a pas de 1.5KE15A locale : elle conduirait à 14,7 V, donc en pleine charge d'une AGM [d'après la note d'achat]. Ne la substitue pas. [RELIRE OLIV]
+Rôle : elle écrase les surtensions brusques du bus batterie. La carte attend une 1.5KE18A en boîtier DO-201 (une P6KE est trop fine pour l'empreinte). Il n'y a pas de 1.5KE15A locale : elle conduirait à 14,7 V, donc en pleine charge d'une AGM, d'après la note d'achat. Ne la substitue pas. [RELIRE OLIV]
 
 - ☐ J'ai lu « 1.5KE18A » sur la pièce (pas 1.5KE6.8A, qui se ressemble).
 - ☐ J'ai repéré la marque K de D8 sur la carte. [à vérifier]
@@ -227,7 +227,7 @@ Pour chaque condensateur :
 | C10 | 100 nF (tolérant : 100–470 nF [estimé]) | Filtre l'entrée analogique E (la cellule de lumière sur J12) | ☐ | ☐ |
 | C13 | 100 nF (tolérant : 100–470 nF [estimé]) | Filtre la mesure de la sonde du bus 12 V (ADC_VBAT) | ☐ | ☐ |
 
-Total : 4 condensateurs. [RELIRE OLIV] pour les rôles. C6 à C9 ne sont pas posés.
+Total : 4 condensateurs. [RELIRE OLIV : pour les rôles] C6 à C9 ne sont pas posés.
 
 **Pourquoi 100 nF ?** C'est la valeur habituelle d'un découplage ou d'un filtre sur une entrée analogique. Aucun calcul spécifique n'est noté dans le dépôt. [RELIRE OLIV]
 
@@ -250,7 +250,7 @@ Pour chaque embase :
 - ☐ J'ai coupé la bonne longueur (2 ou 3 broches).
 - ☐ Je l'ai enfichée, la partie longue des broches côté cuivre.
 - ☐ J'ai soudé une seule broche.
-- ☐ J'ai vérifié qu'elle est droite et plaquée. Sinon, je rechauffe cette broche et je la redresse.
+- ☐ J'ai vérifié qu'elle est droite et plaquée. Sinon, je réchauffe cette broche et je la redresse.
 - ☐ J'ai soudé les autres broches.
 
 | Réf. | Broches | Rôle | Posée | Pas encore reçue |
@@ -365,7 +365,7 @@ Pour chaque bornier :
 - ☐ J'ai tourné le trou des fils vers le bord de la carte. [à vérifier sur la carte réelle]
 - ☐ Je l'ai enfiché à fond.
 - ☐ J'ai soudé les deux plots des extrémités.
-- ☐ J'ai vérifié qu'il est plaqué à plat. Sinon, je rechauffe un plot et j'appuie.
+- ☐ J'ai vérifié qu'il est plaqué à plat. Sinon, je réchauffe un plot et j'appuie.
 - ☐ J'ai soudé les plots restants.
 - ☐ J'ai vérifié les soudures.
 
@@ -386,7 +386,7 @@ Pour chaque bornier :
 | J25 | 2 | VBAT+, GND | la sonde du bus 12 V (facultative) | ☐ | ☐ |
 | J39 à J44 | 3 chacun | GND, +5V, S | les modules relais K1 à K6 (K1 pompe aquarium, K2 pompe réservoir, K3 chauffage, K4 lumière, K5 et K6 en option) | ☐ | ☐ |
 
-Total : 8 + 8 + 3 = 19 borniers (8 à 2 plots, 8 à 3 plots, 3 à 4 plots). [RELIRE OLIV] pour les rôles. Sur la carte, les trois bornes des canaux sont sérigraphiées S / +5V / GND vu du bord haut.
+Total : 8 + 8 + 3 = 19 borniers (8 à 2 plots, 8 à 3 plots, 3 à 4 plots). [RELIRE OLIV : pour les rôles] Sur la carte, les trois bornes des canaux sont sérigraphiées S / +5V / GND vu du bord haut.
 
 **Les modules relais.** La carte ne pilote que des modules **actifs à l'état haut** (type KY-019). La charge d'une pompe 12 V se branche entre COM et NO. Chaque pompe a sa diode de roue libre côté pompe. Fais l'essai sur table de la fiche MODULES_RELAIS §8 avant de brancher un module. [à vérifier : essai pas encore fait]
 
@@ -394,7 +394,7 @@ Total : 8 + 8 + 3 = 19 borniers (8 à 2 plots, 8 à 3 plots, 3 à 4 plots). [REL
 
 ## Étape 6 : Q7, Q11, Q12 et U1 (boîtiers TO-220)
 
-[RELIRE POLARITÉ — OPUS] Toute cette étape. Lis d'abord la section 5.3 du Guide commun.
+[RELIRE POLARITÉ — OPUS : toute cette étape] Lis d'abord la section 5.3 du Guide commun.
 
 Quatre pièces de même forme (un petit bloc noir avec une languette métallique) : trois MOSFET IRF4905 (Q7, Q11 et Q12) et un régulateur LD1117V33 (U1). Elles se ressemblent. Lis le texte imprimé sur chaque pièce avant de la poser.
 
@@ -415,7 +415,7 @@ Pour chaque pièce :
 
 | Réf. | Pièce à lire sur le boîtier | Ordre des pattes sur la carte (1, 2, 3) | Rôle en une phrase | Posée | Pas encore reçue |
 |---|---|---|---|---|---|
-| Q7 | IRF4905 | G, D, S | Interrupteur du rail capteurs et servos. Avec JP1 fermé, il reste fermé en permanence. | ☐ | ☐ |
+| Q7 | IRF4905 | G, D, S | Interrupteur du rail capteurs et servos. Avec JP1 fermé, il est contourné : le rail reste alimenté en permanence. | ☐ | ☐ |
 | Q11 | IRF4905 | G, D (entrée), S (sortie) | Protège le bus 12 V : si la batterie est branchée à l'envers, rien ne passe [simulé] | ☐ | ☐ |
 | Q12 | IRF4905 | G, D, S | Protège l'entrée 5 V : si la source est branchée à l'envers, rien ne passe [simulé] | ☐ | ☐ |
 | U1 | LD1117V33 | GND, OUT, IN (ce n'est pas un 78xx) | Régulateur 3,3 V du rail capteurs | ☐ | ☐ |
@@ -430,7 +430,7 @@ Q7, Q11 et Q12 portent le même texte, mais ils ne se posent pas au même endroi
 
 ## Étape 7 : condensateurs électrolytiques
 
-[RELIRE POLARITÉ — OPUS] Toute cette étape. Lis d'abord la section 5.2 du Guide commun.
+[RELIRE POLARITÉ — OPUS : toute cette étape] Lis d'abord la section 5.2 du Guide commun.
 
 Six cylindres. Ce sont les pièces les plus hautes de la carte, d'où leur place ici. Un électrolytique a un + et un −.
 
@@ -508,9 +508,9 @@ Les capuchons se posent maintenant, d'après le tableau de l'ouverture.
 | JP20 | fermé (1-2) | ☐ | ☐ |
 | JP5 à JP10, JP16 à JP19, JP21, JP22 | aucun cavalier | ☐ j'ai vérifié | — |
 
-Six capuchons. Garde-en deux de rechange. [RELIRE POLARITÉ — OPUS] pour JP1, JP12 et JP22.
+Six capuchons. Gardes-en deux de rechange. [RELIRE POLARITÉ — OPUS : pour JP1, JP12 et JP22]
 
-- ☐ J'ai vérifié chaque cavalier avec la section 5 du Guide commun et le tableau de l'ouverture.
+- ☐ J'ai vérifié chaque cavalier avec le contrôle C5 du Guide commun et le tableau de l'ouverture.
 - ☐ JP22 reste sans cavalier (le buck est réglé à 5,2 V).
 - ☐ JP5 à JP10 restent sans cavalier : un cavalier ici force un relais, donc une pompe, une lumière ou un chauffage.
 
@@ -527,7 +527,7 @@ Six trous M3 aux coins et sur les bords. Chaque trou reçoit une vis M3 et une e
 
 ## Contrôles avant mise sous tension, version ffp5cs 12 V
 
-Les contrôles C1 à C9 sont décrits dans la section 7 du Guide commun. Fais-les dans l'ordre. Voici ce qui change pour ffp5cs 12 V. [RELIRE POLARITÉ — OPUS] pour C2, C3, C4, C5 et C7.
+Les contrôles C1 à C9 sont décrits dans la section 7 du Guide commun. Fais-les dans l'ordre. Voici ce qui change pour ffp5cs 12 V. [RELIRE POLARITÉ — OPUS : pour C2, C3, C4, C5 et C7]
 
 :::olu grave
 Consigne : la carte reste débranchée de la batterie tant que C1 à C9 ne sont pas cochés et que la page « À reprendre » ne contient aucune pièce qui touche à l'alimentation. Un adulte branche la batterie. Dans l'ordre : C1 à C7 carte débranchée, puis C8 et C9 carte branchée par un adulte, sous sa surveillance.
@@ -540,7 +540,7 @@ Consigne : la carte reste débranchée de la batterie tant que C1 à C9 ne sont 
 | C4. Pièces à trois pattes | Q7, Q11 et Q12 portent « IRF4905 » ; U1 porte « LD1117 » ; Q8 porte « BC337 ». |
 | C5. Cavaliers | JP1, JP13, JP14, JP15, JP20 fermés ; JP12 en 1-2 ; JP5 à JP10, JP16 à JP19, JP21, JP22 sans cavalier. |
 | C6. Pas de court-circuit | Mesure aussi entre J26-1 et J26-2 (le bus 12 V), en plus des rails 5 V et 3,3 V. [à vérifier : seuils à relever sur la première carte] |
-| C7. La source | Batterie : polarité lue au multimètre, fusible lame en place, avant le branchement sur J26. Buck : réglé à 5,2 V au multimètre, sortie débranchée de J37. [RELIRE OLIV] [à vérifier avec ta batterie et ton buck réels] |
+| C7. Polarité et tension | Batterie : polarité lue au multimètre, fusible lame en place, avant le branchement sur J26. Buck : réglé à 5,2 V au multimètre, sortie débranchée de J37. [RELIRE OLIV] [à vérifier avec ta batterie et ton buck réels] |
 | C8. Sans DevKit | TP2 (+5V) est légèrement en dessous de 5,2 V. JP1 étant fermé, TP3 (+3V3_SW) est alimenté par U1 : il doit lire environ 3,3 V. [à vérifier : non simulé pour ffp5cs] |
 | C9. Avec le DevKit | TP2 ≈ 5,1 V et TP4 ≈ 3,30 V [simulé, source à 5,2 V, JP22 ôté]. L'USB en même temps est permis (JP22 sans cavalier). |
 
@@ -602,5 +602,8 @@ Tout ce qui reste est sur cette page. Une ligne à la fois : quand elle est pos�
 | Vis et entretoises M3 (H1 à H4, H6, H7) | 8 | non | ☐ | ☐ |
 
 La liste des pièces qui touchent à l'alimentation est celle du Guide commun, section 8, validée par Oliv le 07/12/2026. Pour ffp5cs 12 V s'y ajoutent Q11, D8, D9, R40, C5, J26, J36 et J37 (le bus 12 V), selon la liste du Guide commun.
+
+- ☐ Une ligne **oui** reste non posée : je ne branche pas.
+- ☐ Toutes les lignes **oui** sont posées : je passe aux contrôles C1 à C9.
 
 ![À reprendre : emplacements restés vides, repérés en pointillé](etape-1-a-reprendre.png)

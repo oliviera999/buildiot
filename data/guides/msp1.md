@@ -26,7 +26,7 @@ Une station météo qui dort presque tout le temps et se réveille pour mesurer.
 | Mesure de la cellule | J25, R38, R58, R39, R49, C13, D11, JP12 | — |
 | Capteurs | J10, J11, J12, J13, J21, J29, J30, J31 à J34, R23, R24, R25, R26, R43 à R47, R50 à R54, C3, C4, C6 à C10 | R27 (LDR de la serre), J14, J22, J28 |
 | Rail et service | J17, J18, J19, J20, TP1 à TP4 | — |
-| Relais, sondes HC-SR04, 12 V | rien | J39 à J44, JP5 à JP10, R1 à R8, R28, R29, R31, R32, J7 à J9, R14 à R19, J26, J36, J37, Q11, D8, D9, LED5, R13 |
+| Relais, sondes HC-SR04, 12 V | rien | J39 à J44, JP5 à JP10, R1 à R8, R28, R29, R31, R32, J7 à J9, R14 à R19, J26, J36, J37, Q11, D8, D9, R40, C5, LED5, R13 |
 
 msp1 n'a aucun relais. Les six canaux de commande de la carte restent vides. [RELIRE OLIV]
 
@@ -95,7 +95,7 @@ Coche la case de chaque résistance dans les tableaux. Une résistance qui manqu
 | 100 kΩ (précis : 100 kΩ ±1 % conseillé [calculé]) | R38, R58 | 2 | Diviseur 100 k / 100 k : la tension de la cellule 4,2 V devient 2,10 V pour l'ADC [calculé] | ☐ | ☐ |
 | 100 kΩ (tolérant : 47–470 kΩ [estimé]) | R57 | 1 | Tient la grille de Q12 (protection contre l'inversion) à la masse | ☐ | ☐ |
 
-Total : 2 + 7 + 3 + 7 + 1 + 4 = 24 résistances. [RELIRE OLIV] pour les rôles.
+Total : 2 + 7 + 3 + 7 + 1 + 4 = 24 résistances. [RELIRE OLIV : pour les rôles]
 
 **Pourquoi ces valeurs ?** Les valeurs banales (1 kΩ en série, 4,7 kΩ et 10 kΩ en rappel) sont des usages courants. Une valeur compte vraiment : le diviseur R38 / R58, parce que l'entrée analogique de l'ESP32 ne doit pas voir plus de 3,3 V. La cellule monte à 4,2 V, le diviseur la ramène à la moitié. [RELIRE OLIV]
 
@@ -179,7 +179,7 @@ Pour chaque condensateur :
 | C10 | 100 nF (tolérant : 100–470 nF [estimé]) | Filtre l'entrée analogique E (module d'humidité du sol) | ☐ | ☐ |
 | C13 | 100 nF (tolérant : 100–470 nF [estimé]) | Filtre la mesure de la cellule (ADC_VBAT) | ☐ | ☐ |
 
-Total : 1 + 1 + 4 + 1 + 1 = 8 condensateurs. [RELIRE OLIV] pour les rôles.
+Total : 1 + 1 + 4 + 1 + 1 = 8 condensateurs. [RELIRE OLIV : pour les rôles]
 
 **Pourquoi 100 nF ?** C'est la valeur habituelle d'un découplage ou d'un filtre sur une entrée analogique. Aucun calcul spécifique n'est noté dans le dépôt. [RELIRE OLIV]
 
@@ -202,7 +202,7 @@ Pour chaque embase :
 - ☐ J'ai coupé la bonne longueur (2 ou 3 broches).
 - ☐ Je l'ai enfichée, la partie longue des broches côté cuivre.
 - ☐ J'ai soudé une seule broche.
-- ☐ J'ai vérifié qu'elle est droite et plaquée. Sinon, je rechauffe cette broche et je la redresse.
+- ☐ J'ai vérifié qu'elle est droite et plaquée. Sinon, je réchauffe cette broche et je la redresse.
 - ☐ J'ai soudé les autres broches.
 
 | Réf. | Broches | Rôle | Posée | Pas encore reçue |
@@ -211,9 +211,9 @@ Pour chaque embase :
 | JP12 | 3 | Choisit le diviseur de la mesure de cellule (2-3 = 100 k sur msp1) | ☐ | ☐ |
 | JP13, JP14, JP15 | 2 chacune | Ponts d'écho des sondes HC-SR04 (sans objet sur msp1, sans cavalier) | ☐ | ☐ |
 | JP16, JP17, JP18, JP19 | 2 chacune | Branchent les bas de pont des LDR du tracker (fermés sur msp1) | ☐ | ☐ |
-| JP20 | 2 | Bas de pont du LDR de la serre (sans objet sur msp1, sans cavalier) | ☐ | ☐ |
+| JP20 | 2 | Bas de pont de la LDR de la serre (sans objet sur msp1, sans cavalier) | ☐ | ☐ |
 | JP21 | 2 | Rappel du DHT extérieur (fermé sur msp1) | ☐ | ☐ |
-| JP22 | 2 | Court-circuite la diode D5 (sans cavalier sur msp1) **Touche à l'alimentation.** | ☐ | ☐ |
+| JP22 | 2 | Court-circuite la diode D5 (sans cavalier sur msp1). **Touche à l'alimentation.** | ☐ | ☐ |
 
 JP1 touche aussi à l'alimentation. Les embases JP13, JP14, JP15 et JP20 se soudent même si tu ne poses pas de cavalier : la carte reste la même pour tous les profils.
 
@@ -299,7 +299,7 @@ Pour chaque bornier :
 - ☐ J'ai tourné le trou des fils vers le bord de la carte. [à vérifier sur la carte réelle]
 - ☐ Je l'ai enfiché à fond.
 - ☐ J'ai soudé les deux plots des extrémités.
-- ☐ J'ai vérifié qu'il est plaqué à plat. Sinon, je rechauffe un plot et j'appuie.
+- ☐ J'ai vérifié qu'il est plaqué à plat. Sinon, je réchauffe un plot et j'appuie.
 - ☐ J'ai soudé les plots restants.
 - ☐ J'ai vérifié les soudures.
 
@@ -316,13 +316,13 @@ Pour chaque bornier :
 | J30 | 3 | 3V3_SW, DATA, GND | le DHT extérieur | ☐ | ☐ |
 | J31, J32, J33, J34 | 3 chacun | 3V3_SW, SIG, GND | les quatre LDR du tracker | ☐ | ☐ |
 
-[RELIRE OLIV] pour les rôles. J1 est le seul bornier qui touche à l'alimentation. J25 : il ne doit jamais recevoir le panneau (voir l'ouverture).
+[RELIRE OLIV : pour les rôles] J1 est le seul bornier qui touche à l'alimentation. J25 : il ne doit jamais recevoir le panneau (voir l'ouverture).
 
 ![Étape 5 : borniers à vis](etape-5-borniers.png)
 
 ## Étape 6 : Q7, Q12 et U1 (boîtiers TO-220)
 
-[RELIRE POLARITÉ — OPUS] Toute cette étape. Lis d'abord la section 5.3 du Guide commun.
+[RELIRE POLARITÉ — OPUS : toute cette étape] Lis d'abord la section 5.3 du Guide commun.
 
 Trois pièces de même forme (un petit bloc noir avec une languette métallique) : deux MOSFET IRF4905 (Q7 et Q12) et un régulateur LD1117V33 (U1). **Elles se ressemblent. Lis le texte imprimé sur chaque pièce avant de la poser.**
 
@@ -357,7 +357,7 @@ Q7 et Q12 portent le même texte, mais ils ne se posent pas au même endroit. Re
 
 ## Étape 7 : condensateurs électrolytiques
 
-[RELIRE POLARITÉ — OPUS] Toute cette étape. Lis d'abord la section 5.2 du Guide commun.
+[RELIRE POLARITÉ — OPUS : toute cette étape] Lis d'abord la section 5.2 du Guide commun.
 
 Cinq petits cylindres. Ce sont les pièces les plus hautes de la carte, d'où leur place ici. Un électrolytique a un + et un −.
 
@@ -377,13 +377,13 @@ Pour chaque condensateur :
 - ☐ J'ai vérifié les soudures.
 - ☐ Pas encore reçu, je reviens plus tard. **Ces pièces touchent à l'alimentation, sauf C2.**
 
-[ATTENTION à vérifier avec tes pièces réelles] L'écart entre les trous de C2 et de C14 est de 3,5 mm sur la carte. Un cylindre plus petit a parfois des pattes plus proches. S'il ne rentre pas, écarte doucement les pattes avec la pince plate, sans forcer. Si c'est impossible, ne force pas : note-le et dis-le.
+[ATTENTION à vérifier avec tes pièces réelles] L'écart entre les trous de C2 et de C14 est de 3,5 mm sur la carte (empreinte pour un cylindre de 8 mm de diamètre). Un cylindre plus petit a parfois des pattes plus proches. S'il ne rentre pas, écarte doucement les pattes avec la pince plate, sans forcer. Si c'est impossible, ne force pas : note-le et dis-le. [à vérifier]
 
 | Réf. | Valeur et tension | Rôle en une phrase | Posé | Pas encore reçu |
 |---|---|---|---|---|
 | C11 | 10 µF / 25 V (tolérant : 10–100 µF [estimé]) | Entrée du régulateur 3,3 V U1 | ☐ | ☐ |
 | C12 | 100 µF / 16 V (tolérant : 22–470 µF, ≥ 10 µF imposé [estimé]) | Sortie du régulateur U1 : un LD1117 exige au moins 10 µF en électrolytique pour rester stable | ☐ | ☐ |
-| C2 | **100 µF / 16 V** (précis : 100 µF, ne pas augmenter [simulé]) | Réservoir des servos du tracker. La sérigraphie de la carte indique « 470u/16V » : sur msp1, tu poses un 100 µF / 16 V [signalé par la session des visuels 3D, 07/12/2026] | ☐ | ☐ |
+| C2 | **100 µF / 16 V** (précis : 100 µF, ne pas augmenter [simulé]) | Réservoir des servos du tracker. La sérigraphie de la carte indique « 470u/16V » : sur msp1, tu poses un 100 µF / 16 V [RELIRE — signalé par la session des visuels 3D, 07/12/2026] | ☐ | ☐ |
 | C14 | 220 µF / 16 V (tolérant : 100–470 µF [estimé]) | Tient le DevKit pendant les creux du rail 5 V, à la fermeture de Q7 [simulé] | ☐ | ☐ |
 | C1 | 1000 µF / 16 V (tolérant : 470–1000 µF [estimé]) | Réservoir du rail 5 V (le plus haut) | ☐ | ☐ |
 
@@ -416,7 +416,7 @@ Deux barrettes femelles de 19 broches. Le DevKit s'enfiche dedans ; il n'est **j
 - ☐ J'ai soudé une broche de chaque support, puis vérifié qu'ils sont droits et plaqués.
 - ☐ J'ai soudé les autres broches (38 en tout).
 - ☐ J'ai vérifié les soudures.
-- ☐ Pas encore reçue, je reviens plus tard.
+- ☐ Pas encore reçus, je reviens plus tard.
 
 Méthode possible pour aligner les deux supports : les enfiler sur les broches du DevKit, poser l'ensemble sur la carte, souder une broche de chaque support, puis retirer le DevKit pour finir. [à vérifier par Oliv] Ne chauffe jamais le DevKit lui-même.
 
@@ -437,9 +437,9 @@ Les capuchons se posent maintenant, d'après le tableau de l'ouverture.
 | JP21 | fermé (1-2) | ☐ | ☐ |
 | JP13, JP14, JP15, JP20, JP22 | **aucun cavalier** | ☐ j'ai vérifié | — |
 
-Sept capuchons. Garde-en deux de rechange. [RELIRE POLARITÉ — OPUS] pour JP1, JP12 et JP22.
+Sept capuchons. Gardes-en deux de rechange. [RELIRE POLARITÉ — OPUS : pour JP1, JP12 et JP22]
 
-- ☐ J'ai vérifié chaque cavalier avec la section 5 du Guide commun et le tableau de l'ouverture.
+- ☐ J'ai vérifié chaque cavalier avec le contrôle C5 du Guide commun et le tableau de l'ouverture.
 - ☐ **JP22 reste sans cavalier.**
 
 ### Les entretoises
@@ -453,7 +453,7 @@ Six trous M3 aux coins et sur les bords. Chaque trou reçoit une vis M3 et une e
 
 ## Contrôles avant mise sous tension, version msp1
 
-Les contrôles C1 à C9 sont décrits dans la section 7 du **Guide commun**. Fais-les dans l'ordre. Voici ce qui change pour msp1. [RELIRE POLARITÉ — OPUS] pour C2, C3, C4, C5 et C7.
+Les contrôles C1 à C9 sont décrits dans la section 7 du **Guide commun**. Fais-les dans l'ordre. Voici ce qui change pour msp1. [RELIRE POLARITÉ — OPUS : pour C2, C3, C4, C5 et C7]
 
 :::olu grave
 Consigne : la carte reste débranchée tant que C1 à C9 ne sont pas cochés et que la page « À reprendre » ne contient aucune pièce qui touche à l'alimentation. Dans l'ordre : C1 à C7 carte débranchée, puis C8 et C9 carte branchée, sous la surveillance d'un adulte.
@@ -465,8 +465,8 @@ Consigne : la carte reste débranchée tant que C1 à C9 ne sont pas cochés et 
 | C3. Sens des électrolytiques | C1, C2, C11, C12, C14 (cinq condensateurs). C5 n'est pas posé. |
 | C4. Pièces à trois pattes | Q7 et Q12 portent « IRF4905 » ; U1 porte « LD1117 » ; Q8 porte « BC337 ». Q11 n'est pas posé. |
 | C5. Cavaliers | JP1 en 2-3, JP12 en 2-3, JP16 à JP19 et JP21 fermés, **JP22 sans cavalier**. |
-| C7. La source | Le boost est réglé à **5,2 V** au multimètre, **hors de la carte**, avant d'être branché sur J1. [RELIRE OLIV] |
-| C8. Sans DevKit | TP2 (+5V) est légèrement en dessous de 5,2 V. TP3 (+3V3_SW) lit **0 V** : JP1 est parké en 2-3 et le GPIO13 est absent, donc le rail capteurs est coupé [simulé]. |
+| C7. Polarité et tension | Le boost est réglé à **5,2 V** au multimètre, **hors de la carte**, avant d'être branché sur J1. [RELIRE OLIV] |
+| C8. Sans DevKit | TP2 (+5V) est légèrement en dessous de 5,2 V. TP3 (+3V3_SW) lit **0 V** : JP1 est parqué en 2-3 et le GPIO13 est absent, donc le rail capteurs est coupé [simulé]. |
 | C9. Avec le DevKit | TP2 ≈ 5,1 V et TP4 ≈ 3,30 V [simulé]. Branche aussi le câble USB du DevKit : c'est permis, JP22 étant sans cavalier [simulé]. |
 
 **Un test de plus, à faire une fois, après C9.** Débranche la source, laisse l'USB branché : le DevKit doit rester allumé et TP2 doit tomber à 0 V. [à vérifier sur la première carte, MODULES_RELAIS.md]

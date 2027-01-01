@@ -1,0 +1,149 @@
+# Alternatives des pièces qui ne sont ni des résistances ni des condensateurs (diodes, transistors,
+# régulateur, LED, connecteurs, DevKit). Lu par lib/tolerances.mjs ; affiché dans « Alternatives »
+# (mode Souder, fiches, Composants, Explorer). Pour les résistances et les condensateurs, rien à écrire
+# ici : leurs alternatives se calculent à partir de la plage des données de la carte.
+#
+# Clé : la valeur de la pièce dans les données de la carte (champ `valeur` de etapes.json).
+#   etiquette : étiquette de preuve de toute l'entrée, affichée à la fin du texte. Obligatoire.
+#               [estimé]     : repli écrit dans le dépôt de la carte, mais pas essayé sur la carte ;
+#                              le site ajoute alors la source (`source_estime`) ;
+#               [à vérifier] : connaissance générale, pas tirée du dépôt de la carte (aucune source citée).
+#   liste     : pièces de remplacement. `niveau` vaut bonne (équivalente), correcte (avec la réserve
+#               écrite dans `detail`), limite (à défaut) ou à éviter (déconseillée).
+#   note      : remarque d'ensemble, facultative.
+# Un chiffre d'une autre nature que l'étiquette de l'entrée garde sa propre étiquette dans le texte
+# (exemple : « [mesuré] » dans l'entrée du DevKit). Rien d'inventé : ne pas ajouter de chiffre sans source.
+# Contrôle : scripts/controles/fiches.mjs (forme, étiquette, pas de source citée pour [à vérifier]).
+
+# Source des entrées [estimé] : n3_firmwires, hardware/n3-universal/COMMANDE.md et achats/prix.py
+# (replis et pièces refusées).
+source_estime: d'après COMMANDE.md et achats/prix.py de la carte
+
+pieces:
+  1N5822:
+    etiquette: '[estimé]'
+    liste:
+      - piece: SR360 ou SB340
+        niveau: bonne
+        detail: Schottky 3 A, même boîtier DO-201
+      - piece: 1N4007
+        niveau: à éviter
+        detail: chute de 0,8 V trop forte
+      - piece: 1N5819
+        niveau: à éviter
+        detail: 1 A seulement
+    note: une Schottky 3 A 40 V convient
+  1.5KE6.8A:
+    etiquette: '[estimé]'
+    liste:
+      # En attente de décision (ETAT.md) : le dépôt de la carte l'accepte à un endroit (COMMANDE.md)
+      # et la refuse à deux autres (description de la BOM, audit d'août 2026 : pattes trop fines pour les trous).
+      - piece: P6KE6.8A
+        niveau: limite
+        detail: 'en attente de décision : boîtier DO-15, pattes de 0,8 mm plus fines que les trous de la carte'
+    note: 'la 1.5KE6.8A est parfois en rupture : commander tôt'
+  1.5KE18A:
+    etiquette: '[estimé]'
+    liste:
+      # Même question que pour la P6KE6.8A ; le guide ffp5cs 12 V dit de ne pas la substituer.
+      - piece: P6KE18A
+        niveau: limite
+        detail: 'en attente de décision : boîtier DO-15, pattes plus fines que les trous de la carte ; le guide dit de ne pas la substituer'
+      - piece: TVS 15 V
+        niveau: à éviter
+        detail: ne remplace pas la 18 V
+  1N4744A:
+    etiquette: '[à vérifier]'
+    liste:
+      - piece: 1N4744 (sans A)
+        niveau: correcte
+        detail: même zener 15 V 1 W, tolérance plus large
+      - piece: autre zener 15 V 1 W DO-41
+        niveau: correcte
+  BAT85:
+    etiquette: '[estimé]'
+    liste:
+      - piece: BAT42 (DO-35)
+        niveau: bonne
+        detail: se pose sur les trous
+      - piece: BAT43W (SOD-123, CMS)
+        niveau: correcte
+        detail: se pose sur les pastilles centrales de l'empreinte
+    note: le BAT85 traversant est épuisé chez le fournisseur du colis
+  IRF4905:
+    etiquette: '[estimé]'
+    liste:
+      - piece: IRF9540N
+        niveau: limite
+        detail: 'résistance à l''état passant plus élevée : plus de chute de tension'
+    note: 'pièce spéciale : pas de repli équivalent'
+  BC337-40:
+    etiquette: '[estimé]'
+    liste:
+      - piece: autre BC337 (-16, -25)
+        niveau: bonne
+        detail: brochage C-B-E identique
+    note: tout BC337 convient
+  LD1117V33:
+    etiquette: '[estimé]'
+    liste:
+      - piece: LM1117T-3.3 (TO-220)
+        niveau: bonne
+        detail: même brochage
+    note: pas de version CMS (SOT-223)
+  verte:
+    etiquette: '[à vérifier]'
+    liste:
+      - piece: LED 5 mm d'une autre couleur
+        niveau: correcte
+        detail: luminosité différente avec la même résistance R13
+  Bornier_5.08:
+    etiquette: '[estimé]'
+    liste:
+      - piece: bornier à vis KF301 (2 ou 3 plots) ou KF128 (4 plots)
+        niveau: correcte
+        detail: 'annoncé au pas de 5,0 mm, il se monte sur les trous au pas de 5,08 mm ; sur 4 plots l''écart cumulé atteint 0,24 mm : présente le bornier avant de souder'
+  Header servo:
+    etiquette: '[à vérifier]'
+    liste:
+      - piece: barrette mâle sécable 2,54 mm coupée à la longueur
+        niveau: bonne
+  Header service:
+    etiquette: '[à vérifier]'
+    liste:
+      - piece: barrette mâle sécable 2,54 mm coupée à la longueur
+        niveau: bonne
+  Header alim:
+    etiquette: '[à vérifier]'
+    liste:
+      - piece: barrette mâle sécable 2,54 mm coupée à la longueur
+        niveau: bonne
+  Support OLED:
+    etiquette: '[à vérifier]'
+    liste:
+      - piece: barrette femelle sécable 2,54 mm coupée à la longueur
+        niveau: bonne
+  Support I2C libre:
+    etiquette: '[à vérifier]'
+    liste:
+      - piece: barrette femelle sécable 2,54 mm coupée à la longueur
+        niveau: bonne
+  Support I2C ext:
+    etiquette: '[à vérifier]'
+    liste:
+      - piece: barrette femelle sécable 2,54 mm coupée à la longueur
+        niveau: bonne
+  ESP32 DevKitC 38 broches:
+    etiquette: '[à vérifier]'
+    liste:
+      - piece: clone de DevKitC 38 broches
+        niveau: correcte
+        detail: 'même brochage attendu ; en veille profonde, 9 à 15 mA selon les clones, mesurés sur des DevKit V1 30 broches [mesuré] : à remesurer sur le 38 broches'
+      - piece: DevKit 30 broches
+        niveau: à éviter
+        detail: autre brochage
+
+# Valeurs qui commencent par ce texte (« Jumper BYPASS », « Jumper profil »…) : mêmes alternatives
+# que la pièce nommée à droite.
+debuts:
+  'Jumper ': Header service

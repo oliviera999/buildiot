@@ -24,7 +24,7 @@
 - id: v5-2
   terme: 5,2 V (réglage de la source)
   lier: ["5,2 V"]
-  aussi: [5,2 V]
+  aussi: ["5,2 V"]
   prio: 1
   court: "La tension à laquelle on règle le boost (msp1) ou le buck (ffp5cs 12 V) avant de le brancher : un peu plus que 5 V pour compenser la chute de la diode D5."
   pourquoi: "Se règle au multimètre, hors de la carte. Brancher un module non réglé peut envoyer une tension trop forte au DevKit."
@@ -34,7 +34,7 @@
 - id: rail-3v3-sw
   terme: +3V3_SW, +3V3 (3,3 V)
   lier: ["+3V3_SW", "+3V3"]
-  aussi: [+3V3_SW, +3V3, 3V3, 3,3 V commuté]
+  aussi: ["+3V3_SW", "+3V3", "3V3", "3,3 V commuté"]
   prio: 1
   court: "+3V3_SW est le 3,3 V « commuté » des capteurs, fabriqué par U1 : il peut être coupé pendant le sommeil. +3V3 (TP4) est le 3,3 V propre du DevKit, toujours présent quand il est enfiché."
   pourquoi: "Sur msp1 et n3pp, JP1 parqué en 2-3 laisse Q7 couper ce rail : au contrôle C8 (sans DevKit), TP3 lit donc 0 V [simulé]. Ce n'est pas une panne. Sur ffp5cs, JP1 est fermé : le rail reste alimenté."
@@ -112,7 +112,7 @@
 - id: pile-18650
   terme: pile 18650 (cellule 1S)
   lier: ["pile 18650", "18650"]
-  aussi: [18650, cellule 1S, cellule]
+  aussi: ["18650", "cellule 1S", "cellule"]
   prio: 2
   court: "L'accumulateur rechargeable de msp1 : une seule cellule lithium. Sa tension monte à 4,2 V quand elle est pleine : c'est pourquoi sa mesure passe par un diviseur."
   nominal: ["4,2 V"]
@@ -150,6 +150,7 @@
 - id: panneau-solaire
   terme: panneau solaire
   lier: ["panneau solaire", "panneau"]
+  sauf: ["dans le panneau et sur la carte"]   # le panneau « Pièce choisie » de l'Explorer, pas le panneau solaire
   prio: 3
   court: "Le panneau qui recharge la pile (msp1) ou la batterie (ffp5cs 12 V). Il ne se branche jamais directement sur la carte."
   voir: [pile-18650, batterie-agm]

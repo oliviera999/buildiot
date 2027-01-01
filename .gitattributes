@@ -1,0 +1,15 @@
+# Fins de ligne : toujours LF dans le dépôt et dans la copie de travail, même sous Windows.
+# (Avec des fins de ligne CRLF, le découpage des guides et les empreintes de PROVENANCE.json ne tiennent plus.)
+* text=auto eol=lf
+
+# Fichiers binaires : jamais convertis, jamais comparés ligne à ligne.
+*.png binary
+*.webp binary
+*.jpg binary
+*.glb binary
+*.pdf binary
+*.woff2 binary
+
+# Données importées de n3_firmwires : leurs empreintes sont contrôlées octet par octet (PROVENANCE.json),
+# donc aucune conversion, même pour les fichiers de texte (etapes.json, boîtes, planche SVG).
+source/n3u/** -text

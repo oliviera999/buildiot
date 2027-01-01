@@ -1,0 +1,128 @@
+---
+layout: base.njk
+pagination:
+  data: cavaliers.profils
+  size: 1
+  alias: p
+permalink: "/cavaliers/{{ p.id }}/"
+eleventyComputed:
+  titre: "Cavaliers {{ p.nom }}"
+  description: "Les cavaliers de la carte {{ p.nom }} : où ils sont, dans quelle position, à quoi ils servent."
+  guide: "{{ p.id }}"
+mode: cavaliers
+---
+<link rel="stylesheet" href="/css/piece.css">
+<link rel="stylesheet" href="/css/cavaliers.css">
+<div class="cav" id="cavaliers" data-profil="{{ p.id }}">
+  <p class="fiche-fil cav-ecran"><a href="/cavaliers/">← Cavaliers des autres cartes</a> · <a href="/souder/{{ p.id }}/">Souder {{ p.nom }}</a></p>
+  <h1>Les cavaliers de {{ p.nom }}</h1>
+  <p class="cav-chapeau">Sur cette carte, <b>{{ p.nbEmbases }} embases</b> de cavaliers sont soudées et <b>{{ p.nbCapuchons }} capuchons</b> se posent. Le plan montre où ils sont ; le tableau dit dans quelle position et pourquoi.</p>
+  <p class="cav-actions cav-ecran" data-imprimer hidden><button type="button" class="btn">Imprimer cette page</button></p>
+
+  <section class="carnet cav-plan-bloc" aria-labelledby="cav-plan-titre">
+    <h2 id="cav-plan-titre">Où sont les cavaliers</h2>
+    <p class="cav-ecran">Carte vue de dessus, dans le même sens que les images du guide. Touche un cavalier : tu arrives sur sa ligne dans le tableau.</p>
+    <ul class="cav-legende" aria-label="Légende du plan">
+      <li><svg viewBox="0 0 26 12" width="39" height="18" aria-hidden="true"><rect class="cav-embase" x="1" y="2" width="24" height="8" rx="1.5"/><rect class="cav-capuchon" x="1" y="1" width="16.5" height="10" rx="2"/></svg> <span>capuchon posé, sur les deux broches écrites (1-2 ou 2-3)</span></li>
+      <li><svg viewBox="0 0 26 12" width="39" height="18" aria-hidden="true"><rect class="cav-embase" x="1" y="2" width="24" height="8" rx="1.5"/><circle class="cav-broche" cx="5" cy="6" r="1.6"/><circle class="cav-broche" cx="13" cy="6" r="1.6"/><circle class="cav-broche" cx="21" cy="6" r="1.6"/></svg> <span>embase sans capuchon</span></li>
+      {% if p.aDecider %}<li><svg viewBox="0 0 26 12" width="39" height="18" aria-hidden="true"><rect class="cav-embase cav-embase-a-decider" x="1" y="2" width="24" height="8" rx="1.5"/></svg> <span><b>?</b> à décider : lis sa ligne dans le tableau</span></li>{% endif %}
+      {% if p.aUn %}<li><b class="cav-legende-un">1</b> <span>côté de la broche 1 (embases à 3 broches)</span></li>{% endif %}
+      <li><svg viewBox="0 0 26 12" width="39" height="18" aria-hidden="true"><rect class="cav-piece" x="1" y="1" width="24" height="10" rx="1.5"/></svg> <span>les autres pièces posées, pour te repérer</span></li>
+    </ul>
+    <div class="cav-plan">
+      <svg class="cav-svg" viewBox="0 0 {{ p.carte.largeur }} {{ p.carte.hauteur }}" width="{{ p.carte.largeur }}" height="{{ p.carte.hauteur }}" role="group" aria-label="Plan de la carte {{ p.nom }} vue de dessus : {{ p.nbEmbases }} embases de cavaliers, {{ p.nbCapuchons }} capuchons posés. Chaque cavalier mène à sa ligne dans le tableau.">
+        <rect class="cav-carte" x="{{ p.carte.x }}" y="{{ p.carte.y }}" width="{{ p.carte.l }}" height="{{ p.carte.h }}" rx="1.5"/>
+        <g class="cav-pieces" aria-hidden="true">
+          {% for x in p.pieces %}<rect class="cav-piece" x="{{ x.x }}" y="{{ x.y }}" width="{{ x.l }}" height="{{ x.h }}" rx="0.6"/>
+          {% endfor %}
+          {% for x in p.pieces %}{% if x.nom %}<text class="cav-piece-nom" x="{{ x.tx }}" y="{{ x.ty }}">{{ x.ref }}</text>
+          {% endif %}{% endfor %}
+        </g>
+        {% for c in p.cavaliers %}{% if c.plan %}
+        <a class="cav-jp cav-{{ c.etat }}" id="plan-{{ c.ref }}" href="#cav-{{ c.ref }}" aria-label="{{ c.nom }}. Aller à sa ligne dans le tableau.">
+          <rect class="cav-cible" x="{{ c.plan.cible.x }}" y="{{ c.plan.cible.y }}" width="{{ c.plan.cible.l }}" height="{{ c.plan.cible.h }}" rx="2"/>
+          <rect class="cav-embase{% if c.etat == 'a-decider' %} cav-embase-a-decider{% endif %}" x="{{ c.plan.sym.x }}" y="{{ c.plan.sym.y }}" width="{{ c.plan.sym.l }}" height="{{ c.plan.sym.h }}" rx="0.9"/>
+          {% for b in c.plan.broches %}<circle class="cav-broche" cx="{{ b.x }}" cy="{{ b.y }}" r="0.85"/>{% endfor %}
+          {% if c.plan.capuchon %}<rect class="cav-capuchon" x="{{ c.plan.capuchon.x }}" y="{{ c.plan.capuchon.y }}" width="{{ c.plan.capuchon.l }}" height="{{ c.plan.capuchon.h }}" rx="1.1"/>{% endif %}
+          {% if c.plan.un %}<text class="cav-un" x="{{ c.plan.un.x }}" y="{{ c.plan.un.y }}">1</text>{% endif %}
+          <text class="cav-nom" x="{{ c.plan.etiquette.x }}" y="{{ c.plan.etiquette.y }}" text-anchor="{{ c.plan.etiquette.ancre }}">{{ c.plan.texte }}</text>
+        </a>
+        {% endif %}{% endfor %}
+      </svg>
+    </div>
+    <p class="cav-glisse cav-ecran">Glisse le plan du doigt pour voir toute la carte.</p>
+  </section>
+
+  <section class="carnet cav-tableau-bloc cav-ecran" aria-labelledby="cav-tab-titre">
+    <h2 id="cav-tab-titre">Position et rôle de chaque cavalier</h2>
+    {{ p.h.intro | safe }}
+    <table class="cav-table" role="table">
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Cavalier</th><th role="columnheader" scope="col">Position sur {{ p.nom }}</th><th role="columnheader" scope="col">À quoi il sert</th><th role="columnheader" scope="col">Pourquoi cette position</th><th role="columnheader" scope="col">Voir aussi</th></tr></thead>
+      <tbody role="rowgroup">
+      {% for c in p.cavaliers %}
+      <tr role="row" id="cav-{{ c.ref }}" class="cav-ligne cav-{{ c.etat }}">
+        <th role="rowheader" scope="row"><span class="cav-ref">{{ c.ref }}</span> <span class="cav-broches">{{ c.broches }} broches</span>{% if c.alim %} <span class="etiquette fiche-alim">Touche à l'alimentation</span>{% endif %}</th>
+        <td role="cell" data-th="Position"><span class="cav-position">{{ c.h.position | safe }}</span>{% if c.h.complement %} <span class="cav-complement">À l'étape {{ p.etapeCapuchons }} du guide : {{ c.h.complement | safe }}</span>{% endif %}</td>
+        <td role="cell" data-th="À quoi il sert">{{ c.h.role | safe }}</td>
+        <td role="cell" data-th="Pourquoi">{{ c.h.pourquoi | safe }}{% if c.renvoi %}<a href="/guide/{{ p.id }}/#{{ p.ouvertureId }}">Voir « {{ c.renvoi }} » dans l'ouverture du guide</a>{% endif %}{% if c.comme %} <span class="cav-comme">Même réglage que {{ c.comme }}.</span>{% endif %}</td>
+        <td role="cell" class="cav-liens">{% if c.plan %}<a href="#plan-{{ c.ref }}">Voir sur le plan</a>{% endif %}{% if c.fiche %} <a href="{{ c.fiche }}">Fiche {{ c.ref }}</a>{% endif %}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {{ p.h.notes | safe }}
+    {% if p.absents.length %}<p class="cav-absents">Emplacements sans embase sur {{ p.nom }} : {{ p.absents | join(', ') }}. Rien ne s'y soude, aucun capuchon ne s'y pose.</p>{% endif %}
+  </section>
+
+  <section class="carnet cav-images cav-ecran" aria-labelledby="cav-images-titre">
+    <h2 id="cav-images-titre">Les retrouver sur la carte</h2>
+    <p>Sur ces images de la carte, les capuchons posés sont en bleu. Compare avec ta carte avant de passer aux contrôles.</p>
+    {% for i in p.images %}
+    <h3>{{ i.titre }}</h3>
+    <p><a class="image-etape" href="{{ i.base }}-1600.webp"><img src="{{ i.base }}-1600.webp" srcset="{{ i.base }}-800.webp 800w, {{ i.base }}-1600.webp 1600w" sizes="(min-width: 900px) 860px, 100vw" alt="{{ i.alt }}" loading="lazy" width="1600" height="{{ i.hauteur }}"></a></p>
+    {% endfor %}
+  </section>
+
+  {% if cavaliers.rappel %}
+  <section class="carnet cav-rappel cav-ecran" aria-labelledby="cav-rappel-titre">
+    <h2 id="cav-rappel-titre">Un cavalier, c'est quoi ?</h2>
+    {{ cavaliers.rappel.html | safe }}
+    <p class="cav-source">Texte du <a href="/guide/commun/#{{ cavaliers.rappel.sectionId }}">guide commun, « {{ cavaliers.rappel.titre }} »</a>.</p>
+  </section>
+  {% endif %}
+
+  {% if cavaliers.regleUsb %}
+  <aside class="fiche-avertissement cav-ecran" aria-labelledby="cav-usb-titre">
+    <h2 id="cav-usb-titre">JP22 et le câble USB : la règle du guide</h2>
+    {{ cavaliers.regleUsb.html | safe }}
+    <p class="fiche-renvoi">Ton cas est écrit dans l'<a href="/guide/{{ p.id }}/#{{ p.ouvertureId }}">ouverture du guide {{ p.nom }}</a>. La règle vient du <a href="/guide/commun/#{{ cavaliers.regleUsb.sectionId }}">guide commun, « {{ cavaliers.regleUsb.titre }} »</a>.</p>
+  </aside>
+  {% endif %}
+
+  <nav class="carnet cav-suite cav-ecran" aria-labelledby="cav-suite-titre">
+    <h2 id="cav-suite-titre">Pour continuer</h2>
+    <ul>
+      <li><a class="btn plein" href="/guide/{{ p.id }}/#{{ p.etapeId }}">Étape {{ p.etapeCapuchons }} du guide : poser les capuchons</a></li>
+      <li><a class="btn" href="/souder/{{ p.id }}/">Souder {{ p.nom }}</a></li>
+      <li><a class="btn" href="/explorer/{{ p.id }}/">Explorer {{ p.nom }} en 3D</a></li>
+      <li><a class="btn" href="/piece/{{ p.id }}/">Fiches des pièces {{ p.nom }}</a></li>
+    </ul>
+    <p class="cav-autres">Les cavaliers des autres cartes :{% for q in p.autres %} <a href="/cavaliers/{{ q.id }}/">{{ q.nom }}</a>{% endfor %}</p>
+  </nav>
+
+  {# Version imprimée (cachée à l'écran, en fin de page) : le même contenu, les cavaliers groupés comme dans le guide, pour tenir sur une page. #}
+  <section class="cav-papier">
+    <table class="cav-table-papier">
+      <thead><tr><th>Cavaliers</th><th>Position sur {{ p.nom }}</th><th>À quoi ils servent</th><th>Pourquoi cette position</th></tr></thead>
+      <tbody>
+      {% for g in p.groupes %}
+      <tr><th>{{ g.refs }}{% if g.alim %} <span class="etiquette fiche-alim">Touche à l'alimentation</span>{% endif %}</th><td>{{ g.position | safe }}{% if g.complement %} <span class="cav-complement">À l'étape {{ p.etapeCapuchons }} du guide : {{ g.complement | safe }}</span>{% endif %}</td><td>{{ g.role | safe }}</td><td>{{ g.pourquoi | safe }}{% if g.renvoi %}Voir « {{ g.renvoi }} » dans l'ouverture du guide.{% endif %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {{ p.h.notes | safe }}
+    {% if p.absents.length %}<p class="cav-absents">Emplacements sans embase sur {{ p.nom }} : {{ p.absents | join(', ') }}.</p>{% endif %}
+    <p class="cav-source">buildiot.olution.info/cavaliers/{{ p.id }}/ · textes du guide {{ p.nom }} · données {{ modele.provenance.depot }} @ {{ modele.provenance.commit | truncate(7, true, '') }}</p>
+  </section>
+</div>
+<script src="/js/cavaliers.js" defer></script>

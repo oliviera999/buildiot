@@ -1,8 +1,9 @@
 // Contrôles du chantier « habillage atelier n³ » (lancés par scripts/verifier.mjs).
 //  1. le décor d'écran (angles, papier ligné, rubans…) est dans @media screen : le PDF ne le voit pas ;
 //  2. aucune image d'Olu de plus de 100 Ko, et la pose « montre » existe ;
-//  3. l'accueil garde son titre exact, et « Explorer » n'a jamais de lien mort ;
-//  4. les polices viennent du site (aucune adresse externe dans les feuilles de style).
+//  3. l'accueil garde son titre exact ; l'accueil et le menu lient /explorer/, et la page existe ;
+//  4. chaque page a sa description, sa couleur de navigateur et ses balises de partage ;
+//  5. les polices viennent du site (aucune adresse externe dans les feuilles de style).
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -62,30 +63,49 @@ export default function ({ RACINE, SITE, err, info }) {
   }
   if (!existsSync(join(dossierOlu, 'montre.png'))) err('habillage : src/assets/img/olu/montre.png est absent (pose « montre du doigt »)');
 
-  // ---- 3. accueil et accroche Explorer ----
+  // ---- 3. accueil : titre exact, et l'Explorer est lié depuis l'accueil et le menu ----
   const accueil = join(SITE, 'index.html');
   if (existsSync(accueil)) {
     const html = readFileSync(accueil, 'utf8');
     if (!html.includes('Guides de soudure de la carte n3-universal')) err('habillage : le titre « Guides de soudure de la carte n3-universal » a disparu de l\'accueil (une vérification de déploiement le cherche)');
-    const explorer = existsSync(join(SITE, 'explorer', 'index.html'));
-    const lien = /href="\/explorer\/"/.test(html);
-    if (lien && !explorer) err('habillage : l\'accueil lie /explorer/ alors que la page n\'existe pas (lien mort)');
-    if (!lien && explorer) err('habillage : la page /explorer/ existe mais l\'accueil ne la propose pas');
-    if (!lien && !/bientôt/.test(html)) err('habillage : Explorer devrait être marqué « bientôt » tant que /explorer/ n\'existe pas');
-    // le menu des autres pages (ici une page de guide) suit la même règle
-    const guide = join(SITE, 'guide', 'msp1', 'index.html');
-    if (existsSync(guide)) {
-      const menu = readFileSync(guide, 'utf8');
-      const lienMenu = /<nav aria-label="Modes">[\s\S]*?href="\/explorer\/"[\s\S]*?<\/nav>/.test(menu);
-      if (lienMenu !== explorer) err(`habillage : le menu d'une page de guide ${lienMenu ? 'lie' : 'ne lie pas'} /explorer/ alors que la page ${explorer ? 'existe' : 'n\'existe pas'}`);
-    }
-    info(`habillage : Explorer ${explorer ? 'actif' : '« bientôt »'} (accueil et menu)`);
+    if (!existsSync(join(SITE, 'explorer', 'index.html'))) err('habillage : la page /explorer/ n\'existe pas alors que l\'accueil et le menu y mènent (lien mort)');
+    if (!/<nav class="onglets"[\s\S]*?href="\/explorer\/"[\s\S]*?<\/nav>/.test(html)) err('habillage : l\'accueil ne propose pas l\'onglet /explorer/');
+    if (!/<nav aria-label="Modes">[\s\S]*?href="\/explorer\/"[\s\S]*?<\/nav>/.test(html)) err('habillage : le menu ne lie pas /explorer/');
+    // le pied de page donne la révision de la carte telle qu'elle est dans les données (« 0.3.0 »), sans chemin de fichier
+    if (!/Carte n3-universal rev \d+(\.\d+)+ ·/.test(html)) err('habillage : le pied de page ne donne plus la révision de la carte sous la forme « rev 0.3 »');
   }
 
-  // ---- 4. polices et feuilles de style : rien d'externe ----
-  for (const f of ['site.css', 'souder.css']) {
-    const css = readFileSync(join(RACINE, 'src', 'assets', 'css', f), 'utf8');
+  // ---- 4. métadonnées de chaque page : description, couleur du navigateur, aperçu de partage ----
+  const pages = [];
+  (function parcourir(d) {
+    for (const f of readdirSync(d, { withFileTypes: true })) {
+      if (f.isDirectory()) parcourir(join(d, f.name));
+      else if (f.name.endsWith('.html')) pages.push(join(d, f.name));
+    }
+  })(SITE);
+  const meta = (html, attribut, nom) => (html.match(new RegExp(`<meta ${attribut}="${nom}" content="([^"]*)"`)) || [])[1];
+  for (const f of pages) {
+    const html = readFileSync(f, 'utf8');
+    const ou = f.slice(SITE.length);
+    const description = meta(html, 'name', 'description');
+    if (!description || !description.trim()) err(`habillage : ${ou} n'a pas de description`);
+    if (!meta(html, 'name', 'theme-color')) err(`habillage : ${ou} n'a pas de balise theme-color`);
+    if (!meta(html, 'property', 'og:title')) err(`habillage : ${ou} n'a pas de titre de partage (og:title)`);
+    if (meta(html, 'property', 'og:description') !== description) err(`habillage : ${ou} : og:description diffère de la description`);
+    const image = meta(html, 'property', 'og:image') || '';
+    const chemin = image.replace(/^https:\/\/buildiot\.olution\.info/, '');
+    if (!chemin.startsWith('/') || !existsSync(join(SITE, chemin))) err(`habillage : ${ou} : image de partage (og:image) absente du site : « ${image} »`);
+  }
+  info(`habillage : ${pages.length} pages avec description, theme-color et balises de partage`);
+
+  // ---- 5. polices et feuilles de style : rien d'externe, dans toutes les feuilles publiées ----
+  const dossierCss = join(SITE, 'css');
+  const feuilles = existsSync(dossierCss) ? readdirSync(dossierCss).filter((f) => f.endsWith('.css')) : [];
+  if (!feuilles.includes('site.css')) err('habillage : _site/css/site.css est absent (lancer « npm run build »)');
+  for (const f of feuilles) {
+    const css = readFileSync(join(dossierCss, f), 'utf8');
     for (const m of css.matchAll(/url\(\s*['"]?(https?:)?\/\/[^)]+\)/g)) err(`habillage : ${f} charge une ressource externe : ${m[0]}`);
     if (/@import/.test(css)) err(`habillage : ${f} utilise @import`);
   }
+  info(`habillage : ${feuilles.length} feuilles de style sans ressource externe (${feuilles.join(', ')})`);
 }

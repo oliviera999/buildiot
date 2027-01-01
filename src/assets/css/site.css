@@ -17,6 +17,7 @@
   --encre: #1f1e1b;
   --encre-2: #57524a;
   --trait: #ddd5c4;
+  --trait-fort: #8a826e; /* bordure d'un champ ou d'un bouton : même teinte, contraste d'au moins 3 pour 1 sur blanc et sur papier */
   --marge: #e5a3a3;
   --jaune: #ffe14d;
   --jaune-fond: #fff6c2;
@@ -27,6 +28,11 @@
   --guide-encre: #ffffff;
   --guide-pale: #e3f3ef;
   --guide-plein: #00826d; /* remplissage des boutons et onglets actifs : contraste AA avec le texte blanc */
+  /* Couleurs de sens, les mêmes sur toutes les surfaces (valeurs du mode Souder) : texte, bordure, fond. */
+  --pol: #7a3f00; --pol-trait: #e67e22; --pol-fond: #fff1e0; /* pièce polarisée (orange) */
+  --alim: var(--rouge); --alim-fond: #fdecea; /* pièce qui touche à l'alimentation (rouge) */
+  --precis: #9b1c1c; --precis-fond: #fde2e1; /* valeur précise (rouge pâle) */
+  --tolerant: #1d5c2b; --tolerant-fond: #d9f0d9; /* valeur tolérante (vert pâle) */
   --rayon: 12px;
   --ombre: 0 1px 0 rgba(60, 40, 10, 0.08), 0 8px 22px -14px rgba(60, 40, 10, 0.35);
 }
@@ -56,6 +62,12 @@ button { font: inherit; cursor: pointer; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
+/* Lien d'évitement : premier arrêt du clavier, hors de l'écran tant qu'il n'a pas le focus.
+   Il mène à <main id="contenu" tabindex="-1">, qui prend le focus sans cadre autour de toute la page. */
+.evitement { position: absolute; left: 8px; top: -80px; z-index: 100; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: var(--carte); color: var(--guide-fonce); font-weight: 700; border: 2px solid var(--guide-fonce); border-radius: 8px; }
+.evitement:focus { top: 8px; }
+.page:focus { outline: none; }
+
 /* ---------- en-tête et pied ---------- */
 .entete { background: var(--carte); border-bottom: 4px solid var(--guide); }
 .entete .in { max-width: 1100px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -75,12 +87,12 @@ button { font: inherit; cursor: pointer; }
 .carnet > :is(h1, h2, h3):first-child { margin-top: 0; }
 .etiquette { display: inline-block; font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--guide-pale); color: var(--guide-fonce); }
 /* Précis ou tolérant : la classe se lit au texte, la couleur ne fait que l'appuyer (rouge pâle = précis, vert pâle = tolérant). */
-.etiquette.tol-precis { background: #fde2e1; color: #9b1c1c; }
-.etiquette.tol-tolerant { background: #d9f0d9; color: #1d5c2b; }
+.etiquette.tol-precis { background: var(--precis-fond); color: var(--precis); }
+.etiquette.tol-tolerant { background: var(--tolerant-fond); color: var(--tolerant); }
 .fiches-tol, .ex-tol, .lot-tol, .lot-tol-ref { font-size: 13px; font-weight: 600; }
 .lot-tol-mixte { font-size: 14px; color: var(--encre-2); margin: 4px 0 0; }
-.tol-precis:not(.etiquette) { color: #9b1c1c; }
-.tol-tolerant:not(.etiquette) { color: #1d5c2b; }
+.tol-precis:not(.etiquette) { color: var(--precis); }
+.tol-tolerant:not(.etiquette) { color: var(--tolerant); }
 .olu { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; align-items: center; background: var(--guide-pale); border-radius: var(--rayon); padding: 10px 14px; margin: 14px 0; }
 .olu-portrait { width: 72px; height: auto; border-radius: 50%; background: #fff; border: 3px solid #fff; box-shadow: 0 3px 8px -4px rgba(0, 0, 0, 0.4); }
 .olu-texte p { margin: 0; font-family: Raleway; font-style: italic; font-weight: 500; font-size: 17px; }
@@ -101,6 +113,14 @@ th { background: var(--papier-2); font-family: Raleway; font-weight: 700; }
 .image-etape { display: block; margin: 12px 0; background: #fff; padding: 6px; border-radius: 8px; box-shadow: var(--ombre); }
 .image-etape img { display: block; width: 100%; }
 
+/* ---------- blocs dépliables (<details>) ---------- */
+/* Un même chevron partout : ▸ fermé, ▾ ouvert. Il remplace le triangle du navigateur, qui disparaît
+   dès qu'un <summary> est en flex (on ne voyait plus que le bloc s'ouvre). « / '' » : non lu à voix haute. */
+details > summary { cursor: pointer; list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: '▸'; content: '▸' / ''; display: inline-block; flex: none; width: 1.1em; }
+details[open] > summary::before { content: '▾'; content: '▾' / ''; }
+
 /* ---------- boutons ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 12px; border: 2px solid var(--guide-fonce); background: var(--carte); color: var(--guide-fonce); font-weight: 700; text-decoration: none; }
 .btn.plein { background: var(--guide-plein); border-color: var(--guide-plein); color: var(--guide-encre); }
@@ -113,10 +133,6 @@ th { background: var(--papier-2); font-family: Raleway; font-weight: 700; }
 .tuile img { width: 48px; height: auto; }
 .tuile b { font-family: Raleway; font-weight: 800; font-size: 20px; display: block; }
 .tuile span { color: var(--encre-2); font-size: 15px; line-height: 1.35; }
-.modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-.modes .carnet { margin: 0; }
-.modes h2 { margin-top: 0; font-size: 22px; }
-.bientot { color: var(--encre-2); font-style: italic; }
 
 /* ---------- guide complet (vue notice, base du PDF) ---------- */
 .guide-entete { display: flex; gap: 16px; align-items: center; margin-top: 12px; }
@@ -194,17 +210,17 @@ th { background: var(--papier-2); font-family: Raleway; font-weight: 700; }
   }
 
   /* F. Cases à cocher : vraie <input type="checkbox"> (clavier, lecteur d'écran) habillée en case de carnet. */
-  input[type='checkbox'].coche, .case-controle input[type='checkbox'] {
+  .case-controle input[type='checkbox'] {
     -webkit-appearance: none; appearance: none; flex: none; margin: 0;
     display: inline-grid; place-content: center; width: 28px; height: 28px;
     border: 2px solid var(--encre); border-radius: 5px; background: #fff; cursor: pointer;
     transform: rotate(-2deg);
   }
-  input[type='checkbox'].coche:checked, .case-controle input[type='checkbox']:checked { background: var(--guide-fonce); border-color: var(--guide-fonce); }
-  input[type='checkbox'].coche:checked::after, .case-controle input[type='checkbox']:checked::after {
+  .case-controle input[type='checkbox']:checked { background: var(--guide-fonce); border-color: var(--guide-fonce); }
+  .case-controle input[type='checkbox']:checked::after {
     content: ''; width: 13px; height: 7px; border: 3px solid #fff; border-top: 0; border-right: 0; transform: translateY(-2px) rotate(-45deg);
   }
-  input[type='checkbox'].coche:disabled, .case-controle input[type='checkbox']:disabled { opacity: 0.45; cursor: not-allowed; }
+  .case-controle input[type='checkbox']:disabled { opacity: 0.45; cursor: not-allowed; }
   .case { border-radius: 4px; transform: rotate(-2deg); }
 
   /* F. Tableaux : traits fins, entête sur fond papier, lignes alternées très pâles. */
@@ -234,16 +250,13 @@ th { background: var(--papier-2); font-family: Raleway; font-weight: 700; }
   .som-num { flex: none; min-width: 2.2em; font-family: Raleway, Cabin, sans-serif; font-weight: 800; color: var(--guide-fonce); }
   nav.carnet > b { font-family: Raleway, Cabin, sans-serif; font-weight: 800; font-size: 20px; }
 
-  @media (prefers-reduced-motion: reduce) { .image-etape { transform: none; } .case, input[type='checkbox'].coche, .case-controle input[type='checkbox'] { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .image-etape { transform: none; } .case, .case-controle input[type='checkbox'] { transform: none; } }
 }
 
 /* =====================================================================
    E. Accueil en couverture de carnet + menu — écran seulement (l'accueil n'est pas imprimé ; le menu
    est masqué à l'impression par imprimer.css).
    ===================================================================== */
-.nav-bientot { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; color: var(--encre-2); font-weight: 600; font-style: italic; cursor: default; }
-.nav-bientot small { font-size: 12px; font-style: normal; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--guide-pale); color: var(--guide-fonce); }
-
 @media screen {
   .couverture { position: relative; display: grid; grid-template-columns: 22px minmax(0, 1fr); margin: 18px 0 8px; background: var(--carte); border-radius: 6px 18px 18px 6px; box-shadow: var(--ombre), 0 18px 36px -24px rgba(60, 40, 10, 0.5); overflow: hidden; }
   .couverture-tranche { background: var(--guide); background-image: repeating-linear-gradient(#0000 0 22px, rgba(0, 0, 0, 0.18) 22px 26px); border-right: 2px solid rgba(0, 0, 0, 0.12); }
@@ -257,15 +270,13 @@ th { background: var(--papier-2); font-family: Raleway; font-weight: 700; }
   .couverture-olu .bulle-olu { font-size: 18px; }
 
   .onglets { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 22px 0 8px; align-items: stretch; }
-  .onglet { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 18px; background: var(--carte); color: var(--encre); text-decoration: none; border-radius: 14px 14px 10px 10px; border: 2px solid var(--trait); border-top: 8px solid var(--guide); box-shadow: var(--ombre); min-height: 44px; }
+  .onglet { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 18px; background: var(--carte); color: var(--encre); text-decoration: none; border-radius: 14px 14px 10px 10px; border: 2px solid var(--trait-fort); border-top: 8px solid var(--guide); box-shadow: var(--ombre); min-height: 44px; }
   .onglet b { font-family: Raleway, Cabin, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.15; }
   .onglet > span:not(.onglet-action) { color: var(--encre-2); font-size: 16px; line-height: 1.4; }
   .onglet-action { margin-top: auto; padding-top: 8px; display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; color: var(--guide-fonce); }
   .onglet-action::after { content: ' →'; margin-left: 6px; }
   a.onglet:hover { border-color: var(--guide); }
   .onglet-souder { background: var(--guide-pale); border-color: var(--guide); }
-  .onglet-bientot { border-style: dashed; border-top-style: solid; border-top-color: var(--trait); background: var(--papier); box-shadow: none; }
-  .onglet-bientot b { color: var(--encre-2); }
 }
 @media (max-width: 560px) {
   .couverture-corps { grid-template-columns: minmax(0, 1fr); }
@@ -301,7 +312,18 @@ th { background: var(--papier-2); font-family: Raleway; font-weight: 700; }
 .reprendre-piece small { display: block; color: var(--encre-2); font-size: 13px; }
 
 /* Alternatives : repliées par défaut, dépliables au clic. */
-details.alt { margin: 4px 0; font-size: 13px; color: var(--encre-2); }
-details.alt > summary { cursor: pointer; font-weight: 700; min-height: 24px; }
+details.alt { margin: 0; font-size: 13px; color: var(--encre-2); }
+details.alt > summary { font-weight: 700; min-height: 44px; padding: 12px 0; } /* cible tactile de 44 px */
 details.alt > p { margin: 4px 0 6px; }
 .depart-ligne details.alt { flex-basis: 100%; }
+
+/* =====================================================================
+   Impression (toutes les pages) : ce qui ne sert qu'à l'écran disparaît du papier.
+   La mise en page du papier elle-même est dans imprimer.css.
+   ===================================================================== */
+@media print {
+  /* Lien d'évitement, boutons d'action (.btn) et liens en pastille : inutiles sur le papier.
+     Un bouton dont le texte est un contenu (repère d'une pièce…) n'a pas la classe .btn : il reste. */
+  .evitement, .btn, .actions-tuile { display: none !important; }
+  details.alt > summary { min-height: 0; padding: 0; } /* pas de cible tactile sur le papier */
+}

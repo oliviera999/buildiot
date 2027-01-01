@@ -2,8 +2,6 @@
 layout: base.njk
 titre: Accueil
 ---
-{# Accroche Explorer (chantier X) : actif seulement si une page d'URL /explorer/ existe. #}
-{% set _explorer = [] %}{% for p in collections.all %}{% if p.url == '/explorer/' %}{% set _ = _explorer.push(1) %}{% endif %}{% endfor %}
 <section class="couverture" aria-labelledby="titre-accueil">
   <div class="couverture-tranche" aria-hidden="true"></div>
   <div class="couverture-corps">
@@ -31,18 +29,11 @@ titre: Accueil
     <span>Le guide complet de chaque carte, en page à lire ou en PDF à imprimer, avec ses cases à cocher sur papier.</span>
     <span class="onglet-action">Voir les guides</span>
   </a>
-  {% if _explorer.length %}
   <a class="onglet" href="/explorer/">
     <b>Explorer</b>
     <span>La carte en 3D, pièce par pièce.</span>
     <span class="onglet-action">Ouvrir la carte 3D</span>
   </a>
-  {% else %}
-  <div class="onglet onglet-bientot" aria-disabled="true">
-    <b>Explorer <small class="etiquette">bientôt</small></b>
-    <span class="bientot">La carte en 3D, pièce par pièce, arrive bientôt.</span>
-  </div>
-  {% endif %}
 </nav>
 
 <h2>Les cinq guides</h2>
@@ -55,3 +46,4 @@ titre: Accueil
 {% endfor %}
 </div>
 <p>Commence par le <a href="/guide/commun/">guide commun</a> : outillage, gestes, pièces qui ont un sens, contrôles.</p>
+<p>Aussi : <a href="/cavaliers/">où sont les cavaliers et à quoi ils servent</a>, la <a href="/composants/">liste des composants</a>, les <a href="/piece/">fiches pièces</a> et le <a href="/glossaire/">glossaire</a>.</p>

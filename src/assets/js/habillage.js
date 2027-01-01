@@ -4,6 +4,7 @@
  *  2. sommaire : le numéro d'entrée (« 3. » ou « Étape 3 ») passe en Raleway ;
  *  3. accessibilité : les encadrés d'Olu (<aside>) deviennent des notes (pas des « landmarks »),
  *     les tableaux qui défilent se parcourent au clavier.
+ *  4. impression : les blocs repliés (<details>) s'ouvrent le temps d'imprimer.
  * Le mode Souder fabrique une partie de sa page après coup (Alpine) : on repasse à chaque ajout. */
 (function () {
   var nTableau = 0;
@@ -55,6 +56,23 @@
   }
 
   function habiller() { photos(document); sommaire(document); accessibilite(document); }
+
+  // Un <details> fermé n'imprime que son titre : on ouvre tout avant l'impression,
+  // puis on referme ceux qui étaient fermés (ceux que l'élève avait ouverts le restent).
+  // Exception : dans une zone marquée data-impression="tel-quel" (tableau de Composants, des dizaines
+  // de blocs « Alternatives »), le papier garde ce qui est ouvert à l'écran.
+  var fermes = [];
+  window.addEventListener('beforeprint', function () {
+    document.querySelectorAll('details:not([open])').forEach(function (d) {
+      if (d.closest('[data-impression="tel-quel"]')) return;
+      d.open = true;
+      fermes.push(d);
+    });
+  });
+  window.addEventListener('afterprint', function () {
+    fermes.forEach(function (d) { d.open = false; });
+    fermes = [];
+  });
 
   habiller();
   var attente = false;

@@ -1,6 +1,9 @@
 name: Vérifier
 
-# Sur chaque PR : construit le site et les PDF, puis lance les contrôles bloquants.
+# Sur chaque PR : construit le site et les PDF, lance les contrôles bloquants (npm run verifier),
+# compte les touches du mode Souder (npm run chrono), puis lance tous les tests (npm test :
+# tests dans un vrai navigateur et tests sans navigateur). Une seule étape en échec bloque la PR.
+# Rien n'est publié ici : la publication se fait après la fusion dans main (publier.yml).
 on:
   pull_request:
   workflow_dispatch:
@@ -18,6 +21,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -38,7 +43,17 @@ jobs:
         run: npm run verifier
       - name: Touches du mode Souder
         run: npm run chrono
+      # Chromium est gardé en cache tant que package-lock.json ne change pas : l'étape suivante ne le
+      # retélécharge pas s'il est déjà là (elle installe toujours ses bibliothèques système).
+      # GitHub ne partage un cache entre les PR que s'il a été créé sur main : lancer une fois ce workflow
+      # à la main sur main (« Run workflow ») après un changement de package-lock.json. Sinon le cache
+      # ne sert qu'aux lancements suivants de la même PR.
+      - name: Cache du navigateur des tests
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - name: Navigateur des tests
         run: npx playwright install --with-deps chromium
-      - name: Tests navigateur (mode Souder et chantiers)
+      - name: Tests (navigateur et règles)
         run: npm test

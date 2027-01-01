@@ -56,6 +56,7 @@
 - id: reservoir
   terme: réservoir (condensateur)
   lier: ["réservoir", "réservoirs"]
+  sauf: ["pompe réservoir", "pompe du réservoir", "eau du réservoir", "sonde du réservoir", "HC-SR04 du réservoir", "HC-SR04 (du réservoir"]   # le réservoir d'eau de ffp5cs, pas le condensateur
   aussi: [tampon]
   prio: 2
   court: "Un condensateur électrolytique qui garde de l'énergie à portée de main sur un rail et la rend lors des à-coups (démarrage d'un servo, d'un relais). Sur la carte, C1 est le réservoir du rail 5 V, C5 celui du bus 12 V."
@@ -73,7 +74,7 @@
 
 - id: filtre
   terme: filtre (filtrage analogique)
-  lier: ["filtrage", "filtre", "lisse", "lissée", "lissage"]
+  lier: ["filtrage", "filtre", "lissage"]
   aussi: [filtrer, filtrage]
   prio: 2
   court: "Un condensateur monté sur une entrée de mesure pour lisser les parasites. Il « arrondit » le signal : la mesure est plus calme et plus fiable."

@@ -1,14 +1,11 @@
-// Habillage « atelier n³ » : bulles d'Olu, états des pièces, vue sobre, accroches (fiches, Explorer),
+// Habillage « atelier n³ » : bulles d'Olu, états des pièces, vue sobre, liens vers les fiches, accueil et menu,
 // cibles tactiles, angles. Lancer après « npm run build » : npm test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { readFile, stat, mkdtemp, symlink, cp, mkdir, writeFile, rm } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { readFile, stat } from 'node:fs/promises';
 import { join, extname, dirname } from 'node:path';
-import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { execFileSync } from 'node:child_process';
 import { chromium } from 'playwright';
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -56,7 +53,13 @@ async function demarrer(p, profil = 'msp1') {
   await p.getByRole('button', { name: "C'est parti" }).click();
   await p.locator('.lots .lot button.btn.grand').first().waitFor({ state: 'visible', timeout: 5000 });
 }
-const poserLot = (p, sel = '.lots .lot:not(.alim) button.btn.grand') => p.locator(sel).first().click();
+// Après une pose, Souder ignore les appuis pendant 400 ms (garde contre le double appui) : on attend
+// la fin de cette garde avant de cliquer, sinon Playwright réessaie avec des pauses de plus en plus longues.
+const sansGarde = (p) => p.waitForFunction(() => !document.querySelector('.lots.garde'));
+const poserLot = async (p, sel = '.lots .lot:not(.alim) button.btn.grand') => {
+  await sansGarde(p);
+  await p.locator(sel).first().click();
+};
 // Pose des lots (hors alimentation) l'un après l'autre jusqu'à ce que la bulle d'Olu apparaisse.
 // La bulle est volontairement retenue quand elle recouvrirait un avertissement : selon la mise en page
 // (lien « Fiche » présent ou non, taille de l'écran), elle peut venir au 1er ou au 5e lot.
@@ -125,6 +128,7 @@ test('la petite bulle ne recouvre jamais « Touche à l\'alimentation », « Sen
   for (let i = 0; i < 60; i++) {
     const b = p.locator('.lots .lot button.btn.grand').first();
     if (!(await b.isVisible())) break;
+    await sansGarde(p);
     await b.click();
     await p.waitForTimeout(120);
     bulles += await p.locator('.olu-bulle').count();
@@ -195,6 +199,7 @@ test('étape finie : Olu montre du doigt « Étape finie. Prochaine : N. », pui
     if (await p.locator('.olu-fin').count()) break;
     const b = p.locator('.lots .lot button.btn.grand').first();
     if (!(await b.isVisible())) break;
+    await sansGarde(p);
     await b.click();
   }
   const fin = p.locator('.olu-fin');
@@ -292,7 +297,7 @@ test('synchronisation : un état déjà démarré reçu (avancement:maj) fait qu
   assert.equal(await p.locator('.depart-etape').first().isVisible(), true, 'autre carte : ignoré');
 });
 
-test('cibles tactiles : ≥ 44 px (≥ 56 px pour la pose) sur l\'accueil et le mode Souder', async (t) => {
+test('cibles tactiles : ≥ 44 px (≥ 56 px pour la pose) sur l\'accueil, le mode Souder et les blocs « Alternatives »', async (t) => {
   const p = await page(t);
   await p.goto(`${base}/`);
   for (const sel of ['.entete nav a', '.onglet-souder', '.onglets a.onglet', '.tuile']) {
@@ -303,6 +308,18 @@ test('cibles tactiles : ≥ 44 px (≥ 56 px pour la pose) sur l\'accueil et le 
     for (const e of await p.locator(sel).all()) if (await e.isVisible()) assert.ok((await e.boundingBox()).height >= 44, `${sel} ≥ 44 px`);
   }
   for (const e of await p.locator('.lots .lot button.btn.grand').all()) assert.ok((await e.boundingBox()).height >= 56, 'bouton de pose ≥ 56 px');
+  // « Alternatives » (bloc dépliable commun) : même règle sur Souder, une fiche et Composants
+  const alternatives = async (ou) => {
+    const l = await p.locator('details.alt > summary').evaluateAll((x) => x.filter((e) => e.getClientRects().length).map((e) => e.getBoundingClientRect().height));
+    assert.ok(l.length >= 1, `${ou} : au moins un bloc « Alternatives » visible`);
+    assert.ok(Math.min(...l) >= 44, `${ou} : « Alternatives » ≥ 44 px (plus petit : ${Math.min(...l)} px)`);
+  };
+  await alternatives('Souder');
+  await p.goto(`${base}/piece/msp1/R24/`);
+  await alternatives('fiche');
+  await p.goto(`${base}/composants/`);
+  await p.locator('details.alt > summary').first().waitFor({ state: 'visible' });
+  await alternatives('Composants');
 });
 
 test('photos scotchées : angle de ±1°, droit pour les étapes 1, 4, 6, 7, à plat au survol et sous « réduire les animations »', async (t) => {
@@ -407,43 +424,175 @@ test('sommaire de carnet : numéros en Raleway, texte du lien identique à celui
   assert.equal(await p.evaluate(() => getComputedStyle([...document.querySelectorAll('.som-txt')].find((x) => /^transistor/.test(x.textContent)), '::first-letter').textTransform), 'uppercase');
 });
 
-test('accueil : couverture de carnet, titre exact, Olu montre du doigt, trois modes, Explorer « bientôt » sans lien', async (t) => {
+test('accueil : couverture de carnet, titre exact, Olu montre du doigt, onglets Souder, Imprimer et Explorer', async (t) => {
   const p = await page(t);
   await p.goto(`${base}/`);
   assert.equal((await p.locator('h1').innerText()).trim(), 'Guides de soudure de la carte n3-universal');
   assert.ok((await p.content()).includes('<h1 id="titre-accueil">Guides de soudure de la carte n3-universal</h1>'), 'titre conservé tel quel');
   assert.equal(await p.locator('.couverture .olu-montre').getAttribute('src'), '/img/olu/montre.png');
   assert.ok((await p.locator('.couverture-logo').boundingBox()).width >= 80, 'logo agrandi');
-  const explorerPresent = existsSync(join(SITE, 'explorer', 'index.html'));
-  assert.deepEqual(await p.locator('.onglets > *').evaluateAll((l) => l.map((e) => e.querySelector('b').textContent.replace(/\s+/g, ' ').trim())), ['Souder', 'Imprimer', explorerPresent ? 'Explorer' : 'Explorer bientôt']);
-  if (explorerPresent) assert.equal(await p.locator('a[href="/explorer/"]').count() > 0, true, 'Explorer actif : lien présent');
-  if (!explorerPresent) {
-    assert.equal(await p.locator('a[href="/explorer/"]').count(), 0, 'pas de lien mort vers /explorer/');
-    assert.equal(await p.locator('.onglet-bientot').count(), 1);
-    assert.equal(await p.locator('.nav-bientot').count(), 1);
-  }
+  // la liste exacte des onglets, chacun avec son lien
+  assert.deepEqual(
+    await p.locator('.onglets > *').evaluateAll((l) => l.map((e) => [e.querySelector('b').textContent.trim(), e.getAttribute('href')])),
+    [['Souder', '/souder/'], ['Imprimer', '/imprimer/'], ['Explorer', '/explorer/']],
+  );
+  // le menu de l'en-tête, dans l'ordre
+  assert.deepEqual(
+    await p.locator('.entete nav a').evaluateAll((l) => l.map((a) => [a.textContent.trim(), a.getAttribute('href')])),
+    [['Souder', '/souder/'], ['Imprimer', '/imprimer/'], ['Composants', '/composants/'], ['Explorer', '/explorer/'], ['Glossaire', '/glossaire/']],
+  );
+  assert.equal((await p.request.get(`${base}/explorer/`)).status(), 200, 'la page /explorer/ existe');
   assert.equal(await p.locator('.tuile[data-guide]').count(), 5, 'cinq tuiles de guides');
   for (const e of await p.locator('.tuile').all()) assert.notEqual(await e.evaluate((x) => getComputedStyle(x).borderLeftWidth), '0px', 'bande de couleur');
 });
 
-test('accroche Explorer : actif dès qu\'une page /explorer/ existe (build d\'essai hors du dépôt)', { timeout: 240000 }, async (t) => {
-  const tmp = await mkdtemp(join(tmpdir(), 'buildiot-explorer-'));
-  t.after(() => rm(tmp, { recursive: true, force: true }));
-  for (const d of ['lib', 'data', 'source', 'node_modules']) await symlink(join(RACINE, d), join(tmp, d));
-  await cp(join(RACINE, 'src'), join(tmp, 'src'), { recursive: true });
-  for (const f of ['eleventy.config.js', 'package.json']) await cp(join(RACINE, f), join(tmp, f));
-  await mkdir(join(tmp, 'deploy'));
-  await cp(join(RACINE, 'deploy', '.htaccess'), join(tmp, 'deploy', '.htaccess'));
-  // page factice, seulement si le chantier Explorer n'a pas déjà apporté la sienne
-  await mkdir(join(tmp, 'src', 'explorer'), { recursive: true });
-  if (!existsSync(join(tmp, 'src', 'explorer', 'index.njk'))) {
-    await writeFile(join(tmp, 'src', 'explorer', 'index.njk'), '---\nlayout: base.njk\ntitre: Explorer\nmode: explorer\n---\n<h1>Explorer (page factice d\'essai)</h1>\n');
+test('lien d\'évitement : caché, premier Tab = « Aller au contenu », Entrée amène le focus dans le contenu', async (t) => {
+  const p = await page(t);
+  for (const url of ['/', '/guide/msp1/', '/souder/msp1/?carte=7', '/piece/msp1/R24/', '/composants/']) {
+    await p.goto(`${base}${url}`);
+    const lien = p.locator('body > a.evitement');
+    assert.equal(await p.evaluate(() => document.body.firstElementChild.matches('a.evitement[href="#contenu"]')), true, `${url} : premier élément de la page`);
+    const cache = await lien.boundingBox();
+    assert.ok(cache.y + cache.height <= 0, `${url} : hors de l'écran tant qu'il n'a pas le focus`);
+    assert.ok(cache.x + cache.width <= 390, `${url} : il n'élargit pas la page`);
+    await p.keyboard.press('Tab');
+    assert.equal(await p.evaluate(() => document.activeElement.textContent.trim()), 'Aller au contenu', `${url} : premier arrêt de tabulation`);
+    const b = await lien.boundingBox();
+    assert.ok(b.y >= 0 && b.x >= 0 && b.height >= 44, `${url} : visible au focus, cible ≥ 44 px`);
+    await p.keyboard.press('Enter');
+    assert.equal(await p.evaluate(() => document.activeElement.id), 'contenu', `${url} : le focus passe dans <main>`);
+    assert.equal(await p.evaluate(() => getComputedStyle(document.activeElement).outlineStyle), 'none', `${url} : pas de cadre autour de toute la page`);
+    await p.keyboard.press('Tab');
+    assert.equal(await p.evaluate(() => !!document.activeElement.closest('main') && document.activeElement.id !== 'contenu'), true, `${url} : Tab suivant = premier élément du contenu, pas le menu`);
   }
-  execFileSync(process.execPath, [join(RACINE, 'node_modules', '@11ty', 'eleventy', 'cmd.cjs')], { cwd: tmp, stdio: 'pipe' });
-  const accueil = await readFile(join(tmp, '_site', 'index.html'), 'utf8');
-  assert.equal((accueil.match(/href="\/explorer\/"/g) || []).length, 2, 'lien Explorer dans le menu et dans les onglets');
-  assert.ok(!accueil.includes('onglet-bientot') && !accueil.includes('nav-bientot'), 'plus de « bientôt »');
-  const souder = await readFile(join(tmp, '_site', 'souder', 'index.html'), 'utf8');
-  assert.match(souder, /<a href="\/explorer\/" ?>Explorer<\/a>/, 'le menu de toutes les pages suit la même règle');
-  assert.ok(!souder.includes('nav-bientot'));
+});
+
+// État du chevron de chaque <summary> visible : texte de ::before, et marqueur natif encore affiché ou non.
+const chevrons = (p, sel = 'details > summary') => p.locator(sel).evaluateAll((l) => l.filter((s) => s.getClientRects().length).map((s) => {
+  const st = getComputedStyle(s);
+  return {
+    texte: s.textContent.trim().slice(0, 30),
+    ouvert: s.parentElement.open,
+    chevron: getComputedStyle(s, '::before').content.replace(/^"(.)".*$/, '$1'),
+    natif: st.display === 'list-item' && st.listStyleType !== 'none',
+  };
+}));
+
+test('blocs dépliables : un chevron ▸ (fermé) ou ▾ (ouvert) sur chaque <summary>, sans triangle en double', async (t) => {
+  const p = await page(t);
+  const verifier = async (ou, min) => {
+    const l = await chevrons(p);
+    assert.ok(l.length >= min, `${ou} : au moins ${min} bloc(s) dépliable(s) visible(s) (trouvé : ${l.length})`);
+    for (const c of l) {
+      assert.equal(c.chevron, c.ouvert ? '▾' : '▸', `${ou} : « ${c.texte} » montre qu'il s'ouvre`);
+      assert.equal(c.natif, false, `${ou} : « ${c.texte} » n'a pas en plus le triangle du navigateur`);
+    }
+  };
+  await p.goto(`${base}/piece/msp1/R24/`);
+  await verifier('fiche', 2); // « Alternatives » et « Pour aller plus loin »
+  await p.locator('.fiche-plus-loin > summary').click();
+  assert.equal(await p.locator('.fiche-plus-loin').evaluate((d) => d.open), true);
+  await verifier('fiche, bloc ouvert', 2);
+  await demarrer(p);
+  await verifier('Souder', 2); // consignes de l'étape, six gestes, alternatives
+  await p.goto(`${base}/glossaire/`);
+  await verifier('glossaire', 1);
+  await p.goto(`${base}/composants/`);
+  await p.locator('details.alt > summary').first().waitFor({ state: 'visible' });
+  await verifier('Composants', 1);
+});
+
+test('impression : les blocs repliés s\'ouvrent pour le papier, puis se referment (ceux qui étaient ouverts le restent)', async (t) => {
+  const p = await page(t);
+  await p.goto(`${base}/piece/msp1/R24/`);
+  const etat = () => p.locator('details').evaluateAll((l) => l.map((d) => d.open));
+  assert.deepEqual(await etat(), [false, false], 'fiche : « Alternatives » et « Pour aller plus loin » repliés au départ');
+  await p.locator('details.alt > summary').click(); // l'élève en ouvre un
+  assert.deepEqual(await etat(), [true, false]);
+  await p.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+  await p.emulateMedia({ media: 'print' });
+  assert.deepEqual(await etat(), [true, true], 'tout est ouvert pour l\'impression');
+  const hauteur = await p.locator('.fiche-plus-loin').evaluate((d) => [...d.children].filter((e) => e.tagName !== 'SUMMARY').reduce((h, e) => h + e.getBoundingClientRect().height, 0));
+  assert.ok(hauteur > 40, `le contenu de « Pour aller plus loin » s'imprime (hauteur : ${Math.round(hauteur)} px)`);
+  await p.emulateMedia({ media: 'screen' });
+  await p.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+  assert.deepEqual(await etat(), [true, false], 'après l\'impression : chacun retrouve son état');
+  // deux « beforeprint » de suite (certains navigateurs) : rien n'est oublié
+  await p.evaluate(() => { window.dispatchEvent(new Event('beforeprint')); window.dispatchEvent(new Event('beforeprint')); window.dispatchEvent(new Event('afterprint')); });
+  assert.deepEqual(await etat(), [true, false]);
+});
+
+test('impression : ni lien d\'évitement, ni bouton d\'action, ni lien en pastille sur le papier (tous les modes)', async (t) => {
+  const p = await page(t);
+  const visibles = (sel) => p.locator(sel).evaluateAll((l) => l.filter((e) => e.getClientRects().length).length);
+  for (const [url, sel, min] of [['/piece/msp1/R24/', '.btn', 1], ['/composants/', '.btn', 1], ['/imprimer/', '.actions-tuile, .lien-pastille', 2], ['/explorer/msp1/', '.evitement', 1]]) {
+    await p.emulateMedia({ media: 'screen' });
+    await p.goto(`${base}${url}`);
+    await p.locator(sel).first().waitFor({ state: 'attached' });
+    assert.ok(await visibles(sel) >= min, `${url} : « ${sel} » présent à l'écran`);
+    await p.emulateMedia({ media: 'print' });
+    assert.equal(await visibles('.evitement, .btn, .actions-tuile, .lien-pastille'), 0, `${url} : rien de tout cela à l'impression`);
+    assert.equal(await visibles('.entete, .pied'), 0, `${url} : ni en-tête ni pied`);
+  }
+  // mode Souder en cours : les boutons de pose disparaissent, le texte de l'étape reste
+  await p.emulateMedia({ media: 'screen' });
+  await demarrer(p);
+  await p.emulateMedia({ media: 'print' });
+  assert.equal(await visibles('.btn'), 0, 'Souder : aucun bouton d\'action à l\'impression');
+  assert.ok(await visibles('.lots .lot') >= 1, 'Souder : les pièces de l\'étape restent imprimées');
+});
+
+// Contraste WCAG entre deux couleurs « rgb(r, g, b) » ou « #rrggbb ».
+const contraste = (a, b) => {
+  const lum = (c) => {
+    const v = c.startsWith('#') ? [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)) : c.match(/\d+/g).slice(0, 3).map(Number);
+    const [r, g, bl] = v.map((x) => (x / 255 <= 0.03928 ? x / 255 / 12.92 : ((x / 255 + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  };
+  const [clair, sombre] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (clair + 0.05) / (sombre + 0.05);
+};
+
+test('bordures : --trait-fort fait au moins 3 pour 1 sur la carte et sur le papier ; les onglets de l\'accueil l\'utilisent', async (t) => {
+  const p = await page(t);
+  await p.goto(`${base}/`);
+  const v = await p.evaluate(() => {
+    const st = getComputedStyle(document.documentElement);
+    const lire = (n) => st.getPropertyValue(n).trim();
+    const onglet = getComputedStyle(document.querySelector('.onglets a.onglet:not(.onglet-souder)'));
+    return { fort: lire('--trait-fort'), carte: lire('--carte'), papier: lire('--papier'), papier2: lire('--papier-2'), bord: onglet.borderLeftColor, fond: onglet.backgroundColor, page: getComputedStyle(document.body).backgroundColor };
+  });
+  for (const fond of ['carte', 'papier', 'papier2']) assert.ok(contraste(v.fort, v[fond]) >= 3, `--trait-fort sur --${fond} : ${contraste(v.fort, v[fond]).toFixed(2)}`);
+  assert.ok(contraste(v.bord, v.fond) >= 3, `bord d'un onglet sur son fond : ${contraste(v.bord, v.fond).toFixed(2)}`);
+  assert.ok(contraste(v.bord, v.page) >= 3, `bord d'un onglet sur le papier : ${contraste(v.bord, v.page).toFixed(2)}`);
+});
+
+test('couleurs partagées (polarisée, alimentation, précis, tolérant) : les variables de site.css sont celles du mode Souder', async (t) => {
+  const p = await page(t);
+  await demarrer(p);
+  const v = await p.evaluate(() => {
+    // valeur d'une variable, rendue par le navigateur (« rgb(…) »)
+    const sonde = document.body.appendChild(document.createElement('span'));
+    const lire = (n) => { sonde.style.color = `var(${n})`; return getComputedStyle(sonde).color; };
+    const noms = ['--pol', '--pol-trait', '--pol-fond', '--alim', '--alim-fond', '--precis', '--precis-fond', '--tolerant', '--tolerant-fond'];
+    const variables = Object.fromEntries(noms.map((n) => [n, lire(n)]));
+    sonde.remove();
+    const st = (sel) => { const s = getComputedStyle(document.querySelector(sel)); return { texte: s.color, fond: s.backgroundColor, trait: s.borderLeftColor }; };
+    return { variables, sens: st('.pastille.sens'), alim: st('.pastille.lot-alim'), lotPol: st('.lot.polarise:not(.alim)').trait, lotAlim: st('.lot.alim').trait };
+  });
+  assert.deepEqual(v.variables, {
+    '--pol': 'rgb(122, 63, 0)', '--pol-trait': 'rgb(230, 126, 34)', '--pol-fond': 'rgb(255, 241, 224)',
+    '--alim': 'rgb(183, 28, 28)', '--alim-fond': 'rgb(253, 236, 234)',
+    '--precis': 'rgb(155, 28, 28)', '--precis-fond': 'rgb(253, 226, 225)',
+    '--tolerant': 'rgb(29, 92, 43)', '--tolerant-fond': 'rgb(217, 240, 217)',
+  });
+  assert.deepEqual(v.sens, { texte: v.variables['--pol'], fond: v.variables['--pol-fond'], trait: v.variables['--pol-trait'] }, 'pastille « Sens à respecter »');
+  assert.deepEqual(v.alim, { texte: v.variables['--alim'], fond: v.variables['--alim-fond'], trait: v.variables['--alim'] }, 'pastille « Touche à l\'alimentation »');
+  assert.equal(v.lotPol, v.variables['--pol-trait'], 'bande d\'un lot polarisé');
+  assert.equal(v.lotAlim, v.variables['--alim'], 'bande d\'un lot d\'alimentation');
+  // précis / tolérant : les étiquettes de site.css passent par les variables, sans changer de couleur
+  await p.goto(`${base}/composants/`);
+  await p.locator('.etiquette.tol-precis').first().waitFor({ state: 'visible' });
+  const e = await p.evaluate(() => Object.fromEntries(['.etiquette.tol-precis', '.etiquette.tol-tolerant'].map((sel) => { const x = document.querySelector(sel); const s = x && getComputedStyle(x); return [sel, s && [s.color, s.backgroundColor]]; })));
+  assert.deepEqual(e, { '.etiquette.tol-precis': ['rgb(155, 28, 28)', 'rgb(253, 226, 225)'], '.etiquette.tol-tolerant': ['rgb(29, 92, 43)', 'rgb(217, 240, 217)'] });
 });
