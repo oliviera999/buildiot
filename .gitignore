@@ -1,3 +1,9 @@
+# Dépendances et sorties de build
 node_modules/
 _site/
 .cache/
+# Python (environnement local, fichiers compilés de scripts/pdf.py)
+.venv/
+__pycache__/
+# Traces des tests navigateur (Playwright)
+test-results/
