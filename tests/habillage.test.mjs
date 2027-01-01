@@ -425,3 +425,24 @@ test('accueil : couverture de carnet, titre exact, Olu montre du doigt, onglets 
   assert.equal(await p.locator('.tuile[data-guide]').count(), 5, 'cinq tuiles de guides');
   for (const e of await p.locator('.tuile').all()) assert.notEqual(await e.evaluate((x) => getComputedStyle(x).borderLeftWidth), '0px', 'bande de couleur');
 });
+
+test('lien d\'évitement : caché, premier Tab = « Aller au contenu », Entrée amène le focus dans le contenu', async (t) => {
+  const p = await page(t);
+  for (const url of ['/', '/guide/msp1/', '/souder/msp1/?carte=7', '/piece/msp1/R24/', '/composants/']) {
+    await p.goto(`${base}${url}`);
+    const lien = p.locator('body > a.evitement');
+    assert.equal(await p.evaluate(() => document.body.firstElementChild.matches('a.evitement[href="#contenu"]')), true, `${url} : premier élément de la page`);
+    const cache = await lien.boundingBox();
+    assert.ok(cache.y + cache.height <= 0, `${url} : hors de l'écran tant qu'il n'a pas le focus`);
+    assert.ok(cache.x + cache.width <= 390, `${url} : il n'élargit pas la page`);
+    await p.keyboard.press('Tab');
+    assert.equal(await p.evaluate(() => document.activeElement.textContent.trim()), 'Aller au contenu', `${url} : premier arrêt de tabulation`);
+    const b = await lien.boundingBox();
+    assert.ok(b.y >= 0 && b.x >= 0 && b.height >= 44, `${url} : visible au focus, cible ≥ 44 px`);
+    await p.keyboard.press('Enter');
+    assert.equal(await p.evaluate(() => document.activeElement.id), 'contenu', `${url} : le focus passe dans <main>`);
+    assert.equal(await p.evaluate(() => getComputedStyle(document.activeElement).outlineStyle), 'none', `${url} : pas de cadre autour de toute la page`);
+    await p.keyboard.press('Tab');
+    assert.equal(await p.evaluate(() => !!document.activeElement.closest('main') && document.activeElement.id !== 'contenu'), true, `${url} : Tab suivant = premier élément du contenu, pas le menu`);
+  }
+});

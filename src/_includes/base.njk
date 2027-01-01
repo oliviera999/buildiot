@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="/css/imprimer.css" media="print">
 </head>
 <body data-guide="{{ guide or 'commun' }}">
+<a class="evitement" href="#contenu">Aller au contenu</a>
 <header class="entete">
   <div class="in">
     <a class="marque" href="/">
@@ -29,7 +30,7 @@
     {% include "connexion.njk" %}
   </div>
 </header>
-<main class="page" id="contenu">
+<main class="page" id="contenu" tabindex="-1">
 {{ content | safe }}
 </main>
 <footer class="pied">

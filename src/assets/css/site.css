@@ -56,6 +56,12 @@ button { font: inherit; cursor: pointer; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
+/* Lien d'évitement : premier arrêt du clavier, hors de l'écran tant qu'il n'a pas le focus.
+   Il mène à <main id="contenu" tabindex="-1">, qui prend le focus sans cadre autour de toute la page. */
+.evitement { position: absolute; left: 8px; top: -80px; z-index: 100; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: var(--carte); color: var(--guide-fonce); font-weight: 700; border: 2px solid var(--guide-fonce); border-radius: 8px; }
+.evitement:focus { top: 8px; }
+.page:focus { outline: none; }
+
 /* ---------- en-tête et pied ---------- */
 .entete { background: var(--carte); border-bottom: 4px solid var(--guide); }
 .entete .in { max-width: 1100px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -296,3 +302,11 @@ details.alt { margin: 4px 0; font-size: 13px; color: var(--encre-2); }
 details.alt > summary { cursor: pointer; font-weight: 700; min-height: 24px; }
 details.alt > p { margin: 4px 0 6px; }
 .depart-ligne details.alt { flex-basis: 100%; }
+
+/* =====================================================================
+   Impression (toutes les pages) : ce qui ne sert qu'à l'écran disparaît du papier.
+   La mise en page du papier elle-même est dans imprimer.css.
+   ===================================================================== */
+@media print {
+  .evitement { display: none !important; }
+}
