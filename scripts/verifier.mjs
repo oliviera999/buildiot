@@ -5,8 +5,8 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { charger, GUIDES } from '../lib/modele.mjs';
 import { marquer } from '../lib/rendu.mjs';
+import { indexer, lireFiches } from '../lib/fiches.mjs';
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = join(RACINE, '_site');
@@ -47,13 +47,36 @@ for (const [f, sha] of Object.entries(provenance.fichiers)) {
   if (calc !== sha) err(`source/n3u/${f} : empreinte différente de PROVENANCE.json (fichier modifié à la main ?)`);
 }
 
-const modele = charger();
-// Fiches pièces (chantier J2) : une pièce qui a sa fiche n'est plus signalée « rôle repris des données ».
-let fiches = null;
-if (existsSync(join(RACINE, 'lib', 'fiches.mjs'))) {
-  const f = await import(pathToFileURL(join(RACINE, 'lib', 'fiches.mjs')).href);
-  fiches = f.indexer(f.lireFiches().variantes);
+// Une faute de forme dans data/profils.yml, data/a-trancher.yml ou un guide arrête tout ici, avec son
+// message (lib/modele.mjs lit la liste des profils dès son chargement : d'où l'import dans le « try »).
+let modele, controlerPoints, GUIDES;
+try {
+  const m = await import('../lib/modele.mjs');
+  ({ controlerPoints, GUIDES } = m);
+  modele = m.charger();
+} catch (e) {
+  console.log(`  ✗ ${e.message}`);
+  console.log('\n1 erreur(s) : le modèle des guides ne se charge pas, les autres contrôles n\'ont pas tourné.');
+  process.exit(1);
 }
+// Points de data/a-trancher.yml pas encore décidés que le site n'affiche nulle part.
+for (const m of controlerPoints(modele.points, Object.fromEntries(modele.profils.map((p) => [p.id, Object.keys(p.pieces)]))).avertissements) {
+  avert(`data/a-trancher.yml : ${m}`);
+}
+// Couleurs : celles de data/profils.yml ne sont lues par aucune page ; la couleur affichée est
+// « --guide » dans src/assets/css/site.css. Les deux doivent rester les mêmes.
+{
+  const css = lire('src/assets/css/site.css');
+  const reglages = Object.fromEntries(modele.guides.map((g) => [g.id, g]));
+  for (const [id, g] of Object.entries(reglages)) {
+    if (!g.couleur) continue;
+    const regle = id === 'commun' ? css.match(/:root\s*\{[^}]*?--guide:\s*(#[0-9a-fA-F]{3,8})/) : css.match(new RegExp(`\\[data-guide='${id}'\\]\\s*\\{[^}]*?--guide:\\s*(#[0-9a-fA-F]{3,8})`));
+    if (!regle) avert(`couleur du guide ${id} : règle « --guide » introuvable dans src/assets/css/site.css`);
+    else if (regle[1].toLowerCase() !== String(g.couleur).toLowerCase()) avert(`couleur du guide ${id} : ${g.couleur} dans data/profils.yml, ${regle[1]} dans src/assets/css/site.css (c'est le CSS qui s'affiche)`);
+  }
+}
+// Fiches pièces : une pièce qui a sa fiche n'est pas signalée « rôle repris des données ».
+const fiches = indexer(lireFiches().variantes);
 for (const p of Object.values(modele.profils)) {
   const brut = JSON.parse(lire(`source/n3u/${p.id}/etapes.json`));
   for (const cle of ['profil', 'revision_carte', 'quantite_totale', 'etapes', 'pieces']) {
@@ -81,9 +104,9 @@ for (const p of Object.values(modele.profils)) {
   const sansRoleGuide = [];
   for (const piece of Object.values(p.pieces)) {
     if (!piece.role && !piece.roleTechnique) err(`${p.id} ${piece.ref} : aucun rôle (ni guide ni données)`);
-    else if (!piece.role && !fiches?.has(`${p.id}/${piece.ref}`)) sansRoleGuide.push(piece.ref);
+    else if (!piece.role && !fiches.has(`${p.id}/${piece.ref}`)) sansRoleGuide.push(piece.ref);
   }
-  if (sansRoleGuide.length) avert(`${p.id} : rôle repris des données faute de phrase dans le guide pour ${sansRoleGuide.join(', ')} (fiches J2)`);
+  if (sansRoleGuide.length) avert(`${p.id} : rôle repris des données faute de phrase dans le guide et de fiche pour ${sansRoleGuide.join(', ')}`);
   const texteGuide = p.sections.map((s) => s.md).join('\n');
   const cites = new Set(
     [...texteGuide.matchAll(/\b([A-Z]{1,3})(\d+)(?:\s*(?:à|-|–)\s*\1?(\d+))?/g)].flatMap((m) => {
@@ -144,7 +167,10 @@ if (!existsSync(SITE)) {
   for (const g of GUIDES) {
     const page = join(SITE, 'guide', g, 'index.html');
     if (!existsSync(page)) { err(`/guide/${g}/ absente`); continue; }
-    const rendu = normaliser(texteBrut(readFileSync(page, 'utf8')));
+    const html = readFileSync(page, 'utf8');
+    // Le pied de page du PDF reprend cette ligne : elle porte le numéro de révision du texte.
+    if (!/révision \d+ du guide/.test(html)) err(`/guide/${g}/ : numéro de révision du texte absent (« révision N du guide »)`);
+    const rendu = normaliser(texteBrut(html));
     const md = lire(`data/guides/${g}.md`).replace(/^---[\s\S]*?\n---\n/, '');
     let n = 0;
     for (const bloc of md.split(/\n\s*\n|\n(?=\s*[-*] )|\n(?=\|)/)) {

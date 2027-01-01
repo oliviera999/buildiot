@@ -1,5 +1,16 @@
-# Charte et réglages par guide. Les pièces viennent de source/n3u/<profil>/etapes.json,
+# Réglages par guide. Les pièces viennent de source/n3u/<profil>/etapes.json,
 # les textes de data/guides/<profil>.md. Rien n'est recopié ici.
+#
+# Ce fichier est la seule liste des profils : chaque clé (hors « commun ») est un profil, dans
+# l'ordre d'affichage. lib/modele.mjs en tire PROFILS et GUIDES ; le site, les contrôles et les
+# tests lisent cette liste. Ajouter un profil demande aussi : source/n3u/<profil>/, son guide
+# data/guides/<profil>.md, ses fiches, sa couleur dans src/assets/css/site.css et son logo.
+#
+# Champs : nom et resume (obligatoires, affichés), entree (question de départ, facultative),
+# court et couleur (facultatifs). « court » et « couleur » ne sont lus par aucune page
+# aujourd'hui : la couleur affichée est la variable « --guide » de src/assets/css/site.css.
+# « npm run verifier » avertit si les deux couleurs ne sont plus les mêmes, et refuse un champ
+# inconnu ou un « nom » absent.
 commun:
   nom: Guide commun
   court: Commun

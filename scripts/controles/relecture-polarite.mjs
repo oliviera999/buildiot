@@ -2,6 +2,7 @@
 // Rapport : docs/rapports/relecture-polarite.md
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { GUIDES } from '../../lib/modele.mjs';
 
 // Nombre de marques [RELIRE POLARITÉ …] après la relecture du 09/12/2026. Aucune marque ne se
 // retire sans décision d'Oliv : le décompte ne doit jamais baisser.
@@ -11,7 +12,10 @@ const ORDRE = /C1 à C7[^.]*débranchée[^.]*C8 et C9[^.]*branchée[^.]*surveill
 export default function ({ RACINE, err, info }) {
   const lire = (g) => readFileSync(join(RACINE, 'data', 'guides', `${g}.md`), 'utf8');
   let total = 0;
-  for (const [g, min] of Object.entries(MINIMUM)) {
+  // La liste des guides vient de lib/modele.mjs (donc de data/profils.yml).
+  for (const g of GUIDES) {
+    const min = MINIMUM[g];
+    if (min === undefined) { err(`${g} : nombre minimum de marques [RELIRE POLARITÉ…] inconnu (l'ajouter à MINIMUM dans scripts/controles/relecture-polarite.mjs)`); continue; }
     const md = lire(g);
     const n = (md.match(/\[RELIRE POLARITÉ[^\]]*\]/g) || []).length;
     total += n;
@@ -36,5 +40,5 @@ export default function ({ RACINE, err, info }) {
   if (/marque K de D9/.test(g12)) err('ffp5cs-12v : le guide demande encore la « marque K de D9 », absente de la sérigraphie');
   if (!/D9, posée debout, n'a pas de lettre K/.test(commun)) err('commun : la note « D9 n\'a pas de lettre K » a disparu de la section 5.1');
 
-  info(`relecture polarité : ${total} occurrence(s) de [RELIRE POLARITÉ…] conservées, ordre C1-C7 puis C8-C9 précisé dans les cinq guides`);
+  info(`relecture polarité : ${total} occurrence(s) de [RELIRE POLARITÉ…] conservées, ordre C1-C7 puis C8-C9 précisé dans les ${GUIDES.length} guides`);
 }
