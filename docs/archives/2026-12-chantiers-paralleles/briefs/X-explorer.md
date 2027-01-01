@@ -1,3 +1,8 @@
+> **Document historique (09/12/2026).** Consigne donnée à une session du chantier mené en parallèle (PR n° 3 à 8), terminé : toutes ces PR sont fusionnées depuis le 09/12/2026. Il ne décrit plus les règles en vigueur : voir
+> [`CLAUDE.md`](../../../CLAUDE.md) et [`docs/architecture.md`](../../architecture.md). Il est gardé pour mémoire et
+> n'est pas tenu à jour. Les chemins `docs/orchestration.md`, `docs/briefs/` et `docs/plan-j0.md` qu'il cite
+> désignent aujourd'hui les fichiers de `docs/archives/2026-12-chantiers-paralleles/`.
+
 # Chantier X — Mode Explorer en 3D (jalon J3)
 
 Branche à pousser : `claude/j3-explorer`. Fichiers à toi : `scripts/importer-n3u.mjs`, `source/n3u/**` (réimport outillé seulement), `src/explorer/**`, `src/assets/js/explorer.js`, `src/assets/css/explorer.css`, `src/_data/explorer.js`, `lib/explorer.mjs`, `eleventy.config.js`, `package.json`, `package-lock.json`, `scripts/controles/explorer.mjs`, `tests/explorer*.test.mjs`, `docs/rapports/explorer.md`.
