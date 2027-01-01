@@ -161,6 +161,9 @@ souder: true
               <template x-for="r in lot.refs.filter(r => estPosee(r))" :key="r">
                 <span class="etiquette-posee"><span class="coche-v" aria-hidden="true"></span><b x-text="r"></b><span class="sr"> posée</span></span>
               </template>
+              <template x-if="lot.refs.some(r => estPosee(r))">
+                <button type="button" class="lien" @click="deposer(lot.refs)">Remettre à poser<span class="sr" x-text="` ${plage(lot.refs.filter(r => estPosee(r)))}`"></span></button>
+              </template>
             </p>
             <template x-if="lot.unitaire">
               <div>
@@ -199,8 +202,9 @@ souder: true
 
       <details class="carnet lots-faits" x-show="lotsFaits(etape).length">
         <summary x-text="`Déjà posées dans cette étape (${lotsFaits(etape).flatMap(l => l.refs).filter(r => estPosee(r)).length})`"></summary>
-        <p class="note">Pour défaire la dernière action, utilise « Annuler ».</p>
-        <ul class="faits"><template x-for="l in lotsFaits(etape)" :key="l.cle"><li class="etiquette-posee"><span class="coche-v" aria-hidden="true"></span><b x-text="plage(l.refs.filter(r => estPosee(r)))"></b> <span x-text="l.valeur"></span><span class="lot-tol" x-show="l.tol" x-text="l.tol ? ` (${l.tol})` : ''"></span><span class="sr"> : posée</span></li></template></ul>
+        <p class="note">Une pièce notée posée par erreur ? « Remettre à poser » la remet dans la liste. « Annuler » défait seulement le dernier geste.</p>
+        <ul class="faits"><template x-for="l in lotsFaits(etape)" :key="l.cle"><li><span class="etiquette-posee"><span class="coche-v" aria-hidden="true"></span><b x-text="plage(l.refs.filter(r => estPosee(r)))"></b> <span x-text="l.valeur"></span><span class="lot-tol" x-show="l.tol" x-text="l.tol ? ` (${l.tol})` : ''"></span><span class="sr"> : posée</span></span>
+          <button type="button" class="lien" @click="deposer(l.refs)">Remettre à poser<span class="sr" x-text="` ${plage(l.refs.filter(r => estPosee(r)))}`"></span></button></li></template></ul>
       </details>
 
       {% for e in p.etapes %}

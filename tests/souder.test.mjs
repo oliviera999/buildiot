@@ -235,6 +235,47 @@ test('double appui rapide : une seule pièce posée, même quand le lot suivant 
   assert.match(await barre(p), /prochaine : (?!TP)/, 'TP3 et TP4 posées');
 });
 
+// ---------- pièce notée posée par erreur (SOU-03) ----------
+test('« Remettre à poser » : après un rechargement, une pièce posée par erreur revient dans la liste', async (t) => {
+  const p = await page(t);
+  await p.goto(`${base}/souder/msp1/?carte=7`);
+  await p.getByRole('button', { name: "C'est parti" }).click();
+  await bouton(p).click(); // D5
+  await poser(p); // D11
+  assert.match(await barre(p), /^2\/86 · prochaine : D12/);
+  await p.reload();
+  await p.locator('.barre-prog').waitFor();
+  assert.equal(await p.locator('.annonce .btn:visible').count(), 0, 'après rechargement, plus rien à « Annuler »');
+  await p.locator('.lots-faits summary').click();
+  await p.locator('.lots-faits li', { hasText: 'D5' }).getByRole('button', { name: /Remettre à poser/ }).click();
+  assert.match(await barre(p), /^1\/86 · prochaine : D5/);
+  assert.deepEqual((await lire(p)).posees, ['D11']);
+  assert.ok(await p.locator('.lots .lot .lot-refs', { hasText: /^D5$/ }).isVisible(), 'le lot D5 est revenu dans la liste');
+  assert.match(await p.locator('.annonce').innerText(), /D5 : remise à poser/);
+  // ce geste s'annule comme les autres
+  await p.getByRole('button', { name: 'Annuler' }).click();
+  assert.match(await barre(p), /^2\/86 · prochaine : D12/);
+  assert.deepEqual([...(await lire(p)).posees].sort(), ['D11', 'D5']);
+});
+
+test('« Remettre à poser » dans un lot en partie posé (« Poser X seule »)', async (t) => {
+  const p = await page(t);
+  await semer(p, { [cle('msp1', 7)]: etatCarte('msp1', 7, { posees: ['D5', 'D11', 'D12'] }) });
+  await p.goto(`${base}/souder/msp1/?carte=7`);
+  const lot = p.locator('.lots .lot').first(); // R20, R21
+  assert.equal(await lot.getByRole('button', { name: /Remettre à poser/ }).count(), 0, 'rien de posé dans ce lot : pas de bouton');
+  await lot.getByRole('button', { name: 'Rôle de chaque pièce' }).click();
+  await lot.getByRole('button', { name: 'Poser R21 seule' }).click();
+  assert.match(await barre(p), /^4\/86 · prochaine : R20/);
+  assert.match(await lot.locator('.lot-refs').innerText(), /^R20$/);
+  assert.match(await lot.locator('.lot-posees').innerText(), /R21/);
+  await p.waitForFunction(() => !document.querySelector('.lots.garde'));
+  await lot.getByRole('button', { name: /Remettre à poser/ }).click();
+  assert.match(await barre(p), /^3\/86 · prochaine : R20/);
+  assert.match(await lot.locator('.lot-refs').innerText(), /^R20, R21$/);
+  assert.deepEqual((await lire(p)).posees, ['D5', 'D11', 'D12']);
+});
+
 // ---------- état incomplet ou abîmé (SOU-06) ----------
 for (const [nom, abime] of [
   ['posees: null', { posees: null }],

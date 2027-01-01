@@ -60,7 +60,6 @@
 .lot-detail li { margin: 6px 0; }
 .lien { background: none; border: 0; padding: 6px 0; min-height: 44px; color: var(--guide-fonce); text-decoration: underline; font-weight: 600; }
 .fin-etape .btn { margin-left: 8px; }
-.faits { columns: 2 220px; padding-left: 18px; }
 .consignes summary, .lots-faits summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
 .consignes[open] summary { margin-bottom: 8px; }
 .note { color: var(--encre-2); font-size: 15px; }
@@ -126,8 +125,10 @@
 .coche-v::after { content: ''; position: absolute; left: 5px; top: 5px; width: 10px; height: 6px; border-left: 3px solid #fff; border-bottom: 3px solid #fff; transform: rotate(-45deg); }
 .etiquette-posee { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 4px 12px 4px 8px; border-radius: 10px; border: 2px solid var(--guide); background: var(--guide-pale); color: var(--encre); }
 .etiquette-posee b { font-family: Raleway, Cabin, sans-serif; font-weight: 800; }
-.lot-posees { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
-ul.faits { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; columns: auto; padding: 0; margin: 8px 0; }
+.lot-posees { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 0; }
+.lot-posees .lien { margin-left: 6px; }
+ul.faits { list-style: none; display: grid; gap: 6px; padding: 0; margin: 8px 0; }
+ul.faits li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
 .ref-bascule.posee { background: var(--guide-pale); border-color: var(--guide); border-width: 2px; color: var(--encre); }
 .ref-bascule.posee::after { content: ' ✓'; color: var(--vert); }
 .lien-fiche { display: inline-flex; align-items: center; min-height: 44px; margin-left: 8px; padding: 0 12px; border: 2px solid var(--guide-fonce); border-radius: 999px; color: var(--guide-fonce); font-weight: 700; font-size: 15px; text-decoration: none; vertical-align: middle; }

@@ -295,6 +295,8 @@ document.addEventListener('alpine:init', () => {
         this.etat.posees = this.etat.posees.filter((r) => !a.refs.includes(r));
         this.etape = a.etape;
         this.vue = 'souder';
+      } else if (a.type === 'deposer') {
+        this.etat.posees.push(...a.refs.filter((r) => this.enAttente(r)));
       } else if (a.type === 'recue') {
         this.etat.pasRecues.push(...a.refs);
       } else if (a.type === 'case') {
@@ -304,6 +306,16 @@ document.addEventListener('alpine:init', () => {
       this.message = 'Annulé.';
       clearTimeout(this.minuteur);
       this.minuteur = setTimeout(() => (this.message = ''), 3000);
+    },
+    // Pièces notées posées par erreur : elles reviennent dans la liste à poser. Marche aussi après un
+    // rechargement, quand « Annuler » n'a plus rien à défaire (son historique ne vit que dans la page).
+    deposer(refs) {
+      const posees = refs.filter((r) => this.estPosee(r));
+      if (!posees.length) return;
+      this.etat.posees = this.etat.posees.filter((r) => !posees.includes(r));
+      this.sauver();
+      this.effacerOlu();
+      this.noter(`${this.plage(posees)} : remise${posees.length > 1 ? 's' : ''} à poser`, { type: 'deposer', refs: posees });
     },
     basculerPasRecue(r) {
       const i = this.etat.pasRecues.indexOf(r);
