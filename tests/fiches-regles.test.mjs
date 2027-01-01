@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { chiffresSansEtiquette, nominauxDeValeur, grandeurs, lireFiches, indexer, familleDe, roleAffiche, videsParEtape, piecesAlim } from '../lib/fiches.mjs';
+import { chiffresSansEtiquette, nominauxDeValeur, grandeurs, lireFiches, indexer, familleDe, roleAffiche, videsParEtape, piecesAlim, regleAlim } from '../lib/fiches.mjs';
 import { charger } from '../lib/modele.mjs';
 
 const fautes = (t, nominaux = [], de = () => []) => chiffresSansEtiquette(t, nominaux, de).map((f) => f.brut);
@@ -28,6 +28,45 @@ test('valeur nominale de la pièce, d’une pièce citée, tensions nommées', (
   assert.deepEqual(fautes('Avec R58 (100 kΩ) en bas.', [], de), []);
   assert.deepEqual(fautes('Avec une autre de 100 kΩ en bas.', [], de), ['100 kΩ']);
   assert.deepEqual(fautes('Le rail 5 V, le 3,3 V des capteurs, le bus 12 V, le 230 V, la consigne 5,2 V.'), []);
+});
+
+test('énergie, charge, puissance apparente, durée, température : vues par la règle', () => {
+  assert.deepEqual(fautes('La pile garde 0,4 Wh en réserve.'), ['0,4 Wh']);
+  assert.deepEqual(fautes('Une pile de 2600 mAh.'), ['2600 mAh']);
+  assert.deepEqual(fautes('Une batterie de 7 Ah.'), ['7 Ah']);
+  assert.deepEqual(fautes('Un transformateur de 5 VA.'), ['5 VA']);
+  assert.deepEqual(fautes('Le rail se coupe en 10 ms, puis en 50 µs.'), ['10 ms', '50 µs']);
+  assert.deepEqual(fautes('Le boîtier monte à 60 °C et la panne à 350°C.'), ['60 °C', '350°C']);
+  assert.deepEqual(fautes('Le boîtier monte à 60 °C [estimé].'), []);
+  assert.deepEqual(fautes('La pile garde 0,4 Wh [calculé] ; le rail se coupe en 10 ms [simulé].'), []);
+  // Une valeur nominale de fiche technique (champ `nominal`) reste admise sans étiquette.
+  assert.deepEqual(fautes('Une pile de 2600 mAh.', grandeurs('2600 mAh')), []);
+  assert.deepEqual(grandeurs('2600 mAh').map((g) => [g.u, Math.round(g.v * 1000) / 1000]), [['Ah', 2.6]]);
+  assert.deepEqual(grandeurs('10 ms').map((g) => g.u), ['s']);
+  // Ce ne sont pas des unités : longueurs, mots, tensions déjà vues.
+  assert.deepEqual(fautes('Un pas de 5 mm, 3 mesures, 2 masses, 4 vis.'), []);
+  assert.deepEqual(fautes('Une chute de 0,45 V.'), ['0,45 V']);
+});
+
+test('valeur nominale lue comme dans lib/tolerances.mjs (une seule lecture)', () => {
+  const v = (valeur, ref) => nominauxDeValeur(valeur, ref).map((g) => `${Number(g.v.toPrecision(6))} ${g.u}`);
+  assert.deepEqual(v('4.7k', 'R24'), ['4700 Ω']);
+  assert.deepEqual(v('1M', 'R1'), ['1000000 Ω']);
+  assert.deepEqual(v('100n', 'C3'), ['1e-7 F']);
+  assert.deepEqual(v('1μ', 'C3'), ['0.000001 F']); // mu grec
+  assert.deepEqual(v('1000u/16V', 'C1'), ['0.001 F', '16 V']);
+  assert.deepEqual(v('1N5822', 'D5'), []);
+  assert.deepEqual(v('Jack 5.5/2.1', 'J2'), []);
+});
+
+test('avertissement « Règle. » du guide commun : une seule extraction', () => {
+  const { commun } = charger();
+  const r = regleAlim(commun);
+  assert.ok(r, 'règle trouvée');
+  assert.match(r.md, /^\*\*Règle\.\*\*/);
+  assert.match(r.section.titre, /^8\./);
+  assert.equal(regleAlim({ sections: [{ titre: '8. Alimentation', md: 'Rien ici.' }] }), null);
+  assert.equal(regleAlim({ sections: [] }), null);
 });
 
 test('les noms de signaux ne sont pas des chiffres', () => {
@@ -108,4 +147,14 @@ test('pièces d’alimentation possibles : J1 compte sur n3pp et ffp5cs 12 V (en
   assert.ok(de('n3pp').has('J1') && de('n3pp').has('J2'));
   assert.ok(de('ffp5cs-12v').has('J1'));
   assert.ok(de('msp1').has('D5'));
+});
+
+test('tolérance « entre parenthèses » : dans une parenthèse, pas seulement quelque part dans le texte', async () => {
+  const { entreParentheses } = await import('../scripts/controles/fiches.mjs');
+  const tol = 'tolérant : 330–560 Ω, jamais ≥ 1 kΩ [estimé]';
+  assert.ok(entreParentheses(`R1 est une résistance de 470 Ω (${tol}), en série avec la LED.`, tol));
+  assert.ok(entreParentheses(`C2 est un condensateur (470 µF, 16 V, ${tol}) : un réservoir.`, tol));
+  assert.ok(!entreParentheses(`R1 (une résistance) vaut 470 Ω, ${tol}.`, tol), 'une parenthèse ailleurs ne suffit pas');
+  assert.ok(!entreParentheses(`R1 vaut 470 Ω (${tol} et autre chose).`, tol), 'la parenthèse se ferme après la tolérance');
+  assert.ok(!entreParentheses('R1 est une résistance (sans tolérance).', tol));
 });

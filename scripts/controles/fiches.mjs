@@ -22,8 +22,14 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { GUIDES, PROFILS } from '../../lib/modele.mjs';
 import { join } from 'node:path';
 import { marquer } from '../../lib/rendu.mjs';
-import { lireFiches, urlFiche, piecesAlim, chiffresSansEtiquette, nominauxPiece, nominauxDeValeur, videsParEtape } from '../../lib/fiches.mjs';
+import { lireFiches, urlFiche, piecesAlim, chiffresSansEtiquette, nominauxPiece, nominauxDeValeur, videsParEtape, regleAlim } from '../../lib/fiches.mjs';
 import { defautTolerance, lireAlternatives } from '../../lib/tolerances.mjs';
+
+/** Le texte de tolérance est-il écrit dans une parenthèse du texte ? « (470 µF, 16 V, tolérant : 220–680 µF [estimé]) » */
+export function entreParentheses(texte, tolerance) {
+  const exact = tolerance.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`\\([^()]*${exact}\\)`).test(texte);
+}
 
 /** Données JSON embarquées dans une page (« donnees-souder », « donnees-explorer »), ou null. */
 function donneesPage(fichier, id) {
@@ -124,7 +130,7 @@ export default function controleFiches({ modele, RACINE, SITE, err, avert, info 
       for (const r of v.voir) if (!p.pieces[r]) err(`${ou} (${pid}) : renvoi vers ${r}, pièce non posée sur ce profil`);
       // Précis ou tolérant : la plage des données de la carte est dans le texte de la fiche et dans le guide.
       if (piece.tol) {
-        if (!v.generique.includes(`(`) || !v.generique.includes(piece.tol.texte)) err(`${ou} (${pid}) : la tolérance « ${piece.tol.texte} » manque, entre parenthèses, dans le texte générique`);
+        if (!entreParentheses(v.generique, piece.tol.texte)) err(`${ou} (${pid}) : la tolérance « ${piece.tol.texte} » manque, entre parenthèses, dans le texte générique`);
         if (!/\*\*Précis(?:e)? ou tolérant(?:e)? \?\*\*/.test(v.plus_loin)) err(`${ou} (${pid}) : paragraphe « Précis ou tolérant ? » manquant dans « Pour aller plus loin »`);
         const guide = readFileSync(join(RACINE, 'data', 'guides', `${pid}.md`), 'utf8');
         if (!guide.includes(`${piece.tol.classe} : ${piece.tol.plage}`)) err(`${ou} (${pid}) : la tolérance « ${piece.tol.classe} : ${piece.tol.plage} » manque dans data/guides/${pid}.md`);
@@ -149,11 +155,10 @@ export default function controleFiches({ modele, RACINE, SITE, err, avert, info 
 
   // ---------- Pages construites ----------
   if (!existsSync(SITE)) return;
-  const commun = modele.commun.sections.find((s) => /^8\./.test(s.titre));
-  const blocRegle = commun?.md.split(/\n\n+/).find((b) => /^\*\*Règle\.\*\*/.test(b.trim()));
-  if (!blocRegle) err('guide commun : avertissement « Règle. » de la section 8 introuvable (fiches des pièces d’alimentation)');
-  const regle = blocRegle ? normaliser(texteBrut(marquer(blocRegle))) : '';
-  const lienRegle = commun ? `href="/guide/commun/#${commun.id}"` : null;
+  const regleGuide = regleAlim(modele.commun);
+  if (!regleGuide) err('guide commun : avertissement « Règle. » de la section 8 introuvable (fiches des pièces d’alimentation)');
+  const regle = regleGuide ? normaliser(texteBrut(marquer(regleGuide.md))) : '';
+  const lienRegle = regleGuide ? `href="/guide/commun/#${regleGuide.section.id}"` : null;
 
   const vides = videsParEtape(modele.profils);
   const sansScript = (html) => html.replace(/<script[\s\S]*?<\/script>/g, ' ');

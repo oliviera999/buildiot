@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { charger } from '../../lib/modele.mjs';
 import { rendre, rendreLigne, rendreLigneBrut } from '../../lib/rendu.mjs';
-import { lireFiches, indexer, urlFiche, piecesAlim, roleAffiche, videsParEtape } from '../../lib/fiches.mjs';
+import { lireFiches, indexer, urlFiche, piecesAlim, roleAffiche, videsParEtape, regleAlim, familleDe } from '../../lib/fiches.mjs';
 import { valeurLisible } from '../../lib/tolerances.mjs';
 
 const majuscule = (t) => (t ? t.charAt(0).toUpperCase() + t.slice(1) : t);
@@ -16,13 +16,12 @@ function hauteurVignette(profil, image) {
   }
 }
 
-/** Avertissement du guide commun (section 8) qui s'applique à toute pièce d'alimentation. */
-function regleAlim(commun) {
-  const s8 = commun.sections.find((s) => /^8\./.test(s.titre));
-  if (!s8) return null;
-  const bloc = s8.md.split(/\n\n+/).find((b) => /^\*\*Règle\.\*\*/.test(b.trim()));
-  return bloc ? { sectionId: s8.id, titre: s8.titre, md: bloc.trim(), html: rendre(bloc.trim(), null) } : null;
-}
+/**
+ * Texte de tolérance ou d'alternatives, avec ses étiquettes de preuve rendues comme dans les guides
+ * (pastille, « à vérifier » surligné). Sans lien de glossaire ici : ces textes s'affichent aussi dans un
+ * titre ou dans un lien ; la page pose ensuite ses liens là où ils sont permis.
+ */
+const avecEtiquettes = (t) => (t ? { ...t, html: rendreLigneBrut(t.texte), tagHtml: rendreLigneBrut(t.tag || '') } : t);
 
 /** Encadrés de sécurité de l'ouverture du guide d'un profil (« Sécurité », « Le 230 V… », « Le 12 V… »). */
 function securiteProfil(p) {
@@ -51,7 +50,9 @@ export default function () {
   }
   const { variantes } = lireFiches();
   const index = indexer(variantes);
-  const regle = regleAlim(m.commun);
+  // Avertissement du guide commun (section 8) qui s'applique à toute pièce d'alimentation.
+  const r = regleAlim(m.commun);
+  const regle = r ? { sectionId: r.section.id, titre: r.section.titre, md: r.md, html: rendre(r.md, null) } : null;
   m.fiches = [];
   m.fichesParProfil = [];
 
@@ -71,6 +72,7 @@ export default function () {
         profil: p.id,
         profilNom: p.nom,
         ref: x.ref,
+        famille: familleDe(x),
         url: urlFiche(p.id, x.ref),
         valeur: x.valeur,
         // Valeur telle que l'élève la lit : « 4,7 kΩ », « 1000 µF / 16 V » (résistances et condensateurs).
@@ -79,8 +81,8 @@ export default function () {
         polarise: x.polarise,
         sens: x.sens,
         alim: alims.has(x.ref),
-        tol: x.tol,
-        alt: x.alt,
+        tol: avecEtiquettes(x.tol),
+        alt: avecEtiquettes(x.alt),
         bagues: x.bagues ? x.bagues.replace(/-/g, ', ') : '',
         bagues1pc: x.bagues1pc ? x.bagues1pc.replace(/-/g, ', ') : '',
         role: roleAffiche(x, v),
@@ -89,7 +91,7 @@ export default function () {
         plusLoin: rendre(v.plus_loin, p.id),
         voir: v.voir
           .filter((r) => p.pieces[r] && index.has(`${p.id}/${r}`))
-          .map((r) => ({ ref: r, url: urlFiche(p.id, r), valeur: valeurLisible(r, p.pieces[r].valeur), tol: p.pieces[r].tol })),
+          .map((r) => ({ ref: r, url: urlFiche(p.id, r), valeur: valeurLisible(r, p.pieces[r].valeur), tol: avecEtiquettes(p.pieces[r].tol) })),
         nets: Object.entries(netsDe[x.ref] || {}).map(([pad, net]) => ({ pad, net })),
         regle,
         securite,
