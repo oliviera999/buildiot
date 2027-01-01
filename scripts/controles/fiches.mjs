@@ -6,6 +6,10 @@
 //  - chaque résistance et chaque condensateur dit s'il est précis ou tolérant : la plage (celle des données de
 //    la carte) est entre parenthèses à côté de la valeur dans la fiche et dans le guide du profil, et la fiche
 //    a son paragraphe « Précis ou tolérant ? » ;
+//  - les champs de tolérance des données se lisent : classe PRÉCIS ou TOLÉRANT, plage lisible qui encadre la
+//    valeur posée (ou valeur seule, « rapport… », « toute valeur… »), étiquette de preuve (lib/tolerances.mjs) ;
+//  - data/alternatives.yml est bien formé ; tout texte de tolérance ou d'alternatives qui porte un chiffre
+//    porte une étiquette, et une alternative [à vérifier] ne cite pas de fichier source ;
 //  - aucune marque [RELIRE dans les fiches ni dans les pages /piece/ ;
 //  - chaque fiche d'une pièce d'alimentation reprend l'avertissement du guide et y renvoie ;
 //  - chaque page de fiche existe, et le mode Souder porte son adresse (d.pieces[ref].f) ;
@@ -19,6 +23,7 @@ import { GUIDES, PROFILS } from '../../lib/modele.mjs';
 import { join } from 'node:path';
 import { marquer } from '../../lib/rendu.mjs';
 import { lireFiches, urlFiche, piecesAlim, chiffresSansEtiquette, nominauxPiece, nominauxDeValeur, videsParEtape } from '../../lib/fiches.mjs';
+import { defautTolerance, lireAlternatives } from '../../lib/tolerances.mjs';
 
 /** Données JSON embarquées dans une page (« donnees-souder », « donnees-explorer »), ou null. */
 function donneesPage(fichier, id) {
@@ -48,7 +53,42 @@ export function citationsDuGuide(texte) {
   return [...texte.matchAll(/«\s*([^«»]{25,}?)\s*»/g)].filter((m) => /guide/i.test(texte.slice(Math.max(0, m.index - 80), m.index))).map((m) => m[1]);
 }
 
-export default function controleFiches({ modele, RACINE, SITE, err, info }) {
+/**
+ * Tolérances et alternatives, telles que le site les affiche (textes produits par lib/tolerances.mjs,
+ * que la règle des fiches ne voit pas) : forme des données, étiquettes, source citée.
+ */
+function controleTolerances({ modele, err, avert }) {
+  const alt = lireAlternatives();
+  for (const pb of alt.problemes) err(`alternatives : ${pb}`);
+  const valeurs = new Set(modele.profils.flatMap((p) => Object.values(p.pieces).map((x) => String(x.valeur))));
+  for (const cle of Object.keys(alt.pieces)) {
+    if (!valeurs.has(cle) && !Object.values(alt.debuts).includes(alt.pieces[cle])) avert?.(`data/alternatives.yml ${cle} : aucune pièce posée ne porte cette valeur`);
+  }
+  for (const debut of Object.keys(alt.debuts)) {
+    if (![...valeurs].some((v) => v.startsWith(debut))) avert?.(`data/alternatives.yml debuts « ${debut} » : aucune pièce posée ne commence ainsi`);
+  }
+  const vus = new Set();
+  for (const p of modele.profils) {
+    for (const x of Object.values(p.pieces)) {
+      const defaut = defautTolerance(x);
+      if (defaut) err(`${p.id} ${x.ref} : tolérance des données de la carte : ${defaut}`);
+      for (const [nom, texte] of [['tolérance', x.tol?.texte], ['alternatives', x.alt?.texte]]) {
+        if (texte == null || vus.has(`${nom}|${texte}`)) continue;
+        vus.add(`${nom}|${texte}`);
+        const ou = `${p.id} ${x.ref} (${nom})`;
+        if (/^\s*(\[[^\]]*\])?\s*$/.test(texte)) err(`${ou} : texte vide ou réduit à une étiquette`);
+        if (/undefined|NaN|\[object/.test(texte)) err(`${ou} : valeur cassée dans « ${texte} »`);
+        // Le texte entier compte pour une phrase : son étiquette, écrite à la fin, vaut pour tous ses chiffres.
+        for (const f of chiffresSansEtiquette(texte.replace(/;/g, ','))) err(`${ou} : « ${f.brut} » sans étiquette dans « ${texte.slice(0, 110)} »`);
+      }
+      // [à vérifier] = connaissance générale : aucun fichier de la carte n'est cité comme source.
+      if (x.alt && x.alt.tag !== '[estimé]' && /\.(?:md|py)\b/.test(x.alt.texte)) err(`${p.id} ${x.ref} : alternative ${x.alt.tag} qui cite un fichier source`);
+    }
+  }
+}
+
+export default function controleFiches({ modele, RACINE, SITE, err, avert, info }) {
+  controleTolerances({ modele, err, avert });
   const { variantes, problemes } = lireFiches();
   const sansMarques = (t) => normaliser(t.replace(/\[RELIRE[^\]]*\]/g, ''));
   const textesGuides = GUIDES.map((g) => sansMarques(readFileSync(join(RACINE, 'data', 'guides', `${g}.md`), 'utf8'))).join(' | ');
