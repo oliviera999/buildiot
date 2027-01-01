@@ -70,7 +70,7 @@
         const cle = `${x.f}|${x.v}|${x.e}`;
         let l = lignes.get(cle);
         if (!l) {
-          l = { cle, f: x.f, v: x.v, l: x.l, e: x.e, groupes: new Map() };
+          l = { cle, f: x.f, v: x.v, l: x.l, e: x.e, n: x.n, groupes: new Map() };
           lignes.set(cle, l);
         }
         const cleGroupe = `${x.t || ''}|${x.al || ''}`;
@@ -108,8 +108,11 @@
       }
       liste.push(l);
     }
+    // Ordre : les familles, puis la valeur (220 Ω avant 1 kΩ, 100 nF avant 10 µF), puis le nom et l'empreinte.
+    const rang = (l) => d.familles.findIndex((f) => f.id === l.f);
+    const valeur = (l) => (l.n == null ? Number.MAX_VALUE : l.n);
     return liste.sort(
-      (a, b) => d.familles.findIndex((f) => f.id === a.f) - d.familles.findIndex((f) => f.id === b.f) || a.l.localeCompare(b.l, 'fr', { numeric: true }),
+      (a, b) => rang(a) - rang(b) || valeur(a) - valeur(b) || a.l.localeCompare(b.l, 'fr', { numeric: true }) || a.e.localeCompare(b.e, 'fr', { numeric: true }),
     );
   }
 

@@ -311,3 +311,26 @@ test('CSV filtré : seules les lignes affichées, et la dernière ligne nomme le
   assert.doesNotMatch(reste[0][4], /tolérant/, 'seuls les groupes précis sont écrits');
   assert.equal(note[0], 'Liste faite pour : msp1 × 1, ffp5cs 230 V × 1, ffp5cs 12 V × 1. Filtres : famille « Résistances », précis seulement, recherche « 100k », seulement ce qui manque.');
 });
+
+test('tri : dans chaque famille, du plus petit au plus grand', async (t) => {
+  const p = await ouvrir(t);
+  await filtre(p, 'famille').selectOption('resistances');
+  assert.deepEqual(await noms(p), ['220 Ω', '470 Ω', '1 kΩ', '2 kΩ', '4,7 kΩ', '10 kΩ', '18 kΩ', '100 kΩ']);
+  await filtre(p, 'famille').selectOption('condensateurs');
+  assert.deepEqual(await noms(p), ['100 nF', '10 µF / 25 V', '100 µF / 16 V', '100 µF / 16 V', '220 µF / 16 V', '470 µF / 16 V', '470 µF / 25 V', '1000 µF / 16 V']);
+  // Les familles gardent leur ordre : résistances, condensateurs, diodes…
+  await filtre(p, 'famille').selectOption('');
+  const tous = await noms(p);
+  assert.ok(tous.indexOf('100 kΩ') < tous.indexOf('100 nF') && tous.indexOf('1000 µF / 16 V') < tous.indexOf('1N5822'));
+});
+
+test('données : seuls les champs lus par la page partent au navigateur', async (t) => {
+  const p = await ouvrir(t);
+  const d = await p.evaluate(() => JSON.parse(document.getElementById('donnees-composants').textContent));
+  assert.deepEqual(Object.keys(d).sort(), ['familles', 'profils']);
+  const champsProfil = new Set(d.profils.flatMap((x) => Object.keys(x)));
+  assert.deepEqual([...champsProfil].sort(), ['id', 'nom', 'pieces']);
+  const champs = new Set(d.profils.flatMap((x) => x.pieces.flatMap((y) => Object.keys(y))));
+  assert.deepEqual([...champs].sort(), ['al', 'e', 'f', 'l', 'n', 'ref', 't', 'tp', 'v']);
+  assert.equal(d.profils.reduce((s, x) => s + x.pieces.length, 0), 374);
+});
