@@ -1,5 +1,7 @@
 // Copie figée des données de la carte depuis un clone de oliviera999/n3_firmwires.
 // Usage : node scripts/importer-n3u.mjs <chemin du clone n3_firmwires> [--glb-seulement | --accepter-etapes]
+//   --glb-seulement    ne refait que les modèles 3D (GLB compressés et boîtes), sans toucher aux étapes ni aux images ;
+//   --accepter-etapes  réimporte tout même si un etapes.json a changé (après l'avoir vérifié à la main, voir plus bas).
 // Le dossier source/n3u/ n'est jamais édité à la main : on relance ce script.
 //
 // Modèles 3D (mode Explorer) : les GLB d'origine (≈ 8 Mo) sont compressés en meshopt, sans
@@ -20,7 +22,9 @@ let glbSeulement = process.argv.includes('--glb-seulement');
 // que le changement ne touche pas ce que les guides citent (ex. champs ajoutés par n3_firmwires).
 const accepterEtapes = process.argv.includes('--accepter-etapes');
 if (!clone) {
-  console.error('Usage : node scripts/importer-n3u.mjs <clone n3_firmwires>');
+  console.error('Usage : node scripts/importer-n3u.mjs <chemin du clone n3_firmwires> [--glb-seulement | --accepter-etapes]');
+  console.error('  --glb-seulement    ne refait que les modèles 3D, sans toucher aux étapes ni aux images');
+  console.error('  --accepter-etapes  réimporte tout même si un etapes.json a changé (à vérifier à la main avant)');
   process.exit(1);
 }
 const base = path.join(clone, 'hardware/n3-universal/exports/guide-soudure');

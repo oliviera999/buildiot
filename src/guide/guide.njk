@@ -10,12 +10,16 @@ eleventyComputed:
   guide: "{{ g.id }}"
 mode: imprimer
 ---
+{# Révision de la carte : lue dans les données, écrite une seule fois ici (en-tête du guide et marge haute des pages
+   imprimées, sauf la couverture : la règle « :first » d'imprimer.css est répétée car Chromium suit l'ordre des règles). #}
+{% set revCarte = (g.revisionCarte or modele.profils[0].revisionCarte) | revision %}
+<style media="print">@page { @top-right { content: 'n3-universal rev {{ revCarte }}'; } } @page :first { @top-right { content: none; } }</style>
 <div class="guide-entete">
   <img src="/img/logos/n3-{{ g.id }}.png" alt="Logo n³ {{ g.nom }}" width="64" height="69">
   <div>
     <h1>{{ g.titre }}</h1>
-    <p>Carte n3-universal rev 0.3{% if g.quantite %} · {{ g.quantite }} pièces à poser{% endif %}<span class="ecran-seul"> ·
-      <a href="/pdf/guide-{{ g.id }}.pdf">PDF à imprimer</a>{% if g.id != 'commun' %} · <a href="/souder/{{ g.id }}/">Souder cette carte</a>{% endif %}</span></p>
+    <p>Carte n3-universal rev <span class="rev-carte">{{ revCarte }}</span>{% if g.quantite %} · {{ g.quantite }} pièces à poser{% endif %}<span class="ecran-seul"> ·
+      <a href="/pdf/guide-{{ g.id }}.pdf">PDF à imprimer</a> (moins de {{ plafondPdfMo }} Mo){% if g.id != 'commun' %} · <a href="/souder/{{ g.id }}/">Souder cette carte</a>{% endif %}</span></p>
     <p class="provenance-pdf">buildiot.olution.info · données {{ modele.provenance.depot }} @ {{ modele.provenance.commit | truncate(7, true, '') }} · texte : révision {{ g.source.revision }} du guide</p>
   </div>
 </div>
