@@ -8,16 +8,22 @@ mode: glossaire
   <h1>Glossaire</h1>
   <p>Les mots des guides de soudure, expliqués en une phrase, puis « pourquoi ça compte », puis « pour aller plus loin ». Dans les guides et les fiches, un mot souligné en pointillés s'explique <b>sur place</b> : un clic ou un appui ouvre sa définition sans quitter la page.</p>
   <p class="gl-compte">{{ glossaire.nbEntrees }} termes · <a href="#references">Index des références de la carte</a></p>
-  <p class="gl-filtre"><label for="gl-filtre">Chercher un mot</label> <input id="gl-filtre" type="search" placeholder="cavalier, MOSFET, TP2…" autocomplete="off"></p>
+  <p class="gl-filtre"><label for="gl-filtre">Chercher un mot ou une référence</label> <input id="gl-filtre" type="search" placeholder="cavalier, MOSFET, R13…" autocomplete="off"></p>
+  <p class="gl-bilan" role="status"></p>
   <p class="gl-rubriques" aria-label="Rubriques">{% for r in glossaire.rubriques %}<a href="#r-{{ r.id }}">{{ r.titre }}</a>{% endfor %}</p>
 </header>
+
+{# Résultats d'une recherche : glossaire.js y range les entrées trouvées, le titre d'abord. Vide et caché sinon. #}
+<section class="gl-rubrique gl-resultats" id="gl-resultats" aria-labelledby="t-gl-resultats" hidden>
+  <h2 id="t-gl-resultats">Résultats</h2>
+</section>
 
 {% for r in glossaire.rubriques %}
 <section class="gl-rubrique" id="r-{{ r.id }}" aria-labelledby="t-{{ r.id }}">
   <h2 id="t-{{ r.id }}">{{ r.titre }}</h2>
   {% for e in r.entrees %}
   <article class="carnet gl-entree" id="{{ e.id }}" data-prio="{{ e.prio }}">
-    <h3>{{ e.terme }}{% if e.aussi.length %} <small class="gl-aussi">aussi : {{ e.aussi | join(', ') }}</small>{% endif %}</h3>
+    <h3><span class="gl-terme">{{ e.terme }}</span>{% if e.aussiAffiche.length %} <small class="gl-aussi">aussi : {{ e.aussiAffiche | join(', ') }}</small>{% endif %}</h3>
     <p class="gl-court">{{ e.h.court | safe }}</p>
     {% if e.h.confondre %}<p class="gl-confondre"><b>Ne pas confondre.</b> {{ e.h.confondre | safe }}</p>{% endif %}
     {% if e.h.pourquoi %}<details class="gl-niveau"><summary>Pourquoi ça compte</summary>{{ e.h.pourquoi | safe }}</details>{% endif %}
@@ -27,7 +33,7 @@ mode: glossaire
   {% endfor %}
 </section>
 {% endfor %}
-<p class="gl-aucun" hidden>Aucun terme ne correspond. Essaie un mot plus court.</p>
+<p class="gl-aucun" hidden>Aucun terme ni aucune référence ne correspond. Essaie un mot plus court.</p>
 
 {% set derniere = glossaire.rubriques | last %}
 <section class="gl-rubrique" id="references" aria-labelledby="t-references">
