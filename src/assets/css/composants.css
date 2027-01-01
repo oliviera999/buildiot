@@ -8,6 +8,7 @@
 .comp-outils select, .comp-outils input[type='search'] { min-height: 44px; font: inherit; }
 .comp-case { flex-direction: row !important; align-items: center; gap: 6px !important; min-height: 44px; }
 .comp-resume { font-weight: 700; }
+.comp-impression { display: none; }
 .comp-table { width: 100%; border-collapse: collapse; }
 .comp-table th, .comp-table td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--trait); }
 .comp-table td.num { text-align: right; white-space: nowrap; }
@@ -37,4 +38,14 @@
   .comp-enveloppe .comp-table td.num { grid-column: auto; align-self: end; text-align: left; white-space: normal; font-size: 17px; font-weight: 700; }
   .comp-table td.num::before { content: attr(data-col); display: block; font-size: 13px; font-weight: 400; color: var(--encre-2); }
   .comp-table input[type='number'] { width: 100%; max-width: 6em; }
+  /* « Alternatives » : assez haut pour le doigt. */
+  .comp-table details.alt > summary { padding: 12px 0; }
+  .comp-table details.alt { margin: 0; }
+}
+
+/* Sur papier : ni boutons ni filtres (le nombre de cartes reste, les filtres en cours sont écrits sous le résumé). */
+@media print {
+  .comp-actions, .comp-filtrer, .comp-export { display: none !important; }
+  .comp-impression:not(:empty) { display: block; }
+  .comp-table tr { break-inside: avoid; }
 }

@@ -611,3 +611,28 @@ test('une pièce sans fiche reste un repère sans lien ; la page mène à l\'ind
   await p.waitForURL(/\/piece\/$/);
   assert.equal((await p.locator('h1').textContent()).trim(), 'Fiches pièces');
 });
+
+test('impression : ni bouton ni filtre, le tableau reste un tableau et les filtres en cours sont écrits', async (t) => {
+  const p = await ouvrir(t, { width: 680, height: 960 }); // largeur utile d'une page A4
+  await filtre(p, 'classe').selectOption('precis');
+  await p.emulateMedia({ media: 'print' });
+  const visibles = (sel) => p.locator(sel).evaluateAll((els) => els.filter((el) => el.getClientRects().length > 0).length);
+  assert.equal(await visibles('#contenu button'), 0, 'aucun bouton imprimé');
+  assert.equal(await visibles('#contenu select, #contenu input[type="search"], #contenu input[type="checkbox"]'), 0, 'aucun filtre imprimé');
+  assert.equal(await visibles('[data-carte]'), 4, 'le nombre de cartes reste imprimé');
+  assert.equal(await p.locator('.comp-table').evaluate((el) => getComputedStyle(el).display), 'table', 'pas de cartes sur papier');
+  assert.equal(await p.locator('#comp-filtres-actifs').evaluate((el) => (el.getClientRects().length ? el.textContent : '')), 'Filtres : précis seulement.');
+  const mesure = await p.evaluate(() => ({ page: document.documentElement.scrollWidth, ecran: innerWidth }));
+  assert.ok(mesure.page <= mesure.ecran, `page imprimée de ${mesure.page} px pour ${mesure.ecran} px`);
+  // À l'écran, la ligne des filtres ne s'affiche pas (les listes la disent déjà).
+  await p.emulateMedia({ media: 'screen' });
+  assert.equal(await visibles('#comp-filtres-actifs'), 0);
+  assert.ok((await visibles('#contenu button')) >= 4);
+});
+
+test('cibles tactiles : champs, listes et case à 44 px de haut au moins', async (t) => {
+  const p = await ouvrir(t, TELEPHONE);
+  const hauteurs = await p.locator('[data-carte], .comp-outils select, .comp-outils input[type="search"], .comp-case, #comp-corps input[type="number"], #comp-corps summary, #contenu .btn').evaluateAll((els) => els.filter((el) => el.getClientRects().length).map((el) => [el.getAttribute('aria-label') || el.dataset.filtre || el.textContent.trim().slice(0, 30), Math.round(el.getBoundingClientRect().height)]));
+  assert.ok(hauteurs.length > 50);
+  for (const [nom, h] of hauteurs) assert.ok(h >= 44, `${nom} : ${h} px`);
+});

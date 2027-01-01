@@ -13,6 +13,7 @@
   const d = JSON.parse(document.getElementById('donnees-composants').textContent);
   const corps = document.getElementById('comp-corps');
   const resume = document.getElementById('comp-resume');
+  const filtresImprimes = document.getElementById('comp-filtres-actifs');
   const CLE_STOCK = 'buildiot-composants-stock';
   const CLE_CARTES = 'buildiot-composants-cartes';
   const MAX_CARTES = 50;
@@ -225,6 +226,8 @@
       ? `${nbCartes} carte${nbCartes > 1 ? 's' : ''} · ${liste.length} composant${liste.length > 1 ? 's' : ''} différent${liste.length > 1 ? 's' : ''} · ${pieces} pièce${pieces > 1 ? 's' : ''} au total · ${manque} à se fournir`
       : 'Aucune carte choisie : ajoute au moins une carte.';
     if (ligneVide) ligneVide.hidden = liste.length > 0;
+    const filtres = filtresActifs();
+    filtresImprimes.textContent = filtres.length ? `Filtres : ${filtres.join(', ')}.` : '';
   }
 
   /** Après une saisie de stock : la ligne seulement (reste à fournir, couleur, filtre « ce qui manque »). */
@@ -321,7 +324,7 @@
   });
   for (const nom of ['famille', 'classe', 'texte', 'manque']) filtre(nom).addEventListener('input', afficher);
 
-  /** Filtres en cours, en clair (dernière ligne du CSV). */
+  /** Filtres en cours, en clair (dernière ligne du CSV, et ligne imprimée sous le résumé). */
   function filtresActifs() {
     const liste = [];
     const fam = d.familles.find((f) => f.id === filtre('famille').value);

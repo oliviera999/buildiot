@@ -29,6 +29,7 @@ mode: composants
     <button type="button" class="btn" data-action="alternatives" aria-expanded="false">Déplier les alternatives</button>
   </p>
 
+  <div class="comp-filtrer">
   <h2>Filtrer</h2>
   <div class="comp-outils">
     <label>Famille
@@ -49,9 +50,12 @@ mode: composants
     </label>
     <label class="comp-case"><input type="checkbox" data-filtre="manque"> Seulement ce qui manque</label>
   </div>
+  </div>
 </section>
 
 <p class="comp-resume" id="comp-resume" role="status" aria-live="polite"></p>
+{# Sur papier seulement : les filtres en cours (leurs listes ne s'impriment pas). #}
+<p class="comp-impression" id="comp-filtres-actifs"></p>
 {# .tableau (site.css) : défile si besoin, et habillage.js le rend atteignable au clavier.
    Sous 700 px, composants.css change chaque ligne en carte : les rôles gardent le sens du tableau. #}
 <div class="tableau comp-enveloppe">
@@ -70,5 +74,5 @@ mode: composants
   </table>
 </div>
 <p class="comp-legende"><b>Alternatives.</b> Clique sur « Alternatives » pour les voir. <i>bonne</i> : équivalente ou voisine de la valeur posée ; <i>correcte</i> : convient, avec la réserve écrite (résistances et condensateurs : dans la plage, plus éloignée) ; <i>limite</i> : au bord de la plage ou à défaut ; <i>à éviter</i> : déconseillée. Pour les résistances et les condensateurs, elles se déduisent de la plage ; pour les autres pièces, elles viennent de la liste d'achats de la carte. Chacune porte son étiquette de preuve. Une valeur précise n'a pas d'alternative.</p>
-<p><button type="button" class="btn" data-action="csv">Télécharger la liste (CSV)</button></p>
+<p class="comp-export"><button type="button" class="btn" data-action="csv">Télécharger la liste (CSV)</button></p>
 <script src="/js/composants.js" defer></script>
