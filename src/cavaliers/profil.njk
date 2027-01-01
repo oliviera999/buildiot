@@ -73,21 +73,6 @@ mode: cavaliers
     {% if p.absents.length %}<p class="cav-absents">Emplacements sans embase sur {{ p.nom }} : {{ p.absents | join(', ') }}. Rien ne s'y soude, aucun capuchon ne s'y pose.</p>{% endif %}
   </section>
 
-  {# Version imprimée : le même contenu, les cavaliers groupés comme dans le guide, pour tenir sur une page. #}
-  <section class="cav-papier">
-    <table class="cav-table-papier">
-      <thead><tr><th>Cavaliers</th><th>Position sur {{ p.nom }}</th><th>À quoi ils servent</th><th>Pourquoi cette position</th></tr></thead>
-      <tbody>
-      {% for g in p.groupes %}
-      <tr><th>{{ g.refs }}{% if g.alim %} <span class="etiquette fiche-alim">Touche à l'alimentation</span>{% endif %}</th><td>{{ g.position | safe }}{% if g.complement %} <span class="cav-complement">À l'étape {{ p.etapeCapuchons }} du guide : {{ g.complement | safe }}</span>{% endif %}</td><td>{{ g.role | safe }}</td><td>{{ g.pourquoi | safe }}{% if g.renvoi %}Voir « {{ g.renvoi }} » dans l'ouverture du guide.{% endif %}</td></tr>
-      {% endfor %}
-      </tbody>
-    </table>
-    {{ p.h.notes | safe }}
-    {% if p.absents.length %}<p class="cav-absents">Emplacements sans embase sur {{ p.nom }} : {{ p.absents | join(', ') }}.</p>{% endif %}
-    <p class="cav-source">buildiot.olution.info/cavaliers/{{ p.id }}/ · textes du guide {{ p.nom }} · données {{ modele.provenance.depot }} @ {{ modele.provenance.commit | truncate(7, true, '') }}</p>
-  </section>
-
   <section class="carnet cav-images cav-ecran" aria-labelledby="cav-images-titre">
     <h2 id="cav-images-titre">Les retrouver sur la carte</h2>
     <p>Sur ces images de la carte, les capuchons posés sont en bleu. Compare avec ta carte avant de passer aux contrôles.</p>
@@ -123,5 +108,20 @@ mode: cavaliers
     </ul>
     <p class="cav-autres">Les cavaliers des autres cartes :{% for q in p.autres %} <a href="/cavaliers/{{ q.id }}/">{{ q.nom }}</a>{% endfor %}</p>
   </nav>
+
+  {# Version imprimée (cachée à l'écran, en fin de page) : le même contenu, les cavaliers groupés comme dans le guide, pour tenir sur une page. #}
+  <section class="cav-papier">
+    <table class="cav-table-papier">
+      <thead><tr><th>Cavaliers</th><th>Position sur {{ p.nom }}</th><th>À quoi ils servent</th><th>Pourquoi cette position</th></tr></thead>
+      <tbody>
+      {% for g in p.groupes %}
+      <tr><th>{{ g.refs }}{% if g.alim %} <span class="etiquette fiche-alim">Touche à l'alimentation</span>{% endif %}</th><td>{{ g.position | safe }}{% if g.complement %} <span class="cav-complement">À l'étape {{ p.etapeCapuchons }} du guide : {{ g.complement | safe }}</span>{% endif %}</td><td>{{ g.role | safe }}</td><td>{{ g.pourquoi | safe }}{% if g.renvoi %}Voir « {{ g.renvoi }} » dans l'ouverture du guide.{% endif %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {{ p.h.notes | safe }}
+    {% if p.absents.length %}<p class="cav-absents">Emplacements sans embase sur {{ p.nom }} : {{ p.absents | join(', ') }}.</p>{% endif %}
+    <p class="cav-source">buildiot.olution.info/cavaliers/{{ p.id }}/ · textes du guide {{ p.nom }} · données {{ modele.provenance.depot }} @ {{ modele.provenance.commit | truncate(7, true, '') }}</p>
+  </section>
 </div>
 <script src="/js/cavaliers.js" defer></script>

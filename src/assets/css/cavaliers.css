@@ -21,7 +21,7 @@
 .cav-carte { fill: #fbf9f3; stroke: #57524a; stroke-width: 0.5; }
 .cav-piece { fill: #ebe6da; stroke: #c9c1ae; stroke-width: 0.25; }
 .cav-piece-nom { font: 700 3px Cabin, system-ui, sans-serif; fill: #6b655a; text-anchor: middle; dominant-baseline: central; }
-.cav-jp { text-decoration: none; cursor: pointer; }
+.cav-jp { text-decoration: none; cursor: pointer; scroll-margin: 110px 60px; }
 .cav-cible { fill: transparent; stroke: none; }
 .cav-embase { fill: #fff; stroke: #1f1e1b; stroke-width: 0.45; }
 .cav-embase-a-decider { stroke-dasharray: 1.2 0.9; }
@@ -40,7 +40,7 @@
 .cav-table th[scope='row'] { background: var(--carte); font-family: inherit; white-space: nowrap; }
 .cav-ref { font-family: Raleway, Cabin, sans-serif; font-weight: 800; font-size: 18px; color: var(--guide-fonce); }
 .cav-broches { display: block; font-size: 13px; font-weight: 400; color: var(--encre-2); }
-.cav-table .etiquette { white-space: normal; margin-top: 4px; }
+.cav-table .etiquette { margin-top: 4px; }
 .cav-position { font-weight: 600; }
 .cav-complement, .cav-comme { display: block; margin-top: 4px; font-size: 14px; color: var(--encre-2); }
 .cav-liens a { display: flex; align-items: center; min-height: 30px; white-space: nowrap; }
@@ -60,6 +60,7 @@
   .cav-table th, .cav-table tbody tr td { border: 0; padding: 3px 0; background: none; }
   .cav-table th[scope='row'] { background: none; white-space: normal; }
   .cav-broches { display: inline; margin-left: 6px; }
+  .cav-table .etiquette { display: inline-block; margin: 0 0 0 4px; }
   .cav-table td[data-th]::before { content: attr(data-th) ' : '; font-weight: 700; color: var(--encre-2); }
   .cav-table td:empty { display: none; }
   .cav-table td.cav-liens { display: flex; flex-wrap: wrap; gap: 0 22px; }
@@ -72,6 +73,8 @@
 .cav-suite ul { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 10px; }
 .cav-autres a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }
 .cav-images h3 { margin-top: 1em; }
+/* Images annotées (capuchons en bleu) : droites, comme les images de polarité des guides. */
+.cav .cav-images .image-etape { transform: none; }
 
 /* ---------- impression : une page A4 couchée, le plan puis le tableau groupé ---------- */
 @media print {
