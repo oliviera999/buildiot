@@ -1,0 +1,179 @@
+// Page Composants dans un vrai navigateur, sous la CSP réelle de deploy/.htaccess.
+// Lancer après « npm run build » : npm test
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { readFile, stat } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
+import { join, extname, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+
+const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SITE = join(RACINE, '_site');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json' };
+// La CSP finale vient de deploy/.htaccess (jamais recopiée ici) et est injectée par une route.
+const CSP = readFileSync(join(RACINE, 'deploy/.htaccess'), 'utf8').match(/Content-Security-Policy "([^"]+)"/)[1];
+const TELEPHONE = { width: 390, height: 844 };
+const ORDINATEUR = { width: 1280, height: 800 };
+let serveur, base, navigateur;
+
+before(async () => {
+  serveur = createServer(async (req, res) => {
+    let f = join(SITE, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+    try {
+      if ((await stat(f)).isDirectory()) f = join(f, 'index.html');
+      res.writeHead(200, { 'content-type': TYPES[extname(f)] || 'application/octet-stream', 'content-security-policy': CSP });
+      res.end(await readFile(f));
+    } catch {
+      res.writeHead(404).end();
+    }
+  });
+  await new Promise((r) => serveur.listen(0, r));
+  base = `http://localhost:${serveur.address().port}`;
+  navigateur = await chromium.launch();
+});
+after(async () => {
+  await navigateur?.close();
+  serveur?.close();
+});
+
+/** Page /composants/ chargée ; à la fin du test, aucune erreur console, aucune erreur JavaScript, aucune requête échouée. */
+async function ouvrir(t, viewport = ORDINATEUR, options = {}) {
+  const ctx = await navigateur.newContext({ viewport, ...options });
+  const p = await ctx.newPage();
+  const erreurs = [];
+  p.on('pageerror', (e) => erreurs.push(`pageerror : ${e.message}`));
+  p.on('console', (m) => { if (m.type() === 'error') erreurs.push(`console : ${m.text()}`); });
+  p.on('requestfailed', (r) => erreurs.push(`requête échouée : ${r.url()}`));
+  p.on('response', (r) => { if (r.status() >= 400) erreurs.push(`HTTP ${r.status()} : ${r.url()}`); });
+  t.after(async () => {
+    assert.deepEqual(erreurs, [], 'aucune erreur console (CSP comprise)');
+    await ctx.close();
+  });
+  await p.goto(`${base}/composants/`);
+  await p.locator('#comp-corps tr').first().waitFor();
+  return p;
+}
+
+const LIGNES = '#comp-corps tr:not([hidden])';
+const resume = (p) => p.locator('#comp-resume').textContent();
+/** Nombres du résumé : « 4 cartes · 46 composants différents · 374 pièces au total · 374 à se fournir ». */
+const chiffres = async (p) => {
+  const m = (await resume(p)).match(/^(\d+) cartes? · (\d+) composants? différents? · (\d+) pièces? au total · (\d+) à se fournir$/);
+  assert.ok(m, `résumé lisible : ${await resume(p)}`);
+  return { cartes: +m[1], composants: +m[2], pieces: +m[3], fournir: +m[4] };
+};
+/** Noms (1re cellule, valeur en gras) des lignes affichées. */
+const noms = (p) => p.locator(`${LIGNES} .comp-valeur`).allTextContents();
+/** Ligne du tableau dont la valeur affichée est exactement ce texte (la première s'il y en a plusieurs). */
+const ligne = (p, valeur) => p.locator(LIGNES).filter({ has: p.locator('.comp-valeur', { hasText: new RegExp(`^${valeur.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`) }) }).first();
+const filtre = (p, nom) => p.locator(`[data-filtre="${nom}"]`);
+const carte = (p, id) => p.locator(`[data-carte="${id}"]`);
+
+test('téléphone : aucun débordement, « J\'en ai déjà » et « À se fournir » visibles sans défiler de côté', async (t) => {
+  const p = await ouvrir(t, TELEPHONE);
+  const mesure = await p.evaluate(() => ({ page: document.documentElement.scrollWidth, ecran: innerWidth }));
+  assert.ok(mesure.page <= mesure.ecran, `page de ${mesure.page} px pour un écran de ${mesure.ecran} px`);
+  const premiere = p.locator(LIGNES).first();
+  for (const cible of [premiere.locator('input[type="number"]'), premiere.locator('.fournir')]) {
+    await cible.scrollIntoViewIfNeeded();
+    const b = await cible.boundingBox();
+    assert.ok(b.x >= 0 && b.x + b.width <= 390, `dans l'écran : de ${b.x} à ${b.x + b.width} px`);
+    assert.equal(await p.evaluate(() => scrollX), 0, 'la page ne défile pas de côté');
+  }
+  // Le nom de la colonne est écrit devant chaque nombre de la carte.
+  const libelles = await premiere.locator('td.num').evaluateAll((tds) => tds.map((td) => getComputedStyle(td, '::before').content));
+  assert.deepEqual(libelles, ['"Quantité"', '"J\'en ai déjà"', '"À se fournir"']);
+  // Le champ est assez grand pour le doigt.
+  const champ = await premiere.locator('input[type="number"]').boundingBox();
+  assert.ok(champ.height >= 44, `champ de ${champ.height} px de haut`);
+});
+
+test('tablette et ordinateur : le tableau tient dans la page ou défile dans son enveloppe', async (t) => {
+  for (const viewport of [{ width: 768, height: 900 }, ORDINATEUR]) {
+    const p = await ouvrir(t, viewport);
+    const mesure = await p.evaluate(() => ({ page: document.documentElement.scrollWidth, ecran: innerWidth }));
+    assert.ok(mesure.page <= mesure.ecran, `${viewport.width} px : page de ${mesure.page} px`);
+    const enTete = p.locator('.comp-table th', { hasText: 'À se fournir' });
+    await enTete.scrollIntoViewIfNeeded();
+    const b = await enTete.boundingBox();
+    assert.ok(b.x + b.width <= viewport.width, `${viewport.width} px : « À se fournir » finit à ${b.x + b.width} px`);
+    // L'enveloppe est celle de site.css, rendue atteignable au clavier par habillage.js.
+    assert.equal(await p.locator('.tableau.comp-enveloppe').getAttribute('tabindex'), '0');
+  }
+});
+
+/** Numéro de la ligne affichée qui contient le curseur (-1 : le curseur a quitté le tableau). */
+const ligneDuCurseur = (p) => p.evaluate((sel) => [...document.querySelectorAll(sel)].indexOf(document.activeElement.closest('tr')), LIGNES);
+/** Tab jusqu'au prochain champ de stock (« Alternatives » et les liens des repères s'arrêtent avant lui). */
+async function champSuivant(p) {
+  for (let i = 0; i < 30; i++) {
+    await p.keyboard.press('Tab');
+    if (await p.evaluate(() => document.activeElement.matches('#comp-corps input[type="number"]'))) return;
+  }
+  assert.fail('aucun champ de stock atteint au clavier');
+}
+
+test('saisie du stock : le curseur reste dans le tableau et passe à la ligne suivante', async (t) => {
+  const p = await ouvrir(t);
+  const champs = p.locator(`${LIGNES} input[type="number"]`);
+  await champs.nth(0).evaluate((el) => { el.focus(); el.select(); });
+  await p.keyboard.type('5');
+  await p.keyboard.press('Tab');
+  assert.equal(await ligneDuCurseur(p), 1, 'Tab mène à la ligne suivante, pas au début de la page');
+  await champSuivant(p);
+  assert.equal(await champs.nth(1).evaluate((el) => el === document.activeElement), true, 'le champ suivant est celui de la ligne suivante');
+  await p.keyboard.type('2');
+  await champSuivant(p);
+  assert.equal(await champs.nth(2).evaluate((el) => el === document.activeElement), true);
+  // La ligne et le résumé ont suivi, sans refaire le tableau.
+  const l0 = p.locator(LIGNES).nth(0);
+  const total = Number(await l0.locator('td.num').first().textContent());
+  assert.equal(Number(await l0.locator('.fournir').textContent()), Math.max(0, total - 5));
+  assert.equal((await chiffres(p)).fournir, 374 - 5 - 2);
+  // Entrée valide la saisie et garde le curseur dans le champ.
+  await p.keyboard.type('3');
+  await p.keyboard.press('Enter');
+  assert.equal(await champs.nth(2).evaluate((el) => el === document.activeElement), true, 'Entrée garde le curseur dans le champ');
+  assert.equal((await chiffres(p)).fournir, 374 - 5 - 2 - 3);
+});
+
+test('alternatives : un bloc déplié le reste après une saisie, un filtre ou un changement de cartes', async (t) => {
+  const p = await ouvrir(t);
+  const bloc = ligne(p, '10 kΩ').locator('details.alt').first();
+  await bloc.locator('summary').click();
+  assert.equal(await bloc.evaluate((el) => el.open), true);
+  const champ = ligne(p, '10 kΩ').locator('input[type="number"]');
+  await champ.fill('4');
+  await champ.press('Tab');
+  assert.equal(await bloc.evaluate((el) => el.open), true, 'ouvert après une saisie de stock');
+  await filtre(p, 'famille').selectOption('resistances');
+  assert.equal(await ligne(p, '10 kΩ').locator('details.alt').first().evaluate((el) => el.open), true, 'ouvert après un filtre');
+  await carte(p, 'msp1').fill('3');
+  assert.equal(await ligne(p, '10 kΩ').locator('details.alt').first().evaluate((el) => el.open), true, 'ouvert après un changement de cartes');
+  assert.equal(await p.locator(`${LIGNES} details.alt[open]`).count(), 1, 'les autres blocs restent repliés');
+});
+
+test('« Déplier les alternatives » : le bouton dit toujours vrai, même après un filtre', async (t) => {
+  const p = await ouvrir(t);
+  const bouton = p.locator('[data-action="alternatives"]');
+  assert.equal(await bouton.getAttribute('aria-expanded'), 'false');
+  assert.equal((await bouton.textContent()).trim(), 'Déplier les alternatives');
+  await bouton.click();
+  assert.equal(await bouton.getAttribute('aria-expanded'), 'true');
+  assert.equal((await bouton.textContent()).trim(), 'Replier les alternatives');
+  const ouverts = async () => ({ ouverts: await p.locator(`${LIGNES} details.alt[open]`).count(), tous: await p.locator(`${LIGNES} details.alt`).count() });
+  let e = await ouverts();
+  assert.ok(e.tous > 10 && e.ouverts === e.tous, `tout est déplié : ${e.ouverts} sur ${e.tous}`);
+  await filtre(p, 'famille').selectOption('condensateurs');
+  e = await ouverts();
+  assert.ok(e.tous > 0 && e.ouverts === e.tous, `encore déplié après un filtre : ${e.ouverts} sur ${e.tous}`);
+  assert.equal((await bouton.textContent()).trim(), 'Replier les alternatives');
+  await bouton.click();
+  await filtre(p, 'famille').selectOption('');
+  e = await ouverts();
+  assert.equal(e.ouverts, 0, 'tout est replié');
+  assert.equal(await bouton.getAttribute('aria-expanded'), 'false');
+  assert.equal((await bouton.textContent()).trim(), 'Déplier les alternatives');
+});

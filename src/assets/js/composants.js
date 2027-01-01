@@ -96,23 +96,58 @@
     return true;
   }
 
-  function afficher() {
-    const toutes = calculer();
-    const liste = toutes.filter(visible);
+  // Lignes affichées : { l, tr }. Une saisie de stock ne refait pas le tableau : elle met à jour
+  // sa ligne et le résumé, pour que le curseur reste dans le champ et que rien ne se replie.
+  let vues = [];
+  let ligneVide = null;
+
+  // Alternatives dépliées : ce que veut le bouton (toutOuvert), plus les blocs ouverts ou fermés
+  // à la main (exceptions). Gardé d'un affichage à l'autre : filtrer ne replie rien.
+  let toutOuvert = false;
+  const exceptions = new Set();
+  const cleAlt = new WeakMap();
+  corps.addEventListener(
+    'toggle',
+    (ev) => {
+      const cle = cleAlt.get(ev.target);
+      if (!cle) return;
+      if (ev.target.open === toutOuvert) exceptions.delete(cle);
+      else exceptions.add(cle);
+    },
+    true,
+  );
+
+  function resumer() {
+    const liste = vues.filter((v) => !v.tr.hidden).map((v) => v.l);
     const nbCartes = Object.values(cartes).reduce((s, n) => s + (Number(n) || 0), 0);
     const pieces = liste.reduce((s, l) => s + l.total, 0);
     const manque = liste.reduce((s, l) => s + aFournir(l), 0);
     resume.textContent = nbCartes
       ? `${nbCartes} carte${nbCartes > 1 ? 's' : ''} · ${liste.length} composant${liste.length > 1 ? 's' : ''} différent${liste.length > 1 ? 's' : ''} · ${pieces} pièce${pieces > 1 ? 's' : ''} au total · ${manque} à se fournir`
       : 'Aucune carte choisie : ajoute au moins une carte.';
+    if (ligneVide) ligneVide.hidden = liste.length > 0;
+  }
+
+  /** Après une saisie de stock : la ligne seulement (reste à fournir, couleur, filtre « ce qui manque »). */
+  function majLigne({ l, tr }) {
+    const reste = aFournir(l);
+    tr.classList.toggle('manque', reste > 0);
+    tr.querySelector('.fournir').textContent = reste;
+    if (filtre('manque').checked && reste === 0) tr.hidden = true;
+  }
+
+  function afficher() {
     corps.textContent = '';
-    for (const l of liste) {
+    vues = [];
+    for (const l of calculer().filter(visible)) {
       const tr = document.createElement('tr');
+      const vue = { l, tr };
+      vues.push(vue);
       if (aFournir(l) > 0) tr.className = 'manque';
-      const tols = [...l.tols.values()];
+      const tols = [...l.tols.entries()];
       const parCarte = d.profils.filter((p) => l.parCarte[p.id]).map((p) => `${p.nom} : ${l.parCarte[p.id]}`).join(' · ');
       const cTol = tols
-        .map((t) =>
+        .map(([, t]) =>
           t.t
             ? `<p class="comp-tol"><span class="etiquette ${t.tp ? 'tol-precis' : 'tol-tolerant'}">${t.tp ? 'Précis' : 'Tolérant'}</span> ${echapper(t.t.replace(/^(précis|tolérant) : /, ''))} <span class="comp-refs">${echapper(compresser(t.refs))}</span></p>`
             : `<p class="comp-refs">${echapper(compresser(t.refs))}</p>`,
@@ -120,32 +155,37 @@
         .join('');
       // Alternatives cachées par défaut : un « Alternatives » à déplier par groupe de repères.
       const cAlt = tols
-        .map((t) => (t.al ? `<details class="alt comp-alt"><summary>Alternatives <span class="comp-refs">${echapper(compresser(t.refs))}</span></summary><p>${echapper(t.al)}</p></details>` : ''))
+        .map(([, t], i) => (t.al ? `<details class="alt comp-alt" data-groupe="${i}"><summary>Alternatives <span class="comp-refs">${echapper(compresser(t.refs))}</span></summary><p>${echapper(t.al)}</p></details>` : ''))
         .join('') || '<p class="comp-alt">—</p>';
       // data-col : nom de la colonne, affiché devant la valeur quand la ligne devient une carte (téléphone).
       tr.setAttribute('role', 'row');
       tr.innerHTML = `
         <td role="cell"><span class="comp-valeur">${echapper(l.l)}</span><small>${echapper(l.e)}</small><small class="comp-profils">${echapper(parCarte)}</small></td>
         <td role="cell">${cTol}</td>
-        <td role="cell"${tols.some((t) => t.al) ? '' : ' class="comp-vide"'}>${cAlt}</td>
+        <td role="cell"${tols.some(([, t]) => t.al) ? '' : ' class="comp-vide"'}>${cAlt}</td>
         <td role="cell" class="num" data-col="Quantité">${l.total}</td>
         <td role="cell" class="num" data-col="J'en ai déjà"><input type="number" min="0" inputmode="numeric" value="${Number(stock[l.cle]) || 0}" aria-label="J'en ai déjà : ${echapper(l.l)}"></td>
         <td role="cell" class="num fournir" data-col="À se fournir">${aFournir(l)}</td>`;
+      for (const el of tr.querySelectorAll('details.alt')) {
+        const cle = `${l.cle}|${tols[el.dataset.groupe][0]}`;
+        cleAlt.set(el, cle);
+        el.open = toutOuvert !== exceptions.has(cle);
+      }
       tr.querySelector('input').addEventListener('change', (ev) => {
         const n = Math.max(0, Math.floor(Number(ev.target.value) || 0));
         if (n) stock[l.cle] = n;
         else delete stock[l.cle];
         ecrire(CLE_STOCK, stock);
-        afficher();
+        majLigne(vue);
+        resumer();
       });
       corps.appendChild(tr);
     }
-    if (!liste.length) {
-      const tr = document.createElement('tr');
-      tr.setAttribute('role', 'row');
-      tr.innerHTML = '<td role="cell" colspan="6">Aucun composant ne correspond.</td>';
-      corps.appendChild(tr);
-    }
+    ligneVide = document.createElement('tr');
+    ligneVide.setAttribute('role', 'row');
+    ligneVide.innerHTML = '<td role="cell" colspan="6">Aucun composant ne correspond.</td>';
+    corps.appendChild(ligneVide);
+    resumer();
   }
 
   for (const [id, i] of Object.entries(champs)) {
@@ -165,13 +205,14 @@
     ecrire(CLE_CARTES, cartes);
     afficher();
   });
-  // « Tout déplier / tout replier » les alternatives du tableau.
+  // « Tout déplier / tout replier » les alternatives du tableau (les blocs ouverts à la main sont oubliés).
   const bascule = racine.querySelector('[data-action="alternatives"]');
-  let toutOuvert = false;
-  if (bascule) bascule.addEventListener('click', () => {
+  bascule.addEventListener('click', () => {
     toutOuvert = !toutOuvert;
+    exceptions.clear();
     for (const el of corps.querySelectorAll('details.alt')) el.open = toutOuvert;
     bascule.textContent = toutOuvert ? 'Replier les alternatives' : 'Déplier les alternatives';
+    bascule.setAttribute('aria-expanded', String(toutOuvert));
   });
   for (const nom of ['famille', 'classe', 'texte', 'manque']) filtre(nom).addEventListener('input', afficher);
 
