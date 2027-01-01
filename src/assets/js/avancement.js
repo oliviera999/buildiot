@@ -1,12 +1,43 @@
 /* Module d'avancement : une seule interface, quel que soit le stockage.
  * D'abord le navigateur (localStorage), rangé par carte : l'API reste synchrone et le site
  * marche sans connexion. Une fois connecté par ForêtMap (compte.js, J4), l'état de la carte
- * ouverte se synchronise en arrière-plan avec l'API d'avancement de ForêtMap :
- *   - à l'ouverture d'une carte (et à la connexion), on récupère l'état du serveur ;
- *   - après chaque enregistrement, on l'envoie, après 1,5 s sans nouveau geste ;
- *   - « dernier écrit gagne » sur maj : un état plus récent venu du serveur ou d'un autre
- *     onglet remplace l'état local, et l'évènement « avancement:maj » prévient la page ;
- *   - appareil en avance sur l'heure : ForêtMap refuse, « avancement:alerte » dit quoi faire.
+ * ouverte se synchronise en arrière-plan avec l'API d'avancement de ForêtMap.
+ *
+ * Protocole de synchronisation (référence écrite) : « fusion à trois états ».
+ *   - Trois états par carte : « ici » (ce navigateur, clé buildiot:v1:<profil>:<carte>),
+ *     « distant » (ce que rend le serveur) et « base », la copie du dernier état que ce
+ *     navigateur sait commun avec le serveur (clé à part buildiot:sync:v1:<profil>:<carte>,
+ *     jamais lue par lister()).
+ *   - Un échange = lire le serveur, fusionner, ranger, renvoyer si le serveur n'a pas tout.
+ *     Jamais d'écriture sans lecture juste avant : un appareil en retard d'information
+ *     n'efface plus ce qu'un autre a envoyé. La décision se prend sur le contenu, jamais sur
+ *     l'heure : une horloge en retard ne fait plus perdre un geste.
+ *   - fusionner(base, ici, distant), fonction pure :
+ *       pièces posées, pièces pas reçues : tout ce qu'un des deux côtés a, moins ce que l'un
+ *         des deux a retiré depuis la base (« Annuler » sur un appareil retire donc la pièce
+ *         sur l'autre) ; sans base : la réunion des deux ;
+ *       contrôles : case par case, la valeur du côté qui a changé depuis la base ;
+ *       depart : vrai si l'un des deux ; entree : le côté qui a changé (les deux : le serveur) ;
+ *       pasRecues est privé de ce qui est posé ; maj est postérieur aux deux (le serveur
+ *       l'accepte, et la page l'adopte).
+ *   - Quand : à l'ouverture d'une carte, à la connexion, au retour du réseau, au retour de
+ *     l'onglet au premier plan, et 1,5 s après chaque geste. En quittant la page, ce qui attend
+ *     part tout de suite (lecture puis écriture). Si la page disparaît avant la fin, l'état reste
+ *     ici : la page suivante du site reprend l'envoi (mémoire d'onglet buildiot:sync:attente,
+ *     lue par compte.js qui charge alors ce fichier), sinon la prochaine ouverture de la carte.
+ *   - Le serveur refuse par 409 un état pas plus récent que le sien : on fusionne avec l'état
+ *     qu'il rend et on renvoie (3 fois au plus).
+ *   - Échec (réseau, serveur) : l'état reste ici ; nouveaux essais après 5 s, 15 s, puis chaque
+ *     minute ; au deuxième échec de suite, « avancement:alerte » le dit à l'élève.
+ *   - Appareil en avance sur l'heure : ForêtMap refuse (400), « avancement:alerte » dit quoi faire.
+ *   - Un état du serveur n'est accepté que s'il a la bonne forme et s'il est bien celui de la
+ *     carte demandée ; sinon rien ne change ici.
+ *   - Quand la fusion apporte quelque chose d'ailleurs, l'état est rangé puis l'évènement
+ *     « avancement:maj » le donne à la page, qui doit l'adopter (sinon son prochain
+ *     enregistrement effacerait ce qui vient d'arriver). Même évènement pour un autre onglet.
+ *   Limite connue : entre la lecture et l'écriture (quelques dixièmes de seconde), un autre
+ *   appareil peut écrire sans que le serveur le signale. Seul ForêtMap pourrait fermer cette
+ *   fenêtre (écriture refusée si l'état a changé depuis la lecture).
  *
  * État d'une carte — aucun nom, aucun identifiant de personne :
  *   { v: 1, profil, carte, depart: bool, entree: id | null,
@@ -31,8 +62,8 @@
  *   controlesAFaire  identifiants des contrôles carte débranchée (C1 à C7) incomplets
  *   pointsBloquants  points non décidés qui bloquent la mise sous tension
  *   verrouOuvert     vrai quand les trois listes ci-dessus sont vides
- * Le mode Souder (souder.js) s'en sert ; la vue enseignant (compte.js) doit l'adopter : il lui
- * suffit de recevoir les données des profils sous cette même forme.
+ * Le mode Souder (souder.js) et la vue enseignant (compte.js) s'en servent tous les deux :
+ * src/compte/cartes.11tydata.js donne les profils sous cette même forme.
  */
 (function () {
   const PREFIXE = 'buildiot:v1:';
@@ -145,20 +176,127 @@
     maj: new Date().toISOString(),
   });
 
-  // ---------- synchronisation (facultative) ----------
+  // ---------- synchronisation (facultative) : protocole décrit en tête de fichier ----------
+  const PREFIXE_BASE = 'buildiot:sync:v1:'; // hors du préfixe des états : lister() ne le lit pas
+  const DELAIS_ESSAI = [5000, 15000, 60000]; // après un échec ; ensuite chaque minute
   const copie = (e) => JSON.parse(JSON.stringify(e));
-  const plusRecent = (a, b) => !!a && (!b || (a.maj || '') > (b.maj || ''));
+  const heure = (e) => (e && Date.parse(e.maj)) || 0; // maj se compare comme une date, pas comme un texte
+  const meme = (a, b) => !!a && !!b && a.profil === b.profil && String(a.carte) === String(b.carte);
   const compte = () => (window.CompteForetmap && window.CompteForetmap.connecte ? window.CompteForetmap : null);
   const chemin = (profil, carte) => `/api/buildiot/avancement/${encodeURIComponent(profil)}/${encodeURIComponent(carte)}`;
+
+  // « Base » : dernier état que ce navigateur sait commun avec le serveur, par carte.
+  const communs = {
+    lire(profil, carte) {
+      try {
+        return normaliser(JSON.parse(localStorage.getItem(`${PREFIXE_BASE}${profil}:${carte}`) || 'null'), profil, carte);
+      } catch (e) {
+        return null; // sans base, la fusion garde tout (réunion) : rien ne se perd
+      }
+    },
+    ecrire(etat) {
+      try {
+        localStorage.setItem(`${PREFIXE_BASE}${etat.profil}:${etat.carte}`, JSON.stringify(etat));
+      } catch (e) {
+        /* stockage plein : on garde l'ancienne base */
+      }
+    },
+  };
+
+  // Mémoire de l'onglet (sessionStorage) : la carte dont un geste attend encore son envoi. Si l'élève
+  // quitte la page avant la fin de l'échange, la page suivante du site le reprend (compte.js charge
+  // alors ce fichier). Seulement { profil, carte } : rien de personnel.
+  const CLE_ATTENTE = 'buildiot:sync:attente';
+  const attente = {
+    lire() {
+      try {
+        const a = JSON.parse(sessionStorage.getItem(CLE_ATTENTE) || 'null');
+        return a && a.profil && a.carte != null ? { profil: String(a.profil), carte: String(a.carte) } : null;
+      } catch (e) {
+        return null;
+      }
+    },
+    noter(carte) {
+      try {
+        if (carte) sessionStorage.setItem(CLE_ATTENTE, JSON.stringify(carte));
+        else sessionStorage.removeItem(CLE_ATTENTE);
+      } catch (e) {
+        /* pas de mémoire d'onglet : l'envoi se fera à la prochaine ouverture de la carte */
+      }
+    },
+  };
+
+  // Même contenu ? (l'ordre des pièces et la date ne comptent pas)
+  function pareil(a, b) {
+    const ens = (x, y) => x.length === y.length && x.every((r) => y.includes(r));
+    const cochees = (c) => Object.keys(c).filter((k) => c[k]);
+    return (
+      a.depart === b.depart &&
+      a.entree === b.entree &&
+      ens(a.posees, b.posees) &&
+      ens(a.pasRecues, b.pasRecues) &&
+      ens(cochees(a.controles), cochees(b.controles))
+    );
+  }
+
+  // Fusion à trois états. Fonction pure : ne lit ni le stockage, ni la page, ni le réseau.
+  //   base    : dernier état commun avec le serveur (null si cet appareil n'en a pas encore)
+  //   ici     : état de ce navigateur (null si la carte n'y a jamais été enregistrée)
+  //   distant : état rendu par le serveur (null s'il n'a rien pour cette carte)
+  // Rend l'état qui garde le travail des deux côtés, ou null si les deux sont vides.
+  function fusionner(base, ici, distant, maintenant = Date.now()) {
+    ici = normaliser(ici);
+    distant = normaliser(distant);
+    if (!ici || !distant) return ici || distant;
+    base = normaliser(base, ici.profil, ici.carte);
+    // Listes de pièces : tout ce qu'un côté a, moins ce que l'un des deux a retiré depuis la base.
+    const liste = (champ) => {
+      const retirees = base ? base[champ].filter((r) => !ici[champ].includes(r) || !distant[champ].includes(r)) : [];
+      return [...new Set([...distant[champ], ...ici[champ]])].filter((r) => !retirees.includes(r));
+    };
+    const posees = liste('posees');
+    // Cases des contrôles : la valeur du côté qui a changé depuis la base (sans base : cochée si l'un des deux).
+    const controles = {};
+    for (const k of new Set([...Object.keys(distant.controles), ...Object.keys(ici.controles)])) {
+      const avant = !!(base && base.controles[k]);
+      controles[k] = !!ici.controles[k] !== avant ? !!ici.controles[k] : !!distant.controles[k];
+    }
+    return Object.assign({}, distant, ici, {
+      depart: ici.depart || distant.depart,
+      entree: distant.entree !== (base ? base.entree : null) ? distant.entree : ici.entree,
+      posees,
+      pasRecues: liste('pasRecues').filter((r) => !posees.includes(r)),
+      controles,
+      // Postérieur aux deux : le serveur l'accepte, et la page l'adopte à la place de son état.
+      maj: new Date(Math.max(maintenant, heure(ici) + 1, heure(distant) + 1)).toISOString(),
+    });
+  }
+
+  // État rendu par le serveur : accepté seulement s'il a la forme attendue et s'il est bien celui
+  // de la carte demandée. (Un état sans liste de pièces, lu comme « tout retiré », viderait la carte.)
+  function recu(etat, profil, carte) {
+    if (etat == null) return null; // le serveur n'a rien pour cette carte
+    const e = normaliser(etat);
+    if (!e || !Array.isArray(etat.posees) || e.profil !== profil || e.carte !== String(carte)) throw new Error('état reçu illisible');
+    e.maj = new Date(heure(e)).toISOString(); // même écriture de la date que les états d'ici (la page les compare)
+    return e;
+  }
+
   let courante = null; // { profil, carte } de la carte ouverte
-  let enAttente = null; // dernier état à envoyer
-  let minuteur = null;
+  let aEnvoyer = null; // { profil, carte } : carte dont l'état d'ici attend d'être envoyé
+  let gestes = 0; // nombre de gestes enregistrés (pour savoir si un échange a tout pris)
+  let partis = -1; // valeur de « gestes » au dernier envoi lancé (pas deux envois pour le même geste)
+  let minuteur = null; // délai après un geste
+  let prochainEssai = null; // nouvel essai après un échec
+  let echecs = 0; // échecs de suite
+  let file = Promise.resolve(); // un seul échange à la fois
+  let dernier = { profil: '', carte: '', quand: 0 }; // dernier échange réussi
 
   function signaler(etat) {
     if (window.CompteForetmap) window.CompteForetmap.signalerSync(etat);
     if (etat === 'ok') alerter('');
   }
-  // Problème que l'élève peut régler : la page l'affiche (évènement « avancement:alerte »)
+  // Problème à dire à l'élève : la page l'affiche (évènement « avancement:alerte »)
   // jusqu'au prochain échange réussi. Texte vide : plus rien à dire.
   function alerter(texte) {
     window.dispatchEvent(new CustomEvent('avancement:alerte', { detail: texte }));
@@ -167,7 +305,6 @@
   // appareil mal réglé effacerait sinon celui des autres. Si l'appareil est à l'heure, c'est que
   // l'état gardé ici porte encore l'ancienne date : le prochain geste lui en donne une juste.
   async function alerterHeure(r, etat) {
-    if (r.status !== 400) return;
     const corps = await r.json().catch(() => null);
     if (!/horloge/i.test((corps && corps.error) || '')) return;
     alerter(
@@ -176,95 +313,143 @@
         : "L'heure de cet appareil est en avance : ton avancement reste ici, il n'est pas envoyé. Règle l'heure, puis continue."
     );
   }
-  // Un état plus récent arrive d'ailleurs : on le range, puis on prévient la page.
-  function adopter(etat) {
-    etat = normaliser(etat);
-    if (!etat) return;
-    if (!plusRecent(etat, local.lire(etat.profil, etat.carte))) return;
-    local.ecrire(etat);
-    window.dispatchEvent(new CustomEvent('avancement:maj', { detail: copie(etat) }));
+
+  // Un échange avec le serveur pour une carte : lire, fusionner, ranger, renvoyer si besoin.
+  // Rend true (le serveur et ce navigateur ont le même contenu) ou false (envoi refusé pour de bon).
+  // Lève une erreur si l'échange est à refaire plus tard (réseau, serveur, réponse illisible).
+  async function echanger({ profil, carte }, keepalive) {
+    const c = compte();
+    const adresse = chemin(profil, carte);
+    let r = await c.requete(adresse, { keepalive });
+    if (!r || !r.ok) throw new Error('lecture impossible');
+    let distant = recu((await r.json()).etat, profil, carte);
+    for (let tour = 0; tour < 3; tour++) {
+      // L'état d'ici est relu à chaque tour : un geste a pu arriver pendant la requête.
+      const ici = normaliser(local.lire(profil, carte), profil, carte);
+      const fusion = fusionner(communs.lire(profil, carte), ici, distant);
+      if (!fusion) return true; // rien ici, rien sur le serveur
+      if (!ici || !pareil(fusion, ici)) {
+        // Quelque chose vient d'ailleurs : on le range, puis on prévient la page.
+        local.ecrire(fusion);
+        window.dispatchEvent(new CustomEvent('avancement:maj', { detail: copie(fusion) }));
+      }
+      // Ce navigateur contient maintenant tout ce que le serveur a : c'est le nouvel état commun.
+      if (distant) communs.ecrire(distant);
+      if (distant && pareil(fusion, distant)) return true; // le serveur a déjà tout
+      r = await c.requete(adresse, { method: 'PUT', body: JSON.stringify({ etat: fusion }), keepalive });
+      if (!r) throw new Error('non connecté');
+      if (r.ok) {
+        communs.ecrire(fusion);
+        return true;
+      }
+      if (r.status === 409) {
+        // Le serveur a changé depuis la lecture : on fusionne avec ce qu'il rend, puis on renvoie.
+        distant = recu(((await r.json().catch(() => null)) || {}).etat, profil, carte);
+        if (!distant) throw new Error('refus sans état');
+      } else if (r.status === 400) {
+        await alerterHeure(r, fusion); // refus définitif (heure de l'appareil, état invalide) : on n'insiste pas
+        return false;
+      } else {
+        // 5xx, 429, ou 401/403 passager (une vraie fin de session est traitée par compte.js).
+        throw new Error(`HTTP ${r.status}`);
+      }
+    }
+    throw new Error('trop de conflits');
   }
 
-  async function envoyer(options = {}) {
+  // Lance un échange pour une carte, à la suite de celui qui est en cours. Ne lève jamais d'erreur.
+  function synchroniser(cible, options = {}) {
+    clearTimeout(prochainEssai);
+    file = file.then(async () => {
+      if (!cible || !compte()) return;
+      const vus = gestes;
+      signaler('attente');
+      try {
+        const fait = await echanger(cible, !!options.keepalive);
+        echecs = 0;
+        if (vus === gestes && meme(aEnvoyer, cible)) aEnvoyer = null;
+        if (vus === gestes && meme(attente.lire(), cible)) attente.noter(null);
+        if (!fait) return signaler('erreur'); // l'alerte, s'il y en a une, dit quoi faire
+        dernier = { profil: cible.profil, carte: cible.carte, quand: Date.now() };
+        signaler('ok');
+      } catch (e) {
+        // Hors ligne, serveur indisponible : l'état reste ici, on réessaie un peu plus tard.
+        partis = -1;
+        echecs += 1;
+        signaler('erreur');
+        if (!compte()) return;
+        if (echecs >= 2) alerter('Pas de réponse de ForêtMap : ton avancement reste ici et partira dès que possible.');
+        clearTimeout(prochainEssai);
+        prochainEssai = setTimeout(() => synchroniser(cible), DELAIS_ESSAI[Math.min(echecs, DELAIS_ESSAI.length) - 1]);
+      }
+    });
+    return file;
+  }
+
+  // Envoie maintenant ce qui attend. Rend la promesse de l'échange en cours.
+  function envoyer(options) {
     clearTimeout(minuteur);
     minuteur = null;
-    const c = compte();
-    const etat = enAttente;
-    if (!c || !etat) return;
-    enAttente = null;
-    signaler('attente');
-    try {
-      const r = await c.requete(chemin(etat.profil, etat.carte), {
-        method: 'PUT',
-        body: JSON.stringify({ etat }),
-        keepalive: !!options.keepalive,
-      });
-      if (!r) throw new Error('non connecté');
-      if (r.status === 409) {
-        adopter((await r.json()).etat);
-        signaler('ok');
-      } else if (r.ok) {
-        signaler('ok');
-      } else if (r.status >= 500 || r.status === 429) {
-        throw new Error(`HTTP ${r.status}`);
-      } else {
-        signaler('erreur'); // refus définitif (état invalide) : on n'insiste pas
-        await alerterHeure(r, etat);
-      }
-    } catch (e) {
-      // Hors ligne ou serveur indisponible : on renverra au prochain geste ou au retour du réseau.
-      if (!enAttente) enAttente = etat;
-      signaler('erreur');
-    }
+    if (!aEnvoyer || partis === gestes) return file; // rien à envoyer, ou déjà en route
+    partis = gestes;
+    return synchroniser(aEnvoyer, options);
   }
 
   function programmer(etat) {
-    if (!compte()) return;
-    enAttente = copie(etat);
+    if (!compte()) return; // sans connexion : tout partira à la connexion, par la fusion
+    aEnvoyer = { profil: etat.profil, carte: String(etat.carte) };
+    attente.noter(aEnvoyer);
+    gestes += 1;
     clearTimeout(minuteur);
     minuteur = setTimeout(envoyer, DELAI_ENVOI);
   }
 
-  // Récupère l'état du serveur pour la carte ouverte ; envoie l'état local s'il est plus récent.
-  async function recuperer() {
-    const c = compte();
-    if (!c || !courante) return;
-    const { profil, carte } = courante;
-    try {
-      const r = await c.requete(chemin(profil, carte));
-      if (!r || !r.ok) throw new Error('lecture impossible');
-      const distant = (await r.json()).etat;
-      const ici = local.lire(profil, carte);
-      if (plusRecent(distant, ici)) {
-        adopter(distant);
-        signaler('ok');
-      } else if (ici && plusRecent(ici, distant)) {
-        programmer(ici);
-        await envoyer();
-      } else {
-        signaler('ok');
-      }
-    } catch (e) {
-      signaler('erreur');
-    }
+  // Retour au premier plan : un autre appareil a pu avancer pendant que l'onglet dormait.
+  function relire() {
+    if (!courante || !compte()) return;
+    if (!aEnvoyer && meme(dernier, courante) && Date.now() - dernier.quand < 2000) return; // on vient de le faire
+    synchroniser(courante);
+  }
+
+  // Un geste fait juste avant de quitter une page attend peut-être encore son envoi : il part d'ici.
+  function reprendre() {
+    const carte = attente.lire();
+    if (carte && !meme(carte, courante)) synchroniser(carte);
   }
 
   window.addEventListener('compte:change', (ev) => {
-    if (ev.detail && ev.detail.connecte) recuperer();
-    else alerter(''); // déconnecté : plus d'envoi, plus d'alerte
+    if (ev.detail && ev.detail.connecte) {
+      reprendre();
+      return synchroniser(courante);
+    }
+    // Déconnecté : plus d'envoi, plus d'essai, plus d'alerte. L'état reste dans ce navigateur.
+    clearTimeout(minuteur);
+    clearTimeout(prochainEssai);
+    minuteur = null;
+    aEnvoyer = null;
+    echecs = 0;
+    alerter('');
   });
   window.addEventListener('online', () => {
-    if (enAttente) envoyer();
-    else recuperer();
+    if (aEnvoyer) envoyer();
+    else synchroniser(courante);
   });
   // Quitter la page : on envoie tout de suite ce qui attend.
   window.addEventListener('pagehide', () => {
-    if (enAttente) envoyer({ keepalive: true });
+    if (aEnvoyer) envoyer({ keepalive: true });
   });
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden' && enAttente) envoyer({ keepalive: true });
+    if (document.visibilityState === 'hidden') {
+      if (aEnvoyer) envoyer({ keepalive: true });
+    } else {
+      relire();
+    }
   });
-  // Autre onglet du même navigateur : même règle, le plus récent l'emporte.
+  // Page ressortie du cache du navigateur (retour arrière) : même chose.
+  window.addEventListener('pageshow', (ev) => {
+    if (ev.persisted) relire();
+  });
+  // Autre onglet du même navigateur : l'état qu'il vient de ranger est donné à la page.
   window.addEventListener('storage', (ev) => {
     if (!courante || ev.key !== cle(courante.profil, courante.carte) || !ev.newValue) return;
     try {
@@ -274,6 +459,8 @@
       /* valeur illisible : ignorée */
     }
   });
+
+  if (compte()) reprendre(); // fichier chargé par compte.js sur une autre page, session déjà ouverte
 
   window.Avancement = {
     stockage: local,
@@ -289,7 +476,9 @@
     charger(profil, carte) {
       courante = { profil, carte: String(carte) };
       alerter('');
-      recuperer();
+      // Une autre carte attendait son envoi : elle part d'abord.
+      if (aEnvoyer && !meme(aEnvoyer, courante)) envoyer();
+      synchroniser(courante);
       // L'état gardé est remis en forme ; il porte le profil et le numéro de la clé sous laquelle il est rangé.
       const garde = normaliser(this.stockage.lire(profil, carte), profil, carte);
       if (garde) return Object.assign(garde, { profil, carte: String(carte) });
@@ -306,7 +495,13 @@
     lister() {
       return this.stockage.lister();
     },
+    // Envoie tout de suite ce qui attend (avant « Se déconnecter »). Rend une promesse, tenue
+    // quand l'échange en cours est fini, réussi ou non.
+    vider() {
+      return envoyer();
+    },
     normaliser,
     bilan,
+    fusionner,
   };
 })();
