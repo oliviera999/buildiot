@@ -2,6 +2,7 @@
 // Lancer après « npm run build » : npm test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
@@ -82,7 +83,10 @@ for (const id of PROFILS) {
     const donnees = await p.evaluate(() => JSON.parse(document.getElementById('donnees-explorer').textContent));
     assert.equal(await p.locator('.ex-piece').count(), donnees.quantite, 'une ligne par pièce posée');
     assert.equal(await p.locator('#ex-chargement').isVisible(), false, 'indicateur de chargement retiré');
-    assert.ok(p.requetes.some((u) => u.endsWith(`/modeles/n3u-${id}.glb`)), 'GLB du profil demandé');
+    // L'adresse du GLB porte le début de son empreinte : un modèle réimporté n'est jamais servi depuis le cache.
+    const empreinte = createHash('sha256').update(readFileSync(join(SITE, 'modeles', `n3u-${id}.glb`))).digest('hex');
+    assert.equal(donnees.glb, `/modeles/n3u-${id}.glb?v=${empreinte.slice(0, 8)}`);
+    assert.ok(p.requetes.includes(`${base}${donnees.glb}`), 'GLB du profil demandé, à cette adresse');
     assert.ok(p.requetes.some((u) => u.endsWith('/js/meshopt_decoder.js')), 'décodeur meshopt servi par le site');
     assert.ok(!p.requetes.some((u) => !u.startsWith(base) && !u.startsWith('data:') && !u.startsWith('blob:')), 'aucune requête hors du site');
     assert.equal(await p.locator('model-viewer[auto-rotate]').count(), 0, 'pas de rotation automatique');
@@ -116,15 +120,22 @@ test('msp1 : choisir une étape puis une pièce, panneau, surbrillance 3D', asyn
     const scene = ${SCENE};
     const lire = (nom) => { let m; scene.traverse((o) => { if (!m && o.name === nom) o.traverse((x) => { if (!m && x.isMesh) m = x.material; }); }); return m; };
     const d5 = lire('D5'), c1 = lire('C1'), r20 = lire('R20');
-    return { d5: d5.emissive.getHexString(), r20: r20.emissive.getHexString(), c1gris: c1.color.r > 0.3 && c1.color.getHexString() };
+    return { d5: d5.emissive.getHexString(), r20: r20.emissive.getHexString(), c1: c1.emissive.getHexString(), c1couleur: c1.color.getHexString() };
   })()`);
   assert.notEqual(etats.d5, '000000', 'D5 allumée');
-  assert.equal(etats.r20 !== '000000', true, 'R20 (même étape) allumée');
-  assert.equal(await p.evaluate(`${SCENE}.queueRender !== undefined`), true);
+  assert.notEqual(etats.r20, '000000', 'R20 (même étape) allumée');
+  assert.notEqual(etats.d5, etats.r20, 'la pièce choisie n\'a pas la couleur des autres pièces de l\'étape');
+  assert.equal(etats.c1, '000000', 'C1 (étape 7) n\'est pas allumée');
 
-  // Retour à « Toutes » : plus rien d'estompé ni d'allumé hors pièce choisie.
+  // Retour à « Toutes » : plus rien d'estompé ni d'allumé hors pièce choisie. C1 retrouve sa couleur d'origine,
+  // qu'elle avait perdue (mélangée au gris) tant qu'une étape était allumée.
   await p.locator('.ex-puce[data-etape="0"]').click();
-  assert.equal(await p.evaluate(`(() => { let m; ${SCENE}.traverse((o) => { if (!m && o.name === 'R20') o.traverse((x) => { if (!m && x.isMesh) m = x.material; }); }); return m.emissive.getHexString(); })()`), '000000');
+  const apres = await p.evaluate(`(() => {
+    const lire = (nom) => { let m; ${SCENE}.traverse((o) => { if (!m && o.name === nom) o.traverse((x) => { if (!m && x.isMesh) m = x.material; }); }); return m; };
+    return { r20: lire('R20').emissive.getHexString(), c1couleur: lire('C1').color.getHexString() };
+  })()`);
+  assert.equal(apres.r20, '000000');
+  assert.notEqual(etats.c1couleur, apres.c1couleur, 'une pièce hors étape était estompée');
 });
 
 test('msp1 : repérer polarisées et alimentation, avec l\'éclair et le mot', async (t) => {
@@ -196,20 +207,23 @@ test('sans WebGL : repli lisible, liste et panneau toujours utilisables', async 
   assert.ok(!p.requetes.some((u) => /\.glb|model-viewer/.test(u)), 'on ne télécharge pas 3 Mo pour rien');
   await p.locator('.ex-piece[data-ref="R24"] .ex-ref').click();
   assert.match(await p.locator('#ex-panneau').innerText(), /R24/);
+  // Sans la carte 3D, c'est la fiche de la pièce choisie qui vient à l'écran (elle est tout en haut de la page).
+  await p.waitForFunction(() => { const r = document.querySelector('#ex-panneau .ex-ref-gros').getBoundingClientRect(); return r.top >= 0 && r.bottom <= window.innerHeight; }, null, { timeout: 5000 });
 });
 
 test('accessibilité : cibles de 44 px, noms accessibles, rôle de chaque pièce en texte', async (t) => {
   const p = await page(t);
   await p.goto(`${base}/explorer/msp1/`);
   await pret(p);
-  for (const sel of ['.ex-puce', '.ex-filtre', '.ex-vues button', '.ex-ref']) {
+  await p.locator('.ex-piece[data-ref="R24"] .ex-ref').click();
+  for (const sel of ['.ex-puce', '.ex-filtre', '.ex-vues button', '.ex-ref', '.ex-fiche', '.ex-liens .btn']) {
     const boites = await p.locator(sel).evaluateAll((l) => l.filter((e) => e.offsetParent).map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }));
     assert.ok(boites.length, sel);
     for (const [w, h] of boites) assert.ok(w >= 44 && h >= 44, `${sel} : ${w}×${h} px`);
   }
   assert.ok((await p.locator('model-viewer').getAttribute('alt')).length > 20, 'alt du modèle 3D');
   const sansRole = await p.locator('.ex-piece').evaluateAll((l) => l.filter((e) => !e.querySelector('.ex-role').textContent.trim()).map((e) => e.dataset.ref));
-  assert.deepEqual(sansRole, [], 'chaque pièce a son rôle en texte (le même que Souder)');
+  assert.deepEqual(sansRole, [], 'chaque pièce a son rôle en texte'); // le même que Souder : scripts/controles/fiches.mjs et tests/fiches.test.mjs
   assert.equal(await p.locator('.ex-piece[data-ref="H1"] .ex-marque.hors').count(), 1, 'H1 : dit qu\'elle n\'est pas dans le modèle');
 });
 
@@ -477,3 +491,139 @@ for (const [l, h] of [[390, 844], [360, 800], [1280, 800]]) {
     if (l < 560) assert.ok(depart.h <= h * 0.45, `cadre moins haut sur téléphone (${depart.h} px)`);
   });
 }
+
+// ---------- Panneau, liste, filtres, liens vers les autres pages ----------
+
+test('compteur juste quand la pièce choisie n\'a pas la marque du filtre ; le panneau n\'est pas réécrit par un filtre', async (t) => {
+  const p = await pageSans3d(t);
+  await p.goto(`${base}/explorer/msp1/`);
+  await p.locator('.ex-piece[data-ref="R24"] .ex-ref').click();
+  await p.locator('#ex-panneau details.ex-alt summary').click();
+  await p.locator('#ex-panneau').evaluate((e) => { e.dataset.temoin = '1'; e.firstElementChild.dataset.temoin = '1'; });
+  await p.locator('.ex-filtre[data-filtre="p"]').click();
+  assert.match(await p.locator('#ex-compte').innerText(), /^12 pièces : pièces polarisées\.$/, 'R24, choisie mais pas polarisée, n\'est pas comptée');
+  assert.equal(await p.locator('.ex-piece:not([hidden])').count(), 13, 'elle reste dans la liste');
+  assert.equal(await p.locator('#ex-panneau details.ex-alt').evaluate((e) => e.open), true, '« Alternatives » reste ouvert');
+  assert.equal(await p.locator('#ex-panneau > [data-temoin]').count(), 1, 'le panneau n\'a pas été réécrit');
+  await p.locator('.ex-puce[data-etape="7"]').click();
+  assert.match(await p.locator('#ex-compte').innerText(), /^\d+ pièces? : étape 7 \(Condensateurs électrolytiques\), pièces polarisées\.$/);
+  assert.equal(await p.locator('#ex-panneau > [data-temoin]').count(), 1, 'ni par le choix d\'une étape');
+});
+
+test('étiquettes de preuve en pastille dans la liste et le panneau, comme dans les fiches', async (t) => {
+  const p = await pageSans3d(t);
+  for (const id of PROFILS) {
+    await p.goto(`${base}/explorer/${id}/`);
+    // Liste (rendue par le site) et panneau (rendu dans le navigateur) écrivent la tolérance de la même façon.
+    const ecarts = await p.evaluate(() => {
+      const out = [];
+      for (const li of document.querySelectorAll('.ex-piece')) {
+        const liste = li.querySelector('.ex-tol');
+        li.querySelector('.ex-ref').click();
+        const panneau = document.querySelector('#ex-panneau .ex-tol');
+        if (!!liste !== !!panneau || (liste && liste.innerHTML !== panneau.innerHTML)) out.push(li.dataset.ref);
+        if (/\[|\]/.test(document.querySelector('#ex-panneau').textContent) || /\[|\]/.test(li.textContent)) out.push(`${li.dataset.ref} : crochets`);
+      }
+      return out;
+    });
+    assert.deepEqual(ecarts, [], `${id} : même tolérance dans la liste et le panneau, sans crochets`);
+  }
+  await p.goto(`${base}/explorer/n3pp/`);
+  assert.equal(await p.locator('.ex-piece[data-ref="C1"] .ex-tol .preuve').innerText(), 'estimé');
+  await p.locator('.ex-piece[data-ref="A1"] .ex-ref').click();
+  assert.equal(await p.locator('#ex-panneau .ex-alt .preuve').textContent(), 'mesuré', 'alternatives : étiquette de preuve');
+  assert.equal(await p.locator('#ex-panneau .ex-alt mark.a-verifier').textContent(), 'à vérifier', 'alternatives : « à vérifier » surligné');
+  // H1, trou de fixation : une seule phrase sur le modèle 3D, sans « elle se pose quand même ».
+  await p.locator('.ex-piece[data-ref="H1"] .ex-ref').click();
+  assert.equal(await p.locator('#ex-panneau .ex-marque.hors').innerText(), 'Cette pièce n\'est pas dessinée dans le modèle 3D.');
+});
+
+test('panneau : lien vers la fiche, et pour un cavalier vers sa ligne du plan des cavaliers', async (t) => {
+  const p = await pageSans3d(t);
+  await p.goto(`${base}/explorer/msp1/`);
+  assert.equal(await p.locator('.intro-explorer a[href="/cavaliers/msp1/"]').count(), 1, 'lien vers le plan des cavaliers dans l\'introduction');
+  await p.locator('.ex-piece[data-ref="R24"] .ex-ref').click();
+  assert.equal(await p.locator('#ex-panneau a.btn[href="/piece/msp1/R24/"]').textContent(), 'Fiche de R24');
+  assert.equal((await p.request.get(`${base}/piece/msp1/R24/`)).status(), 200);
+  assert.equal(await p.locator('#ex-panneau a[href^="/cavaliers/"]').count(), 0, 'R24 n\'est pas un cavalier');
+  await p.locator('.ex-piece[data-ref="JP12"] .ex-ref').click();
+  await p.locator('#ex-panneau a[href="/cavaliers/msp1/#cav-JP12"]').click();
+  await p.waitForURL(`${base}/cavaliers/msp1/#cav-JP12`);
+  assert.equal(await p.locator('#cav-JP12').count(), 1, 'la ligne de JP12 existe sur le plan des cavaliers');
+  // J1 et J2 : « selon l'entrée » seulement sur les profils qui posent la question au départ du mode Souder.
+  const entrees = {};
+  for (const id of PROFILS) {
+    await p.goto(`${base}/explorer/${id}/`);
+    await p.locator('.ex-piece[data-ref="J1"] .ex-ref').click();
+    entrees[id] = /Selon l'entrée 5 V/.test(await p.locator('#ex-panneau .ex-marque.alim').innerText());
+    const souder = await p.evaluate(async (u) => JSON.parse(new DOMParser().parseFromString(await (await fetch(u)).text(), 'text/html').getElementById('donnees-souder').textContent), `/souder/${id}/`);
+    assert.equal(entrees[id], (souder.entree.options || []).some((o) => o.alim.includes('J1')), `${id} : J1 dépend du réglage de départ de Souder, ou non`);
+  }
+  assert.ok(Object.values(entrees).includes(true) && Object.values(entrees).includes(false), 'les deux cas existent');
+});
+
+test('filtre « Cavaliers » : compte, liste et étiquettes avec le signe et le mot', async (t) => {
+  const p = await page(t, { viewport: { width: 1200, height: 850 } });
+  await p.goto(`${base}/explorer/msp1/`);
+  await pret(p);
+  const bouton = p.locator('.ex-filtre[data-filtre="c"]');
+  assert.match(await bouton.innerText(), /Cavaliers \(12\)/);
+  await bouton.click();
+  assert.equal(await bouton.getAttribute('aria-pressed'), 'true');
+  const visibles = await p.locator('.ex-piece:not([hidden])').evaluateAll((l) => l.map((e) => e.dataset.ref));
+  assert.equal(visibles.length, 12);
+  assert.ok(visibles.every((r) => /^JP\d+$/.test(r)), 'la liste ne garde que les embases JP');
+  assert.match(await p.locator('#ex-compte').innerText(), /^12 pièces : cavaliers\.$/);
+  assert.equal(await p.locator('.ex-etiquette.cav').count(), 12);
+  assert.match((await p.locator('.ex-etiquette.cav').first().innerText()).replace(/\s+/g, ' '), /^∩ cavalier · JP\d+$/);
+  const jp = await p.evaluate(`(() => { let m; ${SCENE}.traverse((o) => { if (!m && o.name === 'JP12') o.traverse((x) => { if (!m && x.isMesh) m = x.material; }); }); return m.emissive.getHexString(); })()`);
+  assert.notEqual(jp, '000000', 'JP12 allumée dans la scène');
+  // Avec ⚡ en plus, un cavalier d'alimentation prend la marque ⚡ (la plus importante).
+  await p.locator('.ex-filtre[data-filtre="a"]').click();
+  assert.match(await p.locator('#ex-compte').innerText(), /pièces d'alimentation, cavaliers\.$/);
+  const contrasteBouton = await contraste(p, '.ex-filtre[data-filtre="c"]');
+  assert.ok(contrasteBouton >= 4.5, `bouton « Cavaliers » actif : contraste ${contrasteBouton.toFixed(2)}`);
+});
+
+test('adresse ?ref=R24 : la pièce est choisie à l\'ouverture ; une référence inconnue est ignorée', async (t) => {
+  const p = await page(t, { viewport: { width: 1200, height: 850 } });
+  await p.goto(`${base}/explorer/msp1/?ref=R24`);
+  assert.equal(await p.locator('#ex-panneau .ex-ref-gros').innerText(), 'R24');
+  assert.equal(await p.locator('.ex-piece[data-ref="R24"] .ex-ref').getAttribute('aria-pressed'), 'true');
+  await pret(p);
+  assert.equal((await p.locator('.ex-etiquette.choisie').innerText()).replace(/\s+/g, ' '), 'R24 · 4,7 kΩ · étape 1', 'la carte chargée, la pièce y est montrée');
+  await p.waitForTimeout(1500);
+  assert.ok(await p.evaluate(() => document.querySelector('model-viewer').getCameraOrbit().radius) < 0.2, 'la caméra vise la pièce');
+  for (const ref of ['r24', 'XYZ', 'constructor', '__proto__', '', '%3Cb%3E']) {
+    await p.goto(`${base}/explorer/msp1/?ref=${ref}`);
+    await p.locator('#ex-compte').waitFor();
+    assert.equal(await p.locator('#ex-panneau .ex-ref-gros').count(), ref === 'r24' ? 1 : 0, `?ref=${ref}`);
+  }
+});
+
+test('sans JavaScript : ni cadre 3D, ni panneau, ni réglages ; la liste dit le sens et mène aux fiches', async (t) => {
+  const p = await page(t, { javaScriptEnabled: false });
+  await p.goto(`${base}/explorer/msp1/`);
+  for (const sel of ['#ex-viewer', '.ex-panneau', '.ex-reglages', '#ex-repli', '.ex-liste-aide']) assert.equal(await p.locator(sel).isVisible(), false, `${sel} masqué`);
+  assert.ok(await p.locator('noscript p').isVisible(), 'le message dit que la liste marche sans JavaScript');
+  assert.equal(await p.locator('.ex-piece').count(), 86);
+  const d5 = p.locator('.ex-piece[data-ref="D5"]');
+  assert.ok(await d5.locator('a[href="/piece/msp1/D5/"]').isVisible(), 'lien vers la fiche de D5');
+  assert.match(await d5.locator('.ex-sens-ligne').innerText(), /^Sens : bague/);
+  assert.equal(await p.locator('.ex-piece[data-ref="R24"] .ex-sens-ligne').count(), 0, 'pas de sens pour une pièce non polarisée');
+  assert.ok(!p.requetes.some((u) => /\.glb|model-viewer/.test(u)), 'rien de 3D demandé');
+});
+
+test('avec JavaScript, la liste porte aussi le lien « Fiche » et le sens des pièces polarisées', async (t) => {
+  const p = await pageSans3d(t);
+  for (const id of PROFILS) {
+    await p.goto(`${base}/explorer/${id}/`);
+    const d = await p.evaluate(() => JSON.parse(document.getElementById('donnees-explorer').textContent));
+    const lignes = await p.locator('.ex-piece').evaluateAll((l) => l.map((li) => ({ ref: li.dataset.ref, fiche: li.querySelector('a.ex-fiche')?.getAttribute('href'), sens: !!li.querySelector('.ex-sens-ligne') })));
+    for (const l of lignes) {
+      assert.equal(l.fiche, d.pieces[l.ref].f, `${id} ${l.ref} : lien vers la fiche`);
+      assert.equal(l.sens, !!(d.pieces[l.ref].p && d.pieces[l.ref].s), `${id} ${l.ref} : sens affiché si la pièce est polarisée`);
+    }
+  }
+  assert.ok(await p.locator('#ex-viewer, #ex-repli').first().count(), 'page normale');
+});

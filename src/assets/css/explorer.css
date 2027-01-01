@@ -2,7 +2,13 @@
    « Polarisée » (--pol…) et « alimentation » (--alim…) : couleurs partagées, déclarées dans site.css.
    Les classes d'ici commencent par « ex- » : une classe sans préfixe (.marque, .pastille) toucherait
    l'en-tête du site ou une autre feuille. */
-.explorer { --choisie: #006d7c; }
+/* --lueur-… : couleur d'une pièce allumée dans la scène 3D (lue par explorer.js) et dans la légende. */
+.explorer { --choisie: #006d7c; --cav: #5b2a91; --lueur-choisie: #00e5ff; --lueur-etape: #2f80ed; --lueur-pol: #ff9100; --lueur-alim: #ff3d2e; --lueur-cav: #d05cff; }
+/* Sans JavaScript, le contenu de <noscript> devient de vrais éléments : on retire alors ce qui ne marche qu'avec
+   le script (carte 3D, pièce choisie, réglages) et les boutons de la liste redeviennent du texte. Avec le script,
+   rien n'apparaît ni ne disparaît au chargement (une classe posée par le script ferait sauter la page). */
+.explorer:has(noscript > *) :is(.ex-grille, .ex-reglages, .ex-liste-aide) { display: none; }
+.explorer:has(noscript > *) .ex-ref { pointer-events: none; border-color: transparent; padding-left: 0; }
 .note-explorer { background: var(--guide-pale); border-radius: var(--rayon); padding: 10px 14px; }
 .intro-explorer { max-width: 70ch; }
 
@@ -42,10 +48,11 @@
 .ex-liens .btn { min-height: 44px; font-size: 15px; }
 .ex-legende { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 15px; }
 .ex-pastille { display: inline-block; width: 16px; height: 16px; border-radius: 4px; vertical-align: -2px; margin-right: 6px; border: 2px solid currentColor; }
-.ex-pastille.choisie { background: #00e5ff; color: var(--choisie); }
-.ex-pastille.etape { background: #2f80ed; color: #1b4f9b; }
-.ex-pastille.polarisee { background: #ff9100; color: var(--pol); }
-.ex-pastille.alim { background: #ff3d2e; color: var(--alim); }
+.ex-pastille.choisie { background: var(--lueur-choisie); color: var(--choisie); }
+.ex-pastille.etape { background: var(--lueur-etape); color: #1b4f9b; }
+.ex-pastille.polarisee { background: var(--lueur-pol); color: var(--pol); }
+.ex-pastille.alim { background: var(--lueur-alim); color: var(--alim); }
+.ex-pastille.cav { background: var(--lueur-cav); color: var(--cav); }
 
 /* ---------- réglages ---------- */
 .ex-reglages h2 { margin-top: 0; font-size: 22px; }
@@ -59,6 +66,7 @@
 .ex-filtre b { font-size: 1.15em; margin-right: 4px; }
 .ex-filtre[data-filtre='p'][aria-pressed='true'] { background: var(--pol); border-color: var(--pol); color: #fff; }
 .ex-filtre[data-filtre='a'][aria-pressed='true'] { background: var(--alim); border-color: var(--alim); color: #fff; }
+.ex-filtre[data-filtre='c'][aria-pressed='true'] { background: var(--cav); border-color: var(--cav); color: #fff; }
 .ex-compte { margin: 10px 0 0; color: var(--encre-2); }
 
 /* ---------- liste HTML des pièces ---------- */
@@ -72,13 +80,17 @@
 .ex-piece[data-pol='1'] { border-left-color: var(--pol-trait); }
 .ex-piece[data-alim='1'] { border-left-color: var(--alim); }
 .ex-piece.choisie { outline: 3px solid var(--choisie); }
-.ex-ref { max-width: 100%; min-height: 44px; min-width: 44px; padding: 4px 12px; border-radius: 10px; border: 2px solid var(--guide-fonce); background: var(--carte); color: var(--encre); display: inline-flex; flex-wrap: wrap; gap: 0 8px; align-items: center; text-align: left; }
+/* En tête de carte : le bouton de la pièce, qui rétrécit (sa tolérance passe à la ligne), et le lien « Fiche ». */
+.ex-tete { flex-basis: 100%; min-width: 0; display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; }
+.ex-fiche { flex: none; }
+.ex-ref { flex: 0 1 auto; min-height: 44px; min-width: 44px; padding: 4px 12px; border-radius: 10px; border: 2px solid var(--guide-fonce); background: var(--carte); color: var(--encre); display: inline-flex; flex-wrap: wrap; gap: 0 8px; align-items: center; text-align: left; }
 .ex-ref b { font-family: Raleway, sans-serif; font-weight: 800; font-size: 18px; color: var(--guide-fonce); }
 .ex-ref .valeur { font-size: 14px; color: var(--encre-2); }
 .ex-ref[aria-pressed='true'] { background: var(--guide-pale); }
 .ex-marques { display: flex; flex-wrap: wrap; gap: 4px 6px; }
 .ex-marques:empty { display: none; }
-.ex-role { flex-basis: 100%; font-size: 14px; color: var(--encre-2); line-height: 1.35; }
+.ex-role, .ex-sens-ligne { flex-basis: 100%; font-size: 14px; color: var(--encre-2); line-height: 1.35; }
+.ex-sens-ligne { padding-left: 8px; border-left: 4px solid var(--pol-trait); }
 
 /* ---------- étiquettes posées sur la carte 3D ---------- */
 /* model-viewer centre déjà l'étiquette sur son point d'ancrage : on la remonte seulement, pour laisser voir la pièce.
@@ -88,6 +100,7 @@
 .ex-etiquette:focus-visible { outline: 3px solid #1f1e1b; outline-offset: 2px; }
 .ex-etiquette.alim { background: var(--alim); }
 .ex-etiquette.pol { background: var(--pol); }
+.ex-etiquette.cav { background: var(--cav); }
 .ex-etiquette.choisie { background: var(--choisie); font-size: 15px; }
 .ex-etiquette.choisie b { font-weight: 800; }
 
@@ -97,4 +110,4 @@
   .ex-ref-gros { font-size: 32px; }
   .ex-groupe ul { grid-template-columns: minmax(0, 1fr); }
 }
-@media print { .ex-viewer, .ex-vues, .ex-reglages, .ex-panneau { display: none !important; } }
+@media print { .ex-viewer, .ex-vues, .ex-reglages, .ex-panneau, .ex-fiche, .ex-liste-aide { display: none !important; } }

@@ -14,7 +14,7 @@ mode: explorer
 <script type="application/json" id="donnees-explorer">{{ p | json | safe }}</script>
 <div class="explorer" id="explorer" data-profil="{{ p.id }}">
   <h1>Explorer {{ p.nom }}</h1>
-  <p class="intro-explorer">Carte en 3D : tourne-la (glisser), zoome (pincer ou molette), touche une pièce pour la connaître. Rien à faire ici ne change ton avancement : pour souder, va dans <a href="/souder/{{ p.id }}/">Souder {{ p.nom }}</a>.</p>
+  <p class="intro-explorer">Carte en 3D : tourne-la (glisser), zoome (pincer ou molette), touche une pièce pour la connaître. Rien à faire ici ne change ton avancement : pour souder, va dans <a href="/souder/{{ p.id }}/">Souder {{ p.nom }}</a>. Les cavaliers (JP…) ont aussi leur plan à plat, avec la position de chaque capuchon : <a href="/cavaliers/{{ p.id }}/">Cavaliers de {{ p.nom }}</a>.</p>
   <p class="note-explorer"><b>Explorer ne remplace pas le guide.</b> Les avertissements de sécurité{% if p.id == 'ffp5cs-230v' %} (dont la partie « Le 230 V »){% endif %} et les contrôles avant la mise sous tension sont dans le <a href="/guide/{{ p.id }}/">guide de {{ p.nom }}</a> : lis-les avant de souder.</p>
 
   <noscript><p class="carnet">Le modèle 3D a besoin de JavaScript. La liste des pièces ci-dessous marche sans, et le <a href="/guide/{{ p.id }}/">guide complet</a> aussi.</p></noscript>
@@ -54,6 +54,7 @@ mode: explorer
         <li><span class="ex-pastille etape" aria-hidden="true"></span> Pièces de l'étape</li>
         <li><span class="ex-pastille polarisee" aria-hidden="true"></span> <b>±</b> Polarisée : le sens compte</li>
         <li><span class="ex-pastille alim" aria-hidden="true"></span> <b>⚡</b> Touche à l'alimentation</li>
+        <li><span class="ex-pastille cav" aria-hidden="true"></span> <b>∩</b> Cavalier (embase JP…)</li>
       </ul>
     </aside>
   </div>
@@ -71,22 +72,25 @@ mode: explorer
     <div class="ex-filtres" role="group" aria-label="Pièces à repérer">
       <button type="button" class="ex-filtre" data-filtre="p" aria-pressed="false"><b aria-hidden="true">±</b> Polarisées ({{ p.nbPolarisees }})</button>
       <button type="button" class="ex-filtre" data-filtre="a" aria-pressed="false"><b aria-hidden="true">⚡</b> Alimentation ({{ p.nbAlim }})</button>
+      <button type="button" class="ex-filtre" data-filtre="c" aria-pressed="false"><b aria-hidden="true">∩</b> Cavaliers ({{ p.nbCavaliers }})</button>
     </div>
     <p class="ex-compte" id="ex-compte" role="status"></p>
   </section>
 
   <section class="ex-liste" id="ex-liste" aria-labelledby="ex-liste-titre">
     <h2 id="ex-liste-titre">Toutes les pièces, par étape</h2>
-    <p>Même contenu que la 3D, en texte. Touche une pièce pour la montrer dans le panneau et sur la carte.</p>
+    <p class="ex-liste-aide">Même contenu que la 3D, en texte. Touche une pièce pour la montrer dans le panneau et sur la carte.</p>
     {% for e in p.etapes %}
     <section class="ex-groupe" data-etape="{{ e.n }}">
       <h3>Étape {{ e.n }} · {{ e.titre }}</h3>
       <ul>
         {% for r in e.refs %}{% set x = p.pieces[r] %}
         <li class="ex-piece" data-ref="{{ r }}" data-pol="{{ 1 if x.p else 0 }}" data-alim="{{ 1 if x.a else 0 }}">
-          <button type="button" class="ex-ref" aria-pressed="false" aria-label="{{ r }}, {{ x.v }}{% if x.t %} ({{ x.t }}){% endif %}{% if x.p %}, polarisée{% endif %}{% if x.a %}, touche à l'alimentation{% endif %}"><b>{{ r }}</b> <span class="valeur">{{ x.v }}</span>{% if x.t %} <span class="ex-tol {{ 'tol-precis' if x.tp else 'tol-tolerant' }}">({{ x.t }})</span>{% endif %}</button>
+          {# La tolérance s'affiche dans le bouton : étiquettes de preuve en pastille, sans lien de glossaire. #}
+          <span class="ex-tete"><button type="button" class="ex-ref" aria-pressed="false" aria-label="{{ r }}, {{ x.v }}{% if x.t %} ({{ x.t }}){% endif %}{% if x.p %}, polarisée{% endif %}{% if x.a %}, touche à l'alimentation{% endif %}"><b>{{ r }}</b> <span class="valeur">{{ x.v }}</span>{% if x.t %} <span class="ex-tol {{ 'tol-precis' if x.tp else 'tol-tolerant' }}">({{ explorer.etiqueter(x.t) | safe }})</span>{% endif %}</button>{% if x.f %}<a class="lien-pastille ex-fiche" href="{{ x.f }}">Fiche<span class="sr"> de {{ r }}</span></a>{% endif %}</span>
           <span class="ex-marques">{% if x.p %}<span class="ex-marque pol"><b aria-hidden="true">±</b> Polarisée</span>{% endif %}{% if x.a %}<span class="ex-marque alim"><b aria-hidden="true">⚡</b> Alimentation</span>{% endif %}{% if not x.x %}<span class="ex-marque hors">Pas dans le modèle 3D</span>{% endif %}</span>
           <span class="ex-role">{{ x.r | safe }}</span>
+          {% if x.p and x.s %}<span class="ex-sens-ligne"><b>Sens :</b> {{ x.s | ligne | safe }}</span>{% endif %}
         </li>
         {% endfor %}
       </ul>

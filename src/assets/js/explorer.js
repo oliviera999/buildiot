@@ -1,7 +1,8 @@
 // Mode Explorer : carte en 3D (model-viewer, servi par le site), panneau d'une pièce, surbrillance
-// par étape, repérage des pièces polarisées (±) et d'alimentation (⚡).
+// par étape, repérage des pièces polarisées (±), d'alimentation (⚡) et des cavaliers (∩).
 // Tout marche aussi sans la 3D : la liste HTML des pièces, le panneau et les filtres restent actifs.
-// Le modèle ne se charge qu'à l'ouverture de cette page, jamais ailleurs sur le site.
+// model-viewer n'est demandé que sur cette page, et le modèle (quelques Mo) seulement quand son cadre
+// approche de l'écran : rien de 3D n'est chargé ailleurs sur le site.
 
 const racine = document.getElementById('explorer');
 if (racine) demarrer(racine);
@@ -11,84 +12,107 @@ function demarrer(racine) {
   const $ = (s, r = racine) => r.querySelector(s);
   const $$ = (s, r = racine) => [...r.querySelectorAll(s)];
   const mv = $('#ex-mv');
+  const viewer = $('#ex-viewer');
   const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const etat = { etape: 0, filtres: { p: false, a: false }, choisie: null };
-  let scene3d = null; // accès à la scène three.js interne de model-viewer (voir acces3d)
+  // Filtres « à repérer » (clé = data-filtre du bouton), du plus prioritaire au moins prioritaire quand une
+  // pièce en a plusieurs. champ : le drapeau de la pièce dans les données ; aspect : sa couleur dans la scène
+  // et la classe de son étiquette ; signe et mot : ce que dit l'étiquette (jamais une couleur seule).
+  const FILTRES = {
+    a: { champ: 'a', aspect: 'alim', signe: '⚡', mot: 'alim', nom: 'pièces d\'alimentation' },
+    p: { champ: 'p', aspect: 'pol', signe: '±', mot: 'sens', nom: 'pièces polarisées' },
+    c: { champ: 'c', aspect: 'cav', signe: '∩', mot: 'cavalier', nom: 'cavaliers' },
+  };
+  const etat = { etape: 0, filtres: { a: false, p: false, c: false }, choisie: null };
   let moteur = null; // surbrillance des pièces (null tant que le modèle n'est pas chargé)
 
   // ---------- Panneau de la pièce choisie ----------
   const echapper = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  // Étiquettes de preuve ([estimé], [à vérifier]…) en pastille et espace insécable avant « : », comme
+  // lib/rendu.mjs le fait pour la liste et les fiches (un test compare les deux rendus, pièce par pièce).
+  const etiqueter = (t) => echapper(t)
+    .replace(/\[((?:à vérifier|À VÉRIFIER|À CONFIRMER)[^\][]*)\]/g, '<mark class="a-verifier">$1</mark>')
+    .replace(/\[((?:mesuré|simulé|estimé|calculé)[^\][]*)\]/g, '<span class="preuve">$1</span>')
+    .replace(/ (?=[:;?!»])/g, '\u00a0')
+    .replace(/« /g, '«\u00a0');
+  const panneau = $('#ex-panneau');
+  const panneauVide = panneau.innerHTML; // « Touche une pièce… », écrit dans la page
   function remplirPanneau() {
-    const cible = $('#ex-panneau');
     const ref = etat.choisie;
     if (!ref) {
-      cible.innerHTML = '<p class="ex-vide">Touche une pièce sur la carte ou dans la liste.</p>';
+      panneau.innerHTML = panneauVide;
       return;
     }
     const x = d.pieces[ref];
     const e = d.etapes.find((s) => s.n === x.e);
     const marques = [];
-    if (x.p) marques.push(`<p class="ex-marque pol"><b aria-hidden="true">±</b> <b>Pièce polarisée :</b> le sens compte.</p><p class="ex-sens"><b>Sens :</b> ${echapper(x.s)}</p>`);
+    if (x.p) marques.push(`<p class="ex-marque pol"><b aria-hidden="true">±</b> <b>Pièce polarisée :</b> le sens compte.</p><p class="ex-sens"><b>Sens :</b> ${etiqueter(x.s)}</p>`);
     if (x.a) {
-      const entree = ref === 'J1' || ref === 'J2' ? ' Selon l\'entrée 5 V que tu utilises (réglage de départ du mode Souder).' : '';
+      const entree = d.entrees.includes(ref) ? ' Selon l\'entrée 5 V que tu utilises (réglage de départ du mode Souder).' : '';
       marques.push(`<p class="ex-marque alim"><b aria-hidden="true">⚡</b> <b>Touche à l'alimentation.</b>${entree}</p>`);
     }
-    if (!x.x) marques.push('<p class="ex-marque hors">Cette pièce n\'est pas dessinée dans le modèle 3D (elle se pose quand même, voir le guide).</p>');
-    cible.innerHTML = `
+    if (!x.x) marques.push('<p class="ex-marque hors">Cette pièce n\'est pas dessinée dans le modèle 3D.</p>');
+    const liens = [];
+    if (x.f) liens.push(`<a class="btn" href="${echapper(x.f)}">Fiche<span class="sr"> de ${echapper(ref)}</span></a>`);
+    if (x.c) liens.push(`<a class="btn" href="/cavaliers/${d.id}/#cav-${echapper(ref)}">Sa position sur le plan des cavaliers</a>`);
+    liens.push(`<a class="btn" href="/souder/${d.id}/">Souder ${echapper(d.nom)}</a>`, `<a class="btn" href="/guide/${d.id}/#etape-${x.e}">Voir l'étape dans le guide</a>`);
+    panneau.innerHTML = `
       <p class="ex-ref-gros">${echapper(ref)}</p>
-      <p class="ex-valeur">${echapper(x.v)}${x.t ? ` <span class="ex-tol ${x.tp ? 'tol-precis' : 'tol-tolerant'}">(${echapper(x.t)})</span>` : ''}</p>
-      ${x.al ? `<details class="alt ex-alt"><summary>Alternatives</summary><p>${echapper(x.al)}</p></details>` : ''}
+      <p class="ex-valeur">${echapper(x.v)}${x.t ? ` <span class="ex-tol ${x.tp ? 'tol-precis' : 'tol-tolerant'}">(${etiqueter(x.t)})</span>` : ''}</p>
+      ${x.al ? `<details class="alt ex-alt"><summary>Alternatives</summary><p>${etiqueter(x.al)}</p></details>` : ''}
       <p class="ex-role-panneau">${x.r}</p>
       ${marques.join('')}
       <p class="ex-etape-panneau">Se pose à l'<b>étape ${x.e}</b>${e ? ` · ${echapper(e.titre)}` : ''}.</p>
-      <p class="ex-liens"><a class="btn" href="/souder/${d.id}/">Souder ${echapper(d.nom)}</a> <a class="btn" href="/guide/${d.id}/#etape-${x.e}">Voir l'étape dans le guide</a></p>`;
+      <p class="ex-liens">${liens.join(' ')}</p>`;
   }
 
   // ---------- Quelles pièces sont « allumées » ----------
   const toutes = Object.keys(d.pieces);
-  const filtresActifs = () => etat.filtres.p || etat.filtres.a;
+  const filtresActifs = () => Object.values(etat.filtres).some(Boolean);
   const dansPortee = (r) => !etat.etape || d.pieces[r].e === etat.etape;
-  const marquee = (r) => (etat.filtres.p && d.pieces[r].p) || (etat.filtres.a && d.pieces[r].a);
+  /** Filtre actif qui marque la pièce (le plus prioritaire), ou undefined. */
+  const marque = (r) => Object.keys(FILTRES).find((f) => etat.filtres[f] && d.pieces[r][FILTRES[f].champ]);
   const actif = () => etat.etape > 0 || filtresActifs();
-  /** Aspect d'une pièce : 'choisie', 'alim', 'pol', 'etape', 'estompee' ou null (aspect normal). */
+  /** La pièce répond à ce qui est demandé (étape et filtres) : c'est ce que le compteur compte. */
+  const demandee = (r) => dansPortee(r) && (!filtresActifs() || !!marque(r));
+  /** Aspect d'une pièce : 'choisie', 'alim', 'pol', 'cav', 'etape', 'estompee' ou null (aspect normal). */
   function aspect(r) {
     if (r === etat.choisie) return 'choisie';
     if (!actif()) return null;
     if (!dansPortee(r)) return 'estompee';
-    if (marquee(r)) return etat.filtres.a && d.pieces[r].a ? 'alim' : 'pol';
+    const f = marque(r);
+    if (f) return FILTRES[f].aspect;
     return etat.etape ? 'etape' : 'estompee';
   }
-  const visibleDansListe = (r) => dansPortee(r) && (!filtresActifs() || marquee(r) || r === etat.choisie);
+  // Sous un filtre, la pièce choisie reste dans la liste même sans la marque (elle n'est pas comptée).
+  const visibleDansListe = (r) => demandee(r) || (dansPortee(r) && r === etat.choisie);
 
   // ---------- Liste HTML, boutons, compteur ----------
   function majInterface() {
     $$('.ex-puce').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.etape) === etat.etape)));
     $$('.ex-filtre').forEach((b) => b.setAttribute('aria-pressed', String(etat.filtres[b.dataset.filtre])));
-    let visibles = 0;
     $$('.ex-piece').forEach((li) => {
-      const v = visibleDansListe(li.dataset.ref);
-      li.hidden = !v;
-      if (v) visibles += 1;
-      const b = $('.ex-ref', li);
-      b.setAttribute('aria-pressed', String(li.dataset.ref === etat.choisie));
+      li.hidden = !visibleDansListe(li.dataset.ref);
+      $('.ex-ref', li).setAttribute('aria-pressed', String(li.dataset.ref === etat.choisie));
       li.classList.toggle('choisie', li.dataset.ref === etat.choisie);
     });
     $$('.ex-groupe').forEach((g) => (g.hidden = !$$('.ex-piece:not([hidden])', g).length));
     const morceaux = [];
     if (etat.etape) morceaux.push(`étape ${etat.etape} (${d.etapes.find((s) => s.n === etat.etape).titre})`);
-    if (etat.filtres.p) morceaux.push('pièces polarisées');
-    if (etat.filtres.a) morceaux.push('pièces d\'alimentation');
-    $('#ex-compte').textContent = actif() ? `${visibles} pièce${visibles > 1 ? 's' : ''} : ${morceaux.join(', ')}.` : `Toutes les pièces (${toutes.length}).`;
-    remplirPanneau();
+    for (const f of Object.keys(FILTRES)) if (etat.filtres[f]) morceaux.push(FILTRES[f].nom);
+    const n = toutes.filter(demandee).length;
+    $('#ex-compte').textContent = actif() ? `${n} pièce${n > 1 ? 's' : ''} : ${morceaux.join(', ')}.` : `Toutes les pièces (${toutes.length}).`;
     if (moteur) moteur.appliquer();
   }
 
+  /** Choisir une pièce (ou la lâcher si c'était déjà elle). Le panneau n'est réécrit qu'ici. */
   function choisir(ref, { depuisListe = false } = {}) {
     etat.choisie = ref === etat.choisie ? null : ref;
+    remplirPanneau();
     majInterface();
     if (moteur && etat.choisie) moteur.viser(etat.choisie);
-    if (depuisListe && etat.choisie && mv.offsetParent) $('#ex-viewer').scrollIntoView({ block: 'nearest', behavior: reduit ? 'auto' : 'smooth' });
+    // Choix fait dans la liste : on amène à l'écran la carte 3D, ou la fiche de la pièce quand la 3D n'est pas là.
+    if (depuisListe && etat.choisie) (viewer.hidden ? $('.ex-panneau') : viewer).scrollIntoView({ block: 'nearest', behavior: reduit ? 'auto' : 'smooth' });
   }
 
   $$('.ex-puce').forEach((b) => b.addEventListener('click', () => { etat.etape = Number(b.dataset.etape); majInterface(); }));
@@ -97,7 +121,6 @@ function demarrer(racine) {
   majInterface();
 
   // ---------- 3D ----------
-  const viewer = $('#ex-viewer');
   const repli = (motif) => {
     viewer.hidden = true;
     $('#ex-vues').hidden = true;
@@ -112,9 +135,13 @@ function demarrer(racine) {
       return false;
     }
   };
-  if (!webglOk()) return repli('Ton navigateur ne peut pas afficher la 3D (WebGL absent).');
+  if (webglOk()) charger3d().catch(() => repli('Le modèle 3D n\'a pas pu se charger.'));
+  else repli('Ton navigateur ne peut pas afficher la 3D (WebGL absent).');
 
-  charger3d().catch(() => repli('Le modèle 3D n\'a pas pu se charger.'));
+  // Adresse /explorer/<profil>/?ref=R24 (« voir cette pièce sur la carte ») : la pièce est choisie à l'ouverture.
+  // Une référence inconnue est ignorée.
+  const demandeeParAdresse = (new URLSearchParams(window.location.search).get('ref') || '').toUpperCase();
+  if (toutes.includes(demandeeParAdresse)) choisir(demandeeParAdresse, { depuisListe: true });
 
   async function charger3d() {
     const texte = $('#ex-chargement-texte');
@@ -133,8 +160,8 @@ function demarrer(racine) {
       viewer.dataset.etat = 'pret';
       $('#ex-chargement').hidden = true;
       $('#ex-vues').hidden = false;
-      scene3d = acces3d(mv);
-      moteur = scene3d ? creerMoteur(scene3d) : creerMoteurSansScene();
+      const scene = acces3d(mv);
+      moteur = scene ? creerMoteur(scene) : creerMoteurSansScene();
       moteur.appliquer();
       if (etat.choisie) moteur.viser(etat.choisie);
     }, { once: true });
@@ -153,8 +180,10 @@ function demarrer(racine) {
     return s && typeof s.traverse === 'function' && typeof s.hitFromPoint === 'function' && typeof s.getNDC === 'function' && typeof s.queueRender === 'function' ? s : null;
   }
 
-  // Aspects : [couleur d'émission, intensité] ; l'estompée se mélange au gris.
-  const EMISSION = { choisie: ['#00e5ff', 1], alim: ['#ff3d2e', 0.75], pol: ['#ff9100', 0.65], etape: ['#2f80ed', 0.4] };
+  // Aspects allumés : intensité de l'émission. La couleur est écrite une seule fois, dans explorer.css
+  // (--lueur-choisie, --lueur-alim…), où la légende la lit aussi. L'estompée se mélange au gris.
+  const INTENSITE = { choisie: 1, alim: 0.75, pol: 0.65, cav: 0.7, etape: 0.4 };
+  const lueur = (asp) => getComputedStyle(racine).getPropertyValue(`--lueur-${asp}`).trim() || '#ffffff';
 
   function creerMoteurSansScene() {
     const etiquettes = creerEtiquettes();
@@ -189,8 +218,8 @@ function demarrer(racine) {
           const gris = o.color.clone().setRGB(0.62, 0.62, 0.6);
           v.color.copy(o.color).lerp(gris, asp === 'fond' ? 0.35 : 0.72);
         } else {
-          v.emissive.set(EMISSION[asp][0]);
-          v.emissiveIntensity = EMISSION[asp][1];
+          v.emissive.set(lueur(asp));
+          v.emissiveIntensity = INTENSITE[asp];
         }
         cache.set(asp, v);
       }
@@ -297,9 +326,9 @@ function demarrer(racine) {
           const x = d.pieces[r];
           // La pièce choisie dit l'essentiel sur la carte : sur téléphone, sa fiche est plus bas dans la page.
           if (r === etat.choisie) voulues.set(r, ['choisie', `<b>${echapper(r)}</b> · ${echapper(x.v)} · étape ${x.e}`, `${r}, ${x.v}, étape ${x.e}. Pièce choisie : appuie pour ne plus la montrer.`]);
-          else if (filtresActifs() && dansPortee(r) && marquee(r)) {
-            const alim = etat.filtres.a && x.a;
-            voulues.set(r, [alim ? 'alim' : 'pol', alim ? `<b aria-hidden="true">⚡</b> alim · ${echapper(r)}` : `<b aria-hidden="true">±</b> sens · ${echapper(r)}`, `${r} : voir la pièce`]);
+          else if (dansPortee(r) && marque(r)) {
+            const f = FILTRES[marque(r)];
+            voulues.set(r, [f.aspect, `<b aria-hidden="true">${f.signe}</b> ${f.mot} · ${echapper(r)}`, `${r} : voir la pièce`]);
           }
         }
         for (const [r, e] of posees) {
