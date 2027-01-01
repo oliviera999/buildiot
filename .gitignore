@@ -7,3 +7,5 @@ _site/
 __pycache__/
 # Traces des tests navigateur (Playwright)
 test-results/
+source/n3u.import/
+source/n3u.ancien/

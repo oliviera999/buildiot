@@ -45,17 +45,6 @@ const CROCHETS = /\[(?:mesuré|simulé|estimé|calculé|(?:ATTENTION )?(?:à vé
 /** Valeur en notation des données (« 4.7k », « 100n », « 1000u/16V ») : l'élève doit lire « 4,7 kΩ », « 100 nF ». */
 const NOTATION_BRUTE = /^\d+(?:\.\d+)?(?:[kM]|[pnuµ](?:\/\d+(?:\.\d+)?V)?)?$/;
 
-const texteBrut = (html) =>
-  html
-    .replace(/<script[\s\S]*?<\/script>/g, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;|&#160;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&#x27;/g, "'");
-const normaliser = (t) => t.replace(/\*\*|__|`|\\/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().toLowerCase();
 
 /** Citations « … » qu'une fiche attribue au guide (le mot « guide » juste avant) : elles doivent y être mot pour mot. */
 export function citationsDuGuide(texte) {
@@ -96,7 +85,8 @@ function controleTolerances({ modele, err, avert }) {
   }
 }
 
-export default function controleFiches({ modele, RACINE, SITE, err, avert, info }) {
+// texteBrut et normaliser : outils communs fournis par scripts/verifier.mjs.
+export default function controleFiches({ modele, RACINE, SITE, err, avert, info, texteBrut, normaliser }) {
   controleTolerances({ modele, err, avert });
   const { variantes, problemes } = lireFiches();
   const sansMarques = (t) => normaliser(t.replace(/\[RELIRE[^\]]*\]/g, ''));
@@ -209,7 +199,7 @@ export default function controleFiches({ modele, RACINE, SITE, err, avert, info 
         const a = donnees.pieces[ref];
         const b = explorer.pieces[ref];
         if (!a || !b) { err(`${p.id} ${ref} : absente des données de Souder ou de l'Explorer`); continue; }
-        for (const [champ, nom] of [['v', 'valeur'], ['r', 'rôle'], ['a', 'drapeau « alimentation »'], ['f', 'adresse de la fiche'], ['t', 'tolérance'], ['al', 'alternatives']]) {
+        for (const [champ, nom] of [['e', 'étape'], ['v', 'valeur'], ['r', 'rôle'], ['p', 'drapeau « polarisée »'], ['s', 'sens'], ['a', 'drapeau « alimentation »'], ['f', 'adresse de la fiche'], ['t', 'tolérance'], ['al', 'alternatives']]) {
           if (JSON.stringify(a[champ]) !== JSON.stringify(b[champ])) err(`${p.id} ${ref} : ${nom} différent(e) entre Souder et l'Explorer`);
         }
         if (a.a !== alims.has(ref)) err(`${p.id} ${ref} : drapeau « alimentation » de Souder différent de la fiche`);

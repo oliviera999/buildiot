@@ -82,6 +82,8 @@ document.addEventListener('alpine:init', () => {
         if (e.maj <= (this.etat.maj || '')) return;
         this.etat = e;
         this.historique = [];
+        clearTimeout(this.minuteur);
+        this.message = '';
         this.effacerOlu();
         // état déjà démarré ailleurs (autre appareil) : on quitte l'écran de départ
         if (e.depart && this.vue === 'depart') { this.vue = 'souder'; this.etape = this.etapeCourante(); }
