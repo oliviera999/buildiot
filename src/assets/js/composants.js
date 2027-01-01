@@ -49,47 +49,86 @@
     return out.join(', ');
   }
 
-  /** Lignes de la synthèse : une par (famille, valeur, empreinte), avec ses tolérances distinctes. */
+  const nbDe = (id) => Number(cartes[id]) || 0;
+  /** Le filtre « Précis ou tolérant » garde-t-il ce groupe ? Une pièce sans tolérance n'est ni l'un ni l'autre. */
+  function deLaClasse(g) {
+    const cl = filtre('classe').value;
+    return !cl || (cl === 'precis' ? g.tp : !!g.t && !g.tp);
+  }
+
+  /**
+   * Lignes de la synthèse : une par (famille, valeur, empreinte). Chaque ligne a ses groupes : les
+   * pièces qui ont la même tolérance et les mêmes alternatives, avec leurs repères carte par carte
+   * et leur nombre (g.n). Avec le filtre « Précis seulement » ou « Tolérant seulement », la ligne ne
+   * garde et ne compte que les groupes de cette classe.
+   */
   function calculer() {
     const lignes = new Map();
     for (const p of d.profils) {
-      const n = Number(cartes[p.id]) || 0;
-      if (n <= 0) continue;
+      if (nbDe(p.id) <= 0) continue;
       for (const x of p.pieces) {
         const cle = `${x.f}|${x.v}|${x.e}`;
         let l = lignes.get(cle);
         if (!l) {
-          l = { cle, f: x.f, v: x.v, l: x.l, e: x.e, total: 0, parCarte: {}, tols: new Map() };
+          l = { cle, f: x.f, v: x.v, l: x.l, e: x.e, groupes: new Map() };
           lignes.set(cle, l);
         }
-        l.total += n;
-        l.parCarte[p.id] = (l.parCarte[p.id] || 0) + n;
-        const tk = `${x.t || ''}|${x.al || ''}`;
-        let t = l.tols.get(tk);
-        if (!t) {
-          t = { t: x.t || '', tp: !!x.tp, c: x.c || '', al: x.al || '', refs: [] };
-          l.tols.set(tk, t);
+        const cleGroupe = `${x.t || ''}|${x.al || ''}`;
+        let g = l.groupes.get(cleGroupe);
+        if (!g) {
+          g = { cle: cleGroupe, t: x.t || '', tp: !!x.tp, al: x.al || '', parProfil: {} };
+          l.groupes.set(cleGroupe, g);
         }
-        t.refs.push(x.ref);
+        (g.parProfil[p.id] = g.parProfil[p.id] || []).push(x.ref);
       }
     }
-    return [...lignes.values()].sort(
+    const liste = [];
+    for (const l of lignes.values()) {
+      const tous = [...l.groupes.values()];
+      // Un repère présent dans plusieurs groupes n'a pas la même tolérance sur toutes les cartes
+      // (R39, R58) : chaque groupe dira alors sur quelles cartes il vaut.
+      const nbGroupes = {};
+      for (const g of tous) {
+        g.refs = [...new Set(Object.values(g.parProfil).flat())];
+        for (const r of g.refs) nbGroupes[r] = (nbGroupes[r] || 0) + 1;
+      }
+      l.plusieurs = tous.length > 1;
+      l.groupes = tous.filter(deLaClasse);
+      if (!l.groupes.length) continue;
+      l.total = 0;
+      l.parCarte = {};
+      for (const g of l.groupes) {
+        g.partages = g.refs.filter((r) => nbGroupes[r] > 1);
+        g.n = 0;
+        for (const [id, refs] of Object.entries(g.parProfil)) {
+          g.n += refs.length * nbDe(id);
+          l.parCarte[id] = (l.parCarte[id] || 0) + refs.length * nbDe(id);
+        }
+        l.total += g.n;
+      }
+      liste.push(l);
+    }
+    return liste.sort(
       (a, b) => d.familles.findIndex((f) => f.id === a.f) - d.familles.findIndex((f) => f.id === b.f) || a.l.localeCompare(b.l, 'fr', { numeric: true }),
     );
   }
+
+  /** Repères d'un groupe ; un repère dont la tolérance change selon la carte nomme ses cartes : « R39 (ffp5cs 12 V) ». */
+  function reperes(g) {
+    const cartesDe = (r) => d.profils.filter((p) => (g.parProfil[p.id] || []).includes(r)).map((p) => p.nom).join(', ');
+    return [compresser(g.refs.filter((r) => !g.partages.includes(r))), ...g.partages.map((r) => `${r} (${cartesDe(r)})`)].filter(Boolean).join(', ');
+  }
+  /** « 3 pièces » : dit seulement quand la ligne a plusieurs groupes (sinon c'est la quantité de la ligne). */
+  const nombreDe = (l, g) => (l.plusieurs ? `${g.n} pièce${g.n > 1 ? 's' : ''}` : '');
 
   const aFournir = (l) => Math.max(0, l.total - (Number(stock[l.cle]) || 0));
 
   function visible(l) {
     const fam = filtre('famille').value;
     if (fam && l.f !== fam) return false;
-    const cl = filtre('classe').value;
-    const tols = [...l.tols.values()];
-    if (cl === 'precis' && !tols.some((t) => t.tp)) return false;
-    if (cl === 'tolerant' && !tols.some((t) => t.t && !t.tp)) return false;
     const q = filtre('texte').value.trim().toLowerCase();
     if (q) {
-      const dans = `${l.l} ${l.v} ${l.e} ${tols.flatMap((t) => t.refs).join(' ')} ${tols.map((t) => `${t.t} ${t.al}`).join(' ')}`.toLowerCase();
+      const dans = `${l.l} ${l.v} ${l.e} ${l.groupes.flatMap((g) => g.refs).join(' ')} ${l.groupes.map((g) => `${g.t} ${g.al}`).join(' ')}`.toLowerCase();
       if (!dans.includes(q)) return false;
     }
     if (filtre('manque').checked && aFournir(l) === 0) return false;
@@ -144,30 +183,30 @@
       const vue = { l, tr };
       vues.push(vue);
       if (aFournir(l) > 0) tr.className = 'manque';
-      const tols = [...l.tols.entries()];
       const parCarte = d.profils.filter((p) => l.parCarte[p.id]).map((p) => `${p.nom} : ${l.parCarte[p.id]}`).join(' · ');
-      const cTol = tols
-        .map(([, t]) =>
-          t.t
-            ? `<p class="comp-tol"><span class="etiquette ${t.tp ? 'tol-precis' : 'tol-tolerant'}">${t.tp ? 'Précis' : 'Tolérant'}</span> ${echapper(t.t.replace(/^(précis|tolérant) : /, ''))} <span class="comp-refs">${echapper(compresser(t.refs))}</span></p>`
-            : `<p class="comp-refs">${echapper(compresser(t.refs))}</p>`,
+      const suite = (g) => `<span class="comp-refs">${echapper([reperes(g), nombreDe(l, g)].filter(Boolean).join(' · '))}</span>`;
+      const cTol = l.groupes
+        .map((g) =>
+          g.t
+            ? `<p class="comp-tol"><span class="etiquette ${g.tp ? 'tol-precis' : 'tol-tolerant'}">${g.tp ? 'Précis' : 'Tolérant'}</span> ${echapper(g.t.replace(/^(précis|tolérant) : /, ''))} ${suite(g)}</p>`
+            : `<p class="comp-tol">${suite(g)}</p>`,
         )
         .join('');
       // Alternatives cachées par défaut : un « Alternatives » à déplier par groupe de repères.
-      const cAlt = tols
-        .map(([, t], i) => (t.al ? `<details class="alt comp-alt" data-groupe="${i}"><summary>Alternatives <span class="comp-refs">${echapper(compresser(t.refs))}</span></summary><p>${echapper(t.al)}</p></details>` : ''))
+      const cAlt = l.groupes
+        .map((g, i) => (g.al ? `<details class="alt comp-alt" data-groupe="${i}"><summary>Alternatives <span class="comp-refs">${echapper(reperes(g))}</span></summary><p>${echapper(g.al)}</p></details>` : ''))
         .join('') || '<p class="comp-alt">—</p>';
       // data-col : nom de la colonne, affiché devant la valeur quand la ligne devient une carte (téléphone).
       tr.setAttribute('role', 'row');
       tr.innerHTML = `
         <td role="cell"><span class="comp-valeur">${echapper(l.l)}</span><small>${echapper(l.e)}</small><small class="comp-profils">${echapper(parCarte)}</small></td>
         <td role="cell">${cTol}</td>
-        <td role="cell"${tols.some(([, t]) => t.al) ? '' : ' class="comp-vide"'}>${cAlt}</td>
+        <td role="cell"${l.groupes.some((g) => g.al) ? '' : ' class="comp-vide"'}>${cAlt}</td>
         <td role="cell" class="num" data-col="Quantité">${l.total}</td>
         <td role="cell" class="num" data-col="J'en ai déjà"><input type="number" min="0" inputmode="numeric" value="${Number(stock[l.cle]) || 0}" aria-label="J'en ai déjà : ${echapper(l.l)}"></td>
         <td role="cell" class="num fournir" data-col="À se fournir">${aFournir(l)}</td>`;
       for (const el of tr.querySelectorAll('details.alt')) {
-        const cle = `${l.cle}|${tols[el.dataset.groupe][0]}`;
+        const cle = `${l.cle}|${l.groupes[el.dataset.groupe].cle}`;
         cleAlt.set(el, cle);
         el.open = toutOuvert !== exceptions.has(cle);
       }
@@ -220,12 +259,11 @@
     const cel = (t) => `"${String(t).replace(/"/g, '""')}"`;
     const lignes = [['Composant', 'Empreinte', 'Précis ou tolérant', 'Alternatives', 'Quantité', "J'en ai déjà", 'À se fournir'].map(cel).join(';')];
     for (const l of calculer().filter(visible)) {
-      const tols = [...l.tols.values()];
       lignes.push([
         l.l,
         l.e,
-        tols.map((t) => (t.t ? `${compresser(t.refs)} : ${t.t}` : '')).filter(Boolean).join(' / '),
-        tols.map((t) => (t.al ? `${compresser(t.refs)} : ${t.al}` : '')).filter(Boolean).join(' / '),
+        l.groupes.map((g) => (g.t ? `${reperes(g)} : ${g.t}` : '')).filter(Boolean).join(' / '),
+        l.groupes.map((g) => (g.al ? `${reperes(g)} : ${g.al}` : '')).filter(Boolean).join(' / '),
         l.total,
         Number(stock[l.cle]) || 0,
         aFournir(l),

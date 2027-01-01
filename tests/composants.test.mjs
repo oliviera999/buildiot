@@ -177,3 +177,59 @@ test('« Déplier les alternatives » : le bouton dit toujours vrai, même aprè
   assert.equal(await bouton.getAttribute('aria-expanded'), 'false');
   assert.equal((await bouton.textContent()).trim(), 'Déplier les alternatives');
 });
+
+test('un repère à deux tolérances selon la carte : chaque groupe nomme sa carte et son nombre', async (t) => {
+  const p = await ouvrir(t);
+  const groupes = async (valeur) => (await ligne(p, valeur).locator('.comp-tol').allTextContents()).map((x) => x.replace(/\s+/g, ' ').trim());
+  // R39 : hors circuit sur msp1 et n3pp, précis sur ffp5cs 12 V.
+  const r39 = (await groupes('18 kΩ')).filter((x) => x.includes('R39'));
+  assert.equal(r39.length, 2, `deux groupes pour R39 : ${r39.join(' | ')}`);
+  assert.match(r39.find((x) => x.startsWith('Tolérant')), /R39 \(msp1, n3pp\) · 2 pièces$/);
+  assert.match(r39.find((x) => x.startsWith('Précis')), /R39 \(ffp5cs 12 V\) · 1 pièce$/);
+  // R58 sur la ligne 100 kΩ : même règle, et la somme des groupes fait la quantité de la ligne.
+  const cent = await groupes('100 kΩ');
+  assert.equal(cent.filter((x) => /R58 \([^)]+\)/.test(x)).length, 2, cent.join(' | '));
+  const somme = cent.reduce((s, x) => s + Number(x.match(/· (\d+) pièces?$/)[1]), 0);
+  assert.equal(somme, Number(await ligne(p, '100 kΩ').locator('td.num').first().textContent()));
+  // Le bloc « Alternatives » nomme la carte lui aussi.
+  assert.ok((await ligne(p, '18 kΩ').locator('details.alt summary').allTextContents()).some((x) => x.includes('R39 (ffp5cs 12 V)')));
+  // Une seule carte choisie : plus d'ambiguïté, plus de nom de carte.
+  await p.locator('[data-action="aucune"]').click();
+  await carte(p, 'ffp5cs-12v').fill('1');
+  const seule = (await groupes('18 kΩ')).filter((x) => x.includes('R39'));
+  assert.equal(seule.length, 1);
+  assert.match(seule[0], /^Précis 18 kΩ ±1 %.*\[calculé\] R39$/);
+});
+
+test('« Précis seulement » et « Tolérant seulement » : on ne voit et on ne compte que cette classe', async (t) => {
+  const p = await ouvrir(t);
+  const tout = await chiffres(p);
+  const etiquettes = () => p.locator(`${LIGNES} .comp-tol .etiquette`).allTextContents();
+  /** Somme des quantités affichées, et des « pièces » annoncées par les groupes quand la ligne en a plusieurs. */
+  const sommeLignes = async () => (await p.locator(`${LIGNES} td[data-col="Quantité"]`).allTextContents()).reduce((s, x) => s + Number(x), 0);
+
+  await filtre(p, 'classe').selectOption('precis');
+  const precis = await chiffres(p);
+  assert.ok((await etiquettes()).length > 0);
+  assert.deepEqual([...new Set(await etiquettes())], ['Précis'], 'aucune étiquette « Tolérant »');
+  assert.equal(await sommeLignes(), precis.pieces, 'le résumé compte ce que montrent les lignes');
+  assert.equal(precis.fournir, precis.pieces);
+
+  await filtre(p, 'classe').selectOption('tolerant');
+  const tolerant = await chiffres(p);
+  assert.deepEqual([...new Set(await etiquettes())], ['Tolérant'], 'aucune étiquette « Précis »');
+  assert.equal(await sommeLignes(), tolerant.pieces);
+  // Aucune pièce sans tolérance dans une liste filtrée par classe.
+  assert.equal(await p.locator(`${LIGNES} .comp-tol:not(:has(.etiquette))`).count(), 0);
+
+  // Une pièce est précise ou tolérante, jamais les deux : 153 pièces ont une tolérance.
+  assert.equal(precis.pieces + tolerant.pieces, 153);
+  assert.ok(precis.pieces + tolerant.pieces < tout.pieces);
+  // Ligne 100 kΩ en « Précis seulement » : la quantité est celle des pièces précises, pas de toute la ligne.
+  await filtre(p, 'classe').selectOption('');
+  const touteLaLigne = Number(await ligne(p, '100 kΩ').locator('td.num').first().textContent());
+  await filtre(p, 'classe').selectOption('precis');
+  const precises = Number(await ligne(p, '100 kΩ').locator('td.num').first().textContent());
+  assert.ok(precises > 0 && precises < touteLaLigne, `${precises} précises sur ${touteLaLigne}`);
+  assert.equal(Number(await ligne(p, '100 kΩ').locator('.fournir').textContent()), precises);
+});
