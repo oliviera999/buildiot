@@ -16,6 +16,7 @@
 .comp-table .comp-tol { margin: 0 0 6px; }
 .comp-table .comp-tol b { font-weight: 700; }
 .comp-table .comp-refs { color: var(--encre-2); font-size: 13px; }
+.comp-table .comp-refs a { color: inherit; }
 .comp-table .comp-alt { margin: 0 0 6px; font-size: 13px; color: var(--encre-2); }
 .comp-table input[type='number'] { width: 4.5em; min-height: 44px; font: inherit; }
 .comp-table tr[hidden] { display: none; }

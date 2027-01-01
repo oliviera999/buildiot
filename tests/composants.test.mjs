@@ -329,7 +329,8 @@ test('données : seuls les champs lus par la page partent au navigateur', async 
   const d = await p.evaluate(() => JSON.parse(document.getElementById('donnees-composants').textContent));
   assert.deepEqual(Object.keys(d).sort(), ['familles', 'profils']);
   const champsProfil = new Set(d.profils.flatMap((x) => Object.keys(x)));
-  assert.deepEqual([...champsProfil].sort(), ['id', 'nom', 'pieces']);
+  assert.deepEqual([...champsProfil].sort(), ['id', 'nom', 'pieces', 'sansFiche']);
+  assert.deepEqual(d.profils.map((x) => x.sansFiche), [[], [], [], []], 'chaque pièce posée a sa fiche');
   const champs = new Set(d.profils.flatMap((x) => x.pieces.flatMap((y) => Object.keys(y))));
   assert.deepEqual([...champs].sort(), ['al', 'e', 'f', 'l', 'n', 'ref', 't', 'tp', 'v']);
   assert.equal(d.profils.reduce((s, x) => s + x.pieces.length, 0), 374);
@@ -551,4 +552,62 @@ test('« Seulement ce qui manque » : les lignes complètes sortent de la liste,
   for (const valeur of ['BC337-40', 'IRF4905', 'LD1117V33']) await complet(valeur);
   assert.deepEqual(await noms(p), []);
   assert.equal((await p.locator(LIGNES).textContent()).trim(), 'Aucun composant ne correspond.');
+});
+
+test('chaque repère du tableau mène à la fiche de la pièce, pour une carte choisie qui la pose', async (t) => {
+  const p = await ouvrir(t);
+  const liens = async () => p.locator(`${LIGNES} .comp-tol a`).evaluateAll((as) => as.map((a) => ({ texte: a.textContent, href: a.getAttribute('href'), nom: a.getAttribute('aria-label') })));
+  const tous = await liens();
+  assert.ok(tous.length > 80, `${tous.length} liens`);
+  for (const l of tous) assert.match(l.href, new RegExp(`^/piece/(msp1|n3pp|ffp5cs-230v|ffp5cs-12v)/${l.texte}/$`), `${l.texte} → ${l.href}`);
+  // Tous les repères écrits dans la colonne sont des liens (rien d'autre que « à », des virgules, les cartes et le nombre).
+  const horsLien = await p.locator(`${LIGNES} .comp-tol .comp-refs`).evaluateAll((spans) => spans.map((s) => [...s.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('')));
+  for (const texte of horsLien) assert.doesNotMatch(texte, /[A-Z]+\d/, `repère sans lien : « ${texte} »`);
+  // Chaque adresse existe.
+  for (const href of new Set(tous.map((l) => l.href))) {
+    const r = await p.request.get(base + href);
+    assert.equal(r.status(), 200, href);
+  }
+  // R39 : la fiche de la bonne carte pour chaque groupe.
+  const r39 = tous.filter((l) => l.texte === 'R39');
+  assert.deepEqual(r39.map((l) => l.href).sort(), ['/piece/ffp5cs-12v/R39/', '/piece/msp1/R39/']);
+  assert.ok(r39.some((l) => l.nom === 'Fiche de R39 (ffp5cs 12 V)'));
+  // Une seule carte choisie : tous les liens mènent à ses fiches.
+  await p.locator('[data-action="aucune"]').click();
+  await carte(p, 'ffp5cs-230v').fill('1');
+  const seuls = await liens();
+  assert.ok(seuls.length > 30);
+  for (const l of seuls) assert.ok(l.href.startsWith('/piece/ffp5cs-230v/'), l.href);
+  // Le lien ouvre bien la fiche.
+  await ligne(p, '220 Ω').locator('.comp-tol a').first().click();
+  await p.waitForURL(/\/piece\/ffp5cs-230v\/R\d+\/$/);
+  assert.match(await p.locator('h1').textContent(), /^R\d+/);
+});
+
+test('une pièce sans fiche reste un repère sans lien ; la page mène à l\'index des fiches', async (t) => {
+  const ctx = await navigateur.newContext({ viewport: ORDINATEUR });
+  t.after(() => ctx.close());
+  const p = await ctx.newPage();
+  // Données modifiées au vol : R20 et R21 n'ont plus de fiche sur msp1.
+  await p.route('**/composants/', async (route) => {
+    const html = readFileSync(join(SITE, 'composants/index.html'), 'utf8');
+    assert.ok(html.includes('"nom":"msp1","sansFiche":[]'));
+    await route.fulfill({ contentType: 'text/html', headers: { 'content-security-policy': CSP }, body: html.replace('"nom":"msp1","sansFiche":[]', '"nom":"msp1","sansFiche":["R20","R21"]') });
+  });
+  await p.goto(`${base}/composants/`);
+  await p.locator(LIGNES).first().waitFor();
+  // msp1 pose R20 et R21 sans fiche : le lien va à la carte suivante qui les pose.
+  assert.deepEqual(await ligne(p, '220 Ω').locator('.comp-tol a').evaluateAll((as) => as.map((a) => a.getAttribute('href'))), ['/piece/ffp5cs-230v/R20/', '/piece/ffp5cs-230v/R21/']);
+  // msp1 seule : plus aucune fiche pour eux, donc du texte simple.
+  await p.locator('[data-action="aucune"]').click();
+  await carte(p, 'msp1').fill('1');
+  assert.equal(await ligne(p, '220 Ω').locator('.comp-tol a').count(), 0);
+  assert.match(await ligne(p, '220 Ω').locator('.comp-tol').textContent(), /R20, R21$/);
+  assert.ok((await ligne(p, '10 kΩ').locator('.comp-tol a').count()) > 0, 'les autres pièces gardent leur lien');
+  // Lien vers l'index des fiches, hors du message « sans JavaScript ».
+  const index = p.locator('#contenu > p a[href="/piece/"]');
+  assert.equal(await index.count(), 1);
+  await index.click();
+  await p.waitForURL(/\/piece\/$/);
+  assert.equal((await p.locator('h1').textContent()).trim(), 'Fiches pièces');
 });

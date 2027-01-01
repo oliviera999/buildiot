@@ -52,15 +52,15 @@
 
   const numero = (r) => Number(r.replace(/\D+/g, '')) || 0;
   const prefixe = (r) => r.replace(/\d+$/, '');
-  /** « R20, R21, R22, R23 » → « R20 à R23 ». */
-  function compresser(refs) {
+  /** « R20, R21, R22, R23 » → « R20 à R23 ». rendu : ce qui s'écrit pour un repère (le repère lui-même, ou son lien). */
+  function compresser(refs, rendu = (r) => r) {
     const s = [...new Set(refs)].sort((a, b) => prefixe(a).localeCompare(prefixe(b)) || numero(a) - numero(b));
     const out = [];
     let i = 0;
     while (i < s.length) {
       let j = i;
       while (j + 1 < s.length && prefixe(s[j + 1]) === prefixe(s[i]) && numero(s[j + 1]) === numero(s[j]) + 1) j++;
-      out.push(j - i >= 2 ? `${s[i]} à ${s[j]}` : s.slice(i, j + 1).join(', '));
+      out.push(j - i >= 2 ? `${rendu(s[i])} à ${rendu(s[j])}` : s.slice(i, j + 1).map(rendu).join(', '));
       i = j + 1;
     }
     return out.join(', ');
@@ -132,10 +132,21 @@
     );
   }
 
-  /** Repères d'un groupe ; un repère dont la tolérance change selon la carte nomme ses cartes : « R39 (ffp5cs 12 V) ». */
-  function reperes(g) {
+  /**
+   * Repères d'un groupe ; un repère dont la tolérance change selon la carte nomme ses cartes :
+   * « R39 (ffp5cs 12 V) ». rendu : ce qui s'écrit pour un repère (lui-même, ou son lien).
+   */
+  function reperes(g, rendu = (r) => r) {
     const cartesDe = (r) => d.profils.filter((p) => (g.parProfil[p.id] || []).includes(r)).map((p) => p.nom).join(', ');
-    return [compresser(g.refs.filter((r) => !g.partages.includes(r))), ...g.partages.map((r) => `${r} (${cartesDe(r)})`)].filter(Boolean).join(', ');
+    return [compresser(g.refs.filter((r) => !g.partages.includes(r)), rendu), ...g.partages.map((r) => `${rendu(r)} (${cartesDe(r)})`)].filter(Boolean).join(', ');
+  }
+  /**
+   * Lien d'un repère vers sa fiche : celle de la première carte choisie où ce groupe pose la pièce
+   * (la fiche d'une pièce change d'une carte à l'autre). Sans fiche : le repère seul.
+   */
+  function lienFiche(g, ref) {
+    const p = d.profils.find((x) => cartes[x.id] > 0 && (g.parProfil[x.id] || []).includes(ref) && !x.sansFiche.includes(ref));
+    return p ? `<a href="/piece/${p.id}/${encodeURIComponent(ref)}/" aria-label="Fiche de ${echapper(ref)} (${echapper(p.nom)})">${echapper(ref)}</a>` : echapper(ref);
   }
   /** « 3 pièces » : dit seulement quand la ligne a plusieurs groupes (sinon c'est la quantité de la ligne). */
   const nombreDe = (l, g) => (l.plusieurs ? `${g.n} pièce${g.n > 1 ? 's' : ''}` : '');
@@ -233,7 +244,8 @@
       vues.push(vue);
       if (aFournir(l) > 0) tr.className = 'manque';
       const parCarte = d.profils.filter((p) => l.parCarte[p.id]).map((p) => `${p.nom} : ${l.parCarte[p.id]}`).join(' · ');
-      const suite = (g) => `<span class="comp-refs">${echapper([reperes(g), nombreDe(l, g)].filter(Boolean).join(' · '))}</span>`;
+      // Chaque repère mène à sa fiche (reperes() ne rend ici que du texte déjà échappé).
+      const suite = (g) => `<span class="comp-refs">${[reperes(g, (r) => lienFiche(g, r)), nombreDe(l, g)].filter(Boolean).join(' · ')}</span>`;
       const cTol = l.groupes
         .map((g) =>
           g.t
