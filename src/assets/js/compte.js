@@ -12,6 +12,8 @@
  *   de session est dite à l'élève par un message qui reste affiché.
  * - Il expose window.CompteForetmap ({ connecte, requete, signalerSync }) à avancement.js, et
  *   prévient par l'évènement « compte:change » ({ connecte, utilisateur }).
+ * - Si un geste du mode Souder attend encore son envoi quand on change de page, il charge
+ *   avancement.js sur la page suivante pour que l'envoi reprenne (reprendreEnvoi).
  * - Sur /compte/cartes/, il remplit la vue enseignant (avancement par carte), avec la même règle
  *   de compteur et de verrou que le mode Souder (Avancement.bilan, dans avancement.js).
  */
@@ -235,6 +237,7 @@
     } finally {
       codeEnCours = false;
       bouton.disabled = false;
+      if (!$('[data-code]').hidden) champ.focus(); // code refusé : le champ est prêt pour un nouvel essai
     }
   }
 
