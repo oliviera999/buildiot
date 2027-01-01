@@ -1,5 +1,38 @@
 # Points ouverts ou décidés. Rien n'est supprimé : un point décidé garde sa trace.
-# statut : a-trancher | a-verifier | decide
+#
+# Un point = une question sur une ou plusieurs pièces, pour un ou plusieurs profils.
+# Le fichier est lu par lib/modele.mjs (controlerPoints) : un champ inconnu, un statut inconnu, un profil
+# inconnu ou une référence qui n'est posée sur aucun des profils cités arrête la construction du site.
+#
+# Champs :
+#   id        obligatoire. Nom court et unique du point (par convention : minuscules et tirets). Il ne s'affiche pas.
+#   profils   obligatoire. Liste non vide de profils (les clés de data/profils.yml, sans « commun »).
+#   refs      obligatoire, peut être vide (« refs: [] »). Références de la carte concernées (J13, JP22…).
+#             Effet : dans le mode Souder, un point pas encore décidé s'affiche en bandeau jaune en tête de
+#             chaque étape qui pose une de ces pièces, et sous le lot de la pièce. Sans référence, un point
+#             non décidé ne s'affiche nulle part : « npm run verifier » le signale par un avertissement.
+#   question  obligatoire. La question, en une phrase. C'est le texte du bandeau jaune.
+#   statut    obligatoire : a-trancher | a-verifier | decide.
+#             a-trancher : une décision d'Oliv est attendue (bandeau « À trancher »).
+#             a-verifier : à contrôler sur la carte ou sur la pièce réelle (bandeau « À vérifier »).
+#             decide     : réglé. Le point ne s'affiche plus et ne bloque plus rien.
+#   provisoire  facultatif. Ce qu'on fait en attendant la réponse. Affiché après la question dans le
+#             bandeau, et seul sous le lot de la pièce.
+#   decision  obligatoire quand statut vaut decide. La réponse retenue, en une phrase.
+#   decide_le, decide_par  facultatifs. Date (AAAA-MM-JJ) et auteur de la décision.
+#             decision, decide_le et decide_par ne s'affichent sur aucune page : ils gardent la trace écrite.
+#   bloque_mise_sous_tension  facultatif, true ou false (false si absent).
+#             true sur un point pas encore décidé : le verrou de mise sous tension du mode Souder reste
+#             fermé pour les profils cités (ligne « Point à trancher par l'enseignant », avec la question),
+#             et la vue enseignant (/compte/cartes/) montre le verrou fermé pour leurs cartes, même si
+#             toutes les pièces d'alimentation et les contrôles C1 à C7 sont faits. La règle est écrite
+#             une fois pour Souder, dans Avancement.bilan (src/assets/js/avancement.js) ; la vue enseignant
+#             compte ces points dans src/compte/cartes.11tydata.js.
+#             Aucun point ne vaut true aujourd'hui. Passer un point à true ferme le verrou de toutes les
+#             cartes de ces profils : c'est une décision d'Oliv.
+#
+# Pour ajouter un point : voir docs/contribuer.md. La liste de ce qui attend une décision d'Oliv
+# (plus large que ce fichier) est dans ETAT.md.
 - id: led5-etape
   profils: [ffp5cs-230v, ffp5cs-12v]
   refs: [LED5]
