@@ -6,9 +6,9 @@ celles de la fusion (heure UTC). Chaque fusion publie le site.
 Pour ajouter une entrée : le numéro de la PR, la date de fusion, son titre, puis deux ou trois
 lignes sur ce qu'elle change pour qui se sert du site ou du dépôt.
 
-## n° 19 — Suite de l'audit : Explorer, comptes et synchronisation, import, documentation (ouverte le 01/01/2027, date de fusion à écrire)
+## n° 19 — Suite de l'audit : Explorer, comptes et synchronisation, import, documentation (01/01/2027)
 
-_Numéro et date à remplir à la fusion. Suite de la n° 18 ; les tests passent de 269 à 321._
+_Suite de la n° 18 ; les tests passent de 269 à 321._
 
 - **Comptes et synchronisation.** La règle « le plus récent gagne » pouvait effacer l'avancement
   du serveur dès qu'un appareil en retard faisait un geste. Elle est remplacée par une **fusion à

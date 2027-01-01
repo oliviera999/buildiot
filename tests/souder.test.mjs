@@ -51,6 +51,13 @@ async function semer(p, valeurs) {
 }
 const lire = (p, profil = 'msp1', carte = '7') => p.evaluate((k) => JSON.parse(localStorage.getItem(k)), cle(profil, carte));
 const barre = (p) => p.locator('.barre-prog').innerText();
+// Alpine met l'écran à jour juste après un geste, pas dans l'instant (sur une machine lente, la barre
+// peut encore montrer l'ancien texte) : on attend que la barre dise ce qu'on attend, puis on l'affirme.
+const attendreBarre = async (p, motif, message) => {
+  // Relecture depuis le test, pas depuis la page : certains tests figent l'horloge de la page.
+  for (let essai = 0; essai < 50 && !motif.test(await barre(p)); essai++) await new Promise((r) => setTimeout(r, 100));
+  assert.match(await barre(p), motif, message);
+};
 const bouton = (p) => p.locator('.lots .lot button.btn.grand').first();
 // Après une pose, la liste ne reçoit plus les appuis pendant 400 ms (garde contre le double appui).
 // poser : attend la fin de cette garde, puis pose le premier lot affiché (temps réel).
@@ -107,13 +114,13 @@ test('msp1 : le verrou s’ouvre avec les pièces d’alimentation et C1 à C7, 
   await semer(p, { [cle('msp1', 7)]: etatCarte('msp1', 7, { posees: refsDe(d).filter((r) => r !== 'U1') }) });
   await p.goto(`${base}/souder/msp1/?carte=7`);
   await p.locator('.barre-prog').waitFor();
-  assert.match(await barre(p), /^85\/86 · prochaine : U1/);
+  await attendreBarre(p, /^85\/86 · prochaine : U1/);
   await p.getByRole('button', { name: 'Contrôles', exact: true }).click();
   assert.match(await p.locator('.verrou-panneau').innerText(), /1 pièce d'alimentation pas encore posée : U1/);
   assert.equal(await p.locator('.controle.bloque').count(), 2, 'C8 et C9 verrouillés');
   await p.locator('.barre-prog').click();
   await bouton(p).click();
-  assert.match(await barre(p), /^86\/86 · tout est posé/);
+  await attendreBarre(p, /^86\/86 · tout est posé/);
   await p.getByRole('button', { name: 'Contrôles', exact: true }).click();
   assert.equal(await p.locator('.verrou.ouvert').count(), 0, 'pièces posées, contrôles à faire : verrou fermé');
   const cases = p.locator('.controle:not(.bloque) .case-controle input:not([disabled])');
@@ -142,14 +149,14 @@ test('deuxième carte du même profil : « Nouvelle carte » demande le numéro,
   await p.getByRole('button', { name: 'Ouvrir la carte' }).click();
   await p.getByRole('button', { name: "C'est parti" }).click();
   assert.equal((await p.locator('.barre-carte').innerText()).trim(), 'carte 8', 'le numéro de la carte ouverte est dans la barre');
-  assert.match(await barre(p), /^0\/86/);
+  await attendreBarre(p, /^0\/86/);
   assert.equal(new URL(p.url()).search, '?carte=8');
   assert.equal((await lire(p, 'msp1', '8')).depart, true);
   assert.deepEqual((await lire(p, 'msp1', '7')).posees, ['D5'], 'carte 7 intacte');
   // depuis le même écran, on peut aussi reprendre la carte 7
   await p.goto(`${base}/souder/msp1/?nouvelle=1`);
   await p.locator('.cartes-commencees button', { hasText: 'carte 7' }).click();
-  assert.match(await barre(p), /^1\/86/);
+  await attendreBarre(p, /^1\/86/);
   assert.equal((await p.locator('.barre-carte').innerText()).trim(), 'carte 7');
 });
 
@@ -163,7 +170,7 @@ test('reprise sans clic : sans numéro dans l’adresse, la carte la plus récen
   await p.goto(`${base}/souder/msp1/`);
   await p.locator('.barre-prog').waitFor();
   assert.equal((await p.locator('.barre-carte').innerText()).trim(), 'carte r2');
-  assert.match(await barre(p), /^2\/86/);
+  await attendreBarre(p, /^2\/86/);
 });
 
 test('retour d’une fiche : la même carte, la même vue et la même étape (mémoire de l’onglet)', async (t) => {
@@ -215,16 +222,16 @@ test('double appui rapide : une seule pièce posée, même quand le lot suivant 
   const [x, y] = [b.x + b.width / 2, b.y + b.height / 2];
   await p.mouse.click(x, y);
   await p.mouse.click(x, y); // second appui au même point, tout de suite
-  assert.match(await barre(p), /prochaine : TP2/, 'une seule pose : TP1');
+  await attendreBarre(p, /prochaine : TP2/, 'une seule pose : TP1');
   assert.deepEqual((await lire(p)).posees.slice(posees.length), ['TP1']);
   // 400 ms plus tard, un nouvel appui au même endroit pose bien la suivante
   await p.waitForTimeout(450);
   await p.mouse.click(x, y);
-  assert.match(await barre(p), /prochaine : TP3/);
+  await attendreBarre(p, /prochaine : TP3/);
   // un appui normal (Playwright attend que le bouton reçoive l'appui) n'est jamais perdu
   await bouton(p).click();
   await poser(p);
-  assert.match(await barre(p), /prochaine : (?!TP)/, 'TP3 et TP4 posées');
+  await attendreBarre(p, /prochaine : (?!TP)/, 'TP3 et TP4 posées');
 });
 
 // ---------- pièce notée posée par erreur (SOU-03) ----------
@@ -234,19 +241,19 @@ test('« Remettre à poser » : après un rechargement, une pièce posée par er
   await p.getByRole('button', { name: "C'est parti" }).click();
   await bouton(p).click(); // D5
   await poser(p); // D11
-  assert.match(await barre(p), /^2\/86 · prochaine : D12/);
+  await attendreBarre(p, /^2\/86 · prochaine : D12/);
   await p.reload();
   await p.locator('.barre-prog').waitFor();
   assert.equal(await p.locator('.annonce .btn:visible').count(), 0, 'après rechargement, plus rien à « Annuler »');
   await p.locator('.lots-faits summary').click();
   await p.locator('.lots-faits li', { hasText: 'D5' }).getByRole('button', { name: /Remettre à poser/ }).click();
-  assert.match(await barre(p), /^1\/86 · prochaine : D5/);
+  await attendreBarre(p, /^1\/86 · prochaine : D5/);
   assert.deepEqual((await lire(p)).posees, ['D11']);
   await attendreVisible(p.locator('.lots .lot .lot-refs', { hasText: /^D5$/ })); // le lot D5 est revenu dans la liste
   assert.match(await p.locator('.annonce').innerText(), /D5 : remise à poser/);
   // ce geste s'annule comme les autres
   await p.getByRole('button', { name: 'Annuler' }).click();
-  assert.match(await barre(p), /^2\/86 · prochaine : D12/);
+  await attendreBarre(p, /^2\/86 · prochaine : D12/);
   assert.deepEqual([...(await lire(p)).posees].sort(), ['D11', 'D5']);
 });
 
@@ -258,12 +265,12 @@ test('« Remettre à poser » dans un lot en partie posé (« Poser X seule »)'
   assert.equal(await lot.getByRole('button', { name: /Remettre à poser/ }).count(), 0, 'rien de posé dans ce lot : pas de bouton');
   await lot.getByRole('button', { name: 'Rôle de chaque pièce' }).click();
   await lot.getByRole('button', { name: 'Poser R21 seule' }).click();
-  assert.match(await barre(p), /^4\/86 · prochaine : R20/);
+  await attendreBarre(p, /^4\/86 · prochaine : R20/);
   assert.match(await lot.locator('.lot-refs').innerText(), /^R20$/);
   assert.match(await lot.locator('.lot-posees').innerText(), /R21/);
   await p.waitForFunction(() => !document.querySelector('.lots.garde'));
   await lot.getByRole('button', { name: /Remettre à poser/ }).click();
-  assert.match(await barre(p), /^3\/86 · prochaine : R20/);
+  await attendreBarre(p, /^3\/86 · prochaine : R20/);
   assert.match(await lot.locator('.lot-refs').innerText(), /^R20, R21$/);
   assert.deepEqual((await lire(p)).posees, ['D5', 'D11', 'D12']);
 });
@@ -284,7 +291,7 @@ test('stockage plein en cours de route : le bandeau s’affiche, puis s’efface
     };
   });
   await poser(p);
-  assert.match(await barre(p), /^2\/86/, 'la pose est affichée');
+  await attendreBarre(p, /^2\/86/, 'la pose est affichée');
   await attendreVisible(p.locator('.alerte-stockage')); // le bandeau prévient
   assert.match(await p.locator('.annonce').innerText(), /pas enregistré dans ce navigateur/);
   assert.equal((await lire(p)).posees.length, 1, 'seule la première pose est gardée');
@@ -303,7 +310,7 @@ test('stockage indisponible dès l’ouverture : bandeau affiché, la page march
   await attendreVisible(p.locator('.alerte-stockage'));
   await p.getByRole('button', { name: "C'est parti" }).click();
   await bouton(p).click();
-  assert.match(await barre(p), /^1\/86/);
+  await attendreBarre(p, /^1\/86/);
 });
 
 // ---------- pièces en gris sur l'image d'étape ----------
@@ -365,17 +372,17 @@ test('« Annuler » : défait les poses une à une, revient à la bonne étape, 
   await bouton(p).click(); // R39 : dernière de l'étape 1
   await attendreEtape(p, 2);
   await poser(p); // les huit condensateurs de l'étape 2
-  assert.match(await barre(p), /^35\/86/);
+  await attendreBarre(p, /^35\/86/);
   await attendreEtape(p, 3);
   // une case cochée n'entre pas dans l'historique : « Annuler » défait toujours la dernière pose
   await p.getByRole('button', { name: 'Contrôles', exact: true }).click();
   await p.locator('.case-controle input').first().check();
   await p.getByRole('button', { name: 'Annuler' }).click();
-  assert.match(await barre(p), /^27\/86/, 'la pose des huit condensateurs est défaite');
+  await attendreBarre(p, /^27\/86/, 'la pose des huit condensateurs est défaite');
   await attendreEtape(p, 2); // retour à l’étape de la pose annulée
   assert.equal((await lire(p)).controles['C1.0'], true, 'la case reste cochée');
   await p.getByRole('button', { name: 'Annuler' }).click();
-  assert.match(await barre(p), /^26\/86 · prochaine : R39/);
+  await attendreBarre(p, /^26\/86 · prochaine : R39/);
   await attendreEtape(p, 1);
   await attendreCache(p.getByRole('button', { name: 'Annuler' })); // historique vide
   assert.deepEqual((await lire(p)).posees, posees);
@@ -400,12 +407,12 @@ test('« Reçue » : la pièce revient dans son étape, la barre y mène, « Ann
   // tout est posé sauf U1 (étape 6), pas encore reçue ; la page est ouverte sur une autre étape
   await semer(p, { [cle('msp1', 7)]: etatCarte('msp1', 7, { posees: refsDe(d).filter((r) => r !== 'U1'), pasRecues: ['U1'] }) });
   await p.goto(`${base}/souder/msp1/?carte=7`);
-  assert.match(await barre(p), /^85\/86 · reste « à reprendre »/);
+  await attendreBarre(p, /^85\/86 · reste « à reprendre »/);
   // la barre mène à la page « À reprendre » quand il ne reste que des pièces en attente
   await p.locator('.barre-prog').click();
   await p.locator('.reprendre li', { hasText: 'U1' }).getByRole('button', { name: 'Reçue' }).click();
   assert.match(await p.locator('.annonce').innerText(), /U1 : reçue, elle revient à l'étape 6/);
-  assert.match(await barre(p), /^85\/86 · prochaine : U1/);
+  await attendreBarre(p, /^85\/86 · prochaine : U1/);
   await p.getByRole('button', { name: 'Annuler' }).click();
   assert.deepEqual((await lire(p)).pasRecues, ['U1'], '« Reçue » annulé');
   await p.locator('.reprendre li', { hasText: 'U1' }).getByRole('button', { name: 'Reçue' }).click();
@@ -414,7 +421,7 @@ test('« Reçue » : la pièce revient dans son étape, la barre y mène, « Ann
   await attendreEtape(p, 6);
   assert.match(await p.locator('.lots .lot .lot-refs').first().innerText(), /^U1$/);
   await bouton(p).click();
-  assert.match(await barre(p), /^86\/86 · tout est posé/);
+  await attendreBarre(p, /^86\/86 · tout est posé/);
 });
 
 test('pas de doublon dans « pas reçues » : Reçue, remise en attente au départ, puis Annuler', async (t) => {
@@ -482,7 +489,7 @@ test('après la dernière pièce : pas de « Et hop, la suivante ! »', async (t
     new MutationObserver(() => { if (document.querySelector('.olu-bulle')) window.__bulles++; }).observe(document.body, { childList: true, subtree: true });
   });
   await bouton(p).click();
-  assert.match(await barre(p), /^86\/86 · tout est posé/);
+  await attendreBarre(p, /^86\/86 · tout est posé/);
   await p.waitForTimeout(300);
   assert.equal(await p.evaluate(() => window.__bulles), 0, 'aucune petite bulle');
   await p.locator('.fin-etape:visible', { hasText: 'Toutes les pièces reçues sont posées' }).waitFor();
@@ -614,10 +621,10 @@ test('clavier : après « Posée », le focus va au lot suivant ; un second Entr
   await p.waitForFunction(() => document.activeElement?.matches('.lots .lot button.btn.grand'));
   assert.equal(await p.evaluate(() => document.activeElement.closest('.lot').querySelector('.lot-refs').textContent.trim()), 'D11', 'focus sur le bouton du lot suivant');
   await p.keyboard.press('Enter'); // dans les 400 ms : ignoré
-  assert.match(await barre(p), /^1\/86/);
+  await attendreBarre(p, /^1\/86/);
   await p.waitForFunction(() => !document.querySelector('.lots.garde'));
   await p.keyboard.press('Enter');
-  assert.match(await barre(p), /^2\/86/);
+  await attendreBarre(p, /^2\/86/);
 });
 
 test('clavier : en fin d’étape, le focus va au titre de l’étape suivante', async (t) => {
@@ -742,7 +749,7 @@ test('1280 px : pas de débordement, bandeau des étapes entier, pose et contrô
   assert.ok(nav[0] <= nav[1], 'toutes les puces, « Contrôles » et « À reprendre » tiennent dans le bandeau');
   assert.ok((await p.locator('.souder').boundingBox()).width <= 760, 'colonne de lecture étroite');
   await bouton(p).click();
-  assert.match(await barre(p), /^1\/114/);
+  await attendreBarre(p, /^1\/114/);
   assert.equal((await p.locator('.barre-carte').innerText()).trim(), 'carte 7');
   await p.getByRole('button', { name: 'Contrôles', exact: true }).click();
   await p.locator('.verrou-panneau').waitFor({ state: 'visible' });
@@ -761,9 +768,9 @@ for (const [nom, abime] of [
     await semer(p, { [cle('msp1', 7)]: { ...etatCarte('msp1', 7), ...abime } });
     await p.goto(`${base}/souder/msp1/?carte=7`);
     await p.locator('.barre-prog').waitFor();
-    assert.match(await barre(p), /^0\/86 · prochaine : /);
+    await attendreBarre(p, /^0\/86 · prochaine : /);
     await bouton(p).click();
-    assert.match(await barre(p), /^1\/86/);
+    await attendreBarre(p, /^1\/86/);
     await p.getByRole('button', { name: 'Contrôles', exact: true }).click();
     await p.locator('.case-controle input').first().check();
     const e = await lire(p);
@@ -778,12 +785,12 @@ test('état incomplet reçu d’ailleurs (avancement:maj, autre onglet) : remis 
   await semer(p, { [cle('msp1', 7)]: etatCarte('msp1', 7, { posees: ['D5'], maj: '2020-01-01T00:00:00.000Z' }) });
   await p.goto(`${base}/souder/msp1/?carte=7`);
   await p.locator('.barre-prog').waitFor();
-  assert.match(await barre(p), /^1\/86/);
+  await attendreBarre(p, /^1\/86/);
   // état plus récent, sans listes ni cases (serveur ou ancien onglet)
   await p.evaluate(() => window.dispatchEvent(new CustomEvent('avancement:maj', { detail: { profil: 'msp1', carte: 7, depart: true, maj: '2999-01-01T00:00:00.000Z' } })));
   await p.waitForFunction(() => /^0\/86/.test(document.querySelector('.barre-prog').innerText));
   await bouton(p).click();
-  assert.match(await barre(p), /^1\/86/);
+  await attendreBarre(p, /^1\/86/);
   // autre profil, autre carte, état plus ancien ou illisible : ignorés
   await p.evaluate(() => {
     for (const detail of [null, 'texte', { profil: 'n3pp', carte: '7', posees: ['D5', 'D11'], maj: '2999-02-01T00:00:00.000Z' }, { profil: 'msp1', carte: '8', posees: ['D5', 'D11'], maj: '2999-02-01T00:00:00.000Z' }, { profil: 'msp1', carte: '7', posees: [], maj: '2000-01-01T00:00:00.000Z' }]) {
@@ -791,7 +798,7 @@ test('état incomplet reçu d’ailleurs (avancement:maj, autre onglet) : remis 
     }
   });
   await p.waitForTimeout(100);
-  assert.match(await barre(p), /^1\/86/, 'rien n’a changé');
+  await attendreBarre(p, /^1\/86/, 'rien n’a changé');
 });
 
 test('compteur borné : références inconnues ou en double ne comptent pas, jamais plus que le total', async (t) => {
@@ -800,11 +807,11 @@ test('compteur borné : références inconnues ou en double ne comptent pas, jam
   await semer(p, { [cle('msp1', 7)]: etatCarte('msp1', 7, { posees: ['D5', 'D5', 'ZZ9', 'R999', 'D11'] }) });
   await p.goto(`${base}/souder/msp1/?carte=7`);
   await p.locator('.barre-prog').waitFor();
-  assert.match(await barre(p), /^2\/86/, 'deux pièces réellement posées');
+  await attendreBarre(p, /^2\/86/, 'deux pièces réellement posées');
   await semer(p, { [cle('msp1', 7)]: etatCarte('msp1', 7, { posees: [...refsDe(d), 'ZZ9', 'R999'] }) });
   await p.goto(`${base}/souder/msp1/?carte=7`);
   await p.locator('.barre-prog').waitFor();
-  assert.match(await barre(p), /^86\/86 · tout est posé/);
+  await attendreBarre(p, /^86\/86 · tout est posé/);
   assert.equal(await p.locator('.jauge i').evaluate((i) => i.style.width), '100%');
 });
 
