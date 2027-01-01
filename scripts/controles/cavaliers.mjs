@@ -3,6 +3,7 @@
 //  - le guide et les données concordent : la position écrite dans le guide (ouverture, étape des
 //    capuchons) est celle de « cavaliers » dans etapes.json (« 2-3 » quand la donnée dit 2-3,
 //    « sans cavalier » ou « aucun cavalier » quand elle n'en pose pas), le nombre de broches aussi ;
+//    le nombre d'embases annoncé et le renvoi vers la section du guide commun sont relus de même ;
 //  - les pages existent ; chaque embase y a sa ligne dans le tableau et son lien sur le plan.
 // Un écart entre le guide et les données est un AVERTISSEMENT nommé : il se tranche avec Oliv, il ne
 // se corrige ni dans le guide ni dans les données sans lui. Une page ou un plan incomplet est une ERREUR.
@@ -25,6 +26,9 @@ export default function ({ modele, RACINE, SITE, err, avert, info }) {
   }
   if (!donnees.rappel) avert('cavaliers : le paragraphe « Les cavaliers (JP1 à JP22) » du guide commun est introuvable (rappel absent des pages)');
   if (!donnees.regleUsb) avert('cavaliers : la « Règle USB » du guide commun est introuvable (encadré JP22 absent des pages)');
+
+  // Numéro de la section du guide commun qui explique les cavaliers (« 6. Cavaliers, borniers et supports »).
+  const sectionCavaliers = Number((donnees.rappel?.section.titre.match(/^(\d+)\./) || [])[1]) || 0;
 
   for (const p of donnees.profils) {
     const guide = modele.profils.find((x) => x.id === p.id);
@@ -53,6 +57,18 @@ export default function ({ modele, RACINE, SITE, err, avert, info }) {
             const c = p.cavaliers.find((x) => x.ref === ref);
             if (c && n && c.broches !== n) { avert(`cavaliers ${p.id} : écart entre le guide et les données (broches) : ${ref} a ${c.broches} broches dans les données, le guide (${s.titre}) en écrit ${n}`); autres++; }
           }
+        }
+      }
+    }
+    // Titre « Embases pour cavaliers (12) » : le nombre annoncé est celui des embases posées.
+    // Renvoi « … chaque cavalier avec la section N du Guide commun » : N est la section qui parle des cavaliers.
+    for (const s of guide.sections) {
+      for (const m of s.md.matchAll(/^### Embases pour cavaliers \((\d+)\)/gm)) {
+        if (Number(m[1]) !== p.nbEmbases) { avert(`cavaliers ${p.id} : écart entre le guide et les données (nombre d'embases) : le guide (${s.titre}) annonce ${m[1]} embases, les données en posent ${p.nbEmbases}`); autres++; }
+      }
+      for (const m of s.md.matchAll(/cavaliers?[^.\n]*?section (\d+) du Guide commun/gi)) {
+        if (sectionCavaliers && Number(m[1]) !== sectionCavaliers) {
+          avert(`cavaliers ${p.id} : renvoi à revoir dans le guide (${s.titre}) : « ${m[0]} », alors que les cavaliers sont à la section ${sectionCavaliers} du guide commun`);
         }
       }
     }
