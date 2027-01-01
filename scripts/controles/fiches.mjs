@@ -1,4 +1,4 @@
-// Contrôles des fiches pièces (chantier F, jalon J2). Chargé par scripts/verifier.mjs.
+// Contrôles des fiches pièces. Chargé par scripts/verifier.mjs.
 // Bloquants (err) :
 //  - chaque pièce posée de chaque profil a une fiche, avec ses deux niveaux non vides ;
 //  - aucune fiche orpheline (référence inexistante ou non posée sur le profil), aucun doublon ;
@@ -8,12 +8,28 @@
 //    a son paragraphe « Précis ou tolérant ? » ;
 //  - aucune marque [RELIRE dans les fiches ni dans les pages /piece/ ;
 //  - chaque fiche d'une pièce d'alimentation reprend l'avertissement du guide et y renvoie ;
-//  - chaque page de fiche existe, et le mode Souder porte son adresse (d.pieces[ref].f).
+//  - chaque page de fiche existe, et le mode Souder porte son adresse (d.pieces[ref].f) ;
+//  - Souder et l'Explorer disent la même chose de chaque pièce (valeur, rôle, alimentation, adresse de la fiche) ;
+//  - chaque étape de Souder liste ses emplacements laissés vides (`vides`) ;
+//  - le texte des cases des contrôles de Souder n'a pas de lien (un appui sur le texte coche la case) ;
+//  - aucune page /piece/** ne montre une note de travail (« prompt », « à trancher avec ») ni une valeur
+//    cassée (undefined, NaN, [object) ; la valeur d'une résistance ou d'un condensateur y est écrite en clair.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { GUIDES, PROFILS } from '../../lib/modele.mjs';
 import { join } from 'node:path';
 import { marquer } from '../../lib/rendu.mjs';
-import { lireFiches, urlFiche, piecesAlim, chiffresSansEtiquette, nominauxPiece, nominauxDeValeur } from '../../lib/fiches.mjs';
+import { lireFiches, urlFiche, piecesAlim, chiffresSansEtiquette, nominauxPiece, nominauxDeValeur, videsParEtape } from '../../lib/fiches.mjs';
+
+/** Données JSON embarquées dans une page (« donnees-souder », « donnees-explorer »), ou null. */
+function donneesPage(fichier, id) {
+  if (!existsSync(fichier)) return null;
+  const m = readFileSync(fichier, 'utf8').match(new RegExp(`<script type="application/json" id="${id}">([\\s\\S]*?)</script>`));
+  return m ? JSON.parse(m[1]) : null;
+}
+/** Ce qu'une page ne doit jamais montrer : note de travail du générateur, valeur cassée. */
+const INTERDITS = [/\bprompt\b/i, /à trancher avec/i, /à confirmer par les guides/i, /\bundefined\b/, /\bNaN\b/, /\[object\b/];
+/** Valeur en notation des données (« 4.7k », « 100n », « 1000u/16V ») : l'élève doit lire « 4,7 kΩ », « 100 nF ». */
+const NOTATION_BRUTE = /^\d+(?:\.\d+)?(?:[kM]|[pnuµ](?:\/\d+(?:\.\d+)?V)?)?$/;
 
 const texteBrut = (html) =>
   html
@@ -99,16 +115,56 @@ export default function controleFiches({ modele, RACINE, SITE, err, info }) {
   const regle = blocRegle ? normaliser(texteBrut(marquer(blocRegle))) : '';
   const lienRegle = commun ? `href="/guide/commun/#${commun.id}"` : null;
 
+  const vides = videsParEtape(modele.profils);
+  const sansScript = (html) => html.replace(/<script[\s\S]*?<\/script>/g, ' ');
+  const interdits = (url, html) => {
+    for (const re of INTERDITS) {
+      const m = sansScript(html).match(re);
+      if (m) err(`${url} : « ${m[0]} » dans la page (note de travail ou valeur cassée)`);
+    }
+  };
   for (const p of modele.profils) {
     const alims = piecesAlim(p);
     const indexProfil = join(SITE, 'piece', p.id, 'index.html');
     if (!existsSync(indexProfil)) err(`/piece/${p.id}/ absente`);
+    else {
+      const html = readFileSync(indexProfil, 'utf8');
+      interdits(`/piece/${p.id}/`, html);
+      for (const m of html.matchAll(/<span class="fiches-valeur">([^<]*)<\/span>/g)) {
+        if (NOTATION_BRUTE.test(m[1].trim())) err(`/piece/${p.id}/ : valeur « ${m[1]} » en notation des données (attendu : 4,7 kΩ, 100 nF…)`);
+      }
+    }
     // Accroche du mode Souder : d.pieces[ref].f
-    const souder = join(SITE, 'souder', p.id, 'index.html');
-    let donnees = null;
-    if (existsSync(souder)) {
-      const m = readFileSync(souder, 'utf8').match(/<script type="application\/json" id="donnees-souder">([\s\S]*?)<\/script>/);
-      if (m) donnees = JSON.parse(m[1]);
+    const donnees = donneesPage(join(SITE, 'souder', p.id, 'index.html'), 'donnees-souder');
+    const explorer = donneesPage(join(SITE, 'explorer', p.id, 'index.html'), 'donnees-explorer');
+    if (donnees) {
+      // Emplacements laissés vides : ceux de lib/fiches.mjs, étape par étape.
+      for (const e of donnees.etapes) {
+        const attendu = vides[p.id][e.n] || [];
+        if (JSON.stringify(e.vides) !== JSON.stringify(attendu)) err(`/souder/${p.id}/ : étape ${e.n}, emplacements vides « ${(e.vides || []).join(', ')} » au lieu de « ${attendu.join(', ')} »`);
+        for (const r of e.vides || []) if (p.pieces[r] || !p.nonPoses.includes(r)) err(`/souder/${p.id}/ : étape ${e.n}, ${r} listée vide alors qu'elle est posée sur ce profil`);
+        // La valeur affichée d'un lot est lisible ; sa clé garde la notation des données (avancement des élèves).
+        for (const l of e.lots) {
+          if (/^[RC]\d/.test(l.refs[0]) && NOTATION_BRUTE.test(l.valeur)) err(`/souder/${p.id}/ : lot ${l.cle}, valeur « ${l.valeur} » en notation des données`);
+        }
+      }
+    }
+    // Cases des contrôles : aucun lien dans le texte, sinon un appui ouvre une définition au lieu de cocher.
+    for (const c of donnees?.controles || []) {
+      c.cases.forEach((t, i) => { if (/<a\b/.test(t)) err(`/souder/${p.id}/ : ${c.id}, case ${i + 1} : lien dans le texte de la case`); });
+    }
+    if (donnees && explorer) {
+      // Souder et l'Explorer disent la même chose de chaque pièce.
+      for (const ref of Object.keys(p.pieces)) {
+        const a = donnees.pieces[ref];
+        const b = explorer.pieces[ref];
+        if (!a || !b) { err(`${p.id} ${ref} : absente des données de Souder ou de l'Explorer`); continue; }
+        for (const [champ, nom] of [['v', 'valeur'], ['r', 'rôle'], ['a', 'drapeau « alimentation »'], ['f', 'adresse de la fiche'], ['t', 'tolérance'], ['al', 'alternatives']]) {
+          if (JSON.stringify(a[champ]) !== JSON.stringify(b[champ])) err(`${p.id} ${ref} : ${nom} différent(e) entre Souder et l'Explorer`);
+        }
+        if (a.a !== alims.has(ref)) err(`${p.id} ${ref} : drapeau « alimentation » de Souder différent de la fiche`);
+        if (/^[RC]\d/.test(ref) && NOTATION_BRUTE.test(a.v)) err(`${p.id} ${ref} : valeur « ${a.v} » en notation des données dans Souder`);
+      }
     }
     for (const ref of Object.keys(p.pieces)) {
       if (!couvert.has(`${p.id}/${ref}`)) continue;
@@ -117,6 +173,11 @@ export default function controleFiches({ modele, RACINE, SITE, err, info }) {
       if (!existsSync(page)) { err(`${url} : page de fiche absente`); continue; }
       const html = readFileSync(page, 'utf8');
       if (/\[RELIRE/.test(html)) err(`${url} : marque [RELIRE…] dans la page`);
+      interdits(url, html);
+      if (/^[RC]\d/.test(ref)) {
+        const titre = html.match(/<span class="fiche-valeur">([^<]*)<\/span>/)?.[1] ?? '';
+        if (!titre || NOTATION_BRUTE.test(titre.trim())) err(`${url} : valeur « ${titre} » en notation des données dans le titre (attendu : 4,7 kΩ, 100 nF…)`);
+      }
       if (!/<details[^>]*class="[^"]*fiche-plus-loin/.test(html)) err(`${url} : « Pour aller plus loin » absent`);
       if (alims.has(ref)) {
         if (lienRegle && !html.includes(lienRegle)) err(`${url} : pièce d'alimentation sans renvoi vers l'avertissement du guide commun`);

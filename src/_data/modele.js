@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import { charger } from '../../lib/modele.mjs';
-import { rendre, rendreLigne } from '../../lib/rendu.mjs';
-import { lireFiches, indexer, urlFiche, piecesAlim, phrases } from '../../lib/fiches.mjs';
+import { rendre, rendreLigne, rendreLigneBrut } from '../../lib/rendu.mjs';
+import { lireFiches, indexer, urlFiche, piecesAlim, roleAffiche, videsParEtape } from '../../lib/fiches.mjs';
+import { valeurLisible } from '../../lib/tolerances.mjs';
 
 const majuscule = (t) => (t ? t.charAt(0).toUpperCase() + t.slice(1) : t);
 
@@ -72,26 +73,26 @@ export default function () {
         ref: x.ref,
         url: urlFiche(p.id, x.ref),
         valeur: x.valeur,
+        // Valeur telle que l'élève la lit : « 4,7 kΩ », « 1000 µF / 16 V » (résistances et condensateurs).
+        valeurLisible: valeurLisible(x.ref, x.valeur),
         empreinte: x.empreinte,
         polarise: x.polarise,
         sens: x.sens,
         alim: alims.has(x.ref),
-        remarque: x.remarque,
         tol: x.tol,
         alt: x.alt,
         bagues: x.bagues ? x.bagues.replace(/-/g, ', ') : '',
         bagues1pc: x.bagues1pc ? x.bagues1pc.replace(/-/g, ', ') : '',
-        roleGuide: x.role,
+        role: roleAffiche(x, v),
         etape: e ? { n: e.n, titre: e.titre, image: e.image, hauteur: hauteurVignette(p.id, e.image), sectionId: e.sectionId } : null,
         generique: rendre(v.generique, p.id),
         plusLoin: rendre(v.plus_loin, p.id),
         voir: v.voir
           .filter((r) => p.pieces[r] && index.has(`${p.id}/${r}`))
-          .map((r) => ({ ref: r, url: urlFiche(p.id, r), valeur: p.pieces[r].valeur, tol: p.pieces[r].tol })),
+          .map((r) => ({ ref: r, url: urlFiche(p.id, r), valeur: valeurLisible(r, p.pieces[r].valeur), tol: p.pieces[r].tol })),
         nets: Object.entries(netsDe[x.ref] || {}).map(([pad, net]) => ({ pad, net })),
         regle,
         securite,
-        resume: phrases(v.generique)[0] || '',
       };
       fichesProfil.push(f);
       m.fiches.push(f);
@@ -109,21 +110,26 @@ export default function () {
     p.fiches = Object.fromEntries(fichesProfil.map((f) => [f.ref, f]));
   }
 
+  const vides = videsParEtape(m.profils);
   for (const p of m.profils) {
+    const alims = piecesAlim(p);
+    // Valeur affichée d'un lot : la valeur lisible de ses pièces (« 4,7 kΩ » au lieu de « 4.7k »).
+    // La clé `cle` du lot ne change pas : l'avancement enregistré chez les élèves en dépend.
+    for (const e of p.etapes) for (const l of e.lots) l.valeur = valeurLisible(l.refs[0], l.valeur);
     // Données compactes du mode Souder (lues par Alpine dans la page).
     // f : adresse de la fiche de la pièce quand elle existe (accroche F → H).
+    // vides (par étape) : emplacements laissés vides sur ce profil, posés à cette étape sur un autre.
     p.souder = {
       id: p.id,
       nom: p.nom,
       quantite: p.quantite,
-      etapes: p.etapes.map((e) => ({ n: e.n, titre: e.titre, image: e.image, lots: e.lots })),
+      etapes: p.etapes.map((e) => ({ n: e.n, titre: e.titre, image: e.image, lots: e.lots, vides: vides[p.id][e.n] || [] })),
       pieces: Object.fromEntries(
         Object.values(p.pieces).map((x) => {
           const fiche = p.fiches[x.ref];
-          // Rôle affiché : la phrase du guide ; à défaut, la première phrase de la fiche ;
-          // en dernier recours seulement, le rôle technique des données.
-          const role = x.role || fiche?.resume || x.roleTechnique;
-          const d = { e: x.etape, v: x.valeur, r: rendreLigne(majuscule(role)), p: x.polarise, s: x.sens, a: x.alim };
+          // Rôle et drapeau « alimentation » : mêmes fonctions que la fiche et l'Explorer (lib/fiches.mjs).
+          const role = roleAffiche(x, index.get(`${p.id}/${x.ref}`));
+          const d = { e: x.etape, v: valeurLisible(x.ref, x.valeur), r: rendreLigne(majuscule(role)), p: x.polarise, s: x.sens, a: alims.has(x.ref) };
           if (x.tol) d.t = x.tol.texte;
           if (x.alt) d.al = x.alt.texte;
           if (fiche) d.f = fiche.url;
@@ -137,7 +143,8 @@ export default function () {
         titre: c.titre,
         groupe: c.groupe,
         intro: rendreLigne(c.intro),
-        cases: c.cases.map(rendreLigne),
+        // Cases : sans lien de glossaire, pour qu'un appui sur le texte coche la case (et n'ouvre pas une définition).
+        cases: c.cases.map(rendreLigneBrut),
         propre: c.propre ? rendreLigne(c.propre) : '',
         sousTension: c.sousTension,
       })),

@@ -15,7 +15,7 @@ mode: souder
   <p class="fiche-fil"><a href="/souder/{{ f.profil }}/">← Revenir au mode Souder</a> · <a href="/piece/{{ f.profil }}/">Toutes les pièces {{ f.profilNom }}</a></p>
 
   <header class="carnet fiche-tete">
-    <h1><span class="fiche-ref">{{ f.ref }}</span> <span class="fiche-valeur">{{ f.valeur }}</span>{% if f.tol %} <span class="fiche-valeur-tol {{ 'tol-precis' if f.tol.precis else 'tol-tolerant' }}">({{ f.tol.texte }})</span>{% endif %}</h1>
+    <h1><span class="fiche-ref">{{ f.ref }}</span> <span class="fiche-valeur">{{ f.valeurLisible }}</span>{% if f.tol %} <span class="fiche-valeur-tol {{ 'tol-precis' if f.tol.precis else 'tol-tolerant' }}">({{ f.tol.texte }})</span>{% endif %}</h1>
     <p class="fiche-infos">
       {{ f.profilNom }}{% if f.etape %} · <a href="/guide/{{ f.profil }}/#{{ f.etape.sectionId }}">étape {{ f.etape.n }} : {{ f.etape.titre }}</a>{% endif %}
     </p>
@@ -65,7 +65,7 @@ mode: souder
         <tbody>{% for n in f.nets %}<tr><td>{{ n.pad }}</td><td><code>{{ n.net }}</code></td></tr>{% endfor %}</tbody>
       </table></div>
       {% endif %}
-      <p class="fiche-donnees">Empreinte <code>{{ f.empreinte }}</code>{% if f.remarque %} · {{ f.remarque | ligne | safe }}{% endif %}</p>
+      <p class="fiche-donnees">Empreinte <code>{{ f.empreinte }}</code></p>
     </div>
   </details>
 

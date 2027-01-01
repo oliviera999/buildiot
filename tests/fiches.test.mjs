@@ -106,3 +106,75 @@ test('mode Souder : les données portent l’adresse de chaque fiche', async (t)
   // A1 n'a plus de rôle « repris des données » : sa phrase vient de sa fiche.
   assert.notEqual(d.pieces.A1.r, 'Module ESP32-WROOM-32 DevKitC 38 broches, sur 2 supports 1x19');
 });
+
+const donneesDe = async (p, adresse, id) => {
+  await p.goto(`${base}${adresse}`);
+  return JSON.parse(await p.locator(`#${id}`).textContent());
+};
+
+test('mode Souder : valeurs lisibles, clés des lots inchangées, emplacements vides par étape', async (t) => {
+  const p = await page(t);
+  const d = await donneesDe(p, '/souder/msp1/?carte=7', 'donnees-souder');
+  assert.equal(d.pieces.R24.v, '4,7 kΩ');
+  assert.equal(d.pieces.C1.v, '1000 µF / 16 V');
+  assert.equal(d.pieces.D5.v, '1N5822', 'les autres familles gardent leur libellé');
+  const lots = d.etapes.flatMap((e) => e.lots);
+  const lot = lots.find((l) => l.cle === '2:100n:C_Disc_D5.0mm_W2.5mm_P5.00mm');
+  assert.ok(lot, 'la clé du lot garde la notation des données (avancement déjà enregistré)');
+  assert.equal(lot.valeur, '100 nF');
+  for (const l of lots) assert.doesNotMatch(l.valeur, /^\d+(\.\d+)?(k|[nu](\/\d+V)?)?$/, `lot ${l.cle} : valeur lisible`);
+  // Emplacements laissés vides sur msp1, posés à cette étape sur un autre profil.
+  const vides = Object.fromEntries(d.etapes.map((e) => [e.n, e.vides]));
+  assert.ok(vides[1].includes('D8') && vides[1].includes('D9'), 'étape 1 : D8 et D9');
+  assert.deepEqual(vides[4], ['LED5'], 'étape 4 : LED5');
+  assert.deepEqual(vides[7], ['C5'], 'étape 7 : C5');
+  assert.deepEqual(vides[8], [], 'étape 8 : rien');
+  for (const e of d.etapes) for (const r of e.vides) assert.equal(d.pieces[r], undefined, `${r} n'est pas posée sur msp1`);
+  // La liste de départ (rendue sans JavaScript) montre la même valeur lisible.
+  assert.match(await p.locator('.depart-etape').first().innerText(), /4,7 kΩ/);
+});
+
+for (const profil of PROFILS) {
+  test(`${profil} : Souder et Explorer disent la même chose de chaque pièce`, async (t) => {
+    const p = await page(t);
+    const s = await donneesDe(p, `/souder/${profil}/?carte=7`, 'donnees-souder');
+    const e = await donneesDe(p, `/explorer/${profil}/`, 'donnees-explorer');
+    assert.deepEqual(Object.keys(e.pieces).sort(), Object.keys(s.pieces).sort());
+    for (const r of Object.keys(s.pieces)) {
+      for (const champ of ['v', 'r', 'a', 'f', 't', 'al']) assert.deepEqual(e.pieces[r][champ], s.pieces[r][champ], `${r}.${champ}`);
+      assert.equal(e.pieces[r].f, `/piece/${profil}/${r}/`, `${r} : adresse de la fiche dans l'Explorer`);
+    }
+    assert.equal(e.nbAlim, Object.values(e.pieces).filter((x) => x.a).length);
+  });
+}
+
+test('n3pp : J1, entrée possible, est une pièce d’alimentation dans l’Explorer comme dans sa fiche', async (t) => {
+  const p = await page(t);
+  const e = await donneesDe(p, '/explorer/n3pp/', 'donnees-explorer');
+  assert.equal(e.pieces.J1.a, true);
+  await p.goto(`${base}/piece/n3pp/J1/`);
+  assert.match(await p.locator('.fiche-etiquettes').innerText(), /alimentation/);
+});
+
+test('mode Souder, contrôles : un appui sur le texte d’une case la coche (pas de lien dans le texte)', async (t) => {
+  const p = await page(t);
+  await p.goto(`${base}/souder/ffp5cs-230v/?carte=7`);
+  const d = JSON.parse(await p.locator('#donnees-souder').textContent());
+  for (const c of d.controles) for (const texte of c.cases) assert.doesNotMatch(texte, /<a\b/, `${c.id} : case sans lien`);
+  assert.ok(d.controles.some((c) => /<a\b/.test(c.intro) || /<a\b/.test(c.propre)), 'les introductions gardent leurs liens de glossaire');
+  await p.locator('.option input').first().check().catch(() => {});
+  await p.getByRole('button', { name: "C'est parti" }).click();
+  await p.getByRole('button', { name: 'Contrôles', exact: true }).click();
+  const cases = p.locator('.controle:not(.bloque) .case-controle');
+  const n = await cases.count();
+  assert.ok(n >= 5, `des cases à cocher (${n})`);
+  for (let i = 0; i < n; i++) {
+    const c = cases.nth(i);
+    const mots = c.locator('span').last();
+    assert.equal(await mots.locator('a').count(), 0, 'aucun lien dans le texte de la case');
+    // Appui sur le début du texte (souvent un mot du glossaire) : la case se coche.
+    await mots.click({ position: { x: 12, y: 8 } });
+    assert.equal(await c.locator('input').isChecked(), true, `case ${i + 1} cochée par un appui sur son texte`);
+  }
+  assert.equal(await p.locator('.gl-volet:visible, [role="dialog"]:visible').count(), 0, 'aucune définition ouverte');
+});
