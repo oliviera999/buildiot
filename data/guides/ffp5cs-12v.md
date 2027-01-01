@@ -540,7 +540,7 @@ Consigne : la carte reste débranchée de la batterie tant que C1 à C9 ne sont 
 | C4. Pièces à trois pattes | Q7, Q11 et Q12 portent « IRF4905 » ; U1 porte « LD1117 » ; Q8 porte « BC337 ». |
 | C5. Cavaliers | JP1, JP13, JP14, JP15, JP20 fermés ; JP12 en 1-2 ; JP5 à JP10, JP16 à JP19, JP21, JP22 sans cavalier. |
 | C6. Pas de court-circuit | Mesure aussi entre J26-1 et J26-2 (le bus 12 V), en plus des rails 5 V et 3,3 V. [à vérifier : seuils à relever sur la première carte] |
-| C7. La source | Batterie : polarité lue au multimètre, fusible lame en place, avant le branchement sur J26. Buck : réglé à 5,2 V au multimètre, sortie débranchée de J37. [RELIRE OLIV] [à vérifier avec ta batterie et ton buck réels] |
+| C7. Polarité et tension | Batterie : polarité lue au multimètre, fusible lame en place, avant le branchement sur J26. Buck : réglé à 5,2 V au multimètre, sortie débranchée de J37. [RELIRE OLIV] [à vérifier avec ta batterie et ton buck réels] |
 | C8. Sans DevKit | TP2 (+5V) est légèrement en dessous de 5,2 V. JP1 étant fermé, TP3 (+3V3_SW) est alimenté par U1 : il doit lire environ 3,3 V. [à vérifier : non simulé pour ffp5cs] |
 | C9. Avec le DevKit | TP2 ≈ 5,1 V et TP4 ≈ 3,30 V [simulé, source à 5,2 V, JP22 ôté]. L'USB en même temps est permis (JP22 sans cavalier). |
 
@@ -602,5 +602,8 @@ Tout ce qui reste est sur cette page. Une ligne à la fois : quand elle est pos�
 | Vis et entretoises M3 (H1 à H4, H6, H7) | 8 | non | ☐ | ☐ |
 
 La liste des pièces qui touchent à l'alimentation est celle du Guide commun, section 8, validée par Oliv le 07/12/2026. Pour ffp5cs 12 V s'y ajoutent Q11, D8, D9, R40, C5, J26, J36 et J37 (le bus 12 V), selon la liste du Guide commun.
+
+- ☐ Une ligne **oui** reste non posée : je ne branche pas.
+- ☐ Toutes les lignes **oui** sont posées : je passe aux contrôles C1 à C9.
 
 ![À reprendre : emplacements restés vides, repérés en pointillé](etape-1-a-reprendre.png)

@@ -472,7 +472,7 @@ Consigne : la carte reste débranchée tant que C1 à C9 ne sont pas cochés et 
 | C3. Sens des électrolytiques | C1, C11, C12, C14 (quatre condensateurs). C2 et C5 ne sont pas posés. |
 | C4. Pièces à trois pattes | Q7 et Q12 portent « IRF4905 » ; U1 porte « LD1117 » ; Q8 porte « BC337 ». Q11 n'est pas posé. |
 | C5. Cavaliers | JP1 en 2-3, JP12 en 2-3, JP20 fermé, **JP22 posé**. JP5, JP13 à JP19 et JP21 sans cavalier. |
-| C7. La source | Le chargeur donne 5,0 V sur sa fiche, mesuré au multimètre, hors de la carte, avant d'être branché sur J2. Le centre de la fiche est le +. Lis l'étiquette : un bloc 12 V a la même fiche. [RELIRE OLIV] [à vérifier avec ton chargeur réel] |
+| C7. Polarité et tension | Le chargeur donne 5,0 V sur sa fiche, mesuré au multimètre, hors de la carte, avant d'être branché sur J2. Le centre de la fiche est le +. Lis l'étiquette : un bloc 12 V a la même fiche. [RELIRE OLIV] [à vérifier avec ton chargeur réel] |
 | C8. Sans DevKit | TP2 (+5V) est légèrement en dessous de la tension du chargeur. TP3 (+3V3_SW) lit 0 V : JP1 est parqué en 2-3 et le GPIO13 est absent, donc le rail capteurs est coupé. [à vérifier : seuls les chiffres de msp1 sont simulés] |
 | C9. Avec le DevKit | TP2 proche de 5,0 V et TP4 proche de 3,30 V [estimé, non simulé pour n3pp]. **Pas de câble USB tant que le chargeur est branché : JP22 est posé.** |
 
@@ -529,5 +529,8 @@ Tout ce qui reste est sur cette page. Une ligne à la fois : quand elle est pos�
 | Vis et entretoises M3 (H1 à H4, H6, H7) | 8 | non | ☐ | ☐ |
 
 La liste des pièces qui touchent à l'alimentation est celle du Guide commun, section 8, validée par Oliv le 07/12/2026. J2 s'y ajoute pour n3pp : c'est la prise du chargeur.
+
+- ☐ Une ligne **oui** reste non posée : je ne branche pas.
+- ☐ Toutes les lignes **oui** sont posées : je passe aux contrôles C1 à C9.
 
 ![À reprendre : emplacements restés vides, repérés en pointillé](etape-1-a-reprendre.png)

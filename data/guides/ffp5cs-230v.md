@@ -503,7 +503,7 @@ Consigne : la carte reste débranchée tant que C1 à C9 ne sont pas cochés et 
 | C3. Sens des électrolytiques | C1, C2, C11, C12, C14 (cinq condensateurs). C5 n'est pas posé. |
 | C4. Pièces à trois pattes | Q7 et Q12 portent « IRF4905 » ; U1 porte « LD1117 » ; Q8 porte « BC337 ». Q11 n'est pas posé. |
 | C5. Cavaliers | JP1, JP13, JP14, JP15, JP20 fermés ; JP5 à JP10, JP16 à JP19, JP21 sans cavalier ; JP22 selon la mesure du bloc. |
-| C7. La source | Le bloc donne 5 V sur sa fiche, mesuré au multimètre, hors de la carte, avant d'être branché sur J2 ou J1. Lis l'étiquette : un bloc 12 V a la même fiche. Une seule source. [RELIRE OLIV] [à vérifier avec ton bloc réel] |
+| C7. Polarité et tension | Le bloc donne 5 V sur sa fiche, mesuré au multimètre, hors de la carte, avant d'être branché sur J2 ou J1. Lis l'étiquette : un bloc 12 V a la même fiche. Une seule source. [RELIRE OLIV] [à vérifier avec ton bloc réel] |
 | C8. Sans DevKit | TP2 (+5V) est légèrement en dessous de la tension du bloc. JP1 étant fermé, TP3 (+3V3_SW) est alimenté par U1 : il doit lire environ 3,3 V. [à vérifier : non simulé pour ffp5cs] |
 | C9. Avec le DevKit | Avec une source à 5,2 V et JP22 sans cavalier : TP2 ≈ 5,1 V et TP4 ≈ 3,30 V [simulé]. USB branché en même temps : permis seulement si JP22 est sans cavalier. |
 
@@ -561,5 +561,8 @@ Tout ce qui reste est sur cette page. Une ligne à la fois : quand elle est pos�
 | Vis et entretoises M3 (H1 à H4, H6, H7) | 8 | non | ☐ | ☐ |
 
 La liste des pièces qui touchent à l'alimentation est celle du Guide commun, section 8, validée par Oliv le 07/12/2026. J2 s'y ajoute : c'est la prise du bloc.
+
+- ☐ Une ligne **oui** reste non posée : je ne branche pas.
+- ☐ Toutes les lignes **oui** sont posées : je passe aux contrôles C1 à C9.
 
 ![À reprendre : emplacements restés vides, repérés en pointillé](etape-1-a-reprendre.png)

@@ -377,7 +377,7 @@ Pour chaque condensateur :
 - ☐ J'ai vérifié les soudures.
 - ☐ Pas encore reçu, je reviens plus tard. **Ces pièces touchent à l'alimentation, sauf C2.**
 
-[ATTENTION à vérifier avec tes pièces réelles] L'écart entre les trous de C2 et de C14 est de 3,5 mm sur la carte. Un cylindre plus petit a parfois des pattes plus proches. S'il ne rentre pas, écarte doucement les pattes avec la pince plate, sans forcer. Si c'est impossible, ne force pas : note-le et dis-le.
+[ATTENTION à vérifier avec tes pièces réelles] L'écart entre les trous de C2 et de C14 est de 3,5 mm sur la carte (empreinte pour un cylindre de 8 mm de diamètre). Un cylindre plus petit a parfois des pattes plus proches. S'il ne rentre pas, écarte doucement les pattes avec la pince plate, sans forcer. Si c'est impossible, ne force pas : note-le et dis-le. [à vérifier]
 
 | Réf. | Valeur et tension | Rôle en une phrase | Posé | Pas encore reçu |
 |---|---|---|---|---|
@@ -465,7 +465,7 @@ Consigne : la carte reste débranchée tant que C1 à C9 ne sont pas cochés et 
 | C3. Sens des électrolytiques | C1, C2, C11, C12, C14 (cinq condensateurs). C5 n'est pas posé. |
 | C4. Pièces à trois pattes | Q7 et Q12 portent « IRF4905 » ; U1 porte « LD1117 » ; Q8 porte « BC337 ». Q11 n'est pas posé. |
 | C5. Cavaliers | JP1 en 2-3, JP12 en 2-3, JP16 à JP19 et JP21 fermés, **JP22 sans cavalier**. |
-| C7. La source | Le boost est réglé à **5,2 V** au multimètre, **hors de la carte**, avant d'être branché sur J1. [RELIRE OLIV] |
+| C7. Polarité et tension | Le boost est réglé à **5,2 V** au multimètre, **hors de la carte**, avant d'être branché sur J1. [RELIRE OLIV] |
 | C8. Sans DevKit | TP2 (+5V) est légèrement en dessous de 5,2 V. TP3 (+3V3_SW) lit **0 V** : JP1 est parqué en 2-3 et le GPIO13 est absent, donc le rail capteurs est coupé [simulé]. |
 | C9. Avec le DevKit | TP2 ≈ 5,1 V et TP4 ≈ 3,30 V [simulé]. Branche aussi le câble USB du DevKit : c'est permis, JP22 étant sans cavalier [simulé]. |
 
