@@ -85,7 +85,6 @@ export default function () {
         alt: avecEtiquettes(x.alt),
         bagues: x.bagues ? x.bagues.replace(/-/g, ', ') : '',
         bagues1pc: x.bagues1pc ? x.bagues1pc.replace(/-/g, ', ') : '',
-        role: roleAffiche(x, v),
         etape: e ? { n: e.n, titre: e.titre, image: e.image, hauteur: hauteurVignette(p.id, e.image), sectionId: e.sectionId } : null,
         generique: rendre(v.generique, p.id),
         plusLoin: rendre(v.plus_loin, p.id),

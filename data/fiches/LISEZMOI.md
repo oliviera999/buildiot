@@ -1,4 +1,4 @@
-# Fiches pièces (jalon J2)
+# Fiches pièces
 
 Une fiche par pièce posée, **par référence et par profil** (R12 de msp1 et R12 de n3pp sont deux
 fiches). Chaque fiche a deux niveaux :
@@ -10,6 +10,36 @@ fiches). Chaque fiche a deux niveaux :
 
 La valeur, l'empreinte, le brochage (`nets_pastilles`), le sens et l'étape ne sont **pas** recopiés
 ici : la page de la fiche les lit dans `source/n3u/<profil>/etapes.json` (via `lib/modele.mjs`).
+La valeur d'une résistance ou d'un condensateur s'affiche en clair (« 4,7 kΩ », « 1000 µF / 16 V »
+pour « 4.7k », « 1000u/16V » : `valeurLisible` de `lib/tolerances.mjs`), la même écriture dans la
+fiche, le mode Souder, l'Explorer et la page Composants. Les autres pièces gardent le libellé des
+données. Le champ `remarque` des données (note de travail du générateur) n'est pas affiché.
+
+## Ce que la page ajoute toute seule
+
+Rien de tout cela ne s'écrit dans les fiches :
+
+- **Tolérance** (résistances et condensateurs) : l'encadré « Valeur précise » ou « Valeur tolérante »
+  et le texte entre parenthèses du titre viennent des champs `classe`, `plage`, `plage_condition` et
+  `plage_tag` des données de la carte, mis en forme par `lib/tolerances.mjs`. Les bagues de couleur
+  viennent du champ `bagues` (4 bagues) et, pour une valeur à 1 %, d'un calcul (5 bagues).
+- **Alternatives** (bloc dépliable) :
+  - résistances et condensateurs : calculées à partir de la plage. Ce sont les valeurs courantes de
+    la plage (série E12 pour les résistances, E6 pour les condensateurs), de la plus proche à la plus
+    éloignée de la valeur posée, cinq au plus : *bonne* (voisine), *correcte* (dans la plage, plus
+    loin), *limite* (au bord de la plage). Une valeur précise n'a pas d'alternative. Elles portent
+    l'étiquette de preuve de la plage ;
+  - autres pièces (diodes, transistors, régulateur, LED, connecteurs, DevKit) : écrites dans
+    `data/alternatives.yml` (forme décrite en tête de ce fichier), avec leur étiquette : `[estimé]`
+    pour un repli écrit dans le dépôt de la carte (la source est alors citée), `[à vérifier]` pour
+    une connaissance générale (aucune source citée).
+- **Étiquettes de preuve** : `[estimé]`, `[simulé]`, `[calculé]`, `[mesuré]` deviennent une pastille,
+  `[à vérifier …]` est surligné, dans les textes des fiches comme dans la tolérance et les
+  alternatives.
+- **Liens de glossaire** : les mots définis dans `data/glossaire/` sont liés automatiquement à leur
+  définition dans les textes des fiches (pas dans les titres ni dans les liens). Il n'y a rien à
+  écrire ; pour qu'un mot soit lié, c'est dans le glossaire qu'on l'ajoute.
+- **Avertissement d'alimentation** : voir la dernière règle d'écriture ci-dessous.
 
 ## Schéma
 
@@ -62,8 +92,9 @@ R57:                                   # référence de la carte
   3. dans `plus_loin`, un paragraphe **Précise ou tolérante ?** (ou **Précis ou tolérant ?**) qui
      développe la raison (limite physique, mesure, simulation) et rappelle l'étiquette de preuve.
   Une variante ne couvre que des profils qui ont la même tolérance (sinon, la scinder : R39, R58,
-  C2). Le contrôle `scripts/controles/fiches.mjs` vérifie que la plage des données est dans la
-  fiche et dans le guide du profil.
+  C2). Le contrôle `scripts/controles/fiches.mjs` vérifie que la tolérance des données est dans une
+  parenthèse du texte générique (seule, ou après la valeur : « (470 µF, 16 V, tolérant : 220–680 µF
+  [estimé]) ») et dans le guide du profil.
 - Les avertissements des pièces d'alimentation ne se réécrivent pas dans les fiches : la page de
   chaque pièce d'alimentation reprend, mot pour mot, l'avertissement du guide commun (section 8,
   « Règle. ») et les encadrés de sécurité de l'ouverture du guide du profil, avec un lien vers eux.
@@ -71,7 +102,8 @@ R57:                                   # référence de la carte
 ## Contrôle « aucun chiffre sans étiquette » (bloquant)
 
 `scripts/controles/fiches.mjs`, règle écrite dans `lib/fiches.mjs`. Un nombre suivi d'une unité
-électrique (V, mV, A, mA, µA, Ω, kΩ, k, MΩ, F, µF, nF, pF, W, Hz…) passe seulement si :
+(V, mV, A, mA, µA, Ω, kΩ, k, MΩ, F, µF, nF, pF, W, Hz, Wh, mAh, Ah, VA, ms, µs, °C…) passe
+seulement si :
 
 1. une étiquette est dans la même phrase ;
 2. ou c'est la valeur nominale de la pièce (champ `valeur` des données, ou `nominal` de la fiche) ;
@@ -80,3 +112,24 @@ R57:                                   # référence de la carte
    sources) ou 5,2 V (consigne de réglage des guides msp1 et ffp5cs 12 V).
 
 Une phrase se termine par `.`, `!`, `?`, `;` ou une fin de ligne.
+
+Les textes de tolérance et d'alternatives produits par `lib/tolerances.mjs` et
+`data/alternatives.yml` suivent la même règle : chacun porte son étiquette, écrite à la fin.
+
+## Autres contrôles bloquants des fiches
+
+Toujours dans `scripts/controles/fiches.mjs` (lancé par `npm run verifier`) :
+
+- les champs de tolérance des données se lisent : classe `PRÉCIS` ou `TOLÉRANT`, plage à deux bornes
+  qui encadrent la valeur posée (ou valeur seule, « rapport… », « toute valeur… »), étiquette de
+  preuve présente ;
+- `data/alternatives.yml` est bien formé, et une alternative `[à vérifier]` ne cite pas de fichier
+  source ;
+- aucune page `/piece/…` ne montre une note de travail (« prompt », « à trancher avec »), une valeur
+  cassée (`undefined`, `NaN`, `[object`), une valeur en notation des données (« 4.7k ») ni une
+  étiquette de preuve restée entre crochets ;
+- le mode Souder et l'Explorer disent la même chose de chaque pièce que sa fiche (valeur, rôle,
+  « alimentation », adresse de la fiche).
+
+Tests : `tests/tolerances.test.mjs` et `tests/fiches-regles.test.mjs` (sans navigateur),
+`tests/fiches.test.mjs` (dans un navigateur).

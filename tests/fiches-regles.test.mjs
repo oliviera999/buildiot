@@ -158,3 +158,20 @@ test('tolérance « entre parenthèses » : dans une parenthèse, pas seulement 
   assert.ok(!entreParentheses(`R1 vaut 470 Ω (${tol} et autre chose).`, tol), 'la parenthèse se ferme après la tolérance');
   assert.ok(!entreParentheses('R1 est une résistance (sans tolérance).', tol));
 });
+
+test('données de l’Explorer : lues sans dépendre du dossier courant, avec l’adresse de chaque fiche', async () => {
+  const { default: explorer } = await import('../src/_data/explorer.js');
+  const ici = process.cwd();
+  process.chdir(tmpdir());
+  try {
+    const { profils } = explorer();
+    assert.equal(profils.length, 4);
+    const msp1 = profils.find((p) => p.id === 'msp1');
+    assert.equal(msp1.pieces.R24.v, '4,7 kΩ');
+    assert.equal(msp1.pieces.R24.f, '/piece/msp1/R24/');
+    assert.ok(msp1.pieces.D5.x, 'position lue dans les boîtes englobantes');
+    assert.doesNotMatch(msp1.pieces.A1.r, /^Module ESP32-WROOM-32/, 'rôle : première phrase de la fiche, comme dans Souder');
+  } finally {
+    process.chdir(ici);
+  }
+});
