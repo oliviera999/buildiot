@@ -19,7 +19,7 @@ Ce guide sert à toutes les cartes. Chaque profil (msp1, n3pp, ffp5cs 230 V, ffp
 
 **Une règle qui ne se négocie pas.** Les contrôles avant mise sous tension (section 7) ne se sautent pas. Tant qu'une pièce d'alimentation est dans « À reprendre », on ne branche pas la carte (section 8).
 
-**Les étiquettes.** [mesuré] : mesuré sur une vraie pièce. [simulé] : calculé par simulation. [estimé] : ordre de grandeur. [à vérifier] : pas encore contrôlé. [RELIRE OLIV] et [RELIRE POLARITÉ — OPUS] sont des marques de relecture pour l'enseignant : elles disparaîtront du guide imprimé.
+**Les étiquettes.** [mesuré] : mesuré sur une vraie pièce. [simulé] : calculé par simulation. [estimé] : ordre de grandeur. [à vérifier] : pas encore contrôlé. [RELIRE OLIV : marque de relecture pour l'enseignant, retirée du guide] [RELIRE POLARITÉ — OPUS : idem]
 
 :::olu point
 Une case, un geste. Quand tout est coché, tu avances ; quand une pièce manque, tu la notes et tu continues.
@@ -29,7 +29,7 @@ Une case, un geste. Quand tout est coché, tu avances ; quand une pièce manque,
 
 ## 2. Outillage et sécurité de l'atelier
 
-[RELIRE OLIV] Liste de départ, à compléter avec le matériel réel de l'atelier.
+[RELIRE OLIV : liste de départ, à compléter avec le matériel réel de l'atelier]
 
 | Outil | À quoi il sert |
 |---|---|
@@ -80,7 +80,7 @@ Toutes les pièces de cette carte sont « traversantes » : la patte passe dans 
 Six gestes. Le plus important est le troisième : chauffer la patte ET la pastille, pas seulement l'une des deux.
 :::
 
-[IMAGE étape 3 : les six gestes en vignettes]
+[IMAGE section 3 : les six gestes en vignettes]
 
 ## 4. Lire une résistance et un condensateur
 
@@ -113,11 +113,11 @@ Les résistances n'ont pas de sens : tu peux les enfiler dans les deux direction
 Une résistance, trois bagues de valeur, une bague dorée. Si tu hésites, le multimètre tranche.
 :::
 
-[IMAGE étape 4 : résistances et leurs bagues]
+[IMAGE section 4 : résistances et leurs bagues]
 
 ## 5. Les pièces qui ont un sens
 
-[RELIRE POLARITÉ — OPUS] Toute cette section. Les repères de la carte viennent des empreintes du dépôt ; les marques des pièces sont les conventions habituelles. Rien n'est encore vérifié sur les pièces et la carte réelles : chaque ligne marquée [à vérifier] attend une photo d'Oliv.
+[RELIRE POLARITÉ — OPUS : toute cette section] Les repères de la carte viennent des empreintes du dépôt ; les marques des pièces sont les conventions habituelles. Rien n'est encore vérifié sur les pièces et la carte réelles : chaque ligne marquée [à vérifier] attend une photo d'Oliv.
 
 Une pièce « polarisée » ne marche pas à l'envers, et elle peut être abîmée. Pour chaque pièce de cette section, fais trois gestes avant de souder : ☐ repérer la marque sur la carte, ☐ repérer la marque sur la pièce, ☐ enfiler la pièce pour que les deux marques soient du même côté.
 
@@ -162,7 +162,7 @@ La **tension** inscrite sur le corps compte aussi : ne remplace pas un 16 V par 
 
 Quatre pièces différentes ont trois pattes. Deux boîtiers se ressemblent beaucoup.
 
-| Réf. | Pièce | Boitier | Ordre des pattes sur la carte | Profils |
+| Réf. | Pièce | Boîtier | Ordre des pattes sur la carte | Profils |
 |---|---|---|---|---|
 | Q8 | BC337-40 (transistor) | petit, demi-cylindre | C – B – E, sérigraphié sur la carte | les quatre |
 | Q7, Q12 | IRF4905 (MOSFET) | gros, en T avec une languette métal | G – D – S (pattes 1, 2, 3) | les quatre |
@@ -185,17 +185,17 @@ Posée sur ffp5cs seulement (avec R13, 1 kΩ). Une LED a un **+** (anode, patte 
 
 [PHOTO LED5 sur la carte] [PHOTO d'une LED neuve, patte longue et côté plat]
 
-[IMAGE étape 5 : vue de la carte avec les repères D5, D12, D11, C1 à C14, Q7, Q8, Q12, U1, LED5]
+[IMAGE section 5 : vue de la carte avec les repères D5, D12, D11, C1 à C14, Q7, Q8, Q12, U1, LED5]
 
 ## 6. Cavaliers, borniers et supports
 
 **Les cavaliers (JP1 à JP22).** Un cavalier est un petit capuchon noir qui relie deux broches voisines d'une barrette. On soude la barrette sur la carte ; le capuchon se pose à la fin, selon le tableau de ton profil. Une barrette soudée sans capuchon reste normale : « sans cavalier » est une position comme une autre. Les barrettes de trois broches (JP1, JP5 à JP12) ont trois positions : 1-2, 2-3, ou sans cavalier.
 
 - ☐ Je soude une seule broche de la barrette.
-- ☐ Je vérifie que la barrette est droite et bien plaquée. Sinon, je rechauffe cette broche et je redresse.
+- ☐ Je vérifie que la barrette est droite et bien plaquée. Sinon, je réchauffe cette broche et je redresse.
 - ☐ Je soude les autres broches.
 
-**Les borniers à vis (5,08 mm).** Le trou de chaque fil est tourné vers le bord de la carte indiqué par la sérigraphie. [à vérifier sur la carte réelle] Les borniers se soudent comme les autres pièces. Les fils souples reçoivent un embout serti avant d'être visés : un fil nu s'effiloche. Visse sans forcer. [RELIRE OLIV]
+**Les borniers à vis (5,08 mm).** Le trou de chaque fil est tourné vers le bord de la carte indiqué par la sérigraphie. [à vérifier sur la carte réelle] Les borniers se soudent comme les autres pièces. Les fils souples reçoivent un embout serti avant d'être vissés : un fil nu s'effiloche. Visse sans forcer. [RELIRE OLIV]
 
 - ☐ Le trou des fils est tourné vers le bord.
 - ☐ Le bornier est bien plaqué sur la carte.
@@ -207,11 +207,11 @@ Posée sur ffp5cs seulement (avec R13, 1 kΩ). Une LED a un **+** (anode, patte 
 Une barrette est bien soudée quand elle est droite. Soude une broche, regarde, puis fais les autres.
 :::
 
-[IMAGE étape 6 : barrette JP, bornier et supports du DevKit sur la carte]
+[IMAGE section 6 : barrette JP, bornier et supports du DevKit sur la carte]
 
 ## 7. Contrôles avant mise sous tension
 
-**Ces contrôles ne se sautent pas.** Tant que tous ne sont pas cochés, la carte n'est reliée à aucune source et le DevKit n'est pas enfiché. [RELIRE POLARITÉ — OPUS] pour C2, C3, C4 et C7.
+**Ces contrôles ne se sautent pas.** Tant que tous ne sont pas cochés, la carte n'est reliée à aucune source et le DevKit n'est pas enfiché. [RELIRE POLARITÉ — OPUS : pour C2, C3, C4 et C7]
 
 **Dans quel ordre.** C1 à C7 se font carte débranchée, sans DevKit : ils sont tous cochés avant la première mise sous tension. C8 et C9 se font ensuite, carte branchée, sous la surveillance d'un adulte : ce sont les deux seuls contrôles faits carte branchée (C8 sans DevKit, C9 avec le DevKit), dans les conditions décrites plus bas.
 
@@ -247,7 +247,7 @@ Consigne : on ne branche pas la carte tant que les contrôles C1 à C9 ne sont p
 
 [PHOTO à prendre par Oliv : points de test TP1 à TP4 sur la carte avec le multimètre]
 
-[IMAGE étape 7 : points de test TP1 à TP4 et JP22]
+[IMAGE section 7 : points de test TP1 à TP4 et JP22]
 
 ## 8. Pièces d'alimentation et page « À reprendre »
 
@@ -279,4 +279,4 @@ Les autres pièces (capteurs, borniers de signaux, résistances de pont) peuvent
 Une pièce manque ? Note-la ici, continue avec les autres. Tout ce qui reste à poser tient sur cette page.
 :::
 
-[IMAGE étape 8 : page « À reprendre » remplie en exemple]
+[IMAGE section 8 : page « À reprendre » remplie en exemple]

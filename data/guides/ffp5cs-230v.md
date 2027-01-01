@@ -37,7 +37,7 @@ Consigne : la carte reste hors tension tant que tu n'as pas fini les contrôles.
 | Servos | J15, J16, R20, R21, C2 (470 µF) | rien |
 | Six canaux de relais | J39 à J44, JP5 à JP10, R1 à R4, R28, R31, R5 à R8, R29, R32 | rien |
 | Sondes HC-SR04 | J7, J8, J9, R14 à R19, JP13 à JP15 | rien |
-| Autres capteurs | J10, J11, J12, J13, J14, R23, R24, R25, R26, R27, R54, C3, C4, C10 | J21, J22, J25, J28 à J34, R38, R39, R43 à R47, R49 à R53, R58, C13, C6 à C9, D11 |
+| Autres capteurs | J10, J11, J12, J13, J14, R23, R24, R25, R26, R27, R54, C3, C4, C10 | J21, J22, J25, J28 à J34, R38, R39, R43 à R47, R49 à R53, R58, C13, C6 à C9, D11, JP12 |
 | Rail et service | J17, J18, J19, J20, TP1 à TP4, LED5, R13 | rien |
 | Bus 12 V | rien | J26, J36, J37, Q11, D8, D9, R40, C5 |
 
@@ -118,7 +118,7 @@ Coche la case de chaque résistance dans les tableaux. Une résistance qui manqu
 | 100 kΩ (tolérant : 47–220 kΩ [estimé]) | R35 | 1 | Tire la grille de Q7 vers +5V (avec JP1 fermé, le rail reste alimenté) | ☐ | ☐ |
 | 100 kΩ (tolérant : 47–470 kΩ [estimé]) | R57 | 1 | Tient la grille de Q12 (protection contre l'inversion) à la masse | ☐ | ☐ |
 
-Total : 2 + 6 + 1 + 1 + 3 + 1 + 3 + 1 + 2 + 6 + 1 + 1 + 1 + 1 + 1 = 31 résistances. [RELIRE OLIV] pour les rôles.
+Total : 2 + 6 + 1 + 1 + 3 + 1 + 3 + 1 + 2 + 6 + 1 + 1 + 1 + 1 + 1 = 31 résistances. [RELIRE OLIV : pour les rôles]
 
 **Pourquoi ces valeurs ?** La 470 Ω en série de chaque relais compte : avec 470 Ω, le transistor du module relais est saturé au pire cas ; avec 1 kΩ, il ne l'est plus [simulé]. Un module dont l'entrée a 2,2 kΩ ne collerait pas au pire cas : l'essai sur table du module le contrôle. Les 2 kΩ des ponts d'écho ramènent le 5 V de la sonde vers un niveau que le GPIO accepte. [RELIRE OLIV]
 
@@ -186,7 +186,7 @@ Pour chaque condensateur :
 | C4 | 100 nF (tolérant : 47 nF–1 µF [estimé]) | Découplage du 3,3 V du bus I2C | ☐ | ☐ |
 | C10 | 100 nF (tolérant : 100–470 nF [estimé]) | Filtre l'entrée analogique E (la cellule de lumière sur J12) | ☐ | ☐ |
 
-Total : 3 condensateurs. [RELIRE OLIV] pour les rôles. C6 à C9 et C13 ne sont pas posés sur ffp5cs 230 V.
+Total : 3 condensateurs. [RELIRE OLIV : pour les rôles] C6 à C9 et C13 ne sont pas posés sur ffp5cs 230 V.
 
 **Pourquoi 100 nF ?** C'est la valeur habituelle d'un découplage ou d'un filtre sur une entrée analogique. Aucun calcul spécifique n'est noté dans le dépôt. [RELIRE OLIV]
 
@@ -209,7 +209,7 @@ Pour chaque embase :
 - ☐ J'ai coupé la bonne longueur (2 ou 3 broches).
 - ☐ Je l'ai enfichée, la partie longue des broches côté cuivre.
 - ☐ J'ai soudé une seule broche.
-- ☐ J'ai vérifié qu'elle est droite et plaquée. Sinon, je rechauffe cette broche et je la redresse.
+- ☐ J'ai vérifié qu'elle est droite et plaquée. Sinon, je réchauffe cette broche et je la redresse.
 - ☐ J'ai soudé les autres broches.
 
 | Réf. | Broches | Rôle | Posée | Pas encore reçue |
@@ -320,7 +320,7 @@ Pour chaque bornier :
 - ☐ J'ai tourné le trou des fils vers le bord de la carte. [à vérifier sur la carte réelle]
 - ☐ Je l'ai enfiché à fond.
 - ☐ J'ai soudé les deux plots des extrémités.
-- ☐ J'ai vérifié qu'il est plaqué à plat. Sinon, je rechauffe un plot et j'appuie.
+- ☐ J'ai vérifié qu'il est plaqué à plat. Sinon, je réchauffe un plot et j'appuie.
 - ☐ J'ai soudé les plots restants.
 - ☐ J'ai vérifié les soudures.
 
@@ -342,7 +342,7 @@ Pour chaque bornier :
 | J43 | 3 | GND, +5V, S | module relais K5 : AUX1 (option) | ☐ | ☐ |
 | J44 | 3 | GND, +5V, S | module relais K6 : AUX2 (option) | ☐ | ☐ |
 
-Total : 1 + 3 + 2 + 3 + 6 = 15 borniers. Sur la carte, les trois bornes des canaux sont sérigraphiées S / +5V / GND vu du bord haut (bornes 3, 2, 1). [RELIRE OLIV] pour les rôles. J1 est le seul bornier qui touche à l'alimentation.
+Total : 1 + 3 + 2 + 3 + 6 = 15 borniers. Sur la carte, les trois bornes des canaux sont sérigraphiées S / +5V / GND vu du bord haut (bornes 3, 2, 1). [RELIRE OLIV : pour les rôles] J1 est le seul bornier qui touche à l'alimentation.
 
 **Les modules relais.** La carte ne pilote que des modules **actifs à l'état haut** (type KY-019). Un module actif à l'état bas colle quand il devrait être au repos. Avant de brancher un module, fais l'essai sur table de la fiche MODULES_RELAIS §8. [à vérifier : essai sur table pas encore fait]
 
@@ -362,7 +362,7 @@ J2 est la prise du bloc (5,5 × 2,1 mm). C'est la pièce la plus massive de la c
 
 ## Étape 6 : Q7, Q12 et U1 (boîtiers TO-220)
 
-[RELIRE POLARITÉ — OPUS] Toute cette étape. Lis d'abord la section 5.3 du Guide commun.
+[RELIRE POLARITÉ — OPUS : toute cette étape] Lis d'abord la section 5.3 du Guide commun.
 
 Trois pièces de même forme (un petit bloc noir avec une languette métallique) : deux MOSFET IRF4905 (Q7 et Q12) et un régulateur LD1117V33 (U1). Elles se ressemblent. Lis le texte imprimé sur chaque pièce avant de la poser.
 
@@ -383,7 +383,7 @@ Pour chaque pièce :
 
 | Réf. | Pièce à lire sur le boîtier | Ordre des pattes sur la carte (1, 2, 3) | Rôle en une phrase | Posée | Pas encore reçue |
 |---|---|---|---|---|---|
-| Q7 | IRF4905 | G, D, S | Interrupteur du rail capteurs et servos. Avec JP1 fermé sur ffp5cs, il reste fermé en permanence. | ☐ | ☐ |
+| Q7 | IRF4905 | G, D, S | Interrupteur du rail capteurs et servos. Avec JP1 fermé sur ffp5cs, il est contourné : le rail reste alimenté en permanence. | ☐ | ☐ |
 | Q12 | IRF4905 | G, D, S | Protège l'entrée 5 V : si la source est branchée à l'envers, rien ne passe [simulé] | ☐ | ☐ |
 | U1 | LD1117V33 | GND, OUT, IN (ce n'est pas un 78xx) | Régulateur 3,3 V du rail capteurs | ☐ | ☐ |
 
@@ -397,7 +397,7 @@ Q7 et Q12 portent le même texte, mais ils ne se posent pas au même endroit. Re
 
 ## Étape 7 : condensateurs électrolytiques
 
-[RELIRE POLARITÉ — OPUS] Toute cette étape. Lis d'abord la section 5.2 du Guide commun.
+[RELIRE POLARITÉ — OPUS : toute cette étape] Lis d'abord la section 5.2 du Guide commun.
 
 Cinq petits cylindres. Ce sont les pièces les plus hautes de la carte, d'où leur place ici. Un électrolytique a un + et un −.
 
@@ -474,9 +474,9 @@ Les capuchons se posent maintenant, d'après le tableau de l'ouverture.
 | JP5 à JP10, JP16 à JP19, JP21 | aucun cavalier | ☐ j'ai vérifié | — |
 | JP22 | **dépend de la mesure du bloc** : sans cavalier tant que Oliv n'a pas mesuré | ☐ j'ai vérifié | — |
 
-Cinq capuchons au départ. Garde-en deux de rechange. [RELIRE POLARITÉ — OPUS] pour JP1 et JP22.
+Cinq capuchons au départ. Gardes-en deux de rechange. [RELIRE POLARITÉ — OPUS : pour JP1 et JP22]
 
-- ☐ J'ai vérifié chaque cavalier avec la section 5 du Guide commun et le tableau de l'ouverture.
+- ☐ J'ai vérifié chaque cavalier avec le contrôle C5 du Guide commun et le tableau de l'ouverture.
 - ☐ JP22 reste sans cavalier tant que la tension du bloc n'est pas mesurée.
 - ☐ JP5 à JP10 restent sans cavalier : un cavalier ici force un relais, donc une pompe, une lumière ou un chauffage.
 
@@ -491,7 +491,7 @@ Six trous M3 aux coins et sur les bords. Chaque trou reçoit une vis M3 et une e
 
 ## Contrôles avant mise sous tension, version ffp5cs 230 V
 
-Les contrôles C1 à C9 sont décrits dans la section 7 du Guide commun. Fais-les dans l'ordre. Voici ce qui change pour ffp5cs 230 V. [RELIRE POLARITÉ — OPUS] pour C2, C3, C4, C5 et C7.
+Les contrôles C1 à C9 sont décrits dans la section 7 du Guide commun. Fais-les dans l'ordre. Voici ce qui change pour ffp5cs 230 V. [RELIRE POLARITÉ — OPUS : pour C2, C3, C4, C5 et C7]
 
 :::olu grave
 Consigne : la carte reste débranchée tant que C1 à C9 ne sont pas cochés et que la page « À reprendre » ne contient aucune pièce qui touche à l'alimentation. Aucun module relais n'est branché pendant les contrôles. Dans l'ordre : C1 à C7 carte débranchée, puis C8 et C9 carte branchée, sous la surveillance d'un adulte.
@@ -503,7 +503,7 @@ Consigne : la carte reste débranchée tant que C1 à C9 ne sont pas cochés et 
 | C3. Sens des électrolytiques | C1, C2, C11, C12, C14 (cinq condensateurs). C5 n'est pas posé. |
 | C4. Pièces à trois pattes | Q7 et Q12 portent « IRF4905 » ; U1 porte « LD1117 » ; Q8 porte « BC337 ». Q11 n'est pas posé. |
 | C5. Cavaliers | JP1, JP13, JP14, JP15, JP20 fermés ; JP5 à JP10, JP16 à JP19, JP21 sans cavalier ; JP22 selon la mesure du bloc. |
-| C7. La source | Le bloc donne 5 V sur sa fiche, mesuré au multimètre, hors de la carte, avant d'être branché sur J2 ou J1. Lis l'étiquette : un bloc 12 V a la même fiche. Une seule source. [RELIRE OLIV] [à vérifier avec ton bloc réel] |
+| C7. Polarité et tension | Le bloc donne 5 V sur sa fiche, mesuré au multimètre, hors de la carte, avant d'être branché sur J2 ou J1. Lis l'étiquette : un bloc 12 V a la même fiche. Une seule source. [RELIRE OLIV] [à vérifier avec ton bloc réel] |
 | C8. Sans DevKit | TP2 (+5V) est légèrement en dessous de la tension du bloc. JP1 étant fermé, TP3 (+3V3_SW) est alimenté par U1 : il doit lire environ 3,3 V. [à vérifier : non simulé pour ffp5cs] |
 | C9. Avec le DevKit | Avec une source à 5,2 V et JP22 sans cavalier : TP2 ≈ 5,1 V et TP4 ≈ 3,30 V [simulé]. USB branché en même temps : permis seulement si JP22 est sans cavalier. |
 
@@ -561,5 +561,8 @@ Tout ce qui reste est sur cette page. Une ligne à la fois : quand elle est pos�
 | Vis et entretoises M3 (H1 à H4, H6, H7) | 8 | non | ☐ | ☐ |
 
 La liste des pièces qui touchent à l'alimentation est celle du Guide commun, section 8, validée par Oliv le 07/12/2026. J2 s'y ajoute : c'est la prise du bloc.
+
+- ☐ Une ligne **oui** reste non posée : je ne branche pas.
+- ☐ Toutes les lignes **oui** sont posées : je passe aux contrôles C1 à C9.
 
 ![À reprendre : emplacements restés vides, repérés en pointillé](etape-1-a-reprendre.png)
