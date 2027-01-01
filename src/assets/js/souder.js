@@ -189,6 +189,10 @@ document.addEventListener('alpine:init', () => {
       }
       return out.join(', ');
     },
+    // Références rangées par lettre puis par numéro (D8, D9, R1, R2, R10), prêtes pour plage().
+    trier(refs) {
+      return [...refs].sort((a, b) => a.localeCompare(b, 'fr', { numeric: true }));
+    },
     pointsDe(refs) {
       return this.d.points.filter((p) => p.statut !== 'decide' && p.refs.some((r) => refs.includes(r)));
     },

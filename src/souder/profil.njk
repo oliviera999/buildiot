@@ -12,9 +12,10 @@ mode: souder
 souder: true
 ---
 <script type="application/json" id="donnees-souder">{{ p.souder | json | safe }}</script>
+{# Hors du bloc x-cloak (masqué tant qu'Alpine n'a pas démarré) : sans JavaScript, ce message doit se voir. #}
+<noscript><p class="carnet">Le mode Souder a besoin de JavaScript. Le <a href="/guide/{{ p.id }}/">guide complet</a> et son <a href="/pdf/guide-{{ p.id }}.pdf">PDF</a> marchent sans.</p></noscript>
 <div x-data="souder" x-cloak class="souder">
 
-  <noscript><p class="carnet">Le mode Souder a besoin de JavaScript. Le <a href="/guide/{{ p.id }}/">guide complet</a> et son <a href="/pdf/guide-{{ p.id }}.pdf">PDF</a> marchent sans.</p></noscript>
   <p class="alerte-stockage" x-show="!stockageOk">Ce navigateur ne garde rien (navigation privée ?) : l'avancement sera perdu en fermant la page.</p>
 
   <!-- ===== Choix de la carte ===== -->
@@ -133,6 +134,11 @@ souder: true
             <img :src="`/img/${d.id}/${(e.image || '').replace('.png', '')}-800.webp`" :alt="`Étape ${e.n} : pièces de l'étape en couleur, le reste de la carte en gris`" width="800" height="309" loading="lazy">
             <span class="photo-legende" aria-hidden="true" x-text="`Étape ${e.n} : pièces de l'étape en couleur, le reste de la carte en gris`"></span>
           </a>
+          {# Les emplacements en gris ne sont pas dans la liste : vides sur ce profil (e.vides, quand les données le donnent) ou posés à une autre étape. #}
+          <p class="image-gris" x-show="e.image">
+            <template x-if="e.vides && e.vides.length"><span><b>En gris sur l'image et pas dans la liste ?</b> Ces emplacements restent vides sur {{ p.nom }} : <b class="image-vides" x-text="plage(trier(e.vides))"></b>. Les autres pièces grises se posent à une autre étape.</span></template>
+            <template x-if="!(e.vides && e.vides.length)"><span>Les pièces en gris sur l'image ne se posent pas à cette étape.</span></template>
+          </p>
         </div>
       </template>
 

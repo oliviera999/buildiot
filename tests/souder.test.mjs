@@ -314,6 +314,52 @@ test('stockage indisponible dès l’ouverture : bandeau affiché, la page march
   assert.match(await barre(p), /^1\/86/);
 });
 
+// ---------- pièces en gris sur l'image d'étape ----------
+// Sert à la page des données de Souder modifiées (même méthode que tests/habillage.test.mjs).
+async function donneesModifiees(p, profil, modifier) {
+  await p.route(new RegExp(`/souder/${profil}/(\\?.*)?$`), async (route) => {
+    const rep = await route.fetch();
+    const html = (await rep.text()).replace(/(<script type="application\/json" id="donnees-souder">)([\s\S]*?)(<\/script>)/, (_, a, json, c) => {
+      const d = JSON.parse(json);
+      modifier(d);
+      return a + JSON.stringify(d).replace(/</g, '\\u003c') + c;
+    });
+    await route.fulfill({ response: rep, body: html });
+  });
+}
+
+test('sous l’image d’étape : les emplacements gris laissés vides sur le profil sont nommés (champ « vides »)', async (t) => {
+  const p = await page(t);
+  await donneesModifiees(p, 'msp1', (d) => {
+    for (const e of d.etapes) delete e.vides;
+    d.etapes[0].vides = ['R3', 'D9', 'R1', 'R2', 'D8', 'R10', 'R4'];
+    d.etapes[1].vides = [];
+  });
+  await semer(p, { [cle('msp1', 7)]: etatCarte('msp1', 7) });
+  await p.goto(`${base}/souder/msp1/?carte=7`);
+  const note = p.locator('.image-gris:visible');
+  await note.waitFor();
+  assert.equal((await note.innerText()).replace(/\s+/g, ' ').trim(), 'En gris sur l\'image et pas dans la liste ? Ces emplacements restent vides sur msp1 : D8, D9, R1 à R4, R10. Les autres pièces grises se posent à une autre étape.');
+  // placée juste sous l'image de l'étape
+  const [image, texte] = [await p.locator('.image-etape:visible').boundingBox(), await note.boundingBox()];
+  assert.ok(texte.y >= image.y + image.height && texte.y - (image.y + image.height) < 40, 'juste sous l’image');
+  // étape sans emplacement vide (liste vide ou champ absent) : la phrase générale seule
+  for (const n of [2, 3]) {
+    await p.locator('.etapes-puces .puce', { hasText: new RegExp(`^${n}$`) }).click();
+    assert.equal((await note.innerText()).trim(), 'Les pièces en gris sur l\'image ne se posent pas à cette étape.');
+  }
+});
+
+// ---------- sans JavaScript (TRA-01) ----------
+test('sans JavaScript : le message et les liens vers le guide et son PDF sont visibles', async (t) => {
+  const p = await page(t, { javaScriptEnabled: false });
+  await p.goto(`${base}/souder/msp1/?carte=7`);
+  // (les sélecteurs de texte de Playwright ne regardent pas dans <noscript> : on lit le texte affiché)
+  assert.match(await p.locator('main').innerText(), /Le mode Souder a besoin de JavaScript/, 'message affiché');
+  assert.equal(await p.locator('main a[href="/guide/msp1/"]').isVisible(), true);
+  assert.equal(await p.locator('main a[href="/pdf/guide-msp1.pdf"]').isVisible(), true);
+});
+
 // ---------- état incomplet ou abîmé (SOU-06) ----------
 for (const [nom, abime] of [
   ['posees: null', { posees: null }],
