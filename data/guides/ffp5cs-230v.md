@@ -383,7 +383,7 @@ Pour chaque pièce :
 
 | Réf. | Pièce à lire sur le boîtier | Ordre des pattes sur la carte (1, 2, 3) | Rôle en une phrase | Posée | Pas encore reçue |
 |---|---|---|---|---|---|
-| Q7 | IRF4905 | G, D, S | Interrupteur du rail capteurs et servos. Avec JP1 fermé sur ffp5cs, il reste fermé en permanence. | ☐ | ☐ |
+| Q7 | IRF4905 | G, D, S | Interrupteur du rail capteurs et servos. Avec JP1 fermé sur ffp5cs, il est contourné : le rail reste alimenté en permanence. | ☐ | ☐ |
 | Q12 | IRF4905 | G, D, S | Protège l'entrée 5 V : si la source est branchée à l'envers, rien ne passe [simulé] | ☐ | ☐ |
 | U1 | LD1117V33 | GND, OUT, IN (ce n'est pas un 78xx) | Régulateur 3,3 V du rail capteurs | ☐ | ☐ |
 
