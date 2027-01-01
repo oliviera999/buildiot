@@ -80,7 +80,7 @@ Toutes les pièces de cette carte sont « traversantes » : la patte passe dans 
 Six gestes. Le plus important est le troisième : chauffer la patte ET la pastille, pas seulement l'une des deux.
 :::
 
-[IMAGE étape 3 : les six gestes en vignettes]
+[IMAGE section 3 : les six gestes en vignettes]
 
 ## 4. Lire une résistance et un condensateur
 
@@ -113,7 +113,7 @@ Les résistances n'ont pas de sens : tu peux les enfiler dans les deux direction
 Une résistance, trois bagues de valeur, une bague dorée. Si tu hésites, le multimètre tranche.
 :::
 
-[IMAGE étape 4 : résistances et leurs bagues]
+[IMAGE section 4 : résistances et leurs bagues]
 
 ## 5. Les pièces qui ont un sens
 
@@ -185,7 +185,7 @@ Posée sur ffp5cs seulement (avec R13, 1 kΩ). Une LED a un **+** (anode, patte 
 
 [PHOTO LED5 sur la carte] [PHOTO d'une LED neuve, patte longue et côté plat]
 
-[IMAGE étape 5 : vue de la carte avec les repères D5, D12, D11, C1 à C14, Q7, Q8, Q12, U1, LED5]
+[IMAGE section 5 : vue de la carte avec les repères D5, D12, D11, C1 à C14, Q7, Q8, Q12, U1, LED5]
 
 ## 6. Cavaliers, borniers et supports
 
@@ -207,7 +207,7 @@ Posée sur ffp5cs seulement (avec R13, 1 kΩ). Une LED a un **+** (anode, patte 
 Une barrette est bien soudée quand elle est droite. Soude une broche, regarde, puis fais les autres.
 :::
 
-[IMAGE étape 6 : barrette JP, bornier et supports du DevKit sur la carte]
+[IMAGE section 6 : barrette JP, bornier et supports du DevKit sur la carte]
 
 ## 7. Contrôles avant mise sous tension
 
@@ -247,7 +247,7 @@ Consigne : on ne branche pas la carte tant que les contrôles C1 à C9 ne sont p
 
 [PHOTO à prendre par Oliv : points de test TP1 à TP4 sur la carte avec le multimètre]
 
-[IMAGE étape 7 : points de test TP1 à TP4 et JP22]
+[IMAGE section 7 : points de test TP1 à TP4 et JP22]
 
 ## 8. Pièces d'alimentation et page « À reprendre »
 
@@ -279,4 +279,4 @@ Les autres pièces (capteurs, borniers de signaux, résistances de pont) peuvent
 Une pièce manque ? Note-la ici, continue avec les autres. Tout ce qui reste à poser tient sur cette page.
 :::
 
-[IMAGE étape 8 : page « À reprendre » remplie en exemple]
+[IMAGE section 8 : page « À reprendre » remplie en exemple]
