@@ -6,14 +6,35 @@ celles de la fusion (heure UTC). Chaque fusion publie le site.
 Pour ajouter une entrée : le numéro de la PR, la date de fusion, son titre, puis deux ou trois
 lignes sur ce qu'elle change pour qui se sert du site ou du dépôt.
 
-## À venir
+## n° … — Suite de l'audit : Explorer, comptes et synchronisation, import, documentation (date de fusion à écrire)
 
-Deux lots de l'audit de décembre 2026 sont en cours et arriveront dans une PR suivante :
+_Numéro et date à remplir à la fusion. Suite de la n° 18 ; les tests passent de 269 à 321._
 
-- **Explorer** : corrections de la vue 3D relevées par l'audit (trouvailles EXP-01 à EXP-20 de
-  [`docs/rapports/audit-2026-12.md`](docs/rapports/audit-2026-12.md)).
-- **Comptes et synchronisation** : la règle « le plus récent gagne » peut effacer un avancement ;
-  elle doit être remplacée par une fusion des états (trouvailles CPT-01 à CPT-18).
+- **Comptes et synchronisation.** La règle « le plus récent gagne » pouvait effacer l'avancement
+  du serveur dès qu'un appareil en retard faisait un geste. Elle est remplacée par une **fusion à
+  trois états** (`Avancement.fusionner`) : ce qui a été fait sur un autre appareil s'ajoute, un
+  « Annuler » se propage, une horloge en retard ne fait plus perdre un geste. Une panne passagère
+  de ForêtMap ne déconnecte plus ; une vraie fin de session est dite ; un envoi raté est retenté
+  (5 s, 15 s, puis chaque minute) et signalé à l'élève. La clé `buildiot:v1:<profil>:<carte>`, la
+  forme de l'état et l'API de ForêtMap ne changent pas. La vue enseignant calcule avec la même règle
+  que Souder (`Avancement.bilan`), gagne un bouton « Réessayer » et n'est plus proposée aux moteurs
+  de recherche. La porte de test `window.__buildiotApi` n'existe plus sur le site publié.
+- **Explorer.** Les étiquettes posées sur la carte 3D se touchent et se cliquent, et disent
+  l'essentiel (« C1 · 1000 µF / 16 V · étape 7 ») ; une pièce fine ou creuse se touche dans toute
+  son emprise ; la carte entière tient dans le cadre sur téléphone. Le panneau d'une pièce mène à sa
+  fiche et, pour un cavalier, à sa ligne sur le plan des cavaliers ; nouveau filtre « Cavaliers » ;
+  une fiche mène à sa pièce sur la carte (`?ref=R24`). Sans 3D ou sans JavaScript, la liste reste
+  utilisable. L'adresse du modèle 3D porte le début de son empreinte (`?v=…`).
+- **Import de la carte.** `scripts/importer-n3u.mjs` prépare tout dans un dossier d'attente et
+  l'échange d'un coup ; il refuse une option inconnue et un clone modifié ; il lit la liste des
+  profils dans `data/profils.yml`. Essayé contre `n3_firmwires` : données identiques.
+- **Tests et contrôles.** Un seul serveur local pour les tests dans le navigateur
+  (`tests/_outils.mjs`), avec la politique de sécurité du site publié ; outils communs pour les
+  contrôles ; `scripts/pdf.py` lit la liste des guides dans le site construit.
+- **Documentation.** `README.md` et `ETAT.md` refaits ; nouveaux `CHANGELOG.md`, `CLAUDE.md`,
+  `AGENTS.md`, `docs/architecture.md`, `docs/contribuer.md`, `docs/rapports/audit-2026-12.md` ;
+  documents du chantier parallèle rangés dans `docs/archives/` ; bandeau « rapport figé » en tête
+  des rapports de chantier ; champs de `data/a-trancher.yml` décrits en tête du fichier.
 
 ## n° 18 — Audit du site : corrections, vues des cavaliers, contrôle de sécurité figé (01/01/2027)
 

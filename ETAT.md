@@ -8,27 +8,30 @@ le compte rendu de l'audit dans [`docs/rapports/audit-2026-12.md`](docs/rapports
 
 ## Où on en est
 
-- Les PR n° 1 à 18 sont **toutes fusionnées**. Aucune PR n'est ouverte.
-- La n° 18 (01/01/2027) est l'audit du site : corrections, vues des cavaliers, contrôle de sécurité
-  figé. Deux lots de cet audit ne sont pas encore fusionnés : les corrections de l'**Explorer** et
-  celles des **comptes et de la synchronisation**. Ils arrivent dans une PR suivante.
-- `main` est publié : le 01/01/2027, `https://buildiot.olution.info/version.txt` rendait le commit de
-  fusion de la n° 18 (`89122f4`), cinq minutes après la fusion.
-- La suite de vérification est verte sur `main` : build, cinq PDF, `verifier` (0 erreur,
-  1 avertissement), 269 tests sur 269.
+- Les PR n° 1 à 18 sont **toutes fusionnées**. La n° 18 (01/01/2027) est la première partie de
+  l'audit du site : corrections, vues des cavaliers, contrôle de sécurité figé.
+- **La PR suivante** (celle qui apporte ce document) porte la suite de l'audit : corrections de
+  l'Explorer, comptes et synchronisation refaits (fusion des états au lieu de « le plus récent
+  gagne »), import de la carte durci, serveur commun des tests, documentation refaite. Détail :
+  [`CHANGELOG.md`](CHANGELOG.md).
+- Ce qui est **en ligne** : le 01/01/2027, `https://buildiot.olution.info/version.txt` rendait le
+  commit de fusion de la n° 18 (`89122f4`), cinq minutes après la fusion. La suite de l'audit sera
+  en ligne à la fusion de la PR suivante.
+- La suite de vérification est verte sur la branche de cette PR : build, cinq PDF, `verifier`
+  (0 erreur, 1 avertissement), 321 tests sur 321.
 
 ## Chiffres (01/01/2027)
 
-Mesurés sur `main` (`89122f4`). Pour les refaire : la commande de la colonne de droite, après
-`npm run build && npm run pdf`.
+Mesurés sur la branche de la PR qui suit la n° 18. Pour les refaire : la commande de la colonne de
+droite, après `npm run build && npm run pdf`.
 
 | Quoi | Valeur | Comment le refaire |
 |---|---|---|
-| Tests | 269, tous verts, dans 16 fichiers (10 avec navigateur, 6 sans) | `npm test` (dernières lignes) |
+| Tests | 321, tous verts, dans 17 fichiers (10 avec navigateur, 7 sans) ; près de 5 minutes | `npm test` (dernières lignes) |
 | Contrôles | 0 erreur, 1 avertissement : le point `liste-pieces-alim` n'a pas de référence, donc ne s'affiche nulle part | `npm run verifier` (dernière ligne) |
 | Pages du site | 405 pages HTML | `find _site -name '*.html' \| wc -l` |
 | Fiches pièces | 374 (msp1 86, n3pp 78, ffp5cs 230 V 96, ffp5cs 12 V 114), pour 231 textes | `npm run verifier` (ligne « fiches »), `npm run chrono` (colonne « pieces ») |
-| Glossaire | 232 termes, 13 rubriques ; 177 termes ont des formes à lier, 167 produisent au moins un lien ; 20 290 liens posés | `npm run verifier` (lignes « glossaire ») |
+| Glossaire | 232 termes, 13 rubriques ; 177 termes ont des formes à lier, 167 produisent au moins un lien ; 20 457 liens posés | `npm run verifier` (lignes « glossaire ») |
 | PDF | commun 13 pages, msp1 25, n3pp 24, ffp5cs 230 V 24, ffp5cs 12 V 25 ; 0,7 Mo pour le commun, 3,3 à 3,4 Mo pour les autres (plafond annoncé : 4 Mo) | `npm run pdf`, `npm run verifier` (ligne « publication ») |
 | Appuis du mode Souder | pour poser : msp1 41, n3pp 41, ffp5cs 230 V 43, ffp5cs 12 V 55 ; au total, contrôles compris : 71, 72, 74, 86 ; 28 cases de contrôle par profil | `npm run chrono` |
 | Cavaliers | embases et capuchons : msp1 12 et 7, n3pp 13 et 4, ffp5cs 230 V 17 et 5, ffp5cs 12 V 18 et 6 | `npm run verifier` (lignes « cavaliers ») |
@@ -162,7 +165,8 @@ est celui de la trouvaille dans l'audit : le détail est dans
   référence.
 - **A16. Affichage dans un cadre et HTTPS forcé.** (SOC-20) `deploy/.htaccess` interdit d'afficher le site dans
   un cadre (donc dans une page Moodle) : voulu ? Et il n'envoie pas l'en-tête `Strict-Transport-Security`
-  (réglage lié à l'hébergement).
+  (réglage lié à l'hébergement). Enfin, l'audit a montré que `blob:` ne sert à rien aujourd'hui dans
+  la politique de sécurité (EXP-20) : le retirer resserrerait la règle, sans effet visible.
 
 ### B. Pièces et valeurs
 
@@ -237,9 +241,14 @@ est celui de la trouvaille dans l'audit : le détail est dans
 - **C9. Définitions de l'interface.** Les entrées du glossaire sur le mode Souder (lots, verrou,
   « Pas encore reçue ») ont été écrites d'après les guides : à relire sur l'écran réel.
 - **C10. Olu et les textes de Souder.** Valider la pose « montre », les quatre phrases des petites
-  bulles (`src/assets/js/souder.js`, `BULLES`) et les textes ajoutés par l'audit : message du numéro
-  de carte vide, bandeau du stockage, « Remettre à poser », ligne « En gris sur l'image et pas dans
-  la liste ? ».
+  bulles (`src/assets/js/souder.js`, `BULLES`) et les textes ajoutés par l'audit. Dans Souder : message du
+  numéro de carte vide, bandeau du stockage, « Remettre à poser », ligne « En gris sur l'image et
+  pas dans la liste ? ». Pour la connexion : « Ta connexion ForêtMap est terminée : reconnecte-toi
+  pour envoyer ton avancement. », « Pas de réponse de ForêtMap : ton avancement reste ici et partira
+  dès que possible. », les infobulles du témoin de synchronisation, le bouton « Réessayer » et le
+  filtre « Profil » / « Tous » de la vue enseignant. Deux propositions ne sont pas appliquées :
+  remplacer « L'heure est réglée : note ta prochaine étape… » par « … pose la pièce suivante… », et
+  dire « Carte mise à jour depuis un autre appareil. » quand un état arrive d'ailleurs.
 - **C11. Diffusion.** Licence du dépôt ; droits d'usage d'Olu et des photos avant toute diffusion
   hors du lycée ; audience de l'application Google utilisée pour la connexion.
 
@@ -281,6 +290,24 @@ est celui de la trouvaille dans l'audit : le détail est dans
 - **D12. Images non affichées.** Les images « polarité » (étapes 1, 4, 6, 7), « à reprendre » des
   étapes 2 à 8 et `carte-terminee` sont dans le dépôt mais sur aucune page. À montrer ou à ignorer.
 - **D13. Vue enseignant.** Pas de remise à zéro d'une carte depuis cette page. À ajouter ?
+- **D14. Synchronisation : deux écritures presque en même temps** (CPT-01). Depuis la fusion des
+  états, un appareil en retard n'efface plus ce qu'un autre a envoyé. Il reste une fenêtre de
+  quelques dixièmes de seconde, entre la lecture et l'écriture : si deux appareils écrivent dans
+  cette fenêtre, le dernier écrit gagne. La fermer demande un changement **côté ForêtMap** : refuser
+  une écriture quand l'état a changé depuis la lecture. Faut-il le demander ?
+- **D15. Synchronisation : autres limites à connaître.** Un appareil qui n'a jamais vu la carte
+  réunit son état et celui du serveur : une pièce retirée ailleurs peut y revenir. Seule la carte
+  ouverte se synchronise. Un geste fait moins de 2 secondes avant de quitter le site part à la
+  visite suivante. Un appareil dont l'heure avance de plus de 2 minutes reste refusé par ForêtMap.
+  À accepter ainsi ?
+- **D16. Bloc de connexion sur téléphone** (CPT-06). Quand il apparaît, la page descend de 56 px.
+  Le placer ailleurs (voir D2) ?
+- **D17. Explorer, choix de présentation.** Sur téléphone, la fiche de la pièce touchée reste sous
+  la carte : l'étiquette dit maintenant l'essentiel (« C1 · 1000 µF / 16 V · étape 7 »), un bandeau
+  résumé sous la carte n'est pas fait (EXP-03). Avec un filtre, les étiquettes se recouvrent
+  (EXP-05). La molette zoome la carte au lieu de faire défiler la page (EXP-12). Le signe « ∩ » et
+  le violet choisis pour les cavaliers. Une zone de toucher élargie autour des petites pièces n'est
+  pas faite.
 
 ## À signaler à `n3_firmwires` (puis réimport ici)
 
@@ -331,23 +358,18 @@ identiques à ceux importés (vérifié le 01/01/2027, commit `079c145`). `gsv.p
 
 ## Reste ouvert (travail à faire, sans décision d'Oliv)
 
-- **Deux lots de l'audit en cours**, pour la PR suivante : corrections de l'Explorer (étiquettes de
-  la vue 3D, panneau sur téléphone, lien vers la fiche et vers le plan des cavaliers) ; comptes et
-  synchronisation (la règle « le plus récent gagne » peut effacer un avancement : fusion des états).
-- Les étiquettes de preuve restent écrites entre crochets (« [estimé] ») dans Souder, l'Explorer,
-  Composants et la vue enseignant ; elles sont en pastille dans les guides et les fiches.
-- La liste des profils est encore écrite en dur dans `scripts/importer-n3u.mjs`, `scripts/pdf.py`,
-  `scripts/controles/habillage.mjs` et dans plusieurs tests (voir « ajouter un profil » dans
-  [`docs/contribuer.md`](docs/contribuer.md)).
-- Tests : le petit serveur de test est recopié dans dix fichiers ; la politique de sécurité du
-  contenu (CSP) n'est appliquée que dans quatre (`cavaliers`, `composants`, `explorer`,
-  `publication`).
-- `scripts/importer-n3u.mjs` : quelques fragilités relevées par l'audit (EXP-06), non traitées.
-- Impression depuis le navigateur des pages Souder, Glossaire et Explorer : filtres et barres
-  encore visibles.
-- `/compte/cartes/` n'a pas de balise `noindex` (lot des comptes).
+- Les étiquettes de preuve restent écrites entre crochets (« [estimé] ») dans Souder, Composants et
+  la vue enseignant ; elles sont en pastille dans les guides, les fiches et le panneau de l'Explorer.
+- Impression depuis le navigateur des pages Souder et Glossaire : filtres et barres encore visibles
+  (relevé par le lot « habillage », non revérifié depuis).
+- Ajouter un profil demande encore de toucher plusieurs fichiers à la main, dont les tests qui
+  citent les profils par leur nom (voir [`docs/contribuer.md`](docs/contribuer.md)).
+- `tests/comptes.test.mjs` garde son propre serveur de test (il sert aussi le site sous l'adresse
+  publiée) ; les neuf autres fichiers de tests dans le navigateur passent par `tests/_outils.mjs`.
 - Contrôles d'accessibilité automatiques (axe, Lighthouse) : derniers résultats du 09/12/2026,
   avant Composants, le glossaire et les cavaliers. À refaire.
+- Rien n'a été essayé sur un vrai téléphone, sous Safari ou Firefox, avec un lecteur d'écran, ni
+  contre le vrai ForêtMap : voir [`docs/rapports/audit-2026-12.md`](docs/rapports/audit-2026-12.md).
 
 ## Laissé de côté
 
@@ -371,5 +393,5 @@ identiques à ceux importés (vérifié le 01/01/2027, commit `079c145`). `gsv.p
 | J4 Comptes (ForêtMap) | ✅ PR n° 8, fusionnée le 09/12/2026 ; côté ForêtMap : à confirmer par Oliv |
 | Tolérances, Composants, alternatives, glossaire | ✅ PR n° 9 à 16, fusionnées le 10/12/2026 |
 | Message « régler l'heure » | ✅ PR n° 17, fusionnée le 27/12/2026 |
-| Audit de décembre 2026 | ✅ PR n° 18, fusionnée le 01/01/2027 ; deux lots en cours (Explorer, comptes) |
+| Audit de décembre 2026 | ✅ première partie : PR n° 18, fusionnée le 01/01/2027 ; suite (Explorer, comptes, import, documentation) : PR suivante |
 | J5 Recette et ouverture | après les essais à l'établi, sur un vrai téléphone et sur une vraie carte |

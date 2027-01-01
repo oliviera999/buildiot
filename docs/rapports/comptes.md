@@ -3,8 +3,10 @@
 > l'orchestrateur » décrivent l'état de ce jour-là. Ce qui restait ouvert est repris dans
 > [`ETAT.md`](../../ETAT.md) (mise à jour du 01/01/2027). Le site d'aujourd'hui est décrit dans
 > [`docs/architecture.md`](../architecture.md), la suite de l'histoire dans
-> [`CHANGELOG.md`](../../CHANGELOG.md). La synchronisation est en cours de révision (audit de décembre 2026, PR
-> suivante).
+> [`CHANGELOG.md`](../../CHANGELOG.md). **La décision n° 1 de ce rapport (« le plus récent gagne ») n'est plus
+> en vigueur** : l'audit de décembre 2026 l'a remplacée par une fusion à trois états, parce qu'elle pouvait
+> effacer l'avancement du serveur. Le protocole actuel est décrit dans `docs/architecture.md` et en tête de
+> `src/assets/js/avancement.js`.
 
 # Rapport du chantier C — Comptes via ForêtMap et avancement par carte (J4)
 
