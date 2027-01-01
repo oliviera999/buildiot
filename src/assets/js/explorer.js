@@ -227,38 +227,49 @@ function demarrer(racine) {
 
   // ---------- Étiquettes sur la carte : ± ou ⚡ avec le mot, pas seulement une couleur ----------
   function creerEtiquettes() {
-    const posees = new Map();
-    const ajouter = (ref, classe, html) => {
-      const x = d.pieces[ref].x;
-      if (!x) return;
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = `ex-etiquette ${classe}`;
-      b.slot = `hotspot-${ref}`;
-      b.dataset.position = `${x[0]}m ${d.pieces[ref].h + 0.002}m ${x[2]}m`;
-      b.dataset.normal = '0m 1m 0m';
-      b.innerHTML = html;
-      b.setAttribute('aria-label', `${ref} : voir la pièce`);
-      b.addEventListener('click', () => choisir(ref));
-      mv.appendChild(b);
-      posees.set(ref, b);
+    const posees = new Map(); // référence → { b : le bouton, cle : ce qu'il affiche }
+    /** Pose l'étiquette d'une pièce, ou change celle qui y est déjà (le bouton reste : le focus clavier aussi). */
+    const poser = (ref, [classe, html, nom]) => {
+      let e = posees.get(ref);
+      if (!e) {
+        const x = d.pieces[ref].x;
+        if (!x) return;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.slot = `hotspot-${ref}`;
+        b.dataset.position = `${x[0]}m ${d.pieces[ref].h + 0.002}m ${x[2]}m`;
+        b.dataset.normal = '0m 1m 0m';
+        b.addEventListener('click', () => choisir(ref));
+        mv.appendChild(b);
+        posees.set(ref, (e = { b, cle: '' }));
+      }
+      if (e.cle === classe + html) return;
+      e.cle = classe + html;
+      e.b.className = `ex-etiquette ${classe}`;
+      e.b.innerHTML = html;
+      e.b.setAttribute('aria-label', nom);
     };
     return {
       maj() {
         const voulues = new Map();
         for (const r of toutes) {
           const x = d.pieces[r];
-          if (r === etat.choisie) voulues.set(r, ['choisie', `<b>${echapper(r)}</b>`]);
+          // La pièce choisie dit l'essentiel sur la carte : sur téléphone, sa fiche est plus bas dans la page.
+          if (r === etat.choisie) voulues.set(r, ['choisie', `<b>${echapper(r)}</b> · ${echapper(x.v)} · étape ${x.e}`, `${r}, ${x.v}, étape ${x.e}. Pièce choisie : appuie pour ne plus la montrer.`]);
           else if (filtresActifs() && dansPortee(r) && marquee(r)) {
             const alim = etat.filtres.a && x.a;
-            voulues.set(r, [alim ? 'alim' : 'pol', alim ? `<b aria-hidden="true">⚡</b> alim · ${echapper(r)}` : `<b aria-hidden="true">±</b> sens · ${echapper(r)}`]);
+            voulues.set(r, [alim ? 'alim' : 'pol', alim ? `<b aria-hidden="true">⚡</b> alim · ${echapper(r)}` : `<b aria-hidden="true">±</b> sens · ${echapper(r)}`, `${r} : voir la pièce`]);
           }
         }
-        for (const [r, b] of posees) {
-          const v = voulues.get(r);
-          if (!v || b.className !== `ex-etiquette ${v[0]}` || b.innerHTML !== v[1]) { b.remove(); posees.delete(r); }
+        for (const [r, e] of posees) {
+          if (voulues.has(r)) continue;
+          // L'étiquette qui a le focus s'en va (pièce lâchée au clavier) : le focus passe à la carte 3D
+          // (zone de saisie interne de model-viewer 4.4.0) au lieu de retomber en haut de la page.
+          if (e.b === document.activeElement) mv.shadowRoot?.querySelector('.userInput')?.focus({ preventScroll: true });
+          e.b.remove();
+          posees.delete(r);
         }
-        for (const [r, v] of voulues) if (!posees.has(r)) ajouter(r, v[0], v[1]);
+        for (const [r, v] of voulues) poser(r, v);
       },
     };
   }

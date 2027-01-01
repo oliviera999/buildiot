@@ -302,3 +302,80 @@ test('titres d\'étape entiers dans les puces, au téléphone comme sur grand é
     }
   }
 });
+
+// ---------- Étiquettes posées sur la carte 3D ----------
+
+/** Étiquettes visibles dans le cadre et que rien ne recouvre en leur centre. */
+const etiquettesLibres = (p, selecteur) => p.evaluate((sel) => {
+  const v = document.querySelector('#ex-viewer').getBoundingClientRect();
+  return [...document.querySelectorAll(sel)].map((e) => {
+    const r = e.getBoundingClientRect();
+    return { e, x: r.left + r.width / 2, y: r.top + r.height / 2, l: r.width, h: r.height, ref: e.slot.replace('hotspot-', ''), opacite: getComputedStyle(e).opacity };
+  }).filter((c) => c.x > v.left + 30 && c.x < v.right - 30 && c.y > v.top + 30 && c.y < v.bottom - 30 && document.elementFromPoint(c.x, c.y) === c.e).map(({ e, ...c }) => c);
+}, selecteur);
+
+test('msp1 : une étiquette posée sur la carte se clique, bien visible, avec une zone de 44 px', async (t) => {
+  const p = await page(t, { viewport: { width: 1200, height: 850 } });
+  await p.goto(`${base}/explorer/msp1/`);
+  await pret(p);
+  await p.locator('#ex-vues [data-vue="dessus"]').click();
+  await p.locator('.ex-filtre[data-filtre="a"]').click();
+  await p.waitForTimeout(1500);
+  await p.locator('#ex-viewer').scrollIntoViewIfNeeded();
+  const [cible] = await etiquettesLibres(p, '.ex-etiquette.alim');
+  assert.ok(cible, 'une étiquette ⚡ est visible dans le cadre');
+  assert.equal(cible.opacite, '1', 'étiquette à pleine opacité quand elle fait face');
+  await p.mouse.click(cible.x, cible.y);
+  assert.equal(await p.locator('#ex-panneau .ex-ref-gros').innerText(), cible.ref, 'le clic sur l\'étiquette choisit sa pièce');
+
+  // L'étiquette de la pièce choisie dit l'essentiel, et sa zone de toucher fait 44 px au moins.
+  await p.locator('.ex-filtre[data-filtre="a"]').click();
+  await p.locator('.ex-piece[data-ref="R24"] .ex-ref').click();
+  await p.waitForTimeout(1500);
+  await p.locator('#ex-viewer').scrollIntoViewIfNeeded();
+  assert.equal((await p.locator('.ex-etiquette.choisie').innerText()).replace(/\s+/g, ' '), 'R24 · 4,7 kΩ · étape 1');
+  const [c] = await etiquettesLibres(p, '.ex-etiquette.choisie');
+  assert.ok(c, 'étiquette de R24 dans le cadre');
+  const touche = await p.evaluate(({ x, y, l }) => [[0, -21], [0, 21], [-Math.max(21, l / 2 + 2), 0], [Math.max(21, l / 2 + 2), 0]].map(([dx, dy]) => document.elementFromPoint(x + dx, y + dy)?.className), c);
+  assert.deepEqual(touche, Array(4).fill('ex-etiquette choisie'), 'la zone de toucher dépasse l\'étiquette : 44 px au moins');
+  await p.mouse.click(c.x, c.y - 20);
+  assert.equal(await p.locator('#ex-panneau .ex-ref-gros').count(), 0, 'un clic sur l\'étiquette choisie lâche la pièce');
+});
+
+test('msp1 au téléphone : toucher une étiquette posée sur la carte choisit sa pièce', async (t) => {
+  const p = await page(t, { viewport: { width: 390, height: 844 }, hasTouch: true });
+  await p.goto(`${base}/explorer/msp1/`);
+  await pret(p);
+  await p.locator('.ex-filtre[data-filtre="p"]').click();
+  await p.locator('#ex-vues [data-vue="dessus"]').click();
+  await p.waitForTimeout(1500);
+  await p.locator('#ex-viewer').scrollIntoViewIfNeeded();
+  const [cible] = await etiquettesLibres(p, '.ex-etiquette.pol');
+  assert.ok(cible, 'une étiquette ± est visible dans le cadre');
+  await p.touchscreen.tap(cible.x, cible.y);
+  assert.equal(await p.locator('#ex-panneau .ex-ref-gros').innerText(), cible.ref);
+});
+
+test('clavier : Entrée sur une étiquette garde le focus dans la carte ; model-viewer parle français', async (t) => {
+  const p = await page(t, { viewport: { width: 1200, height: 850 } });
+  await p.goto(`${base}/explorer/msp1/`);
+  await pret(p);
+  // Étiquette ⚡ : Entrée choisit la pièce, le focus reste sur son étiquette.
+  await p.locator('.ex-filtre[data-filtre="a"]').click();
+  const ref = await p.locator('.ex-etiquette.alim').first().evaluate((e) => { e.focus(); return e.slot.replace('hotspot-', ''); });
+  await p.keyboard.press('Enter');
+  assert.equal(await p.locator('#ex-panneau .ex-ref-gros').innerText(), ref);
+  assert.deepEqual(await p.evaluate(() => [document.activeElement.slot, document.activeElement.className]), [`hotspot-${ref}`, 'ex-etiquette choisie'], 'le focus est resté sur l\'étiquette');
+  // Étiquette de la pièce choisie, sans filtre : Entrée la lâche, le focus passe à la carte 3D.
+  await p.locator('.ex-filtre[data-filtre="a"]').click();
+  await p.locator('.ex-etiquette.choisie').focus();
+  await p.keyboard.press('Enter');
+  assert.equal(await p.locator('#ex-panneau .ex-ref-gros').count(), 0, 'pièce lâchée');
+  assert.equal(await p.evaluate(() => document.activeElement.id), 'ex-mv', 'le focus n\'est pas retombé en haut de la page');
+
+  const nom = await p.evaluate(() => document.querySelector('model-viewer').shadowRoot.querySelector('.userInput').getAttribute('aria-label'));
+  assert.match(nom, /Souris, doigt ou flèches du clavier/);
+  assert.doesNotMatch(nom, /Use mouse/);
+  await p.keyboard.press('ArrowUp');
+  await p.waitForFunction(() => /^Vue /.test(document.querySelector('model-viewer').shadowRoot.querySelector('#status').textContent), null, { timeout: 5000 });
+});

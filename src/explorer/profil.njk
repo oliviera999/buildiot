@@ -24,7 +24,8 @@ mode: explorer
       <div class="ex-viewer" id="ex-viewer" data-etat="attente">
         <model-viewer id="ex-mv" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1.05"
           camera-orbit="0deg 28deg 88%" min-camera-orbit="auto 0deg 4%" max-camera-orbit="auto 88deg auto"
-          alt="Carte n3-universal {{ p.nom }} en 3D, vue de dessus et de côté, avec ses {{ p.quantite }} pièces posées. La liste des pièces sous le modèle donne les mêmes informations en texte."><div slot="progress-bar"></div></model-viewer>
+          alt="Carte n3-universal {{ p.nom }} en 3D, vue de dessus et de côté, avec ses {{ p.quantite }} pièces posées. La liste des pièces sous le modèle donne les mêmes informations en texte."
+          a11y='{"interaction-prompt":"Souris, doigt ou flèches du clavier pour tourner la carte.","front":"Vue de face","right":"Vue du côté droit","back":"Vue de l’arrière","left":"Vue du côté gauche","upper-front":"Vue de dessus, de face","upper-right":"Vue de dessus, du côté droit","upper-back":"Vue de dessus, de l’arrière","upper-left":"Vue de dessus, du côté gauche"}'><div slot="progress-bar"></div></model-viewer>
         <div class="ex-chargement" id="ex-chargement" role="status">
           <span id="ex-chargement-texte">Le modèle 3D se charge à l'ouverture de la page…</span>
           <progress id="ex-progres" max="100" value="0" aria-label="Chargement du modèle 3D"></progress>
