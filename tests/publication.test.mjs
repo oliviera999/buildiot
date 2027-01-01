@@ -75,10 +75,12 @@ test('révision de la carte : lue dans les données, écrite de la même façon 
     const html = readFileSync(join(SITE, 'guide', g, 'index.html'), 'utf8');
     assert.equal(html.match(/<span class="rev-carte">([^<]*)<\/span>/)?.[1], attendu, `/guide/${g}/`);
   }
-  // La marge haute du PDF reprend cette valeur : plus de « rev 0.3 » en dur dans la feuille d'impression.
+  // La marge haute des pages imprimées reprend cette valeur : plus de « rev 0.3 » en dur dans la feuille d'impression.
   const css = readFileSync(join(RACINE, 'src/assets/css/imprimer.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   assert.ok(!/rev \d/.test(css), 'imprimer.css ne contient plus de numéro de révision');
-  assert.match(css, /string\(revision-carte\)/);
+  const gabarit = readFileSync(join(RACINE, 'src/guide/guide.njk'), 'utf8');
+  assert.ok(!/rev \d/.test(gabarit), 'guide.njk ne contient plus de numéro de révision');
+  assert.ok(readFileSync(join(SITE, 'guide/msp1/index.html'), 'utf8').includes(`@page { @top-right { content: 'n3-universal rev ${attendu}'; } }`), 'marge haute des pages imprimées');
 });
 
 test('images d\'étape : toutes celles que les pages citent sont publiées (src, href et srcset)', () => {
