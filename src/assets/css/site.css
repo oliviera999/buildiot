@@ -17,6 +17,7 @@
   --encre: #1f1e1b;
   --encre-2: #57524a;
   --trait: #ddd5c4;
+  --trait-fort: #8a826e; /* bordure d'un champ ou d'un bouton : même teinte, contraste d'au moins 3 pour 1 sur blanc et sur papier */
   --marge: #e5a3a3;
   --jaune: #ffe14d;
   --jaune-fond: #fff6c2;
@@ -264,7 +265,7 @@ details[open] > summary::before { content: '▾'; content: '▾' / ''; }
   .couverture-olu .bulle-olu { font-size: 18px; }
 
   .onglets { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 22px 0 8px; align-items: stretch; }
-  .onglet { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 18px; background: var(--carte); color: var(--encre); text-decoration: none; border-radius: 14px 14px 10px 10px; border: 2px solid var(--trait); border-top: 8px solid var(--guide); box-shadow: var(--ombre); min-height: 44px; }
+  .onglet { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 18px; background: var(--carte); color: var(--encre); text-decoration: none; border-radius: 14px 14px 10px 10px; border: 2px solid var(--trait-fort); border-top: 8px solid var(--guide); box-shadow: var(--ombre); min-height: 44px; }
   .onglet b { font-family: Raleway, Cabin, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.15; }
   .onglet > span:not(.onglet-action) { color: var(--encre-2); font-size: 16px; line-height: 1.4; }
   .onglet-action { margin-top: auto; padding-top: 8px; display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; color: var(--guide-fonce); }
@@ -306,8 +307,8 @@ details[open] > summary::before { content: '▾'; content: '▾' / ''; }
 .reprendre-piece small { display: block; color: var(--encre-2); font-size: 13px; }
 
 /* Alternatives : repliées par défaut, dépliables au clic. */
-details.alt { margin: 4px 0; font-size: 13px; color: var(--encre-2); }
-details.alt > summary { cursor: pointer; font-weight: 700; min-height: 24px; }
+details.alt { margin: 0; font-size: 13px; color: var(--encre-2); }
+details.alt > summary { font-weight: 700; min-height: 44px; padding: 12px 0; } /* cible tactile de 44 px */
 details.alt > p { margin: 4px 0 6px; }
 .depart-ligne details.alt { flex-basis: 100%; }
 
@@ -319,4 +320,5 @@ details.alt > p { margin: 4px 0 6px; }
   /* Lien d'évitement, boutons d'action (.btn) et liens en pastille : inutiles sur le papier.
      Un bouton dont le texte est un contenu (repère d'une pièce…) n'a pas la classe .btn : il reste. */
   .evitement, .btn, .actions-tuile { display: none !important; }
+  details.alt > summary { min-height: 0; padding: 0; } /* pas de cible tactile sur le papier */
 }

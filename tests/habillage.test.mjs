@@ -289,7 +289,7 @@ test('synchronisation : un état déjà démarré reçu (avancement:maj) fait qu
   assert.equal(await p.locator('.depart-etape').first().isVisible(), true, 'autre carte : ignoré');
 });
 
-test('cibles tactiles : ≥ 44 px (≥ 56 px pour la pose) sur l\'accueil et le mode Souder', async (t) => {
+test('cibles tactiles : ≥ 44 px (≥ 56 px pour la pose) sur l\'accueil, le mode Souder et les blocs « Alternatives »', async (t) => {
   const p = await page(t);
   await p.goto(`${base}/`);
   for (const sel of ['.entete nav a', '.onglet-souder', '.onglets a.onglet', '.tuile']) {
@@ -300,6 +300,18 @@ test('cibles tactiles : ≥ 44 px (≥ 56 px pour la pose) sur l\'accueil et le 
     for (const e of await p.locator(sel).all()) if (await e.isVisible()) assert.ok((await e.boundingBox()).height >= 44, `${sel} ≥ 44 px`);
   }
   for (const e of await p.locator('.lots .lot button.btn.grand').all()) assert.ok((await e.boundingBox()).height >= 56, 'bouton de pose ≥ 56 px');
+  // « Alternatives » (bloc dépliable commun) : même règle sur Souder, une fiche et Composants
+  const alternatives = async (ou) => {
+    const l = await p.locator('details.alt > summary').evaluateAll((x) => x.filter((e) => e.getClientRects().length).map((e) => e.getBoundingClientRect().height));
+    assert.ok(l.length >= 1, `${ou} : au moins un bloc « Alternatives » visible`);
+    assert.ok(Math.min(...l) >= 44, `${ou} : « Alternatives » ≥ 44 px (plus petit : ${Math.min(...l)} px)`);
+  };
+  await alternatives('Souder');
+  await p.goto(`${base}/piece/msp1/R24/`);
+  await alternatives('fiche');
+  await p.goto(`${base}/composants/`);
+  await p.locator('details.alt > summary').first().waitFor({ state: 'visible' });
+  await alternatives('Composants');
 });
 
 test('photos scotchées : angle de ±1°, droit pour les étapes 1, 4, 6, 7, à plat au survol et sous « réduire les animations »', async (t) => {
@@ -520,4 +532,29 @@ test('impression : ni lien d\'évitement, ni bouton d\'action, ni lien en pastil
   await p.emulateMedia({ media: 'print' });
   assert.equal(await visibles('.btn'), 0, 'Souder : aucun bouton d\'action à l\'impression');
   assert.ok(await visibles('.lots .lot') >= 1, 'Souder : les pièces de l\'étape restent imprimées');
+});
+
+// Contraste WCAG entre deux couleurs « rgb(r, g, b) » ou « #rrggbb ».
+const contraste = (a, b) => {
+  const lum = (c) => {
+    const v = c.startsWith('#') ? [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)) : c.match(/\d+/g).slice(0, 3).map(Number);
+    const [r, g, bl] = v.map((x) => (x / 255 <= 0.03928 ? x / 255 / 12.92 : ((x / 255 + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  };
+  const [clair, sombre] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (clair + 0.05) / (sombre + 0.05);
+};
+
+test('bordures : --trait-fort fait au moins 3 pour 1 sur la carte et sur le papier ; les onglets de l\'accueil l\'utilisent', async (t) => {
+  const p = await page(t);
+  await p.goto(`${base}/`);
+  const v = await p.evaluate(() => {
+    const st = getComputedStyle(document.documentElement);
+    const lire = (n) => st.getPropertyValue(n).trim();
+    const onglet = getComputedStyle(document.querySelector('.onglets a.onglet:not(.onglet-souder)'));
+    return { fort: lire('--trait-fort'), carte: lire('--carte'), papier: lire('--papier'), papier2: lire('--papier-2'), bord: onglet.borderLeftColor, fond: onglet.backgroundColor, page: getComputedStyle(document.body).backgroundColor };
+  });
+  for (const fond of ['carte', 'papier', 'papier2']) assert.ok(contraste(v.fort, v[fond]) >= 3, `--trait-fort sur --${fond} : ${contraste(v.fort, v[fond]).toFixed(2)}`);
+  assert.ok(contraste(v.bord, v.fond) >= 3, `bord d'un onglet sur son fond : ${contraste(v.bord, v.fond).toFixed(2)}`);
+  assert.ok(contraste(v.bord, v.page) >= 3, `bord d'un onglet sur le papier : ${contraste(v.bord, v.page).toFixed(2)}`);
 });
