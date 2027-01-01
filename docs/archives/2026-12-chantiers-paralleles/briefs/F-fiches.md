@@ -1,3 +1,8 @@
+> **Document historique (09/12/2026).** Consigne donnée à une session du chantier mené en parallèle (PR n° 3 à 8), terminé : toutes ces PR sont fusionnées depuis le 09/12/2026. Il ne décrit plus les règles en vigueur : voir
+> [`CLAUDE.md`](../../../../CLAUDE.md) et [`docs/architecture.md`](../../../architecture.md). Il est gardé pour mémoire et
+> n'est pas tenu à jour. Les chemins `docs/orchestration.md`, `docs/briefs/` et `docs/plan-j0.md` qu'il cite
+> désignent aujourd'hui les fichiers de `docs/archives/2026-12-chantiers-paralleles/`.
+
 # Chantier F — Fiches pièces, deux niveaux (jalon J2)
 
 Branche à pousser : `claude/j2-fiches`. Fichiers à toi : `data/fiches/**`, `lib/fiches.mjs`, `src/_data/modele.js`, `src/piece/**`, `scripts/controles/fiches.mjs`, `tests/fiches*.test.mjs`, `docs/rapports/fiches.md`.

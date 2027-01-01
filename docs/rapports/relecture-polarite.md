@@ -1,3 +1,9 @@
+> **Rapport figé (09/12/2026).** Rapport de la relecture des marques de polarité (PR n° 4). Il n'est plus tenu à
+> jour : il décrit l'état de ce jour-là. Ce qui restait ouvert est repris dans [`ETAT.md`](../../ETAT.md) (mise
+> à jour du 01/01/2027). Le site d'aujourd'hui est décrit dans [`docs/architecture.md`](../architecture.md), la
+> suite de l'histoire dans [`CHANGELOG.md`](../../CHANGELOG.md). Ce que la vérification du 01/01/2027 contre le
+> dépôt de la carte a établi depuis (D9, entre autres) est dans [`audit-2026-12.md`](audit-2026-12.md).
+
 # Chantier P — Relecture des marques de polarité et ordre C8 / C9
 
 _Session du 09/12/2026. Branche `claude/relecture-polarite`, partie du socle `be420be`._

@@ -1,3 +1,10 @@
+> **Rapport figé (10/12/2026).** Rapport de fin du chantier du glossaire (PR n° 12, 15 et 16). Il n'est plus
+> tenu à jour : les chiffres décrivent l'état de ce jour-là. Ce qui restait ouvert est repris dans
+> [`ETAT.md`](../../ETAT.md) (mise à jour du 01/01/2027). Le site d'aujourd'hui est décrit dans
+> [`docs/architecture.md`](../architecture.md), la suite de l'histoire dans
+> [`CHANGELOG.md`](../../CHANGELOG.md). Les règles actuelles des liens sont dans
+> [`data/glossaire/LISEZMOI.md`](../../data/glossaire/LISEZMOI.md).
+
 # Rapport : glossaire (10/12/2026)
 
 Chantier : glossaire n³, décidé avec Oliv à partir de la liste proposée le 10/12/2026 (lecture des 9 pages du site, rev 0.3.0, commit cd64d8a).
@@ -45,7 +52,9 @@ Exigence ajoutée par Oliv : **un clic sur un mot ouvre sa définition sur la pa
 
 ## Pour Oliv
 
-1. Relire les 31 termes de priorité 1 qui n'ont pas encore de « Pourquoi ça compte » (avertissement de `verifier`, non bloquant).
+1. ~~Relire les 31 termes de priorité 1 qui n'ont pas encore de « Pourquoi ça compte » (avertissement de `verifier`, non bloquant).~~
+   _Périmé (01/01/2027) : `verifier` ne rend plus cet avertissement. Il reste 11 termes de priorité 1 sans « Pourquoi ça compte »,
+   tous dans les rubriques « preuves » et « notations », que le contrôle en dispense (`scripts/controles/glossaire.mjs`)._
 2. Droits d'usage d'Olu et des photos de pièces réelles avant toute diffusion hors lycée (passer par `n3-diffusion-check`).
 3. Choisir si le glossaire doit aussi être imprimé (annexe PDF) : non fait.
 
