@@ -22,7 +22,7 @@ souder: true
 <p>Choisis le modèle de ta carte. Le numéro de la carte est demandé à l'étape suivante.</p>
 <div class="tuiles">
 {% for g in modele.profils %}
-  <a class="tuile" data-guide="{{ g.id }}" href="/souder/{{ g.id }}/">
+  <a class="tuile" data-guide="{{ g.id }}" href="/souder/{{ g.id }}/?nouvelle=1">
     <img src="/img/logos/n3-{{ g.id }}.png" alt="" width="48" height="52">
     <span><b>{{ g.nom }}</b>{{ g.resume }} {{ g.quantite }} pièces.</span>
   </a>

@@ -26,6 +26,15 @@ souder: true
       <input id="num-carte" x-model="saisieCarte" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="par exemple 7" required>
       <button class="btn plein grand" type="submit">Ouvrir la carte</button>
     </form>
+    <div class="cartes-commencees" x-show="cartesProfil.length">
+      <h2>Cartes déjà commencées ici</h2>
+      <p class="note">Pour continuer une de ces cartes, touche son numéro.</p>
+      <ul>
+        <template x-for="c in cartesProfil" :key="c.carte">
+          <li><button type="button" class="btn" @click="ouvrirCarte(c.carte)"><b x-text="`carte ${c.carte}`"></b> <span x-text="`· ${faitDe(c)}/${d.quantite}`"></span></button></li>
+        </template>
+      </ul>
+    </div>
   </section>
 
   <template x-if="etat">
@@ -43,7 +52,10 @@ souder: true
           <span x-text="verrouOuvert ? 'Mise sous tension : prête' : `Verrou · ${blocages.length}`"></span>
         </button>
       </div>
-      <div class="jauge" aria-hidden="true"><i :style="`width:${(100 * fait / d.quantite).toFixed(1)}%`"></i></div>
+      <div class="jauge-ligne">
+        <div class="jauge" aria-hidden="true"><i :style="`width:${(100 * fait / d.quantite).toFixed(1)}%`"></i></div>
+        <span class="barre-carte">carte <b x-text="carte"></b></span>
+      </div>
       <nav class="etapes-puces" aria-label="Étapes">
         <template x-for="e in d.etapes" :key="e.n">
           <button class="puce" @click="changerEtape(e.n)"
@@ -252,7 +264,7 @@ souder: true
     <p class="pied-souder">
       <button class="lien" @click="aller('depart')">Départ (entrée, pièces pas reçues)</button> ·
       <a href="/guide/{{ p.id }}/">Guide complet</a> ·
-      <a href="/souder/">Changer de carte</a>
+      <a href="/souder/" @click="oublierMemoire()">Changer de carte</a>
     </p>
 
     <!-- Petite bulle d'Olu : 2 s, jamais sur les contrôles ni quand une alerte est affichée -->

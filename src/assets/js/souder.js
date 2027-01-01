@@ -1,11 +1,16 @@
 /* Mode Souder : la prochaine pièce, un appui par lot, annulation, verrou automatique.
  * Critère n° 1 : le moins de clics possible, aucune confirmation, reprise sans clic. */
 document.addEventListener('alpine:init', () => {
+  // Mémoire de l'onglet (sessionStorage) : carte, vue et étape affichées. Elle sert à rouvrir la même
+  // carte au même endroit après un aller-retour vers une fiche ou un rechargement. Rien d'autre n'y est rangé.
+  const MEMOIRE = 'buildiot:souder';
+  const VUES = ['depart', 'souder', 'controles', 'reprendre'];
   window.Alpine.data('souder', () => ({
     d: JSON.parse(document.getElementById('donnees-souder').textContent),
     vue: 'carte',
     carte: '',
     saisieCarte: '',
+    cartesProfil: [], // cartes de ce profil déjà commencées dans ce navigateur
     etat: null,
     etape: 1,
     historique: [],
@@ -26,13 +31,19 @@ document.addEventListener('alpine:init', () => {
         document.body.classList.toggle('sobre', v === 'controles');
         if (v !== 'souder') this.effacerOlu();
       });
+      this.$watch('vue', () => this.memoriser());
+      this.$watch('etape', () => this.memoriser());
+      this.cartesProfil = window.Avancement.lister().filter((e) => e.profil === this.d.id);
       const url = new URL(location.href);
+      const memoire = this.lireMemoire();
       let carte = (url.searchParams.get('carte') || '').trim();
-      if (!carte) {
-        const recente = window.Avancement.lister().find((e) => e.profil === this.d.id);
-        if (recente) carte = recente.carte;
+      // Sans numéro dans l'adresse : la carte de cet onglet (retour d'une fiche), sinon la plus récente
+      // du profil. Avec « ?nouvelle=1 » (tuile « Nouvelle carte »), le numéro est toujours demandé.
+      if (!carte && !url.searchParams.has('nouvelle')) {
+        if (memoire) carte = memoire.carte;
+        else if (this.cartesProfil.length) carte = this.cartesProfil[0].carte;
       }
-      if (carte) this.ouvrirCarte(carte);
+      if (carte) this.ouvrirCarte(carte, memoire);
       // Envoi refusé que l'élève peut régler (heure de l'appareil) : dit dans la barre.
       window.addEventListener('avancement:alerte', (ev) => { this.alerteSync = ev.detail || ''; });
       // Accroche de synchronisation (J4) : avancement.js émet « avancement:maj » quand un état
@@ -49,21 +60,53 @@ document.addEventListener('alpine:init', () => {
       });
     },
 
-    ouvrirCarte(carte) {
+    // memoire : ce que l'onglet affichait en dernier ; pour la même carte, on y revient.
+    ouvrirCarte(carte, memoire) {
       carte = String(carte).trim().slice(0, 20);
       if (!carte) return;
       this.carte = carte;
       this.etat = window.Avancement.charger(this.d.id, carte);
       const url = new URL(location.href);
       url.searchParams.set('carte', carte);
+      url.searchParams.delete('nouvelle');
       history.replaceState(null, '', url);
       this.historique = [];
       if (!this.etat.depart) {
         this.vue = 'depart';
+      } else if (memoire && memoire.carte === carte && VUES.includes(memoire.vue) && this.d.etapes.some((e) => e.n === memoire.etape)) {
+        this.vue = memoire.vue;
+        this.etape = memoire.etape;
       } else {
         this.vue = 'souder';
         this.etape = this.etapeCourante();
       }
+      this.memoriser();
+    },
+    lireMemoire() {
+      try {
+        const m = JSON.parse(sessionStorage.getItem(MEMOIRE) || 'null');
+        return m && m.profil === this.d.id && typeof m.carte === 'string' && m.carte ? m : null;
+      } catch (e) {
+        return null;
+      }
+    },
+    memoriser() {
+      if (!this.etat) return;
+      try {
+        sessionStorage.setItem(MEMOIRE, JSON.stringify({ profil: this.d.id, carte: this.carte, vue: this.vue, etape: this.etape }));
+      } catch (e) {
+        /* pas de mémoire d'onglet : on rouvrira la carte la plus récente */
+      }
+    },
+    oublierMemoire() {
+      try {
+        sessionStorage.removeItem(MEMOIRE);
+      } catch (e) {
+        /* rien à oublier */
+      }
+    },
+    faitDe(etat) {
+      return window.Avancement.bilan(this.d, etat).fait;
     },
 
     sauver() {

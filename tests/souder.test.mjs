@@ -122,6 +122,78 @@ test('msp1 : le verrou s’ouvre avec les pièces d’alimentation et C1 à C7, 
   assert.equal(await p.locator('.verrou.ouvert').count(), 0, 'verrou refermé');
 });
 
+// ---------- plusieurs cartes du même profil (SOU-01), retour d'une fiche (TRA-04) ----------
+test('deuxième carte du même profil : « Nouvelle carte » demande le numéro, la première reste intacte', async (t) => {
+  const p = await page(t);
+  await semer(p, { [cle('msp1', 7)]: etatCarte('msp1', 7, { posees: ['D5'] }) });
+  await p.goto(`${base}/souder/`);
+  await p.locator('.tuile[href="/souder/msp1/?nouvelle=1"]').click();
+  await p.getByLabel('Numéro de la carte').waitFor({ state: 'visible' });
+  assert.equal(await p.locator('.barre-prog').count(), 0, 'la carte 7 n’est pas rouverte d’office');
+  // les cartes déjà commencées de ce profil sont proposées sous le formulaire
+  assert.match(await p.locator('.cartes-commencees').innerText(), /carte 7\s*· 1\/86/);
+  await p.getByLabel('Numéro de la carte').fill('8');
+  await p.getByRole('button', { name: 'Ouvrir la carte' }).click();
+  await p.getByRole('button', { name: "C'est parti" }).click();
+  assert.equal((await p.locator('.barre-carte').innerText()).trim(), 'carte 8', 'le numéro de la carte ouverte est dans la barre');
+  assert.match(await barre(p), /^0\/86/);
+  assert.equal(new URL(p.url()).search, '?carte=8');
+  assert.equal((await lire(p, 'msp1', '8')).depart, true);
+  assert.deepEqual((await lire(p, 'msp1', '7')).posees, ['D5'], 'carte 7 intacte');
+  // depuis le même écran, on peut aussi reprendre la carte 7
+  await p.goto(`${base}/souder/msp1/?nouvelle=1`);
+  await p.locator('.cartes-commencees button', { hasText: 'carte 7' }).click();
+  assert.match(await barre(p), /^1\/86/);
+  assert.equal((await p.locator('.barre-carte').innerText()).trim(), 'carte 7');
+});
+
+test('reprise sans clic : sans numéro dans l’adresse, la carte la plus récente du profil s’ouvre', async (t) => {
+  const p = await page(t);
+  await semer(p, {
+    [cle('msp1', 'r1')]: etatCarte('msp1', 'r1', { posees: ['D5'], maj: '2026-01-01T10:00:00.000Z' }),
+    [cle('msp1', 'r2')]: etatCarte('msp1', 'r2', { posees: ['D5', 'D11'], maj: '2026-01-02T10:00:00.000Z' }),
+    [cle('n3pp', 'r3')]: etatCarte('n3pp', 'r3', { maj: '2026-01-03T10:00:00.000Z' }),
+  });
+  await p.goto(`${base}/souder/msp1/`);
+  await p.locator('.barre-prog').waitFor();
+  assert.equal((await p.locator('.barre-carte').innerText()).trim(), 'carte r2');
+  assert.match(await barre(p), /^2\/86/);
+});
+
+test('retour d’une fiche : la même carte, la même vue et la même étape (mémoire de l’onglet)', async (t) => {
+  const p = await page(t);
+  await semer(p, {
+    [cle('msp1', 'r1')]: etatCarte('msp1', 'r1', { posees: ['D5'], maj: '2026-01-01T10:00:00.000Z' }),
+    [cle('msp1', 'r2')]: etatCarte('msp1', 'r2', { posees: ['D5', 'D11'], maj: '2026-01-02T10:00:00.000Z' }),
+  });
+  // carte r1 (la moins récente), étape 4 choisie à la main, puis une fiche
+  await p.goto(`${base}/souder/msp1/?carte=r1`);
+  await p.locator('.etapes-puces .puce', { hasText: /^4$/ }).click();
+  assert.equal(await etapeVisible(p), '4');
+  await p.locator('.lots a.lien-fiche').first().click();
+  await p.locator('.fiche-retour a').click(); // lien « Revenir au mode Souder » : /souder/msp1/ sans numéro
+  await p.locator('.barre-prog').waitFor();
+  assert.equal((await p.locator('.barre-carte').innerText()).trim(), 'carte r1', 'pas la carte r2, plus récente');
+  assert.equal(new URL(p.url()).searchParams.get('carte'), 'r1');
+  assert.equal(await etapeVisible(p), '4', 'étape consultée retrouvée');
+  // bouton Retour du navigateur depuis une fiche, cette fois depuis l'écran des contrôles
+  await p.getByRole('button', { name: 'Contrôles', exact: true }).click();
+  await p.goto(`${base}/piece/msp1/D5/`);
+  await p.goBack();
+  await p.locator('.verrou-panneau').waitFor({ state: 'visible' });
+  assert.equal((await p.locator('.barre-carte').innerText()).trim(), 'carte r1');
+  // « Changer de carte » puis « Reprendre » : on repart de la première étape incomplète
+  await p.getByRole('link', { name: 'Changer de carte' }).click();
+  await p.locator('.tuile[href="/souder/msp1/?carte=r1"]').click();
+  await p.locator('.barre-prog').waitFor();
+  assert.equal(await etapeVisible(p), '1');
+  // un autre onglet (autre mémoire) ouvre la carte la plus récente
+  const q = await p.context().newPage();
+  await q.goto(`${base}/souder/msp1/`);
+  await q.locator('.barre-prog').waitFor();
+  assert.equal((await q.locator('.barre-carte').innerText()).trim(), 'carte r2');
+});
+
 // ---------- état incomplet ou abîmé (SOU-06) ----------
 for (const [nom, abime] of [
   ['posees: null', { posees: null }],

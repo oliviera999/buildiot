@@ -6,6 +6,9 @@
 
 .form-carte { display: grid; gap: 10px; max-width: 360px; }
 .form-carte label { font-weight: 700; }
+.cartes-commencees h2 { font-size: 18px; margin: 18px 0 2px; }
+.cartes-commencees ul { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.cartes-commencees .btn span { font-weight: 400; }
 .form-carte input { font: inherit; font-size: 24px; padding: 10px 14px; min-height: 56px; border: 2px solid var(--trait); border-radius: 12px; }
 
 /* ---------- barre toujours visible ---------- */
@@ -19,7 +22,10 @@
 .verrou::before { content: ''; display: inline-block; width: 12px; height: 14px; margin-right: 6px; vertical-align: -1px; background: currentColor; clip-path: polygon(15% 45%, 15% 25%, 30% 5%, 70% 5%, 85% 25%, 85% 45%, 100% 45%, 100% 100%, 0 100%, 0 45%, 30% 45%, 30% 28%, 40% 18%, 60% 18%, 70% 28%, 70% 45%); }
 .verrou.ouvert { background: var(--vert); }
 .verrou.ouvert::before { clip-path: polygon(0 45%, 70% 45%, 70% 28%, 60% 18%, 40% 18%, 30% 28%, 30% 33%, 15% 33%, 15% 25%, 30% 5%, 70% 5%, 85% 25%, 85% 45%, 100% 45%, 100% 100%, 0 100%); }
-.jauge { height: 6px; background: var(--papier-2); border-radius: 3px; overflow: hidden; margin: 4px 0 6px; }
+.jauge-ligne { display: flex; align-items: center; gap: 10px; margin: 2px 0 4px; }
+.jauge { flex: 1; height: 6px; background: var(--papier-2); border-radius: 3px; overflow: hidden; }
+.barre-carte { flex: none; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; line-height: 1.2; color: var(--encre-2); }
+.barre-carte b { color: var(--encre); }
 .jauge i { display: block; height: 100%; background: var(--guide); transition: width 0.3s; }
 .etapes-puces { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
 .puce { flex: none; min-width: 44px; min-height: 44px; border-radius: 10px; border: 2px solid var(--trait); background: var(--papier); font-family: Raleway, Cabin, sans-serif; font-weight: 800; color: var(--encre); padding: 0 6px; }
