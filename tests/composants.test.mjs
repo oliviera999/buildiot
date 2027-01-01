@@ -442,3 +442,113 @@ test('stockage abîmé : les nombres lus sont bornés, la page marche et enregis
     assert.deepEqual(await p.evaluate(() => JSON.parse(localStorage.getItem('buildiot-composants-stock'))), { [cle]: 2 }, `après « ${abime} », la saisie est enregistrée`);
   }
 });
+
+test('choix des cartes : une de chaque par défaut, quantités qui suivent, choix gardé au rechargement', async (t) => {
+  const p = await ouvrir(t);
+  assert.deepEqual(await chiffres(p), { cartes: 4, composants: 46, pieces: 374, fournir: 374 });
+  const quantite = async (valeur) => Number(await ligne(p, valeur).locator('td[data-col="Quantité"]').textContent());
+  const avant = await quantite('10 kΩ');
+  await carte(p, 'msp1').fill('3');
+  assert.equal((await chiffres(p)).cartes, 6);
+  assert.equal((await chiffres(p)).pieces, 374 + 2 * 86, 'deux cartes msp1 de plus : 2 × 86 pièces');
+  assert.ok((await quantite('10 kΩ')) > avant);
+  assert.match(await ligne(p, '10 kΩ').locator('.comp-profils').textContent(), /^msp1 : \d+ · n3pp : \d+ · ffp5cs 230 V : \d+ · ffp5cs 12 V : \d+$/);
+  // Aucune carte : message clair, tableau vide.
+  await p.locator('[data-action="aucune"]').click();
+  assert.equal(await resume(p), 'Aucune carte choisie : ajoute au moins une carte.');
+  assert.deepEqual(await noms(p), []);
+  assert.deepEqual(await p.locator('[data-carte]').evaluateAll((c) => c.map((i) => i.value)), ['0', '0', '0', '0']);
+  // Une seule carte : ses pièces seulement, et le choix reste après rechargement.
+  await carte(p, 'n3pp').fill('2');
+  assert.deepEqual(await chiffres(p), { cartes: 2, composants: await p.locator(LIGNES).count(), pieces: 2 * 78, fournir: 2 * 78 });
+  assert.match(await ligne(p, '10 kΩ').locator('.comp-profils').textContent(), /^n3pp : \d+$/);
+  await p.reload();
+  await p.locator(LIGNES).first().waitFor();
+  assert.deepEqual(await p.locator('[data-carte]').evaluateAll((c) => c.map((i) => i.value)), ['0', '2', '0', '0']);
+  assert.equal((await chiffres(p)).pieces, 2 * 78);
+  // « Une de chaque » remet le départ.
+  await p.locator('[data-action="toutes"]').click();
+  assert.deepEqual(await chiffres(p), { cartes: 4, composants: 46, pieces: 374, fournir: 374 });
+});
+
+test('filtre par famille : chaque famille a ses lignes, et leur somme fait le tout', async (t) => {
+  const p = await ouvrir(t);
+  const familles = await filtre(p, 'famille').locator('option').evaluateAll((o) => o.map((x) => [x.value, x.textContent.trim()]));
+  assert.deepEqual(familles.map((f) => f[0]), ['', 'resistances', 'condensateurs', 'diodes-led', 'transistors-regulateurs', 'connecteurs', 'borniers-cavaliers', 'divers']);
+  let composants = 0;
+  let pieces = 0;
+  for (const [id, titre] of familles.slice(1)) {
+    await filtre(p, 'famille').selectOption(id);
+    const c = await chiffres(p);
+    assert.ok(c.composants > 0, `${titre} : au moins une ligne`);
+    assert.equal(c.composants, await p.locator(LIGNES).count());
+    composants += c.composants;
+    pieces += c.pieces;
+  }
+  assert.deepEqual({ composants, pieces }, { composants: 46, pieces: 374 });
+  await filtre(p, 'famille').selectOption('transistors-regulateurs');
+  assert.deepEqual(await noms(p), ['BC337-40', 'IRF4905', 'LD1117V33']);
+  // Famille et classe ensemble, sans résultat : message clair.
+  await filtre(p, 'classe').selectOption('precis');
+  assert.deepEqual(await noms(p), []);
+  assert.equal((await p.locator(LIGNES).textContent()).trim(), 'Aucun composant ne correspond.');
+});
+
+test('stock : « À se fournir » suit la saisie, la ligne change de couleur, tout est gardé au rechargement', async (t) => {
+  const p = await ouvrir(t);
+  const l = ligne(p, '10 kΩ');
+  const quantite = Number(await l.locator('td[data-col="Quantité"]').textContent());
+  await l.locator('input[type="number"]').fill(String(quantite - 4));
+  await l.locator('input[type="number"]').press('Tab');
+  assert.equal(await l.locator('.fournir').textContent(), '4');
+  assert.equal(await l.evaluate((tr) => tr.classList.contains('manque')), true);
+  assert.equal((await chiffres(p)).fournir, 374 - (quantite - 4));
+  // Plus de stock que de besoin : rien à fournir, jamais de nombre négatif.
+  const m = ligne(p, '100 nF');
+  await m.locator('input[type="number"]').fill('500');
+  await m.locator('input[type="number"]').press('Tab');
+  assert.equal(await m.locator('.fournir').textContent(), '0');
+  assert.equal(await m.evaluate((tr) => tr.classList.contains('manque')), false);
+  await p.reload();
+  await p.locator(LIGNES).first().waitFor();
+  assert.equal(await ligne(p, '10 kΩ').locator('input[type="number"]').inputValue(), String(quantite - 4));
+  assert.equal(await ligne(p, '10 kΩ').locator('.fournir').textContent(), '4');
+  assert.equal(await ligne(p, '100 nF').locator('input[type="number"]').inputValue(), '500');
+  // Remettre 0 retire la ligne du stockage.
+  await ligne(p, '100 nF').locator('input[type="number"]').fill('0');
+  await ligne(p, '100 nF').locator('input[type="number"]').press('Tab');
+  assert.equal(Object.keys(await p.evaluate(() => JSON.parse(localStorage.getItem('buildiot-composants-stock')))).length, 1);
+});
+
+test('« Seulement ce qui manque » : les lignes complètes sortent de la liste, même pendant la saisie', async (t) => {
+  const p = await ouvrir(t);
+  const complet = async (valeur) => {
+    const l = ligne(p, valeur);
+    await l.locator('input[type="number"]').fill(await l.locator('td[data-col="Quantité"]').textContent());
+    await l.locator('input[type="number"]').press('Tab');
+  };
+  await complet('220 Ω');
+  await complet('1 kΩ');
+  assert.equal((await chiffres(p)).composants, 46);
+  await filtre(p, 'manque').check();
+  assert.equal((await chiffres(p)).composants, 44);
+  assert.ok(!(await noms(p)).includes('220 Ω') && !(await noms(p)).includes('1 kΩ'));
+  assert.equal((await chiffres(p)).fournir, (await chiffres(p)).pieces, 'il ne reste que des lignes à fournir');
+  // Compléter une ligne pendant que le filtre est coché : elle sort, le curseur passe à la ligne suivante.
+  const champ = ligne(p, '470 Ω').locator('input[type="number"]');
+  await champ.evaluate((el) => { el.focus(); el.select(); });
+  await p.keyboard.type(await ligne(p, '470 Ω').locator('td[data-col="Quantité"]').textContent());
+  await p.keyboard.press('Tab');
+  assert.ok(!(await noms(p)).includes('470 Ω'));
+  assert.equal((await chiffres(p)).composants, 43);
+  assert.equal(await ligneDuCurseur(p), 0, 'le curseur est sur la ligne qui suivait (2 kΩ, devenue la première)');
+  assert.equal((await noms(p))[0], '2 kΩ');
+  await filtre(p, 'manque').uncheck();
+  assert.equal((await chiffres(p)).composants, 46);
+  // Tout compléter dans une famille : « Aucun composant ne correspond. »
+  await filtre(p, 'famille').selectOption('transistors-regulateurs');
+  await filtre(p, 'manque').check();
+  for (const valeur of ['BC337-40', 'IRF4905', 'LD1117V33']) await complet(valeur);
+  assert.deepEqual(await noms(p), []);
+  assert.equal((await p.locator(LIGNES).textContent()).trim(), 'Aucun composant ne correspond.');
+});
