@@ -1,0 +1,119 @@
+{
+ "guide-commun.pdf": {
+  "pages": 13,
+  "octets": 640208,
+  "premiere_page": [
+   "Guide commun de soudure — n3-",
+   "universal rev 0.3",
+   "Carte n3-universal rev 0.3",
+   "buildiot.olution.info · données oliviera999/n3_firmwires @ f84a971 · texte : révision 19 du guide",
+   "Sommaire",
+   "1. Comment lire ce guide … 2",
+   "2. Outillage et sécurité de l'atelier … 3",
+   "3. Les gestes de soudure … 4",
+   "4. Lire une résistance et un condensateur … 5",
+   "5. Les pièces qui ont un sens … 7",
+   "6. Cavaliers, borniers et supports … 10",
+   "7. Contrôles avant mise sous tension … 11",
+   "8. Pièces d'alimentation et page « À reprendre » … 13",
+   "buildiot.olution.info · données oliviera999/n3_firmwires @ f84a971 · texte : révision 19 du guide",
+   "1 / 13"
+  ]
+ },
+ "guide-ffp5cs-12v.pdf": {
+  "pages": 25,
+  "octets": 3430373,
+  "premiere_page": [
+   "Guide de soudure ffp5cs 12 V —",
+   "aquaponie, batterie AGM et PWM solaire",
+   "Carte n3-universal rev 0.3 · 114 pièces à poser",
+   "buildiot.olution.info · données oliviera999/n3_firmwires @ f84a971 · texte : révision 13 du guide",
+   "Sommaire",
+   "Ouverture : ce que tu poses sur ffp5cs 12 V … 2",
+   "Étape 1 : résistances et diodes … 4",
+   "Étape 2 : condensateurs céramiques 100 nF … 9",
+   "Étape 3 : barrettes, embases de cavaliers et supports femelles … 10",
+   "Étape 4 : transistor Q8, LED de présence et points de test … 12",
+   "Étape 5 : borniers à vis … 14",
+   "Étape 6 : Q7, Q11, Q12 et U1 (boîtiers TO-220) … 16",
+   "Étape 7 : condensateurs électrolytiques … 18",
+   "Étape 8 : supports du DevKit, cavaliers, entretoises … 20",
+   "Contrôles avant mise sous tension, version ffp5cs 12 V … 22",
+   "À reprendre … 24",
+   "buildiot.olution.info · données oliviera999/n3_firmwires @ f84a971 · texte : révision 13 du guide",
+   "1 / 25"
+  ]
+ },
+ "guide-ffp5cs-230v.pdf": {
+  "pages": 24,
+  "octets": 3368481,
+  "premiere_page": [
+   "Guide de soudure ffp5cs 230 V —",
+   "aquaponie, bloc 5 V externe",
+   "Carte n3-universal rev 0.3 · 96 pièces à poser",
+   "buildiot.olution.info · données oliviera999/n3_firmwires @ f84a971 · texte : révision 11 du guide",
+   "Sommaire",
+   "Ouverture : ce que tu poses sur ffp5cs 230 V … 2",
+   "Étape 1 : résistances et diodes … 5",
+   "Étape 2 : condensateurs céramiques 100 nF … 8",
+   "Étape 3 : barrettes, embases de cavaliers et supports femelles … 9",
+   "Étape 4 : transistor Q8, LED de présence et points de test … 11",
+   "Étape 5 : borniers à vis et jack … 13",
+   "Étape 6 : Q7, Q12 et U1 (boîtiers TO-220) … 15",
+   "Étape 7 : condensateurs électrolytiques … 17",
+   "Étape 8 : supports du DevKit, cavaliers, entretoises … 19",
+   "Contrôles avant mise sous tension, version ffp5cs 230 V … 21",
+   "À reprendre … 23",
+   "buildiot.olution.info · données oliviera999/n3_firmwires @ f84a971 · texte : révision 11 du guide",
+   "1 / 24"
+  ]
+ },
+ "guide-msp1.pdf": {
+  "pages": 25,
+  "octets": 3320638,
+  "premiere_page": [
+   "Guide de soudure msp1 — station météo",
+   "et tracker solaire",
+   "Carte n3-universal rev 0.3 · 86 pièces à poser",
+   "buildiot.olution.info · données oliviera999/n3_firmwires @ f84a971 · texte : révision 25 du guide",
+   "Sommaire",
+   "Ouverture : ce que tu poses sur msp1 … 2",
+   "Étape 1 : résistances et diodes … 4",
+   "Étape 2 : condensateurs céramiques 100 nF … 8",
+   "Étape 3 : barrettes, embases de cavaliers et supports femelles … 10",
+   "Étape 4 : transistor Q8 et points de test … 12",
+   "Étape 5 : borniers à vis … 14",
+   "Étape 6 : Q7, Q12 et U1 (boîtiers TO-220) … 16",
+   "Étape 7 : condensateurs électrolytiques … 18",
+   "Étape 8 : supports du DevKit, cavaliers, entretoises … 20",
+   "Contrôles avant mise sous tension, version msp1 … 22",
+   "À reprendre … 24",
+   "buildiot.olution.info · données oliviera999/n3_firmwires @ f84a971 · texte : révision 25 du guide",
+   "1 / 25"
+  ]
+ },
+ "guide-n3pp.pdf": {
+  "pages": 24,
+  "octets": 3296205,
+  "premiere_page": [
+   "Guide de soudure n3pp — serre,",
+   "chargeur 5 V",
+   "Carte n3-universal rev 0.3 · 78 pièces à poser",
+   "buildiot.olution.info · données oliviera999/n3_firmwires @ f84a971 · texte : révision 14 du guide",
+   "Sommaire",
+   "Ouverture : ce que tu poses sur n3pp … 2",
+   "Étape 1 : résistances et diodes … 4",
+   "Étape 2 : condensateurs céramiques 100 nF … 7",
+   "Étape 3 : barrettes, embases de cavaliers et supports femelles … 9",
+   "Étape 4 : transistor Q8 et points de test … 11",
+   "Étape 5 : borniers à vis et jack … 13",
+   "Étape 6 : Q7, Q12 et U1 (boîtiers TO-220) … 15",
+   "Étape 7 : condensateurs électrolytiques … 17",
+   "Étape 8 : supports du DevKit, cavaliers, entretoises … 19",
+   "Contrôles avant mise sous tension, version n3pp … 21",
+   "À reprendre … 23",
+   "buildiot.olution.info · données oliviera999/n3_firmwires @ f84a971 · texte : révision 14 du guide",
+   "1 / 24"
+  ]
+ }
+}

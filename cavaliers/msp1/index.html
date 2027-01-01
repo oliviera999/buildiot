@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cavaliers msp1 · buildiot n³</title>
+<meta name="description" content="Les cavaliers de la carte msp1 : où ils sont, dans quelle position, à quoi ils servent.">
+<meta name="theme-color" content="#008b74">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="buildiot n³">
+<meta property="og:title" content="Cavaliers msp1 · buildiot n³">
+<meta property="og:description" content="Les cavaliers de la carte msp1 : où ils sont, dans quelle position, à quoi ils servent.">
+<meta property="og:image" content="https://buildiot.olution.info/img/logos/n3-msp1.png">
+<link rel="icon" href="/img/logos/n3-msp1.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/glossaire.css">
+
+<link rel="stylesheet" href="/css/imprimer.css" media="print">
+</head>
+<body data-guide="msp1">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="in">
+    <a class="marque" href="/">
+      <img src="/img/logos/n3-msp1.png" alt="Logo n³" width="36" height="39">
+      <span><b>buildiot</b><span>Guides de soudure n3-universal</span></span>
+    </a>
+    <nav aria-label="Modes">
+      <a href="/souder/" >Souder</a>
+      <a href="/imprimer/" >Imprimer</a>
+      <a href="/composants/" >Composants</a>
+      <a href="/explorer/" >Explorer</a>
+      <a href="/glossaire/" >Glossaire</a>
+    </nav>
+    
+    
+<link rel="stylesheet" href="/css/compte.css">
+<div class="connexion" id="connexion" data-api="https://foretmap.olution.info" hidden>
+  <div data-hors>
+    <button type="button" class="btn connexion-bouton" data-action="connecter">Se connecter avec ForêtMap</button>
+  </div>
+  <div data-dedans hidden>
+    <span class="connexion-nom" title="Connecté avec ForêtMap : l'avancement des cartes se synchronise"><span class="connexion-temoin" aria-hidden="true"></span><span data-prenom></span></span>
+    <a class="connexion-lien" href="/compte/cartes/" data-enseignant hidden>Cartes</a>
+    <button type="button" class="connexion-lien" data-action="deconnecter">Se déconnecter</button>
+  </div>
+  <form data-code hidden>
+    <label for="connexion-code">Code de double authentification</label>
+    <input id="connexion-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+    <button type="submit" class="btn">Valider</button>
+    <button type="button" class="connexion-lien" data-action="annuler-code">Annuler</button>
+  </form>
+  <p class="connexion-message" data-message role="status" hidden></p>
+</div>
+<script defer src="/js/compte.js"></script>
+
+  </div>
+</header>
+<main class="page" id="contenu" tabindex="-1">
+<link rel="stylesheet" href="/css/piece.css">
+<link rel="stylesheet" href="/css/cavaliers.css">
+<div class="cav" id="cavaliers" data-profil="msp1">
+  <p class="fiche-fil cav-ecran"><a href="/cavaliers/">← Cavaliers des autres cartes</a> · <a href="/souder/msp1/">Souder msp1</a></p>
+  <h1>Les cavaliers de msp1</h1>
+  <p class="cav-chapeau">Sur cette carte, <b>12 <a class="gl" href="/glossaire/#embase" data-gl="embase">embases</a></b> de <a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">cavaliers</a> sont soudées et <b>7 capuchons</b> se posent. Le plan montre où ils sont ; le tableau dit dans quelle position et pourquoi.</p>
+  <p class="cav-actions cav-ecran" data-imprimer hidden><button type="button" class="btn">Imprimer cette page</button></p>
+
+  <section class="carnet cav-plan-bloc" aria-labelledby="cav-plan-titre">
+    <h2 id="cav-plan-titre">Où sont les cavaliers</h2>
+    <p class="cav-ecran">Carte vue de dessus, dans le même sens que les images du guide. Touche un cavalier : tu arrives sur sa ligne dans le tableau.</p>
+    <ul class="cav-legende" aria-label="Légende du plan">
+      <li><svg viewBox="0 0 26 12" width="39" height="18" aria-hidden="true"><rect class="cav-embase" x="1" y="2" width="24" height="8" rx="1.5"/><rect class="cav-capuchon" x="1" y="1" width="16.5" height="10" rx="2"/></svg> <span>capuchon posé, sur les deux <a class="gl" href="/glossaire/#broche" data-gl="broche">broches</a> écrites (1-2 ou 2-3)</span></li>
+      <li><svg viewBox="0 0 26 12" width="39" height="18" aria-hidden="true"><rect class="cav-embase" x="1" y="2" width="24" height="8" rx="1.5"/><circle class="cav-broche" cx="5" cy="6" r="1.6"/><circle class="cav-broche" cx="13" cy="6" r="1.6"/><circle class="cav-broche" cx="21" cy="6" r="1.6"/></svg> <span>embase <a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans capuchon</a></span></li>
+      
+      <li><b class="cav-legende-un">1</b> <span>côté de la broche 1 (embases à 3 broches)</span></li>
+      <li><svg viewBox="0 0 26 12" width="39" height="18" aria-hidden="true"><rect class="cav-piece" x="1" y="1" width="24" height="10" rx="1.5"/></svg> <span>les autres <a class="gl" href="/glossaire/#pieces-posees" data-gl="pieces-posees">pièces posées</a>, pour te repérer</span></li>
+    </ul>
+    <div class="cav-plan">
+      <svg class="cav-svg" viewBox="0 0 284 96.99" width="284" height="96.99" role="group" aria-label="Plan de la carte msp1 vue de dessus : 12 embases de cavaliers, 7 capuchons posés. Chaque cavalier mène à sa ligne dans le tableau.">
+        <rect class="cav-carte" x="3" y="3" width="278" height="90.99" rx="1.5"/>
+        <g class="cav-pieces" aria-hidden="true">
+          <rect class="cav-piece" x="61.73" y="26.19" width="27.94" height="48.26" rx="0.6"/>
+          <rect class="cav-piece" x="45.72" y="79.8" width="15.98" height="9.8" rx="0.6"/>
+          <rect class="cav-piece" x="4.4" y="69.72" width="9.8" height="15.98" rx="0.6"/>
+          <rect class="cav-piece" x="12.72" y="79.8" width="15.98" height="9.8" rx="0.6"/>
+          <rect class="cav-piece" x="29.22" y="79.8" width="15.98" height="9.8" rx="0.6"/>
+          <rect class="cav-piece" x="149.72" y="79.8" width="15.98" height="9.8" rx="0.6"/>
+          <rect class="cav-piece" x="166.22" y="79.8" width="15.98" height="9.8" rx="0.6"/>
+          <rect class="cav-piece" x="182.72" y="79.8" width="15.98" height="9.8" rx="0.6"/>
+          <rect class="cav-piece" x="199.22" y="79.8" width="15.98" height="9.8" rx="0.6"/>
+          <rect class="cav-piece" x="4.4" y="20.72" width="9.8" height="10.9" rx="0.6"/>
+          <rect class="cav-piece" x="4.4" y="58.72" width="9.8" height="10.9" rx="0.6"/>
+          <rect class="cav-piece" x="4.4" y="46.72" width="9.8" height="10.9" rx="0.6"/>
+          <rect class="cav-piece" x="261.72" y="79.8" width="10.9" height="9.8" rx="0.6"/>
+          <rect class="cav-piece" x="250.22" y="79.8" width="10.9" height="9.8" rx="0.6"/>
+          <rect class="cav-piece" x="18.5" y="38.01" width="10" height="9.98" rx="0.6"/>
+          <rect class="cav-piece" x="38.35" y="30.39" width="16.54" height="5.22" rx="0.6"/>
+          <rect class="cav-piece" x="18.35" y="30.39" width="16.54" height="5.22" rx="0.6"/>
+          <rect class="cav-piece" x="256.75" y="67.01" width="8" height="7.98" rx="0.6"/>
+          <rect class="cav-piece" x="47.75" y="67.01" width="8" height="7.98" rx="0.6"/>
+          <rect class="cav-piece" x="156.42" y="37.84" width="10.25" height="4.46" rx="0.6"/>
+          <rect class="cav-piece" x="18.42" y="21.84" width="10.25" height="4.46" rx="0.6"/>
+          <rect class="cav-piece" x="174.42" y="37.84" width="10.25" height="4.46" rx="0.6"/>
+          <rect class="cav-piece" x="196.1" y="37.86" width="6.3" height="6.28" rx="0.6"/>
+          <rect class="cav-piece" x="273.73" y="50.73" width="2.54" height="15.24" rx="0.6"/>
+          <rect class="cav-piece" x="273.73" y="67.73" width="2.54" height="15.24" rx="0.6"/>
+          <rect class="cav-piece" x="244.7" y="57.75" width="10.76" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="244.7" y="62.75" width="10.76" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="186.7" y="23.75" width="10.76" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="18.7" y="63.75" width="10.76" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="158.7" y="23.75" width="10.76" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="172.7" y="23.75" width="10.76" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="186.7" y="28.75" width="10.76" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="158.7" y="33.75" width="10.76" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="94.7" y="33.75" width="10.76" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="115.7" y="33.75" width="10.76" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="94.7" y="56.75" width="10.76" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="115.7" y="56.75" width="10.76" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="136.7" y="56.75" width="10.76" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="157.7" y="56.75" width="10.76" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="158.7" y="28.75" width="10.76" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="172.7" y="33.75" width="10.76" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="109.7" y="39.75" width="10.76" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="94.7" y="61.75" width="10.76" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="115.7" y="61.75" width="10.76" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="136.7" y="61.75" width="10.76" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="157.7" y="61.75" width="10.76" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="179.7" y="61.75" width="10.76" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="30.7" y="25.75" width="10.76" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="136.7" y="33.75" width="10.76" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="21.73" y="50.73" width="2.54" height="10.16" rx="0.6"/>
+          <rect class="cav-piece" x="245.73" y="5.73" width="2.54" height="10.16" rx="0.6"/>
+          <rect class="cav-piece" x="187.77" y="38.5" width="4.98" height="5" rx="0.6"/>
+          <rect class="cav-piece" x="200.75" y="32.6" width="5.58" height="3.73" rx="0.6"/>
+          <rect class="cav-piece" x="259.73" y="55.73" width="2.54" height="7.62" rx="0.6"/>
+          <rect class="cav-piece" x="265.73" y="55.73" width="2.54" height="7.62" rx="0.6"/>
+          <rect class="cav-piece" x="133.75" y="39.99" width="8.12" height="2.02" rx="0.6"/>
+          <rect class="cav-piece" x="200.75" y="23.75" width="5.5" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="46.75" y="50.75" width="5.5" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="94.75" y="66.75" width="5.5" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="115.75" y="66.75" width="5.5" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="136.75" y="66.75" width="5.5" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="157.75" y="66.75" width="5.5" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="179.75" y="66.75" width="5.5" height="2.5" rx="0.6"/>
+          <rect class="cav-piece" x="123.75" y="39.75" width="5.5" height="2.5" rx="0.6"/>
+          
+          <text class="cav-piece-nom" x="75.7" y="50.32">A1</text>
+          <text class="cav-piece-nom" x="53.71" y="84.7">J10</text>
+          <text class="cav-piece-nom" x="9.3" y="77.71">J11</text>
+          <text class="cav-piece-nom" x="20.71" y="84.7">J29</text>
+          <text class="cav-piece-nom" x="37.21" y="84.7">J30</text>
+          <text class="cav-piece-nom" x="157.71" y="84.7">J31</text>
+          <text class="cav-piece-nom" x="174.21" y="84.7">J32</text>
+          <text class="cav-piece-nom" x="190.71" y="84.7">J33</text>
+          <text class="cav-piece-nom" x="207.21" y="84.7">J34</text>
+          <text class="cav-piece-nom" x="9.3" y="26.17">J1</text>
+          <text class="cav-piece-nom" x="9.3" y="64.17">J12</text>
+          <text class="cav-piece-nom" x="9.3" y="52.17">J18</text>
+          <text class="cav-piece-nom" x="267.17" y="84.7">J19</text>
+          <text class="cav-piece-nom" x="255.67" y="84.7">J25</text>
+          <text class="cav-piece-nom" x="23.5" y="43">C1</text>
+          <text class="cav-piece-nom" x="46.62" y="33">D5</text>
+          <text class="cav-piece-nom" x="26.62" y="33">D12</text>
+          <text class="cav-piece-nom" x="260.75" y="71">C2</text>
+          <text class="cav-piece-nom" x="51.75" y="71">C14</text>
+          <text class="cav-piece-nom" x="161.54" y="40.07">Q7</text>
+          <text class="cav-piece-nom" x="23.55" y="24.07">Q12</text>
+          <text class="cav-piece-nom" x="179.55" y="40.07">U1</text>
+          <text class="cav-piece-nom" x="203.54" y="34.47">Q8</text>
+          
+        </g>
+        
+        <a class="cav-jp cav-pose" id="plan-JP1" href="#cav-JP1" aria-label="JP1 : capuchon en 2-3. Aller à sa ligne dans le tableau.">
+          <rect class="cav-cible" x="165.23" y="35.77" width="11.54" height="11.54" rx="2"/>
+          <rect class="cav-embase" x="169.1" y="35.83" width="3.81" height="11.43" rx="0.9"/>
+          <circle class="cav-broche" cx="171" cy="37.73" r="0.85"/><circle class="cav-broche" cx="171" cy="41.54" r="0.85"/><circle class="cav-broche" cx="171" cy="45.35" r="0.85"/>
+          <rect class="cav-capuchon" x="168.75" y="39.28" width="4.51" height="8.32" rx="1.1"/>
+          <text class="cav-un" x="171" y="34.23">1</text>
+          <text class="cav-nom" x="171" y="51.4" text-anchor="middle">JP1 2-3</text>
+        </a>
+        
+        <a class="cav-jp cav-pose" id="plan-JP12" href="#cav-JP12" aria-label="JP12 : capuchon en 2-3. Aller à sa ligne dans le tableau.">
+          <rect class="cav-cible" x="92.18" y="34.64" width="12.73" height="12.73" rx="2"/>
+          <rect class="cav-embase" x="92.83" y="39.1" width="11.43" height="3.81" rx="0.9"/>
+          <circle class="cav-broche" cx="94.73" cy="41" r="0.85"/><circle class="cav-broche" cx="98.54" cy="41" r="0.85"/><circle class="cav-broche" cx="102.35" cy="41" r="0.85"/>
+          <rect class="cav-capuchon" x="96.29" y="38.74" width="8.32" height="4.51" rx="1.1"/>
+          <text class="cav-un" x="91.23" y="41">1</text>
+          <text class="cav-nom" x="98.54" y="47.05" text-anchor="middle">JP12 2-3</text>
+        </a>
+        
+        <a class="cav-jp cav-pose" id="plan-JP16" href="#cav-JP16" aria-label="JP16 : capuchon en 1-2. Aller à sa ligne dans le tableau.">
+          <rect class="cav-cible" x="103.27" y="50" width="16" height="16" rx="2"/>
+          <rect class="cav-embase" x="107.46" y="56.1" width="7.62" height="3.81" rx="0.9"/>
+          <circle class="cav-broche" cx="109.37" cy="58" r="0.85"/><circle class="cav-broche" cx="113.18" cy="58" r="0.85"/>
+          <rect class="cav-capuchon" x="107.12" y="55.75" width="8.32" height="4.51" rx="1.1"/>
+          
+          <text class="cav-nom" x="111.27" y="64.05" text-anchor="middle">JP16 1-2</text>
+        </a>
+        
+        <a class="cav-jp cav-pose" id="plan-JP17" href="#cav-JP17" aria-label="JP17 : capuchon en 1-2. Aller à sa ligne dans le tableau.">
+          <rect class="cav-cible" x="124.27" y="50" width="16" height="16" rx="2"/>
+          <rect class="cav-embase" x="128.46" y="56.1" width="7.62" height="3.81" rx="0.9"/>
+          <circle class="cav-broche" cx="130.37" cy="58" r="0.85"/><circle class="cav-broche" cx="134.18" cy="58" r="0.85"/>
+          <rect class="cav-capuchon" x="128.12" y="55.75" width="8.32" height="4.51" rx="1.1"/>
+          
+          <text class="cav-nom" x="132.27" y="64.05" text-anchor="middle">JP17 1-2</text>
+        </a>
+        
+        <a class="cav-jp cav-pose" id="plan-JP18" href="#cav-JP18" aria-label="JP18 : capuchon en 1-2. Aller à sa ligne dans le tableau.">
+          <rect class="cav-cible" x="145.27" y="50" width="16" height="16" rx="2"/>
+          <rect class="cav-embase" x="149.46" y="56.1" width="7.62" height="3.81" rx="0.9"/>
+          <circle class="cav-broche" cx="151.37" cy="58" r="0.85"/><circle class="cav-broche" cx="155.18" cy="58" r="0.85"/>
+          <rect class="cav-capuchon" x="149.12" y="55.75" width="8.32" height="4.51" rx="1.1"/>
+          
+          <text class="cav-nom" x="153.27" y="64.05" text-anchor="middle">JP18 1-2</text>
+        </a>
+        
+        <a class="cav-jp cav-pose" id="plan-JP19" href="#cav-JP19" aria-label="JP19 : capuchon en 1-2. Aller à sa ligne dans le tableau.">
+          <rect class="cav-cible" x="166.27" y="50" width="16" height="16" rx="2"/>
+          <rect class="cav-embase" x="170.46" y="56.1" width="7.62" height="3.81" rx="0.9"/>
+          <circle class="cav-broche" cx="172.37" cy="58" r="0.85"/><circle class="cav-broche" cx="176.18" cy="58" r="0.85"/>
+          <rect class="cav-capuchon" x="170.12" y="55.75" width="8.32" height="4.51" rx="1.1"/>
+          
+          <text class="cav-nom" x="174.27" y="64.05" text-anchor="middle">JP19 1-2</text>
+        </a>
+        
+        <a class="cav-jp cav-pose" id="plan-JP21" href="#cav-JP21" aria-label="JP21 : capuchon en 1-2. Aller à sa ligne dans le tableau.">
+          <rect class="cav-cible" x="169.5" y="24.23" width="11.54" height="11.54" rx="2"/>
+          <rect class="cav-embase" x="171.46" y="28.1" width="7.62" height="3.81" rx="0.9"/>
+          <circle class="cav-broche" cx="173.37" cy="30" r="0.85"/><circle class="cav-broche" cx="177.18" cy="30" r="0.85"/>
+          <rect class="cav-capuchon" x="171.12" y="27.75" width="8.32" height="4.51" rx="1.1"/>
+          
+          <text class="cav-nom" x="175.27" y="26.14" text-anchor="middle">JP21 1-2</text>
+        </a>
+        
+        <a class="cav-jp cav-libre" id="plan-JP13" href="#cav-JP13" aria-label="JP13 : sans capuchon. Aller à sa ligne dans le tableau.">
+          <rect class="cav-cible" x="104.91" y="23.64" width="12.73" height="12.73" rx="2"/>
+          <rect class="cav-embase" x="107.46" y="28.1" width="7.62" height="3.81" rx="0.9"/>
+          <circle class="cav-broche" cx="109.37" cy="30" r="0.85"/><circle class="cav-broche" cx="113.18" cy="30" r="0.85"/>
+          
+          
+          <text class="cav-nom" x="111.27" y="35.7" text-anchor="middle">JP13</text>
+        </a>
+        
+        <a class="cav-jp cav-libre" id="plan-JP14" href="#cav-JP14" aria-label="JP14 : sans capuchon. Aller à sa ligne dans le tableau.">
+          <rect class="cav-cible" x="124.27" y="22" width="16" height="16" rx="2"/>
+          <rect class="cav-embase" x="128.46" y="28.1" width="7.62" height="3.81" rx="0.9"/>
+          <circle class="cav-broche" cx="130.37" cy="30" r="0.85"/><circle class="cav-broche" cx="134.18" cy="30" r="0.85"/>
+          
+          
+          <text class="cav-nom" x="132.27" y="35.7" text-anchor="middle">JP14</text>
+        </a>
+        
+        <a class="cav-jp cav-libre" id="plan-JP15" href="#cav-JP15" aria-label="JP15 : sans capuchon. Aller à sa ligne dans le tableau.">
+          <rect class="cav-cible" x="145.27" y="22" width="16" height="16" rx="2"/>
+          <rect class="cav-embase" x="149.46" y="28.1" width="7.62" height="3.81" rx="0.9"/>
+          <circle class="cav-broche" cx="151.37" cy="30" r="0.85"/><circle class="cav-broche" cx="155.18" cy="30" r="0.85"/>
+          
+          
+          <text class="cav-nom" x="153.27" y="35.7" text-anchor="middle">JP15</text>
+        </a>
+        
+        <a class="cav-jp cav-libre" id="plan-JP20" href="#cav-JP20" aria-label="JP20 : sans capuchon. Aller à sa ligne dans le tableau.">
+          <rect class="cav-cible" x="188.27" y="50" width="16" height="16" rx="2"/>
+          <rect class="cav-embase" x="192.46" y="56.1" width="7.62" height="3.81" rx="0.9"/>
+          <circle class="cav-broche" cx="194.37" cy="58" r="0.85"/><circle class="cav-broche" cx="198.18" cy="58" r="0.85"/>
+          
+          
+          <text class="cav-nom" x="196.27" y="63.7" text-anchor="middle">JP20</text>
+        </a>
+        
+        <a class="cav-jp cav-libre" id="plan-JP22" href="#cav-JP22" aria-label="JP22 : sans capuchon. Aller à sa ligne dans le tableau.">
+          <rect class="cav-cible" x="43.27" y="15.8" width="16" height="16" rx="2"/>
+          <rect class="cav-embase" x="47.46" y="21.9" width="7.62" height="3.81" rx="0.9"/>
+          <circle class="cav-broche" cx="49.37" cy="23.8" r="0.85"/><circle class="cav-broche" cx="53.18" cy="23.8" r="0.85"/>
+          
+          
+          <text class="cav-nom" x="51.27" y="29.5" text-anchor="middle">JP22</text>
+        </a>
+        
+      </svg>
+    </div>
+    <p class="cav-glisse cav-ecran">Glisse le plan du doigt pour voir toute la carte.</p>
+  </section>
+
+  <section class="carnet cav-tableau-bloc cav-ecran" aria-labelledby="cav-tab-titre">
+    <h2 id="cav-tab-titre">Position et rôle de chaque cavalier</h2>
+    <p>Les <a class="gl" href="/glossaire/#embase" data-gl="embase">embases</a> de <a class="gl" href="/glossaire/#jp1" data-gl="jp1">JP1</a>, <a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a>, JP13 à <a class="gl" href="/glossaire/#jp22" data-gl="jp22">JP22</a> se soudent toutes. Les <a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">capuchons</a> se posent selon ce tableau, à la dernière étape.</p>
+
+    <table class="cav-table" role="table">
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Cavalier</th><th role="columnheader" scope="col">Position sur msp1</th><th role="columnheader" scope="col">À quoi il sert</th><th role="columnheader" scope="col">Pourquoi cette position</th><th role="columnheader" scope="col">Voir aussi</th></tr></thead>
+      <tbody role="rowgroup">
+      
+      <tr role="row" id="cav-JP1" class="cav-ligne cav-pose">
+        <th role="rowheader" scope="row"><span class="cav-ref">JP1</span> <span class="cav-broches">3 broches</span> <span class="etiquette fiche-alim">Touche à l'alimentation</span></th>
+        <td role="cell" data-th="Position"><span class="cav-position"><strong><a class="gl" href="/glossaire/#parque" data-gl="parque">parqué</a> en 2-3</strong></span></td>
+        <td role="cell" data-th="À quoi il sert">Coupe le <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> <a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteurs</a> pendant le <a class="gl" href="/glossaire/#mode-sommeil" data-gl="mode-sommeil">sommeil</a> (<a class="gl" href="/glossaire/#parque" data-gl="parque">parqué</a> en 2-3 sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a>)</td>
+        <td role="cell" data-th="Pourquoi">Le <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> <a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteurs</a> est coupé pendant le <a class="gl" href="/glossaire/#mode-sommeil" data-gl="mode-sommeil">sommeil</a></td>
+        <td role="cell" class="cav-liens"><a href="#plan-JP1">Voir sur le plan</a> <a href="/piece/msp1/JP1/">Fiche JP1</a></td>
+      </tr>
+      
+      <tr role="row" id="cav-JP12" class="cav-ligne cav-pose">
+        <th role="rowheader" scope="row"><span class="cav-ref">JP12</span> <span class="cav-broches">3 broches</span></th>
+        <td role="cell" data-th="Position"><span class="cav-position"><strong>2-3 (100 k)</strong></span></td>
+        <td role="cell" data-th="À quoi il sert">Choisit le <a class="gl" href="/glossaire/#pont-diviseur" data-gl="pont-diviseur">diviseur</a> de la mesure de cellule (2-3 = 100 k sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a>)</td>
+        <td role="cell" data-th="Pourquoi">La <a class="gl" href="/glossaire/#tension" data-gl="tension">tension</a> de la cellule 1S est lue par un <a class="gl" href="/glossaire/#pont-diviseur" data-gl="pont-diviseur">diviseur</a> 100 k / 100 k</td>
+        <td role="cell" class="cav-liens"><a href="#plan-JP12">Voir sur le plan</a> <a href="/piece/msp1/JP12/">Fiche JP12</a></td>
+      </tr>
+      
+      <tr role="row" id="cav-JP16" class="cav-ligne cav-pose">
+        <th role="rowheader" scope="row"><span class="cav-ref">JP16</span> <span class="cav-broches">2 broches</span></th>
+        <td role="cell" data-th="Position"><span class="cav-position">fermé (1-2)</span></td>
+        <td role="cell" data-th="À quoi il sert">Branchent les <a class="gl" href="/glossaire/#bas-de-pont" data-gl="bas-de-pont">bas de pont</a> des <a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a> du tracker (fermés sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a>)</td>
+        <td role="cell" data-th="Pourquoi">Les quatre <a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a> du tracker sur J31 à J34 <span class="cav-comme">Même réglage que JP17, JP18 et JP19.</span></td>
+        <td role="cell" class="cav-liens"><a href="#plan-JP16">Voir sur le plan</a> <a href="/piece/msp1/JP16/">Fiche JP16</a></td>
+      </tr>
+      
+      <tr role="row" id="cav-JP17" class="cav-ligne cav-pose">
+        <th role="rowheader" scope="row"><span class="cav-ref">JP17</span> <span class="cav-broches">2 broches</span></th>
+        <td role="cell" data-th="Position"><span class="cav-position">fermé (1-2)</span></td>
+        <td role="cell" data-th="À quoi il sert">Branchent les <a class="gl" href="/glossaire/#bas-de-pont" data-gl="bas-de-pont">bas de pont</a> des <a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a> du tracker (fermés sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a>)</td>
+        <td role="cell" data-th="Pourquoi">Les quatre <a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a> du tracker sur J31 à J34 <span class="cav-comme">Même réglage que JP16, JP18 et JP19.</span></td>
+        <td role="cell" class="cav-liens"><a href="#plan-JP17">Voir sur le plan</a> <a href="/piece/msp1/JP17/">Fiche JP17</a></td>
+      </tr>
+      
+      <tr role="row" id="cav-JP18" class="cav-ligne cav-pose">
+        <th role="rowheader" scope="row"><span class="cav-ref">JP18</span> <span class="cav-broches">2 broches</span></th>
+        <td role="cell" data-th="Position"><span class="cav-position">fermé (1-2)</span></td>
+        <td role="cell" data-th="À quoi il sert">Branchent les <a class="gl" href="/glossaire/#bas-de-pont" data-gl="bas-de-pont">bas de pont</a> des <a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a> du tracker (fermés sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a>)</td>
+        <td role="cell" data-th="Pourquoi">Les quatre <a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a> du tracker sur J31 à J34 <span class="cav-comme">Même réglage que JP16, JP17 et JP19.</span></td>
+        <td role="cell" class="cav-liens"><a href="#plan-JP18">Voir sur le plan</a> <a href="/piece/msp1/JP18/">Fiche JP18</a></td>
+      </tr>
+      
+      <tr role="row" id="cav-JP19" class="cav-ligne cav-pose">
+        <th role="rowheader" scope="row"><span class="cav-ref">JP19</span> <span class="cav-broches">2 broches</span></th>
+        <td role="cell" data-th="Position"><span class="cav-position">fermé (1-2)</span></td>
+        <td role="cell" data-th="À quoi il sert">Branchent les <a class="gl" href="/glossaire/#bas-de-pont" data-gl="bas-de-pont">bas de pont</a> des <a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a> du tracker (fermés sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a>)</td>
+        <td role="cell" data-th="Pourquoi">Les quatre <a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a> du tracker sur J31 à J34 <span class="cav-comme">Même réglage que JP16, JP17 et JP18.</span></td>
+        <td role="cell" class="cav-liens"><a href="#plan-JP19">Voir sur le plan</a> <a href="/piece/msp1/JP19/">Fiche JP19</a></td>
+      </tr>
+      
+      <tr role="row" id="cav-JP21" class="cav-ligne cav-pose">
+        <th role="rowheader" scope="row"><span class="cav-ref">JP21</span> <span class="cav-broches">2 broches</span></th>
+        <td role="cell" data-th="Position"><span class="cav-position"><strong>fermé (1-2)</strong></span></td>
+        <td role="cell" data-th="À quoi il sert">Rappel du DHT extérieur (fermé sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a>)</td>
+        <td role="cell" data-th="Pourquoi"><a class="gl" href="/glossaire/#resistance" data-gl="resistance">Résistance</a> de rappel du DHT extérieur (J30)</td>
+        <td role="cell" class="cav-liens"><a href="#plan-JP21">Voir sur le plan</a> <a href="/piece/msp1/JP21/">Fiche JP21</a></td>
+      </tr>
+      
+      <tr role="row" id="cav-JP13" class="cav-ligne cav-libre">
+        <th role="rowheader" scope="row"><span class="cav-ref">JP13</span> <span class="cav-broches">2 broches</span></th>
+        <td role="cell" data-th="Position"><span class="cav-position"><a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a></span></td>
+        <td role="cell" data-th="À quoi il sert"><a class="gl" href="/glossaire/#pont-d-echo" data-gl="pont-d-echo">Ponts d'écho</a> des <a class="gl" href="/glossaire/#sonde" data-gl="sonde">sondes</a> <a class="gl" href="/glossaire/#hc-sr04" data-gl="hc-sr04">HC-SR04</a> (<a class="gl" href="/glossaire/#sans-objet" data-gl="sans-objet">sans objet</a> sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a>, <a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a>)</td>
+        <td role="cell" data-th="Pourquoi"><a class="gl" href="/glossaire/#sans-objet" data-gl="sans-objet">Sans objet</a> sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a> <span class="cav-comme">Même réglage que JP14, JP15 et JP20.</span></td>
+        <td role="cell" class="cav-liens"><a href="#plan-JP13">Voir sur le plan</a> <a href="/piece/msp1/JP13/">Fiche JP13</a></td>
+      </tr>
+      
+      <tr role="row" id="cav-JP14" class="cav-ligne cav-libre">
+        <th role="rowheader" scope="row"><span class="cav-ref">JP14</span> <span class="cav-broches">2 broches</span></th>
+        <td role="cell" data-th="Position"><span class="cav-position"><a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a></span></td>
+        <td role="cell" data-th="À quoi il sert"><a class="gl" href="/glossaire/#pont-d-echo" data-gl="pont-d-echo">Ponts d'écho</a> des <a class="gl" href="/glossaire/#sonde" data-gl="sonde">sondes</a> <a class="gl" href="/glossaire/#hc-sr04" data-gl="hc-sr04">HC-SR04</a> (<a class="gl" href="/glossaire/#sans-objet" data-gl="sans-objet">sans objet</a> sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a>, <a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a>)</td>
+        <td role="cell" data-th="Pourquoi"><a class="gl" href="/glossaire/#sans-objet" data-gl="sans-objet">Sans objet</a> sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a> <span class="cav-comme">Même réglage que JP13, JP15 et JP20.</span></td>
+        <td role="cell" class="cav-liens"><a href="#plan-JP14">Voir sur le plan</a> <a href="/piece/msp1/JP14/">Fiche JP14</a></td>
+      </tr>
+      
+      <tr role="row" id="cav-JP15" class="cav-ligne cav-libre">
+        <th role="rowheader" scope="row"><span class="cav-ref">JP15</span> <span class="cav-broches">2 broches</span></th>
+        <td role="cell" data-th="Position"><span class="cav-position"><a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a></span></td>
+        <td role="cell" data-th="À quoi il sert"><a class="gl" href="/glossaire/#pont-d-echo" data-gl="pont-d-echo">Ponts d'écho</a> des <a class="gl" href="/glossaire/#sonde" data-gl="sonde">sondes</a> <a class="gl" href="/glossaire/#hc-sr04" data-gl="hc-sr04">HC-SR04</a> (<a class="gl" href="/glossaire/#sans-objet" data-gl="sans-objet">sans objet</a> sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a>, <a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a>)</td>
+        <td role="cell" data-th="Pourquoi"><a class="gl" href="/glossaire/#sans-objet" data-gl="sans-objet">Sans objet</a> sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a> <span class="cav-comme">Même réglage que JP13, JP14 et JP20.</span></td>
+        <td role="cell" class="cav-liens"><a href="#plan-JP15">Voir sur le plan</a> <a href="/piece/msp1/JP15/">Fiche JP15</a></td>
+      </tr>
+      
+      <tr role="row" id="cav-JP20" class="cav-ligne cav-libre">
+        <th role="rowheader" scope="row"><span class="cav-ref">JP20</span> <span class="cav-broches">2 broches</span></th>
+        <td role="cell" data-th="Position"><span class="cav-position"><a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a></span></td>
+        <td role="cell" data-th="À quoi il sert"><a class="gl" href="/glossaire/#bas-de-pont" data-gl="bas-de-pont">Bas de pont</a> de la <a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a> de la serre (<a class="gl" href="/glossaire/#sans-objet" data-gl="sans-objet">sans objet</a> sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a>, <a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a>)</td>
+        <td role="cell" data-th="Pourquoi"><a class="gl" href="/glossaire/#sans-objet" data-gl="sans-objet">Sans objet</a> sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a> <span class="cav-comme">Même réglage que JP13, JP14 et JP15.</span></td>
+        <td role="cell" class="cav-liens"><a href="#plan-JP20">Voir sur le plan</a> <a href="/piece/msp1/JP20/">Fiche JP20</a></td>
+      </tr>
+      
+      <tr role="row" id="cav-JP22" class="cav-ligne cav-libre">
+        <th role="rowheader" scope="row"><span class="cav-ref">JP22</span> <span class="cav-broches">2 broches</span> <span class="etiquette fiche-alim">Touche à l'alimentation</span></th>
+        <td role="cell" data-th="Position"><span class="cav-position"><strong><a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a></strong></span></td>
+        <td role="cell" data-th="À quoi il sert">Court-circuite la <a class="gl" href="/glossaire/#diode" data-gl="diode">diode</a> D5 (<a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a> sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a>).</td>
+        <td role="cell" data-th="Pourquoi">La source est réglée à <a class="gl" href="/glossaire/#v5-2" data-gl="v5-2">5,2 V</a> ; l'<a class="gl" href="/glossaire/#usb" data-gl="usb">USB</a> du <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a> est permis en même temps <span class="preuve">simulé</span></td>
+        <td role="cell" class="cav-liens"><a href="#plan-JP22">Voir sur le plan</a> <a href="/piece/msp1/JP22/">Fiche JP22</a></td>
+      </tr>
+      
+      </tbody>
+    </table>
+    <p>Une <a class="gl" href="/glossaire/#embase" data-gl="embase">barrette</a> <a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans capuchon</a> est une position valide, pas un oubli.</p>
+
+    <p class="cav-absents">Emplacements sans embase sur msp1 : JP2, JP3, JP4, JP5, JP6, JP7, JP8, JP9, JP10, JP11. Rien ne s'y soude, aucun capuchon ne s'y pose.</p>
+  </section>
+
+  <section class="carnet cav-images cav-ecran" aria-labelledby="cav-images-titre">
+    <h2 id="cav-images-titre">Les retrouver sur la carte</h2>
+    <p>Sur ces images de la carte, les capuchons posés sont en bleu. Compare avec ta carte avant de passer aux <a class="gl" href="/glossaire/#controles" data-gl="controles">contrôles</a>.</p>
+    
+    <h3>La carte terminée, vue de dessus</h3>
+    <p><a class="image-etape" href="/img/msp1/carte-terminee-dessus-1600.webp"><img src="/img/msp1/carte-terminee-dessus-1600.webp" srcset="/img/msp1/carte-terminee-dessus-800.webp 800w, /img/msp1/carte-terminee-dessus-1600.webp 1600w" sizes="(min-width: 900px) 860px, 100vw" alt="Carte msp1 terminée, vue de dessus. Les capuchons posés sont dessinés en bleu : JP1, JP12, JP16, JP17, JP18, JP19 et JP21. Les autres embases restent sans capuchon." loading="lazy" width="1600" height="593"></a></p>
+    
+    <h3>L&#39;image de l&#39;étape 8 du guide</h3>
+    <p><a class="image-etape" href="/img/msp1/etape-8-devkit-cavaliers-entretoises-1600.webp"><img src="/img/msp1/etape-8-devkit-cavaliers-entretoises-1600.webp" srcset="/img/msp1/etape-8-devkit-cavaliers-entretoises-800.webp 800w, /img/msp1/etape-8-devkit-cavaliers-entretoises-1600.webp 1600w" sizes="(min-width: 900px) 860px, 100vw" alt="Étape 8 du guide msp1 : chaque capuchon posé est dessiné en bleu, avec son nom et sa position écrits dessous (JP1 2-3, JP12 2-3, JP16 1-2, JP17 1-2, JP18 1-2, JP19 1-2, JP21 1-2)." loading="lazy" width="1600" height="618"></a></p>
+    
+  </section>
+
+  
+  <section class="carnet cav-rappel cav-ecran" aria-labelledby="cav-rappel-titre">
+    <h2 id="cav-rappel-titre">Un cavalier, c'est quoi ?</h2>
+    <p><strong>Les <a class="gl" href="/glossaire/#cavalier" data-gl="cavalier">cavaliers</a> (<a class="gl" href="/glossaire/#jp1" data-gl="jp1">JP1</a> à <a class="gl" href="/glossaire/#jp22" data-gl="jp22">JP22</a>).</strong> Un cavalier est un petit capuchon noir qui relie deux <a class="gl" href="/glossaire/#broche" data-gl="broche">broches</a> voisines d'une <a class="gl" href="/glossaire/#embase" data-gl="embase">barrette</a>. On soude la barrette sur la carte ; le capuchon se pose à la fin, selon le tableau de ton profil. Une barrette soudée <a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans capuchon</a> reste normale : « sans cavalier » est une position comme une autre. Les barrettes de trois broches (JP1, JP5 à <a class="gl" href="/glossaire/#jp12" data-gl="jp12">JP12</a>) ont trois positions : 1-2, 2-3, ou sans cavalier.</p>
+
+    <p class="cav-source">Texte du <a href="/guide/commun/#6-cavaliers-borniers-et-supports">guide commun, « 6. Cavaliers, borniers et supports »</a>.</p>
+  </section>
+  
+
+  
+  <aside class="fiche-avertissement cav-ecran" aria-labelledby="cav-usb-titre">
+    <h2 id="cav-usb-titre">JP22 et le câble USB : la règle du guide</h2>
+    <p><strong><a class="gl" href="/glossaire/#regle-usb" data-gl="regle-usb">Règle USB</a>.</strong> Le câble <a class="gl" href="/glossaire/#usb" data-gl="usb">USB</a> du <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a> ne se branche pas en même temps que la source quand <a class="gl" href="/glossaire/#jp22" data-gl="jp22">JP22</a> est posé. <span class="preuve">simulé</span> Dans ce cas, les deux sources se retrouvent reliées à travers la seule <a class="gl" href="/glossaire/#diode" data-gl="diode">diode</a> du DevKit. Quand JP22 est ôté et la source à <a class="gl" href="/glossaire/#v5-2" data-gl="v5-2">5,2 V</a>, l'USB est permis en même temps. Le guide de ton profil dit lequel des deux cas s'applique.</p>
+
+    <p class="fiche-renvoi">Ton cas est écrit dans l'<a href="/guide/msp1/#ouverture-ce-que-tu-poses-sur-msp1">ouverture du guide msp1</a>. La règle vient du <a href="/guide/commun/#7-controles-avant-mise-sous-tension">guide commun, « 7. Contrôles avant mise sous tension »</a>.</p>
+  </aside>
+  
+
+  <nav class="carnet cav-suite cav-ecran" aria-labelledby="cav-suite-titre">
+    <h2 id="cav-suite-titre">Pour continuer</h2>
+    <ul>
+      <li><a class="btn plein" href="/guide/msp1/#etape-8">Étape 8 du guide : poser les capuchons</a></li>
+      <li><a class="btn" href="/souder/msp1/">Souder msp1</a></li>
+      <li><a class="btn" href="/explorer/msp1/">Explorer msp1 en 3D</a></li>
+      <li><a class="btn" href="/piece/msp1/">Fiches des pièces msp1</a></li>
+    </ul>
+    <p class="cav-autres">Les cavaliers des autres cartes : <a href="/cavaliers/n3pp/">n3pp</a> <a href="/cavaliers/ffp5cs-230v/">ffp5cs 230 V</a> <a href="/cavaliers/ffp5cs-12v/">ffp5cs 12 V</a></p>
+  </nav>
+
+  
+  <section class="cav-papier">
+    <table class="cav-table-papier">
+      <thead><tr><th>Cavaliers</th><th>Position sur msp1</th><th>À quoi ils servent</th><th>Pourquoi cette position</th></tr></thead>
+      <tbody>
+      
+      <tr><th>JP1 <span class="etiquette fiche-alim">Touche à l'alimentation</span></th><td><strong><a class="gl" href="/glossaire/#parque" data-gl="parque">parqué</a> en 2-3</strong></td><td>Coupe le <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> <a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteurs</a> pendant le <a class="gl" href="/glossaire/#mode-sommeil" data-gl="mode-sommeil">sommeil</a> (<a class="gl" href="/glossaire/#parque" data-gl="parque">parqué</a> en 2-3 sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a>)</td><td>Le <a class="gl" href="/glossaire/#rail" data-gl="rail">rail</a> <a class="gl" href="/glossaire/#capteur" data-gl="capteur">capteurs</a> est coupé pendant le <a class="gl" href="/glossaire/#mode-sommeil" data-gl="mode-sommeil">sommeil</a></td></tr>
+      
+      <tr><th>JP12</th><td><strong>2-3 (100 k)</strong></td><td>Choisit le <a class="gl" href="/glossaire/#pont-diviseur" data-gl="pont-diviseur">diviseur</a> de la mesure de cellule (2-3 = 100 k sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a>)</td><td>La <a class="gl" href="/glossaire/#tension" data-gl="tension">tension</a> de la cellule 1S est lue par un <a class="gl" href="/glossaire/#pont-diviseur" data-gl="pont-diviseur">diviseur</a> 100 k / 100 k</td></tr>
+      
+      <tr><th>JP16 à JP19</th><td><strong>fermés (1-2)</strong></td><td>Branchent les <a class="gl" href="/glossaire/#bas-de-pont" data-gl="bas-de-pont">bas de pont</a> des <a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a> du tracker (fermés sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a>)</td><td>Les quatre <a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a> du tracker sur J31 à J34</td></tr>
+      
+      <tr><th>JP21</th><td><strong>fermé (1-2)</strong></td><td>Rappel du DHT extérieur (fermé sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a>)</td><td><a class="gl" href="/glossaire/#resistance" data-gl="resistance">Résistance</a> de rappel du DHT extérieur (J30)</td></tr>
+      
+      <tr><th>JP13 à JP15</th><td><a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a></td><td><a class="gl" href="/glossaire/#pont-d-echo" data-gl="pont-d-echo">Ponts d'écho</a> des <a class="gl" href="/glossaire/#sonde" data-gl="sonde">sondes</a> <a class="gl" href="/glossaire/#hc-sr04" data-gl="hc-sr04">HC-SR04</a> (<a class="gl" href="/glossaire/#sans-objet" data-gl="sans-objet">sans objet</a> sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a>, <a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a>)</td><td><a class="gl" href="/glossaire/#sans-objet" data-gl="sans-objet">Sans objet</a> sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a></td></tr>
+      
+      <tr><th>JP20</th><td><a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a></td><td><a class="gl" href="/glossaire/#bas-de-pont" data-gl="bas-de-pont">Bas de pont</a> de la <a class="gl" href="/glossaire/#ldr" data-gl="ldr">LDR</a> de la serre (<a class="gl" href="/glossaire/#sans-objet" data-gl="sans-objet">sans objet</a> sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a>, <a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a>)</td><td><a class="gl" href="/glossaire/#sans-objet" data-gl="sans-objet">Sans objet</a> sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a></td></tr>
+      
+      <tr><th>JP22 <span class="etiquette fiche-alim">Touche à l'alimentation</span></th><td><strong><a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a></strong></td><td>Court-circuite la <a class="gl" href="/glossaire/#diode" data-gl="diode">diode</a> D5 (<a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans cavalier</a> sur <a class="gl" href="/glossaire/#msp1" data-gl="msp1">msp1</a>).</td><td>La source est réglée à <a class="gl" href="/glossaire/#v5-2" data-gl="v5-2">5,2 V</a> ; l'<a class="gl" href="/glossaire/#usb" data-gl="usb">USB</a> du <a class="gl" href="/glossaire/#devkit" data-gl="devkit">DevKit</a> est permis en même temps <span class="preuve">simulé</span></td></tr>
+      
+      </tbody>
+    </table>
+    <p>Une <a class="gl" href="/glossaire/#embase" data-gl="embase">barrette</a> <a class="gl" href="/glossaire/#sans-cavalier" data-gl="sans-cavalier">sans capuchon</a> est une position valide, pas un oubli.</p>
+
+    <p class="cav-absents">Emplacements sans embase sur msp1 : JP2, JP3, JP4, JP5, JP6, JP7, JP8, JP9, JP10, JP11.</p>
+    <p class="cav-source">buildiot.olution.info/cavaliers/msp1/ · textes du guide msp1 · données oliviera999/n3_firmwires @ f84a971</p>
+  </section>
+</div>
+<script src="/js/cavaliers.js" defer></script>
+
+</main>
+<footer class="pied">
+  <div class="in">
+    Carte n3-universal rev 0.3 ·
+    données <code>oliviera999/n3_firmwires</code> @ f84a971 (2026-12-09) ·
+    projet n³, lycée Lyautey · <a href="/licences.txt">licences</a>.
+    Les valeurs chiffrées portent leur étiquette : <span class="preuve">mesuré</span> <span class="preuve">simulé</span> <span class="preuve">estimé</span> <mark class="a-verifier">à vérifier</mark>.
+  </div>
+</footer>
+<script src="/js/habillage.js" defer></script>
+<script src="/js/glossaire.js" defer></script>
+
+</body>
+</html>
