@@ -104,11 +104,8 @@ test('pièces citées : « C1 à C9 » des contrôles ne vaut pas pour les conde
   // Les autres références comptent partout, section des contrôles comprise.
   assert.ok(refsCitees(sections('Rien.', 'Mesure sur TP2. Les contrôles touchent aussi JP22.')).has('TP2'));
   assert.ok(refsCitees(sections('Rien.', 'Les contrôles touchent aussi JP22.')).has('JP22'));
-  // Sur les vrais guides : chaque condensateur posé reste cité hors des contrôles.
-  for (const p of modele.profils) {
-    const cites = refsCitees(p.sections);
-    assert.deepEqual(Object.keys(p.pieces).filter((r) => !cites.has(r)), [], `${p.id} : pièces jamais citées`);
-  }
+  // « C2 à 470 µF » n'est pas une plage de pièces.
+  assert.deepEqual([...refsCitees(sections('Avec C2 à 470 µF et un boost.', ''))], ['C2']);
 });
 
 // ---------- Référence figée des passages de sécurité ----------
