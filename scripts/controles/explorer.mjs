@@ -2,7 +2,10 @@
 //  - le GLB compressé de chaque profil existe et son empreinte correspond à PROVENANCE.json ;
 //  - chaque référence posée (hors H* et TP*, absents du modèle 3D dès J0) est un nœud nommé du GLB ;
 //  - la taille de chaque GLB reste sous un plafond (lib/explorer.mjs) ;
-//  - le site publié sert model-viewer, le décodeur meshopt et les GLB, sans CDN.
+//  - le site publié sert model-viewer, le décodeur meshopt et les GLB, sans CDN ;
+//  - dans chaque page, l'adresse du GLB porte le début de l'empreinte du fichier servi (cache), et chaque
+//    cavalier (JP…) a bien sa ligne sur /cavaliers/<profil>/, où mène le lien de son panneau.
+// (Que Souder et l'Explorer disent la même chose de chaque pièce est contrôlé par scripts/controles/fiches.mjs.)
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -72,7 +75,23 @@ export default function ({ modele, RACINE, SITE, err, info }) {
     const source = join(RACINE, 'source/n3u', p.id, `n3u-${p.id}.glb`);
     if (!existsSync(sortie)) err(`explorer : /modeles/n3u-${p.id}.glb absent du site construit`);
     else if (existsSync(source) && statSync(sortie).size !== statSync(source).size) err(`explorer : /modeles/n3u-${p.id}.glb différent du GLB importé`);
-    if (!existsSync(join(SITE, 'explorer', p.id, 'index.html'))) err(`explorer : page /explorer/${p.id}/ absente`);
+    const page = join(SITE, 'explorer', p.id, 'index.html');
+    if (!existsSync(page)) { err(`explorer : page /explorer/${p.id}/ absente`); continue; }
+    const brut = readFileSync(page, 'utf8').match(/<script type="application\/json" id="donnees-explorer">([\s\S]*?)<\/script>/);
+    if (!brut) { err(`explorer : /explorer/${p.id}/ sans données embarquées`); continue; }
+    const donnees = JSON.parse(brut[1]);
+    // Cache : l'adresse du GLB change dès que le fichier change (le GLB reste un jour en cache, la page non).
+    if (existsSync(sortie)) {
+      const attendue = `/modeles/n3u-${p.id}.glb?v=${sha(readFileSync(sortie)).slice(0, 8)}`;
+      if (donnees.glb !== attendue) err(`explorer ${p.id} : adresse du GLB « ${donnees.glb} », attendue « ${attendue} » (début de l'empreinte du fichier servi)`);
+    }
+    // Cavaliers : le lien « Sa position sur le plan des cavaliers » mène à une ligne qui existe.
+    const cavaliers = Object.keys(donnees.pieces).filter((r) => donnees.pieces[r].c);
+    if (donnees.nbCavaliers !== cavaliers.length) err(`explorer ${p.id} : ${donnees.nbCavaliers} cavaliers annoncés, ${cavaliers.length} dans les pièces`);
+    const plan = join(SITE, 'cavaliers', p.id, 'index.html');
+    const htmlPlan = existsSync(plan) ? readFileSync(plan, 'utf8') : '';
+    if (!htmlPlan) err(`explorer ${p.id} : page /cavaliers/${p.id}/ absente (l'Explorer y renvoie)`);
+    else for (const r of cavaliers) if (!htmlPlan.includes(`id="cav-${r}"`)) err(`explorer ${p.id} : ${r} sans ligne « cav-${r} » sur /cavaliers/${p.id}/`);
   }
   // Pas de CDN : le script de la page n'appelle que des adresses du site, et règle le décodeur meshopt.
   const js = existsSync(join(SITE, 'js/explorer.js')) ? readFileSync(join(SITE, 'js/explorer.js'), 'utf8') : '';
