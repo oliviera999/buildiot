@@ -98,10 +98,14 @@ export default function ({ RACINE, SITE, err, info }) {
   }
   info(`habillage : ${pages.length} pages avec description, theme-color et balises de partage`);
 
-  // ---- 5. polices et feuilles de style : rien d'externe ----
-  for (const f of ['site.css', 'souder.css']) {
-    const css = readFileSync(join(RACINE, 'src', 'assets', 'css', f), 'utf8');
+  // ---- 5. polices et feuilles de style : rien d'externe, dans toutes les feuilles publiées ----
+  const dossierCss = join(SITE, 'css');
+  const feuilles = existsSync(dossierCss) ? readdirSync(dossierCss).filter((f) => f.endsWith('.css')) : [];
+  if (!feuilles.includes('site.css')) err('habillage : _site/css/site.css est absent (lancer « npm run build »)');
+  for (const f of feuilles) {
+    const css = readFileSync(join(dossierCss, f), 'utf8');
     for (const m of css.matchAll(/url\(\s*['"]?(https?:)?\/\/[^)]+\)/g)) err(`habillage : ${f} charge une ressource externe : ${m[0]}`);
     if (/@import/.test(css)) err(`habillage : ${f} utilise @import`);
   }
+  info(`habillage : ${feuilles.length} feuilles de style sans ressource externe (${feuilles.join(', ')})`);
 }
