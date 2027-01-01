@@ -77,6 +77,7 @@ export default function ({ modele, RACINE, SITE, err, info }) {
     const plafondMo = Number(annonce('imprimer/index.html'));
     if (!plafondMo) err('publication : /imprimer/ n\'annonce plus le poids maximal des PDF (« moins de N Mo »)');
     const bilan = [];
+    const replis = new Set();
     for (const g of modele.guides) {
       const nom = `guide-${g.id}.pdf`;
       const pdf = join(SITE, 'pdf', nom);
@@ -87,6 +88,11 @@ export default function ({ modele, RACINE, SITE, err, info }) {
       const contenu = fluxDuPdf(readFileSync(pdf));
       if (!contenu) { err(`publication : ${nom} illisible par le contrôle (aucun flux décompressé)`); continue; }
       if (contenu.includes('buildiot.local')) err(`publication : ${nom} garde un lien vers l'hôte fictif buildiot.local (scripts/pdf.py doit le réécrire)`);
+      // Polices : Cabin et Raleway du site doivent être dans le PDF (sans « brotli », WeasyPrint ne lit pas les
+      // WOFF2 et prend une police de la machine sans rien dire). Les autres polices sont des replis (symboles Ω, ≈…).
+      const polices = [...new Set([...contenu.matchAll(/\/FontName\s*\/[A-Z]+\+([A-Za-z0-9]+)/g)].map((m) => m[1]))];
+      for (const police of ['Cabin', 'Raleway']) if (!polices.includes(police)) err(`publication : ${nom} n'utilise pas la police ${police} du site (polices trouvées : ${polices.join(', ') || 'aucune'})`);
+      for (const police of polices) if (!['Cabin', 'Raleway'].includes(police)) replis.add(police);
       const pages = (contenu.match(/\/Type\s*\/Page\b/g) || []).length;
       const fiche = index?.[nom];
       if (!fiche) { if (index) err(`publication : ${nom} absent de pdf/index.json (relancer « npm run pdf »)`); continue; }
@@ -97,6 +103,7 @@ export default function ({ modele, RACINE, SITE, err, info }) {
       bilan.push(`${g.id} ${fiche.pages} p. ${mo(octets)} Mo`);
     }
     if (bilan.length) info(`publication : PDF ${bilan.join(', ')} (plafond annoncé : ${plafondMo} Mo)`);
+    if (replis.size) info(`publication : PDF : police de la machine pour les signes absents de Cabin et Raleway (Ω, ≈, ≥…) : ${[...replis].join(', ')}`);
   }
 
   // ---- 3. Feuilles de style : rien d'externe (polices et images viennent du site) ----
