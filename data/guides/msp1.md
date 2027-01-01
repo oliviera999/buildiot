@@ -202,7 +202,7 @@ Pour chaque embase :
 - ☐ J'ai coupé la bonne longueur (2 ou 3 broches).
 - ☐ Je l'ai enfichée, la partie longue des broches côté cuivre.
 - ☐ J'ai soudé une seule broche.
-- ☐ J'ai vérifié qu'elle est droite et plaquée. Sinon, je rechauffe cette broche et je la redresse.
+- ☐ J'ai vérifié qu'elle est droite et plaquée. Sinon, je réchauffe cette broche et je la redresse.
 - ☐ J'ai soudé les autres broches.
 
 | Réf. | Broches | Rôle | Posée | Pas encore reçue |
@@ -211,9 +211,9 @@ Pour chaque embase :
 | JP12 | 3 | Choisit le diviseur de la mesure de cellule (2-3 = 100 k sur msp1) | ☐ | ☐ |
 | JP13, JP14, JP15 | 2 chacune | Ponts d'écho des sondes HC-SR04 (sans objet sur msp1, sans cavalier) | ☐ | ☐ |
 | JP16, JP17, JP18, JP19 | 2 chacune | Branchent les bas de pont des LDR du tracker (fermés sur msp1) | ☐ | ☐ |
-| JP20 | 2 | Bas de pont du LDR de la serre (sans objet sur msp1, sans cavalier) | ☐ | ☐ |
+| JP20 | 2 | Bas de pont de la LDR de la serre (sans objet sur msp1, sans cavalier) | ☐ | ☐ |
 | JP21 | 2 | Rappel du DHT extérieur (fermé sur msp1) | ☐ | ☐ |
-| JP22 | 2 | Court-circuite la diode D5 (sans cavalier sur msp1) **Touche à l'alimentation.** | ☐ | ☐ |
+| JP22 | 2 | Court-circuite la diode D5 (sans cavalier sur msp1). **Touche à l'alimentation.** | ☐ | ☐ |
 
 JP1 touche aussi à l'alimentation. Les embases JP13, JP14, JP15 et JP20 se soudent même si tu ne poses pas de cavalier : la carte reste la même pour tous les profils.
 
@@ -299,7 +299,7 @@ Pour chaque bornier :
 - ☐ J'ai tourné le trou des fils vers le bord de la carte. [à vérifier sur la carte réelle]
 - ☐ Je l'ai enfiché à fond.
 - ☐ J'ai soudé les deux plots des extrémités.
-- ☐ J'ai vérifié qu'il est plaqué à plat. Sinon, je rechauffe un plot et j'appuie.
+- ☐ J'ai vérifié qu'il est plaqué à plat. Sinon, je réchauffe un plot et j'appuie.
 - ☐ J'ai soudé les plots restants.
 - ☐ J'ai vérifié les soudures.
 
@@ -416,7 +416,7 @@ Deux barrettes femelles de 19 broches. Le DevKit s'enfiche dedans ; il n'est **j
 - ☐ J'ai soudé une broche de chaque support, puis vérifié qu'ils sont droits et plaqués.
 - ☐ J'ai soudé les autres broches (38 en tout).
 - ☐ J'ai vérifié les soudures.
-- ☐ Pas encore reçue, je reviens plus tard.
+- ☐ Pas encore reçus, je reviens plus tard.
 
 Méthode possible pour aligner les deux supports : les enfiler sur les broches du DevKit, poser l'ensemble sur la carte, souder une broche de chaque support, puis retirer le DevKit pour finir. [à vérifier par Oliv] Ne chauffe jamais le DevKit lui-même.
 
@@ -437,7 +437,7 @@ Les capuchons se posent maintenant, d'après le tableau de l'ouverture.
 | JP21 | fermé (1-2) | ☐ | ☐ |
 | JP13, JP14, JP15, JP20, JP22 | **aucun cavalier** | ☐ j'ai vérifié | — |
 
-Sept capuchons. Garde-en deux de rechange. [RELIRE POLARITÉ — OPUS : pour JP1, JP12 et JP22]
+Sept capuchons. Gardes-en deux de rechange. [RELIRE POLARITÉ — OPUS : pour JP1, JP12 et JP22]
 
 - ☐ J'ai vérifié chaque cavalier avec le contrôle C5 du Guide commun et le tableau de l'ouverture.
 - ☐ **JP22 reste sans cavalier.**
@@ -466,7 +466,7 @@ Consigne : la carte reste débranchée tant que C1 à C9 ne sont pas cochés et 
 | C4. Pièces à trois pattes | Q7 et Q12 portent « IRF4905 » ; U1 porte « LD1117 » ; Q8 porte « BC337 ». Q11 n'est pas posé. |
 | C5. Cavaliers | JP1 en 2-3, JP12 en 2-3, JP16 à JP19 et JP21 fermés, **JP22 sans cavalier**. |
 | C7. La source | Le boost est réglé à **5,2 V** au multimètre, **hors de la carte**, avant d'être branché sur J1. [RELIRE OLIV] |
-| C8. Sans DevKit | TP2 (+5V) est légèrement en dessous de 5,2 V. TP3 (+3V3_SW) lit **0 V** : JP1 est parké en 2-3 et le GPIO13 est absent, donc le rail capteurs est coupé [simulé]. |
+| C8. Sans DevKit | TP2 (+5V) est légèrement en dessous de 5,2 V. TP3 (+3V3_SW) lit **0 V** : JP1 est parqué en 2-3 et le GPIO13 est absent, donc le rail capteurs est coupé [simulé]. |
 | C9. Avec le DevKit | TP2 ≈ 5,1 V et TP4 ≈ 3,30 V [simulé]. Branche aussi le câble USB du DevKit : c'est permis, JP22 étant sans cavalier [simulé]. |
 
 **Un test de plus, à faire une fois, après C9.** Débranche la source, laisse l'USB branché : le DevKit doit rester allumé et TP2 doit tomber à 0 V. [à vérifier sur la première carte, MODULES_RELAIS.md]

@@ -162,7 +162,7 @@ La **tension** inscrite sur le corps compte aussi : ne remplace pas un 16 V par 
 
 Quatre pièces différentes ont trois pattes. Deux boîtiers se ressemblent beaucoup.
 
-| Réf. | Pièce | Boitier | Ordre des pattes sur la carte | Profils |
+| Réf. | Pièce | Boîtier | Ordre des pattes sur la carte | Profils |
 |---|---|---|---|---|
 | Q8 | BC337-40 (transistor) | petit, demi-cylindre | C – B – E, sérigraphié sur la carte | les quatre |
 | Q7, Q12 | IRF4905 (MOSFET) | gros, en T avec une languette métal | G – D – S (pattes 1, 2, 3) | les quatre |
@@ -192,10 +192,10 @@ Posée sur ffp5cs seulement (avec R13, 1 kΩ). Une LED a un **+** (anode, patte 
 **Les cavaliers (JP1 à JP22).** Un cavalier est un petit capuchon noir qui relie deux broches voisines d'une barrette. On soude la barrette sur la carte ; le capuchon se pose à la fin, selon le tableau de ton profil. Une barrette soudée sans capuchon reste normale : « sans cavalier » est une position comme une autre. Les barrettes de trois broches (JP1, JP5 à JP12) ont trois positions : 1-2, 2-3, ou sans cavalier.
 
 - ☐ Je soude une seule broche de la barrette.
-- ☐ Je vérifie que la barrette est droite et bien plaquée. Sinon, je rechauffe cette broche et je redresse.
+- ☐ Je vérifie que la barrette est droite et bien plaquée. Sinon, je réchauffe cette broche et je redresse.
 - ☐ Je soude les autres broches.
 
-**Les borniers à vis (5,08 mm).** Le trou de chaque fil est tourné vers le bord de la carte indiqué par la sérigraphie. [à vérifier sur la carte réelle] Les borniers se soudent comme les autres pièces. Les fils souples reçoivent un embout serti avant d'être visés : un fil nu s'effiloche. Visse sans forcer. [RELIRE OLIV]
+**Les borniers à vis (5,08 mm).** Le trou de chaque fil est tourné vers le bord de la carte indiqué par la sérigraphie. [à vérifier sur la carte réelle] Les borniers se soudent comme les autres pièces. Les fils souples reçoivent un embout serti avant d'être vissés : un fil nu s'effiloche. Visse sans forcer. [RELIRE OLIV]
 
 - ☐ Le trou des fils est tourné vers le bord.
 - ☐ Le bornier est bien plaqué sur la carte.

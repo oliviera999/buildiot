@@ -1157,13 +1157,13 @@ JP15:
 JP16:
   - profils:
       - msp1
-    generique: 'JP16 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle met en circuit le bas de pont de l''entrée analogique A : la résistance R43 qui complète le LDR du tracker branché sur J31. Un LDR est une résistance qui change avec la lumière ; pour lire sa valeur, le DevKit a besoin d''une seconde résistance en bas, formant un « pont ». Sur msp1, le guide ferme JP16 en 1-2.'
+    generique: 'JP16 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle met en circuit le bas de pont de l''entrée analogique A : la résistance R43 qui complète la LDR du tracker branchée sur J31. Une LDR est une résistance qui change avec la lumière ; pour lire sa valeur, le DevKit a besoin d''une seconde résistance en bas, formant un « pont ». Sur msp1, le guide ferme JP16 en 1-2.'
     plus_loin: |-
-      **À quoi elle est reliée.** La broche 1 est sur `ADC_A_DIV`, le bas de R43 (10 kΩ) ; la broche 2 est sur `GND`. Le LDR est sur J31, entre `+3V3_SW` et `ADC_A_IN`. De ce point, R50 (1 kΩ) et C6 (100 nF) filtrent le signal vers l'entrée `ADC_A` du DevKit.
+      **À quoi elle est reliée.** La broche 1 est sur `ADC_A_DIV`, le bas de R43 (10 kΩ) ; la broche 2 est sur `GND`. La LDR est sur J31, entre `+3V3_SW` et `ADC_A_IN`. De ce point, R50 (1 kΩ) et C6 (100 nF) filtrent le signal vers l'entrée `ADC_A` du DevKit.
 
-      **Comment ça marche.** Capuchon en 1-2 : le LDR et R43 sont en série entre `+3V3_SW` et la masse, et leur point milieu change de tension avec la lumière : c'est cette tension que le DevKit lit. Sans capuchon, R43 est en l'air.
+      **Comment ça marche.** Capuchon en 1-2 : la LDR et R43 sont en série entre `+3V3_SW` et la masse, et leur point milieu change de tension avec la lumière : c'est cette tension que le DevKit lit. Sans capuchon, R43 est en l'air.
 
-      **Sans lui.** Sans capuchon, le LDR ne verrait aucune résistance vers la masse : l'entrée flotterait et la lecture n'aurait plus de sens. Le tracker n'aurait pas sa mesure de lumière.
+      **Sans lui.** Sans capuchon, la LDR ne verrait aucune résistance vers la masse : l'entrée flotterait et la lecture n'aurait plus de sens. Le tracker n'aurait pas sa mesure de lumière.
 
       **Pourquoi un cavalier.** Il met R43 en circuit selon le profil. Fermé, le cavalier ajoute seulement R43 (10 kΩ) entre l'entrée et la masse, il ne divise pas une tension : ces entrées n'acceptent que des capteurs alimentés en 3,3 V.
     voir:
@@ -1187,24 +1187,24 @@ JP16:
   - profils:
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: 'JP16 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle servirait à mettre en circuit un bas de pont pour un LDR du tracker de msp1, ce qui n''a pas de sens sur ffp5cs. Sur ffp5cs, le guide laisse JP16 sans cavalier : « sans objet sur ffp5cs ». L''embase est soudée quand même, car la carte est la même pour tous les profils.'
+    generique: 'JP16 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle servirait à mettre en circuit un bas de pont pour une LDR du tracker de msp1, ce qui n''a pas de sens sur ffp5cs. Sur ffp5cs, le guide laisse JP16 sans cavalier : « sans objet sur ffp5cs ». L''embase est soudée quand même, car la carte est la même pour tous les profils.'
     plus_loin: |-
       **À quoi elle est reliée.** La broche 1 est sur `ADC_A_DIV`, le bas de R43 ; la broche 2 est sur `GND`. Sur ffp5cs, ni R43 ni le bornier J31 ne sont posés : l'entrée analogique A n'est pas utilisée sur ce profil.
 
       **Pourquoi sans cavalier.** Fermer JP16 ne relierait rien, puisque R43 n'est pas là.
 
-      **Sans elle.** Rien ne changerait pour ffp5cs. L'embase est là pour que la carte reste la même sur les quatre profils : sur msp1, elle met le bas de pont d'un LDR du tracker en circuit.
+      **Sans elle.** Rien ne changerait pour ffp5cs. L'embase est là pour que la carte reste la même sur les quatre profils : sur msp1, elle met le bas de pont d'une LDR du tracker en circuit.
 
 JP17:
   - profils:
       - msp1
-    generique: 'JP17 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle met en circuit le bas de pont de l''entrée analogique B : la résistance R44 qui complète le LDR du tracker branché sur J32. Un LDR est une résistance qui change avec la lumière ; pour lire sa valeur, le DevKit a besoin d''une seconde résistance en bas, formant un « pont ». Sur msp1, le guide ferme JP17 en 1-2.'
+    generique: 'JP17 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle met en circuit le bas de pont de l''entrée analogique B : la résistance R44 qui complète la LDR du tracker branchée sur J32. Une LDR est une résistance qui change avec la lumière ; pour lire sa valeur, le DevKit a besoin d''une seconde résistance en bas, formant un « pont ». Sur msp1, le guide ferme JP17 en 1-2.'
     plus_loin: |-
-      **À quoi elle est reliée.** La broche 1 est sur `ADC_B_DIV`, le bas de R44 (10 kΩ) ; la broche 2 est sur `GND`. Le LDR est sur J32, entre `+3V3_SW` et `ADC_B_IN`. De ce point, R51 (1 kΩ) et C7 (100 nF) filtrent le signal vers l'entrée `ADC_B` du DevKit.
+      **À quoi elle est reliée.** La broche 1 est sur `ADC_B_DIV`, le bas de R44 (10 kΩ) ; la broche 2 est sur `GND`. La LDR est sur J32, entre `+3V3_SW` et `ADC_B_IN`. De ce point, R51 (1 kΩ) et C7 (100 nF) filtrent le signal vers l'entrée `ADC_B` du DevKit.
 
-      **Comment ça marche.** Capuchon en 1-2 : le LDR et R44 sont en série entre `+3V3_SW` et la masse, et leur point milieu change de tension avec la lumière : c'est cette tension que le DevKit lit. Sans capuchon, R44 est en l'air.
+      **Comment ça marche.** Capuchon en 1-2 : la LDR et R44 sont en série entre `+3V3_SW` et la masse, et leur point milieu change de tension avec la lumière : c'est cette tension que le DevKit lit. Sans capuchon, R44 est en l'air.
 
-      **Sans lui.** Sans capuchon, le LDR ne verrait aucune résistance vers la masse : l'entrée flotterait et la lecture n'aurait plus de sens. Le tracker n'aurait pas sa mesure de lumière.
+      **Sans lui.** Sans capuchon, la LDR ne verrait aucune résistance vers la masse : l'entrée flotterait et la lecture n'aurait plus de sens. Le tracker n'aurait pas sa mesure de lumière.
 
       **Pourquoi un cavalier.** Il met R44 en circuit selon le profil. Fermé, le cavalier ajoute seulement R44 (10 kΩ) entre l'entrée et la masse, il ne divise pas une tension : ces entrées n'acceptent que des capteurs alimentés en 3,3 V.
     voir:
@@ -1228,24 +1228,24 @@ JP17:
   - profils:
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: 'JP17 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle servirait à mettre en circuit un bas de pont pour un LDR du tracker de msp1, ce qui n''a pas de sens sur ffp5cs. Sur ffp5cs, le guide laisse JP17 sans cavalier : « sans objet sur ffp5cs ». L''embase est soudée quand même, car la carte est la même pour tous les profils.'
+    generique: 'JP17 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle servirait à mettre en circuit un bas de pont pour une LDR du tracker de msp1, ce qui n''a pas de sens sur ffp5cs. Sur ffp5cs, le guide laisse JP17 sans cavalier : « sans objet sur ffp5cs ». L''embase est soudée quand même, car la carte est la même pour tous les profils.'
     plus_loin: |-
       **À quoi elle est reliée.** La broche 1 est sur `ADC_B_DIV`, le bas de R44 ; la broche 2 est sur `GND`. Sur ffp5cs, ni R44 ni le bornier J32 ne sont posés : l'entrée analogique B n'est pas utilisée sur ce profil.
 
       **Pourquoi sans cavalier.** Fermer JP17 ne relierait rien, puisque R44 n'est pas là.
 
-      **Sans elle.** Rien ne changerait pour ffp5cs. L'embase est là pour que la carte reste la même sur les quatre profils : sur msp1, elle met le bas de pont d'un LDR du tracker en circuit.
+      **Sans elle.** Rien ne changerait pour ffp5cs. L'embase est là pour que la carte reste la même sur les quatre profils : sur msp1, elle met le bas de pont d'une LDR du tracker en circuit.
 
 JP18:
   - profils:
       - msp1
-    generique: 'JP18 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle met en circuit le bas de pont de l''entrée analogique C : la résistance R45 qui complète le LDR du tracker branché sur J33. Un LDR est une résistance qui change avec la lumière ; pour lire sa valeur, le DevKit a besoin d''une seconde résistance en bas, formant un « pont ». Sur msp1, le guide ferme JP18 en 1-2.'
+    generique: 'JP18 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle met en circuit le bas de pont de l''entrée analogique C : la résistance R45 qui complète la LDR du tracker branchée sur J33. Une LDR est une résistance qui change avec la lumière ; pour lire sa valeur, le DevKit a besoin d''une seconde résistance en bas, formant un « pont ». Sur msp1, le guide ferme JP18 en 1-2.'
     plus_loin: |-
-      **À quoi elle est reliée.** La broche 1 est sur `ADC_C_DIV`, le bas de R45 (10 kΩ) ; la broche 2 est sur `GND`. Le LDR est sur J33, entre `+3V3_SW` et `ADC_C_IN`. De ce point, R52 (1 kΩ) et C8 (100 nF) filtrent le signal vers l'entrée `ADC_C` du DevKit.
+      **À quoi elle est reliée.** La broche 1 est sur `ADC_C_DIV`, le bas de R45 (10 kΩ) ; la broche 2 est sur `GND`. La LDR est sur J33, entre `+3V3_SW` et `ADC_C_IN`. De ce point, R52 (1 kΩ) et C8 (100 nF) filtrent le signal vers l'entrée `ADC_C` du DevKit.
 
-      **Comment ça marche.** Capuchon en 1-2 : le LDR et R45 sont en série entre `+3V3_SW` et la masse, et leur point milieu change de tension avec la lumière : c'est cette tension que le DevKit lit. Sans capuchon, R45 est en l'air.
+      **Comment ça marche.** Capuchon en 1-2 : la LDR et R45 sont en série entre `+3V3_SW` et la masse, et leur point milieu change de tension avec la lumière : c'est cette tension que le DevKit lit. Sans capuchon, R45 est en l'air.
 
-      **Sans lui.** Sans capuchon, le LDR ne verrait aucune résistance vers la masse : l'entrée flotterait et la lecture n'aurait plus de sens. Le tracker n'aurait pas sa mesure de lumière.
+      **Sans lui.** Sans capuchon, la LDR ne verrait aucune résistance vers la masse : l'entrée flotterait et la lecture n'aurait plus de sens. Le tracker n'aurait pas sa mesure de lumière.
 
       **Pourquoi un cavalier.** Il met R45 en circuit selon le profil. Fermé, le cavalier ajoute seulement R45 (10 kΩ) entre l'entrée et la masse, il ne divise pas une tension : ces entrées n'acceptent que des capteurs alimentés en 3,3 V.
     voir:
@@ -1269,24 +1269,24 @@ JP18:
   - profils:
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: 'JP18 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle servirait à mettre en circuit un bas de pont pour un LDR du tracker de msp1, ce qui n''a pas de sens sur ffp5cs. Sur ffp5cs, le guide laisse JP18 sans cavalier : « sans objet sur ffp5cs ». L''embase est soudée quand même, car la carte est la même pour tous les profils.'
+    generique: 'JP18 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle servirait à mettre en circuit un bas de pont pour une LDR du tracker de msp1, ce qui n''a pas de sens sur ffp5cs. Sur ffp5cs, le guide laisse JP18 sans cavalier : « sans objet sur ffp5cs ». L''embase est soudée quand même, car la carte est la même pour tous les profils.'
     plus_loin: |-
       **À quoi elle est reliée.** La broche 1 est sur `ADC_C_DIV`, le bas de R45 ; la broche 2 est sur `GND`. Sur ffp5cs, ni R45 ni le bornier J33 ne sont posés : l'entrée analogique C n'est pas utilisée sur ce profil.
 
       **Pourquoi sans cavalier.** Fermer JP18 ne relierait rien, puisque R45 n'est pas là.
 
-      **Sans elle.** Rien ne changerait pour ffp5cs. L'embase est là pour que la carte reste la même sur les quatre profils : sur msp1, elle met le bas de pont d'un LDR du tracker en circuit.
+      **Sans elle.** Rien ne changerait pour ffp5cs. L'embase est là pour que la carte reste la même sur les quatre profils : sur msp1, elle met le bas de pont d'une LDR du tracker en circuit.
 
 JP19:
   - profils:
       - msp1
-    generique: 'JP19 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle met en circuit le bas de pont de l''entrée analogique D : la résistance R46 qui complète le LDR du tracker branché sur J34. Un LDR est une résistance qui change avec la lumière ; pour lire sa valeur, le DevKit a besoin d''une seconde résistance en bas, formant un « pont ». Sur msp1, le guide ferme JP19 en 1-2.'
+    generique: 'JP19 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle met en circuit le bas de pont de l''entrée analogique D : la résistance R46 qui complète la LDR du tracker branchée sur J34. Une LDR est une résistance qui change avec la lumière ; pour lire sa valeur, le DevKit a besoin d''une seconde résistance en bas, formant un « pont ». Sur msp1, le guide ferme JP19 en 1-2.'
     plus_loin: |-
-      **À quoi elle est reliée.** La broche 1 est sur `ADC_D_DIV`, le bas de R46 (10 kΩ) ; la broche 2 est sur `GND`. Le LDR est sur J34, entre `+3V3_SW` et `ADC_D_IN`. De ce point, R53 (1 kΩ) et C9 (100 nF) filtrent le signal vers l'entrée `ADC_D` du DevKit.
+      **À quoi elle est reliée.** La broche 1 est sur `ADC_D_DIV`, le bas de R46 (10 kΩ) ; la broche 2 est sur `GND`. La LDR est sur J34, entre `+3V3_SW` et `ADC_D_IN`. De ce point, R53 (1 kΩ) et C9 (100 nF) filtrent le signal vers l'entrée `ADC_D` du DevKit.
 
-      **Comment ça marche.** Capuchon en 1-2 : le LDR et R46 sont en série entre `+3V3_SW` et la masse, et leur point milieu change de tension avec la lumière : c'est cette tension que le DevKit lit. Sans capuchon, R46 est en l'air.
+      **Comment ça marche.** Capuchon en 1-2 : la LDR et R46 sont en série entre `+3V3_SW` et la masse, et leur point milieu change de tension avec la lumière : c'est cette tension que le DevKit lit. Sans capuchon, R46 est en l'air.
 
-      **Sans lui.** Sans capuchon, le LDR ne verrait aucune résistance vers la masse : l'entrée flotterait et la lecture n'aurait plus de sens. Le tracker n'aurait pas sa mesure de lumière.
+      **Sans lui.** Sans capuchon, la LDR ne verrait aucune résistance vers la masse : l'entrée flotterait et la lecture n'aurait plus de sens. Le tracker n'aurait pas sa mesure de lumière.
 
       **Pourquoi un cavalier.** Il met R46 en circuit selon le profil. Fermé, le cavalier ajoute seulement R46 (10 kΩ) entre l'entrée et la masse, il ne divise pas une tension : ces entrées n'acceptent que des capteurs alimentés en 3,3 V.
     voir:
@@ -1310,24 +1310,24 @@ JP19:
   - profils:
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: 'JP19 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle servirait à mettre en circuit un bas de pont pour un LDR du tracker de msp1, ce qui n''a pas de sens sur ffp5cs. Sur ffp5cs, le guide laisse JP19 sans cavalier : « sans objet sur ffp5cs ». L''embase est soudée quand même, car la carte est la même pour tous les profils.'
+    generique: 'JP19 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle servirait à mettre en circuit un bas de pont pour une LDR du tracker de msp1, ce qui n''a pas de sens sur ffp5cs. Sur ffp5cs, le guide laisse JP19 sans cavalier : « sans objet sur ffp5cs ». L''embase est soudée quand même, car la carte est la même pour tous les profils.'
     plus_loin: |-
       **À quoi elle est reliée.** La broche 1 est sur `ADC_D_DIV`, le bas de R46 ; la broche 2 est sur `GND`. Sur ffp5cs, ni R46 ni le bornier J34 ne sont posés : l'entrée analogique D n'est pas utilisée sur ce profil.
 
       **Pourquoi sans cavalier.** Fermer JP19 ne relierait rien, puisque R46 n'est pas là.
 
-      **Sans elle.** Rien ne changerait pour ffp5cs. L'embase est là pour que la carte reste la même sur les quatre profils : sur msp1, elle met le bas de pont d'un LDR du tracker en circuit.
+      **Sans elle.** Rien ne changerait pour ffp5cs. L'embase est là pour que la carte reste la même sur les quatre profils : sur msp1, elle met le bas de pont d'une LDR du tracker en circuit.
 
 JP20:
   - profils:
       - msp1
-    generique: 'JP20 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle met en circuit le bas de pont R27 de l''entrée analogique E, utile pour un LDR (une résistance qui change avec la lumière). Sur msp1, le bornier J12 reçoit le module d''humidité du sol, qui fabrique lui-même sa tension : le guide laisse donc JP20 sans cavalier. R27 n''est d''ailleurs pas posée sur msp1.'
+    generique: 'JP20 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle met en circuit le bas de pont R27 de l''entrée analogique E, utile pour une LDR (une résistance qui change avec la lumière). Sur msp1, le bornier J12 reçoit le module d''humidité du sol, qui fabrique lui-même sa tension : le guide laisse donc JP20 sans cavalier. R27 n''est d''ailleurs pas posée sur msp1.'
     plus_loin: |-
       **À quoi il est relié.** La broche 1 est sur `ADC_E_DIV`, le bas de R27, qui n'est pas posée sur msp1 ; la broche 2 est sur `GND`. Le module d'humidité est sur J12, et son signal passe par R54 (1 kΩ) et C10 (100 nF) avant l'entrée analogique E du DevKit.
 
       **Pourquoi sans cavalier.** Le module d'humidité a une sortie analogique d'au plus 3,3 V d'après le dépôt. Une résistance de 10 kΩ en parallèle de cette sortie divisait la mesure par environ deux [estimé]. C'est pour cela que le bas de pont est mis en circuit par un cavalier, et laissé ouvert ici.
 
-      **Sans lui.** Rien ne changerait pour msp1. L'embase est là pour que la carte reste la même sur les quatre profils : sur n3pp et ffp5cs, elle met en circuit le bas de pont du LDR de J12.
+      **Sans lui.** Rien ne changerait pour msp1. L'embase est là pour que la carte reste la même sur les quatre profils : sur n3pp et ffp5cs, elle met en circuit le bas de pont de la LDR de J12.
     voir:
       - J12
       - R54
@@ -1336,15 +1336,15 @@ JP20:
       - n3pp
       - ffp5cs-230v
       - ffp5cs-12v
-    generique: 'JP20 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle met en circuit le bas de pont R27, la résistance qui complète la cellule de lumière (un LDR, dont la résistance change avec la lumière) branchée sur J12. Un LDR seul ne donne pas une tension : il faut une seconde résistance en bas, formant un « pont ». Sur n3pp et ffp5cs, le guide ferme JP20 en 1-2.'
+    generique: 'JP20 est une embase à deux broches : une petite rangée de picots sur laquelle on peut enfoncer un cavalier, un capuchon noir qui relie les deux broches. Elle met en circuit le bas de pont R27, la résistance qui complète la cellule de lumière (une LDR, dont la résistance change avec la lumière) branchée sur J12. Une LDR seule ne donne pas une tension : il faut une seconde résistance en bas, formant un « pont ». Sur n3pp et ffp5cs, le guide ferme JP20 en 1-2.'
     plus_loin: |-
-      **À quoi il est relié.** La broche 1 est sur `ADC_E_DIV`, le bas de R27 (10 kΩ) ; la broche 2 est sur `GND`. Le LDR est sur J12, entre `+3V3_SW` et `ADC_E_IN`. De ce point, R54 (1 kΩ) et C10 (100 nF) filtrent le signal vers l'entrée analogique E du DevKit.
+      **À quoi il est relié.** La broche 1 est sur `ADC_E_DIV`, le bas de R27 (10 kΩ) ; la broche 2 est sur `GND`. La LDR est sur J12, entre `+3V3_SW` et `ADC_E_IN`. De ce point, R54 (1 kΩ) et C10 (100 nF) filtrent le signal vers l'entrée analogique E du DevKit.
 
-      **Comment ça marche.** Capuchon en 1-2 : le LDR et R27 sont en série entre `+3V3_SW` et la masse, et leur point milieu change de tension avec la lumière : c'est cette tension que le DevKit lit.
+      **Comment ça marche.** Capuchon en 1-2 : la LDR et R27 sont en série entre `+3V3_SW` et la masse, et leur point milieu change de tension avec la lumière : c'est cette tension que le DevKit lit.
 
-      **Sans lui.** Sans capuchon, le LDR ne verrait aucune résistance vers la masse : l'entrée flotterait, et la lecture de la lumière n'aurait plus de sens.
+      **Sans lui.** Sans capuchon, la LDR ne verrait aucune résistance vers la masse : l'entrée flotterait, et la lecture de la lumière n'aurait plus de sens.
 
-      **Pourquoi un cavalier.** Il met R27 en circuit selon le profil. Fermé, le cavalier ajoute seulement R27 (10 kΩ) entre l'entrée et la masse : il ne divise pas une tension, ce qui convient à un LDR mais pas à un module qui fabrique lui-même sa tension, comme sur msp1.
+      **Pourquoi un cavalier.** Il met R27 en circuit selon le profil. Fermé, le cavalier ajoute seulement R27 (10 kΩ) entre l'entrée et la masse : il ne divise pas une tension, ce qui convient à une LDR mais pas à un module qui fabrique lui-même sa tension, comme sur msp1.
     voir:
       - J12
       - R27
