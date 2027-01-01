@@ -59,6 +59,7 @@ for (const [f, sha] of Object.entries(provenance.fichiers)) {
   if (calc !== sha) err(`source/n3u/${f} : empreinte différente de PROVENANCE.json (fichier modifié à la main ?)`);
 }
 
+// ---------- Forme des données : profils, points ouverts, couleurs ----------
 // Une faute de forme dans data/profils.yml, data/a-trancher.yml ou un guide arrête tout ici, avec son
 // message (lib/modele.mjs lit la liste des profils dès son chargement : d'où l'import dans le « try »).
 let modele, controlerPoints, refsCitees, GUIDES;
@@ -79,12 +80,11 @@ for (const m of controlerPoints(modele.points, Object.fromEntries(modele.profils
 // « --guide » dans src/assets/css/site.css. Les deux doivent rester les mêmes.
 {
   const css = lire('src/assets/css/site.css');
-  const reglages = Object.fromEntries(modele.guides.map((g) => [g.id, g]));
-  for (const [id, g] of Object.entries(reglages)) {
-    if (!g.couleur) continue;
-    const regle = id === 'commun' ? css.match(/:root\s*\{[^}]*?--guide:\s*(#[0-9a-fA-F]{3,8})/) : css.match(new RegExp(`\\[data-guide='${id}'\\]\\s*\\{[^}]*?--guide:\\s*(#[0-9a-fA-F]{3,8})`));
-    if (!regle) avert(`couleur du guide ${id} : règle « --guide » introuvable dans src/assets/css/site.css`);
-    else if (regle[1].toLowerCase() !== String(g.couleur).toLowerCase()) avert(`couleur du guide ${id} : ${g.couleur} dans data/profils.yml, ${regle[1]} dans src/assets/css/site.css (c'est le CSS qui s'affiche)`);
+  for (const g of modele.guides.filter((x) => x.couleur)) {
+    const cible = g.id === 'commun' ? ':root' : `\\[data-guide='${g.id}'\\]`;
+    const regle = css.match(new RegExp(`${cible}\\s*\\{[^}]*?--guide:\\s*(#[0-9a-fA-F]{3,8})`));
+    if (!regle) avert(`couleur du guide ${g.id} : règle « --guide » introuvable dans src/assets/css/site.css`);
+    else if (regle[1].toLowerCase() !== String(g.couleur).toLowerCase()) avert(`couleur du guide ${g.id} : ${g.couleur} dans data/profils.yml, ${regle[1]} dans src/assets/css/site.css (c'est le CSS qui s'affiche)`);
   }
 }
 // Fiches pièces : une pièce qui a sa fiche n'est pas signalée « rôle repris des données ».

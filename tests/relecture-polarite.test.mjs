@@ -66,7 +66,7 @@ test('guides publiés : ordre des contrôles et note D9, sans marque de relectur
   assert.match(commun, /Dans quel ordre/);
   assert.match(commun, /D9, posée debout, n'a pas de lettre K sur la carte/);
   const g12 = await readFile(join(SITE, 'guide', 'ffp5cs-12v', 'index.html'), 'utf8');
-  assert.match(g12, /la lettre A \(trou de l'anode\) : D9 n'a pas de lettre K/);
+  assert.match(g12, /la lettre A \(trou de l'anode\)\s: D9 n'a pas de lettre K/);
   for (const g of ['commun', ...PROFILS]) {
     const html = await readFile(join(SITE, 'guide', g, 'index.html'), 'utf8');
     assert.doesNotMatch(html, /\[RELIRE/, `${g} : marque de relecture visible`);
