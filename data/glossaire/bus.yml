@@ -32,7 +32,7 @@
   aussi: [ADC, entrée analogique, entrées A à E, ADC_A]
   lier: ["entrée analogique", "entrées analogiques"]
   prio: 2
-  court: "Une entrée du DevKit qui mesure une tension (de 0 à 3,3 V) et la convertit en nombre. La carte en offre cinq, A à D (LDR du tracker) et E (module d'humidité du sol)."
+  court: "Une entrée du DevKit qui mesure une tension (de 0 à 3,3 V) et la convertit en nombre. La carte en offre cinq ; sur msp1, A à D (LDR du tracker) et E (module d'humidité du sol)."
   pourquoi: "L'entrée ne doit jamais recevoir plus de 3,3 V : c'est pourquoi on divise la tension de la pile (pont diviseur) et on place une résistance en série avant chaque entrée."
   confondre: "« A1 » désigne le support du DevKit ; « entrée A » (ADC_A) est une entrée de mesure. Aucun rapport."
   voir: [pont-diviseur, resistance-serie, filtre, ldr, devkit]

@@ -124,6 +124,7 @@
 - id: controles
   terme: contrôles (C1 à C9)
   lier: ["contrôles", "contrôle"]
+  sauf: ["Contrôle chaque sens", "Contrôle le sens"]   # le verbe, pas les contrôles C1 à C9
   une_fois: true
   aussi: [contrôle]
   prio: 1
@@ -154,7 +155,7 @@
 
 - id: a-reprendre
   terme: À reprendre
-  lier: ["À reprendre"]
+  lier: ["à reprendre"]
   prio: 1
   court: "La liste, en fin de guide, des pièces que tu n'as pas pu poser (parce qu'elles manquent, par exemple) avec une colonne « touche à l'alimentation ? »."
   pourquoi: "Une pièce qui manque n'est pas un échec : on la note et on continue. Mais tant qu'une pièce d'alimentation y figure, la carte reste débranchée."
@@ -163,7 +164,7 @@
 
 - id: pas-encore-recue
   terme: Pas encore reçue (pièce)
-  lier: ["Pas encore reçue", "pas encore reçues"]
+  lier: ["pas encore reçue", "pas encore reçues"]
   une_fois: true
   prio: 2
   court: "Une case à cocher, à côté de chaque pièce, pour la mettre de côté quand elle n'est pas encore arrivée, et passer à la suivante."
