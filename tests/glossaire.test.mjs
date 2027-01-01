@@ -2,34 +2,22 @@
 // Lancer après « npm run build » : npm test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { createServer } from 'node:http';
-import { readFile, stat } from 'node:fs/promises';
-import { join, extname, dirname } from 'node:path';
+import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { demarrerServeur } from './_outils.mjs';
 
 const SITE = join(dirname(fileURLToPath(import.meta.url)), '..', '_site');
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json', '.svg': 'image/svg+xml' };
 let serveur, base, navigateur;
 
 before(async () => {
-  serveur = createServer(async (req, res) => {
-    let f = join(SITE, decodeURIComponent(new URL(req.url, 'http://x').pathname));
-    try {
-      if ((await stat(f)).isDirectory()) f = join(f, 'index.html');
-      res.writeHead(200, { 'content-type': TYPES[extname(f)] || 'application/octet-stream' });
-      res.end(await readFile(f));
-    } catch {
-      res.writeHead(404).end();
-    }
-  });
-  await new Promise((r) => serveur.listen(0, r));
-  base = `http://localhost:${serveur.address().port}`;
+  serveur = await demarrerServeur();
+  base = serveur.base;
   navigateur = await chromium.launch();
 });
 after(async () => {
   await navigateur?.close();
-  serveur?.close();
+  await serveur?.fermer();
 });
 
 async function page(t, viewport = { width: 1100, height: 800 }) {
