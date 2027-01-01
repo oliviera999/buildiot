@@ -195,7 +195,24 @@ test('/cavaliers/ : les quatre profils et le rappel du guide commun', async (t) 
     assert.match(await tuile.innerText(), new RegExp(`${profil(id).nbCapuchons} capuchons à poser, sur ${profil(id).nbEmbases} embases`), id);
   }
   assert.match(await p.locator('.cav-rappel').innerText(), /« sans cavalier » est une position comme une autre/);
+  // Vue d'ensemble : une ligne par cavalier, une colonne par carte, chaque case mène à la ligne du cavalier.
+  const caseDe = (ref, id) => p.locator('.cav-table-ensemble tbody tr', { has: p.locator('th', { hasText: new RegExp(`^${ref}$`) }) }).locator('td').nth(PROFILS.indexOf(id));
+  assert.match(await caseDe('JP1', 'msp1').innerText(), /^2-3/);
+  assert.match(await caseDe('JP1', 'ffp5cs-12v').innerText(), /^1-2/);
+  assert.match(await caseDe('JP22', 'msp1').innerText(), /^sans/);
+  assert.match(await caseDe('JP22', 'ffp5cs-230v').innerText(), /^\?/);
+  assert.equal(await caseDe('JP5', 'msp1').locator('a').count(), 0, 'pas d’embase JP5 sur msp1 : pas de lien (ni lien de glossaire caché)');
+  assert.equal(await caseDe('JP12', 'n3pp').locator('a').getAttribute('href'), '/cavaliers/n3pp/#cav-JP12');
+  for (const id of PROFILS) {
+    for (const c of profil(id).cavaliers) {
+      const attendu = c.etat === 'pose' ? c.donnee : c.etat === 'libre' ? 'sans' : '?';
+      assert.ok((await caseDe(c.ref, id).innerText()).startsWith(attendu), `${id} ${c.ref} : ${attendu} dans la vue d'ensemble`);
+    }
+  }
   await sansDebordement(p, '/cavaliers/');
+  await caseDe('JP19', 'msp1').locator('a').click();
+  await p.waitForURL(/\/cavaliers\/msp1\/#cav-JP19$/);
+  assert.ok(await p.locator('#cav-JP19').evaluate((el) => el.matches(':target')));
 });
 
 test('chaque profil, sur téléphone : pas d’erreur, pas de débordement, autant de cavaliers sur le plan que de lignes', async (t) => {
@@ -210,6 +227,7 @@ test('chaque profil, sur téléphone : pas d’erreur, pas de débordement, auta
     await sansDebordement(p, id);
     // Le glossaire pose ses liens dans le texte, jamais dans le plan ; les étiquettes du plan restent entières.
     assert.equal(await p.locator('.cav-svg a.gl').count(), 0, `${id} : aucun lien de glossaire dans le plan`);
+    assert.equal(await p.locator('.sr a.gl').count(), 0, `${id} : aucun lien de glossaire dans un texte caché`);
     for (const c of profil(id).cavaliers) {
       assert.equal((await p.locator(`#plan-${c.ref} .cav-nom`).textContent()).trim(), c.plan.texte, `${id} ${c.ref} : étiquette du plan`);
       const ligne = await p.locator(`#cav-${c.ref}`).innerText();

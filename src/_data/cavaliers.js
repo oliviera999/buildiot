@@ -95,8 +95,22 @@ export default function () {
       ].filter((i) => i && i.base),
     };
   });
+  // Vue d'ensemble (page /cavaliers/) : une ligne par cavalier, une colonne par carte.
+  const toutes = [...new Set(profils.flatMap((p) => [...p.cavaliers.map((x) => x.ref), ...p.absents]))].sort((x, y) => numero(x) - numero(y));
+  const jamais = toutes.filter((ref) => profils.every((p) => !p.cavaliers.some((x) => x.ref === ref)));
+  const ensemble = toutes
+    .filter((ref) => !jamais.includes(ref))
+    .map((ref) => ({
+      ref,
+      cartes: profils.map((p) => {
+        const x = p.cavaliers.find((k) => k.ref === ref);
+        return { id: p.id, nom: p.nom, etat: x ? x.etat : 'absent', donnee: x?.donnee || '' };
+      }),
+    }));
   return {
     profils,
+    ensemble,
+    jamais: liste(jamais),
     rappel: c.rappel && { html: rendre(c.rappel.md), sectionId: c.rappel.section.id, titre: c.rappel.section.titre },
     regleUsb: c.regleUsb && { html: rendre(c.regleUsb.md), sectionId: c.regleUsb.section.id, titre: c.regleUsb.section.titre },
   };

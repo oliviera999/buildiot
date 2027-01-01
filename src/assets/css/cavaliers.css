@@ -69,6 +69,20 @@
   .cav-ligne:target { background: var(--guide-pale); outline-offset: 0; }
 }
 
+/* ---------- vue d'ensemble (page /cavaliers/) ---------- */
+/* Cinq colonnes courtes : le tableau tient dans un téléphone, sans la largeur minimale des tableaux de guide. */
+.cav-ensemble .tableau table.cav-table-ensemble { table-layout: fixed; min-width: 0; }
+.cav-table-ensemble th, .cav-table-ensemble td { position: relative; text-align: center; vertical-align: middle; padding: 0; }
+.cav-table-ensemble th { padding: 6px 3px; }
+.cav-table-ensemble th:first-child { width: 25%; }
+.cav-table-ensemble thead th[data-guide] { border-bottom: 4px solid var(--guide); }
+.cav-table-ensemble td a { display: flex; align-items: center; justify-content: center; min-height: 44px; text-decoration: none; color: var(--encre); }
+.cav-table-ensemble td a:hover, .cav-table-ensemble td a:focus-visible { background: var(--guide-pale); }
+.cav-table-ensemble .cav-e-pose a { color: #1a3ea0; font-size: 17px; }
+.cav-table-ensemble .cav-e-libre a, .cav-table-ensemble .cav-e-absent { color: var(--encre-2); }
+.cav-table-ensemble .cav-e-a-decider a { font-weight: 800; }
+.cav-ensemble-legende { list-style: none; padding: 0; margin: 8px 0; font-size: 15px; color: var(--encre-2); display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2px 18px; }
+
 /* ---------- suite ---------- */
 .cav-suite ul { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 10px; }
 .cav-autres a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }

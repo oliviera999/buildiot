@@ -16,6 +16,27 @@ mode: cavaliers
   </a>
 {% endfor %}
 </div>
+<section class="carnet cav-ensemble" aria-labelledby="cav-ensemble-titre">
+  <h2 id="cav-ensemble-titre">Les quatre cartes d'un coup d'œil</h2>
+  <p>La même embase ne reçoit pas le même capuchon sur toutes les cartes. Touche une case pour aller à la ligne de ce cavalier.</p>
+  <div class="tableau">
+    <table class="cav-table-ensemble">
+      <thead><tr><th scope="col">Cavalier</th>{% for p in cavaliers.profils %}<th scope="col" data-guide="{{ p.id }}">{{ p.nom }}</th>{% endfor %}</tr></thead>
+      <tbody>
+      {% for l in cavaliers.ensemble %}
+      <tr><th scope="row">{{ l.ref }}</th>{% for c in l.cartes %}<td class="cav-e-{{ c.etat }}">{% if c.etat == 'absent' %}<span aria-hidden="true">—</span><span class="sr">pas d'embase</span>{% else %}<a href="/cavaliers/{{ c.id }}/#cav-{{ l.ref }}">{% if c.etat == 'pose' %}<b>{{ c.donnee }}</b>{% elif c.etat == 'libre' %}sans<span class="sr"> capuchon</span>{% else %}?<span class="sr"> à décider</span>{% endif %}<span class="sr">, {{ l.ref }} sur {{ c.nom }}</span></a>{% endif %}</td>{% endfor %}</tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <ul class="cav-ensemble-legende">
+    <li><b>1-2</b> ou <b>2-3</b> : un capuchon se pose sur ces deux broches.</li>
+    <li><b>sans</b> : l'embase est soudée, elle reste sans capuchon.</li>
+    <li><b>?</b> : à décider, la page de la carte dit comment.</li>
+    <li><b>—</b> : pas d'embase à cet emplacement sur cette carte.</li>
+  </ul>
+  {% if cavaliers.jamais %}<p class="cav-absents">{{ cavaliers.jamais }} n'ont d'embase sur aucune des quatre cartes.</p>{% endif %}
+</section>
 {% if cavaliers.rappel %}
 <section class="carnet cav-rappel" aria-labelledby="cav-rappel-titre">
   <h2 id="cav-rappel-titre">Un cavalier, c'est quoi ?</h2>
