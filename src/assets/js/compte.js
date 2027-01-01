@@ -91,6 +91,15 @@
   function prevenir() {
     window.dispatchEvent(new CustomEvent('compte:change', { detail: { connecte: !!jeton, utilisateur } }));
   }
+  // Un geste fait juste avant de quitter le mode Souder attend peut-être encore son envoi
+  // (avancement.js le note dans la mémoire de l'onglet) : sur une page qui n'a pas avancement.js,
+  // on le charge, et il reprend l'envoi. Sans geste en attente, rien n'est chargé.
+  function reprendreEnvoi() {
+    if (window.Avancement || !lireSession('buildiot:sync:attente')) return;
+    const script = document.createElement('script');
+    script.src = '/js/avancement.js';
+    document.head.appendChild(script);
+  }
 
   // ---------- affichage de l'en-tête ----------
   function afficher(vue) {
@@ -118,6 +127,7 @@
     if (avant !== JSON.stringify(utilisateur)) {
       message('');
       prevenir();
+      reprendreEnvoi();
     }
     return true;
   }

@@ -22,8 +22,9 @@
  *       l'accepte, et la page l'adopte).
  *   - Quand : à l'ouverture d'une carte, à la connexion, au retour du réseau, au retour de
  *     l'onglet au premier plan, et 1,5 s après chaque geste. En quittant la page, ce qui attend
- *     part tout de suite (lecture puis écriture, si le navigateur en laisse le temps ; sinon
- *     l'état reste ici et partira à la prochaine ouverture de la carte).
+ *     part tout de suite (lecture puis écriture). Si la page disparaît avant la fin, l'état reste
+ *     ici : la page suivante du site reprend l'envoi (mémoire d'onglet buildiot:sync:attente,
+ *     lue par compte.js qui charge alors ce fichier), sinon la prochaine ouverture de la carte.
  *   - Le serveur refuse par 409 un état pas plus récent que le sien : on fusionne avec l'état
  *     qu'il rend et on renvoie (3 fois au plus).
  *   - Échec (réseau, serveur) : l'état reste ici ; nouveaux essais après 5 s, 15 s, puis chaque
@@ -202,6 +203,29 @@
     },
   };
 
+  // Mémoire de l'onglet (sessionStorage) : la carte dont un geste attend encore son envoi. Si l'élève
+  // quitte la page avant la fin de l'échange, la page suivante du site le reprend (compte.js charge
+  // alors ce fichier). Seulement { profil, carte } : rien de personnel.
+  const CLE_ATTENTE = 'buildiot:sync:attente';
+  const attente = {
+    lire() {
+      try {
+        const a = JSON.parse(sessionStorage.getItem(CLE_ATTENTE) || 'null');
+        return a && a.profil && a.carte != null ? { profil: String(a.profil), carte: String(a.carte) } : null;
+      } catch (e) {
+        return null;
+      }
+    },
+    noter(carte) {
+      try {
+        if (carte) sessionStorage.setItem(CLE_ATTENTE, JSON.stringify(carte));
+        else sessionStorage.removeItem(CLE_ATTENTE);
+      } catch (e) {
+        /* pas de mémoire d'onglet : l'envoi se fera à la prochaine ouverture de la carte */
+      }
+    },
+  };
+
   // Même contenu ? (l'ordre des pièces et la date ne comptent pas)
   function pareil(a, b) {
     const ens = (x, y) => x.length === y.length && x.every((r) => y.includes(r));
@@ -344,6 +368,7 @@
         const fait = await echanger(cible, !!options.keepalive);
         echecs = 0;
         if (vus === gestes && meme(aEnvoyer, cible)) aEnvoyer = null;
+        if (vus === gestes && meme(attente.lire(), cible)) attente.noter(null);
         if (!fait) return signaler('erreur'); // l'alerte, s'il y en a une, dit quoi faire
         dernier = { profil: cible.profil, carte: cible.carte, quand: Date.now() };
         signaler('ok');
@@ -373,6 +398,7 @@
   function programmer(etat) {
     if (!compte()) return; // sans connexion : tout partira à la connexion, par la fusion
     aEnvoyer = { profil: etat.profil, carte: String(etat.carte) };
+    attente.noter(aEnvoyer);
     gestes += 1;
     clearTimeout(minuteur);
     minuteur = setTimeout(envoyer, DELAI_ENVOI);
@@ -385,8 +411,17 @@
     synchroniser(courante);
   }
 
+  // Un geste fait juste avant de quitter une page attend peut-être encore son envoi : il part d'ici.
+  function reprendre() {
+    const carte = attente.lire();
+    if (carte && !meme(carte, courante)) synchroniser(carte);
+  }
+
   window.addEventListener('compte:change', (ev) => {
-    if (ev.detail && ev.detail.connecte) return synchroniser(courante);
+    if (ev.detail && ev.detail.connecte) {
+      reprendre();
+      return synchroniser(courante);
+    }
     // Déconnecté : plus d'envoi, plus d'essai, plus d'alerte. L'état reste dans ce navigateur.
     clearTimeout(minuteur);
     clearTimeout(prochainEssai);
@@ -424,6 +459,8 @@
       /* valeur illisible : ignorée */
     }
   });
+
+  if (compte()) reprendre(); // fichier chargé par compte.js sur une autre page, session déjà ouverte
 
   window.Avancement = {
     stockage: local,

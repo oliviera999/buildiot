@@ -854,6 +854,25 @@ test('onglet masqué juste après un geste : ce qui attend part tout de suite, s
   assert.ok(await attendre(() => api.cartes['msp1:7'].posees.length === posees.length), 'envoyé dès que l’onglet est masqué');
 });
 
+test('page quittée dans la seconde qui suit un geste : la page suivante du site reprend l’envoi', async (t) => {
+  const { p, api } = await page(t, { connecte: true });
+  // Sans geste en attente, avancement.js n'est pas chargé hors du mode Souder.
+  await p.goto(`${base}/imprimer/`);
+  await p.locator('[data-prenom]', { hasText: 'Camille' }).waitFor();
+  assert.equal(await p.evaluate(() => typeof window.Avancement), 'undefined');
+  await p.goto(`${base}/souder/msp1/?carte=7`);
+  await p.locator('[data-prenom]', { hasText: 'Camille' }).waitFor();
+  await p.getByRole('button', { name: "C'est parti" }).click();
+  await repos(p);
+  const posees = await poser(p);
+  await p.goto(`${base}/imprimer/`); // l'élève change de page tout de suite
+  assert.ok(await attendre(() => api.cartes['msp1:7'].posees.length === posees.length), 'geste envoyé depuis la page suivante');
+  memesPieces(api.cartes['msp1:7'].posees, posees);
+  assert.ok(await attendre(async () => (await temoin(p)) === 'ok'));
+  assert.equal(await p.evaluate(() => sessionStorage.getItem('buildiot:sync:attente')), null, 'plus rien en attente');
+  await jetonNullePart(p);
+});
+
 // ====================================================================================
 // Vue enseignant
 // ====================================================================================
