@@ -38,9 +38,9 @@ document.addEventListener('alpine:init', () => {
       // Accroche de synchronisation (J4) : avancement.js émet « avancement:maj » quand un état
       // plus récent arrive d'ailleurs (serveur, autre onglet) pour la carte ouverte.
       window.addEventListener('avancement:maj', (ev) => {
-        const e = ev.detail;
+        const e = window.Avancement.normaliser(ev.detail); // jamais d'état incomplet dans la page
         if (!e || !this.etat || e.profil !== this.d.id || e.carte !== this.carte) return;
-        if ((e.maj || '') <= (this.etat.maj || '')) return;
+        if (e.maj <= (this.etat.maj || '')) return;
         this.etat = e;
         this.historique = [];
         this.effacerOlu();
@@ -83,20 +83,18 @@ document.addEventListener('alpine:init', () => {
     get toutesRefs() {
       return this.d.etapes.flatMap((e) => e.lots.flatMap((l) => l.refs));
     },
+    // Compteur et règle du verrou : une seule écriture, dans avancement.js (Avancement.bilan).
+    get bilan() {
+      return window.Avancement.bilan(this.d, this.etat);
+    },
     get fait() {
-      return this.etat ? this.etat.posees.length : 0;
+      return this.bilan.fait; // pièces du profil posées : une référence inconnue ne compte pas
     },
     get prochaine() {
       return this.toutesRefs.find((r) => this.enAttente(r)) || null;
     },
     get alimRefs() {
-      const e = this.d.entree;
-      let entree = e.defaut_alim || [];
-      if (this.etat && this.etat.entree) {
-        const o = (e.options || []).find((x) => x.id === this.etat.entree);
-        if (o) entree = o.alim;
-      }
-      return [...this.d.alimFixe, ...entree.filter((r) => this.d.pieces[r])];
+      return this.bilan.alimRefs;
     },
     estAlim(r) {
       return this.alimRefs.includes(r);
@@ -156,7 +154,7 @@ document.addEventListener('alpine:init', () => {
     get blocages() {
       if (!this.etat) return [];
       const b = [];
-      const manquantes = this.alimRefs.filter((r) => !this.estPosee(r));
+      const { alimManquantes: manquantes, controlesAFaire: avant, pointsBloquants } = this.bilan;
       if (manquantes.length) {
         const pasRecues = manquantes.filter((r) => this.estPasRecue(r));
         b.push({
@@ -165,17 +163,16 @@ document.addEventListener('alpine:init', () => {
           detail: pasRecues.length ? `Dont pas encore reçue${pasRecues.length > 1 ? 's' : ''} : ${this.plage(pasRecues)} (page « À reprendre »).` : '',
         });
       }
-      const avant = this.d.controles.filter((c) => !c.sousTension && !this.controleFait(c));
       if (avant.length) {
-        b.push({ id: 'controles', texte: `Contrôles carte débranchée à faire : ${avant.map((c) => c.id).join(', ')}`, detail: '' });
+        b.push({ id: 'controles', texte: `Contrôles carte débranchée à faire : ${avant.join(', ')}`, detail: '' });
       }
-      for (const p of this.d.points.filter((x) => x.statut !== 'decide' && x.bloque_mise_sous_tension)) {
+      for (const p of pointsBloquants) {
         b.push({ id: p.id, texte: 'Point à trancher par l’enseignant', detail: p.question });
       }
       return b;
     },
     get verrouOuvert() {
-      return this.etat && this.blocages.length === 0;
+      return !!this.etat && this.bilan.verrouOuvert;
     },
 
     // ---------- Olu : jamais sur les contrôles (verrou), ni quand une alerte est affichée ----------

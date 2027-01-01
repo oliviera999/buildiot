@@ -11,6 +11,28 @@
  * État d'une carte — aucun nom, aucun identifiant de personne :
  *   { v: 1, profil, carte, depart: bool, entree: id | null,
  *     posees: [refs], pasRecues: [refs], controles: { "C1.0": true, … }, maj: ISO }
+ * Tout état lu (stockage, autre onglet, serveur) passe par normaliser() : la page ne casse pas
+ * sur un état incomplet ou abîmé.
+ *
+ * Avancement.bilan(d, etat) : le compteur et la règle du verrou, écrits une seule fois.
+ * Fonction pure (ne lit ni le stockage ni la page).
+ *   d    : données d'un profil, même forme que « donnees-souder » (src/_data/modele.js) :
+ *          { quantite, etapes: [{ n, lots: [{ refs }] }], pieces: { ref: … }, alimFixe: [refs],
+ *            entree: { defaut_alim: [refs], options: [{ id, alim: [refs] }] },
+ *            controles: [{ id, cases: […], sousTension }],
+ *            points: [{ id, statut, bloque_mise_sous_tension, question }] }
+ *   etat : état d'une carte (ci-dessus), même incomplet.
+ * Rend :
+ *   fait             nombre de pièces du profil posées (une référence inconnue ne compte pas)
+ *   total            nombre de pièces du profil
+ *   prochaine        première pièce ni posée ni « pas reçue », dans l'ordre des étapes (ou null)
+ *   alimRefs         pièces d'alimentation : liste fixe + entrée choisie au départ
+ *   alimManquantes   pièces d'alimentation pas encore posées
+ *   controlesAFaire  identifiants des contrôles carte débranchée (C1 à C7) incomplets
+ *   pointsBloquants  points non décidés qui bloquent la mise sous tension
+ *   verrouOuvert     vrai quand les trois listes ci-dessus sont vides
+ * Le mode Souder (souder.js) s'en sert ; la vue enseignant (compte.js) doit l'adopter : il lui
+ * suffit de recevoir les données des profils sous cette même forme.
  */
 (function () {
   const PREFIXE = 'buildiot:v1:';
@@ -35,20 +57,81 @@
     },
     lister() {
       const out = [];
+      let cles = [];
       try {
-        for (let i = 0; i < localStorage.length; i++) {
-          const k = localStorage.key(i);
-          if (k && k.startsWith(PREFIXE)) {
-            const e = JSON.parse(localStorage.getItem(k) || 'null');
-            if (e && e.profil) out.push(e);
-          }
-        }
+        for (let i = 0; i < localStorage.length; i++) cles.push(localStorage.key(i));
       } catch (e) {
-        /* stockage indisponible : liste vide */
+        cles = []; // stockage indisponible : liste vide
       }
-      return out.sort((a, b) => (b.maj || '').localeCompare(a.maj || ''));
+      for (const k of cles) {
+        if (!k || !k.startsWith(PREFIXE)) continue;
+        // Une entrée illisible ne fait pas perdre les autres cartes : on la saute, elle seule.
+        try {
+          const reste = k.slice(PREFIXE.length);
+          const i = reste.indexOf(':');
+          if (i < 1) continue;
+          const e = normaliser(JSON.parse(localStorage.getItem(k) || 'null'), reste.slice(0, i), reste.slice(i + 1));
+          if (e) out.push(e);
+        } catch (e) {
+          /* valeur illisible : ignorée */
+        }
+      }
+      return out.sort((a, b) => b.maj.localeCompare(a.maj));
     },
   };
+
+  // Remet un état dans la forme attendue, sans rien inventer : listes de références sans doublon,
+  // « pas reçues » privées de ce qui est posé, cases en vrai ou faux. Les champs inconnus sont gardés.
+  // profil et carte servent seulement quand l'état ne les porte pas. Rend null si ce n'est pas un état.
+  function normaliser(e, profil, carte) {
+    if (!e || typeof e !== 'object' || Array.isArray(e)) return null;
+    const p = typeof e.profil === 'string' && e.profil ? e.profil : profil;
+    const c = e.carte != null && e.carte !== '' ? e.carte : carte;
+    if (!p || c == null || c === '') return null;
+    const refs = (t) => [...new Set((Array.isArray(t) ? t : []).filter((r) => typeof r === 'string' && r))];
+    const posees = refs(e.posees);
+    const controles = {};
+    if (e.controles && typeof e.controles === 'object' && !Array.isArray(e.controles)) {
+      for (const [k, v] of Object.entries(e.controles)) controles[k] = !!v;
+    }
+    return Object.assign({}, e, {
+      v: 1,
+      profil: p,
+      carte: String(c),
+      depart: !!e.depart,
+      entree: typeof e.entree === 'string' && e.entree ? e.entree : null,
+      posees,
+      pasRecues: refs(e.pasRecues).filter((r) => !posees.includes(r)),
+      controles,
+      maj: typeof e.maj === 'string' && e.maj ? e.maj : new Date(0).toISOString(),
+    });
+  }
+
+  function bilan(d, etat) {
+    const e = etat || {};
+    const posees = new Set(Array.isArray(e.posees) ? e.posees : []);
+    const pasRecues = new Set(Array.isArray(e.pasRecues) ? e.pasRecues : []);
+    const controles = e.controles && typeof e.controles === 'object' ? e.controles : {};
+    const refs = d.etapes.flatMap((x) => x.lots.flatMap((l) => l.refs));
+    // Pièces d'alimentation : la liste fixe, plus l'entrée choisie (à défaut de choix, toutes les entrées possibles).
+    const option = (d.entree.options || []).find((o) => o.id === e.entree);
+    const entree = option ? option.alim : d.entree.defaut_alim || [];
+    const alimRefs = [...d.alimFixe, ...entree.filter((r) => d.pieces[r])];
+    const alimManquantes = alimRefs.filter((r) => !posees.has(r));
+    const fait = (c) => c.cases.length > 0 && c.cases.every((_, i) => !!controles[`${c.id}.${i}`]);
+    const controlesAFaire = d.controles.filter((c) => !c.sousTension && !fait(c)).map((c) => c.id);
+    const pointsBloquants = d.points.filter((x) => x.statut !== 'decide' && x.bloque_mise_sous_tension);
+    return {
+      fait: refs.filter((r) => posees.has(r)).length,
+      total: d.quantite || refs.length,
+      prochaine: refs.find((r) => !posees.has(r) && !pasRecues.has(r)) || null,
+      alimRefs,
+      alimManquantes,
+      controlesAFaire,
+      pointsBloquants,
+      verrouOuvert: !alimManquantes.length && !controlesAFaire.length && !pointsBloquants.length,
+    };
+  }
 
   const nouvel = (profil, carte) => ({
     v: 1,
@@ -95,7 +178,8 @@
   }
   // Un état plus récent arrive d'ailleurs : on le range, puis on prévient la page.
   function adopter(etat) {
-    if (!etat || !etat.profil || etat.carte == null) return;
+    etat = normaliser(etat);
+    if (!etat) return;
     if (!plusRecent(etat, local.lire(etat.profil, etat.carte))) return;
     local.ecrire(etat);
     window.dispatchEvent(new CustomEvent('avancement:maj', { detail: copie(etat) }));
@@ -184,8 +268,8 @@
   window.addEventListener('storage', (ev) => {
     if (!courante || ev.key !== cle(courante.profil, courante.carte) || !ev.newValue) return;
     try {
-      const e = JSON.parse(ev.newValue);
-      window.dispatchEvent(new CustomEvent('avancement:maj', { detail: e }));
+      const e = normaliser(JSON.parse(ev.newValue), courante.profil, courante.carte);
+      if (e) window.dispatchEvent(new CustomEvent('avancement:maj', { detail: e }));
     } catch (e) {
       /* valeur illisible : ignorée */
     }
@@ -206,10 +290,12 @@
       courante = { profil, carte: String(carte) };
       alerter('');
       recuperer();
-      const garde = this.stockage.lire(profil, carte);
+      // L'état gardé est remis en forme ; il porte le profil et le numéro de la clé sous laquelle il est rangé.
+      const garde = normaliser(this.stockage.lire(profil, carte), profil, carte);
+      if (garde) return Object.assign(garde, { profil, carte: String(carte) });
       // Carte jamais enregistrée ici : l'état vide porte une date nulle, pour qu'un état venu du
       // serveur (« avancement:maj ») l'emporte toujours. Le premier geste lui donne sa vraie date.
-      return Object.assign(nouvel(profil, carte), garde ? {} : { maj: new Date(0).toISOString() }, garde || {});
+      return Object.assign(nouvel(profil, carte), { maj: new Date(0).toISOString() });
     },
     enregistrer(etat) {
       etat.maj = new Date().toISOString();
@@ -220,5 +306,7 @@
     lister() {
       return this.stockage.lister();
     },
+    normaliser,
+    bilan,
   };
 })();

@@ -3,7 +3,9 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
+import { readFileSync } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
+import vm from 'node:vm';
 import { join, extname, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
@@ -33,56 +35,59 @@ after(async () => {
   serveur?.close();
 });
 
-async function page(t) {
-  const ctx = await navigateur.newContext({ viewport: { width: 390, height: 844 } });
+// Données du mode Souder d'un profil, lues dans la page construite (même objet que « donnees-souder »).
+const donnees = (profil) => JSON.parse(readFileSync(join(SITE, 'souder', profil, 'index.html'), 'utf8').match(/id="donnees-souder">([\s\S]*?)<\/script>/)[1]);
+const refsDe = (d) => d.etapes.flatMap((e) => e.lots.flatMap((l) => l.refs));
+// État d'une carte déjà démarrée (« C'est parti » touché), à compléter.
+const etatCarte = (profil, carte, plus = {}) => ({ v: 1, profil, carte: String(carte), depart: true, entree: null, posees: [], pasRecues: [], controles: {}, maj: new Date().toISOString(), ...plus });
+const cle = (profil, carte) => `buildiot:v1:${profil}:${carte}`;
+
+async function page(t, opts = {}) {
+  const ctx = await navigateur.newContext({ viewport: { width: 390, height: 844 }, ...opts });
   const p = await ctx.newPage();
   const erreurs = [];
   p.on('pageerror', (e) => erreurs.push(e.message));
+  // Alpine signale une expression cassée par un avertissement dans la console : c'est aussi une erreur.
+  p.on('console', (m) => { if (/Alpine Expression Error/.test(m.text())) erreurs.push(m.text().slice(0, 200)); });
   t.after(async () => {
     assert.deepEqual(erreurs, [], 'aucune erreur JavaScript');
     await ctx.close();
   });
   return p;
 }
+// Range des valeurs dans le stockage du navigateur avant d'ouvrir une page (objet : enregistré en JSON ; texte : tel quel).
+async function semer(p, valeurs) {
+  await p.goto(`${base}/page-vide-pour-le-stockage`); // 404 sans contenu : donne seulement l'origine
+  await p.evaluate((v) => { for (const [k, x] of Object.entries(v)) localStorage.setItem(k, typeof x === 'string' ? x : JSON.stringify(x)); }, valeurs);
+}
+const lire = (p, profil = 'msp1', carte = '7') => p.evaluate((k) => JSON.parse(localStorage.getItem(k)), cle(profil, carte));
 const barre = (p) => p.locator('.barre-prog').innerText();
-// Pose tout ce qui reste ; s'arrête quand plus aucun bouton de pose n'apparaît en 2 s.
-const poserTout = async (p, max = 300) => {
-  for (let i = 0; i < max; i++) {
-    const b = p.locator('.lots .lot button.btn.grand').first();
-    const visible = await b.waitFor({ state: 'visible', timeout: 5000 }).then(() => true, () => false);
-    if (!visible) return;
-    await b.click();
-  }
-};
+const bouton = (p) => p.locator('.lots .lot button.btn.grand').first();
+const etapeVisible = (p) => p.locator('.etape-tete:visible .etape-num').first().innerText();
 
 for (const profil of PROFILS) {
   test(`${profil} : carte 7, une étape avec une pièce pas reçue, rechargement`, async (t) => {
     const p = await page(t);
     await p.goto(`${base}/souder/${profil}/?carte=7`);
-    // première pièce de l'étape 1 hors alimentation → « pas encore reçue »
+    // dernière pièce de l'étape 1 (d'alimentation ou non) → « pas encore reçue »
     const bascule = p.locator('.depart-etape').first().locator('.ref-bascule').last();
     const ref = (await bascule.innerText()).trim();
     await bascule.click();
-    await p.locator('.option input').first().check().catch(() => {});
+    // question d'entrée : seulement sur les profils qui en ont une (pas msp1)
+    if (await p.locator('.option input').count()) await p.locator('.option input').first().check();
     await p.getByRole('button', { name: "C'est parti" }).click();
     await p.locator('.barre-prog').waitFor();
     const avant = await barre(p);
     assert.match(avant, /^0\//);
-    // poser toute l'étape 1 : attendre chaque bouton (machines de CI lentes), s'arrêter
-    // quand l'étape affichée n'est plus la 1 ou qu'aucun bouton n'apparaît en 5 s
-    const etapeVisible = () => p.locator('.etape-tete:visible .etape-num').first().innerText();
-    for (let i = 0; i < 80; i++) {
-      if ((await etapeVisible()) !== '1') break;
-      const b = p.locator('.lots .lot button.btn.grand').first();
-      const visible = await b.waitFor({ state: 'visible', timeout: 5000 }).then(() => true, () => false);
-      if (!visible) break;
-      await b.click();
-    }
+    // poser toute l'étape 1 : tant que l'étape affichée est la 1, il reste un bouton de pose
+    // (dès que le dernier lot est posé, la page passe seule à l'étape suivante)
+    const lots = donnees(profil).etapes[0].lots.length;
+    for (let i = 0; i < lots && (await etapeVisible(p)) === '1'; i++) await bouton(p).click();
+    assert.notEqual(await etapeVisible(p), '1', 'étape 1 quittée : plus rien à y poser');
     const apres = await barre(p);
     assert.notEqual(apres, avant);
     await p.reload();
-    // attendre qu'Alpine ait rendu la barre (jusqu'à 5 s) avant de comparer
-    await p.waitForFunction((v) => document.querySelector('.barre-prog')?.innerText === v, apres, { timeout: 5000 }).catch(() => {});
+    await p.locator('.barre-prog').waitFor();
     assert.equal(await barre(p), apres, 'état conservé après rechargement');
     await p.getByRole('button', { name: /À reprendre/ }).click();
     assert.ok(await p.locator('.reprendre li', { hasText: ref }).count(), `${ref} attend dans « À reprendre »`);
@@ -91,18 +96,160 @@ for (const profil of PROFILS) {
 
 test('msp1 : le verrou s’ouvre avec les pièces d’alimentation et C1 à C7, se referme sinon', async (t) => {
   const p = await page(t);
+  const d = donnees('msp1');
+  // tout est posé sauf une pièce d'alimentation : le verrou la réclame
+  await semer(p, { [cle('msp1', 7)]: etatCarte('msp1', 7, { posees: refsDe(d).filter((r) => r !== 'U1') }) });
   await p.goto(`${base}/souder/msp1/?carte=7`);
-  await p.getByRole('button', { name: "C'est parti" }).click();
-  await poserTout(p);
+  await p.locator('.barre-prog').waitFor();
+  assert.match(await barre(p), /^85\/86 · prochaine : U1/);
   await p.getByRole('button', { name: 'Contrôles', exact: true }).click();
-  assert.ok(!(await p.locator('.verrou').first().evaluate((e) => e.classList.contains('ouvert'))));
+  assert.match(await p.locator('.verrou-panneau').innerText(), /1 pièce d'alimentation pas encore posée : U1/);
+  assert.equal(await p.locator('.controle.bloque').count(), 2, 'C8 et C9 verrouillés');
+  await p.locator('.barre-prog').click();
+  await bouton(p).click();
+  assert.match(await barre(p), /^86\/86 · tout est posé/);
+  await p.getByRole('button', { name: 'Contrôles', exact: true }).click();
+  assert.equal(await p.locator('.verrou.ouvert').count(), 0, 'pièces posées, contrôles à faire : verrou fermé');
   const cases = p.locator('.controle:not(.bloque) .case-controle input:not([disabled])');
-  for (let i = 0; i < 200; i++) {
-    const libre = p.locator('.case-controle input:not([disabled]):not(:checked)').first();
-    if (!(await libre.count()) || (await p.locator('.verrou.ouvert').count())) break;
-    await libre.check();
+  const aCocher = d.controles.filter((c) => !c.sousTension).reduce((n, c) => n + c.cases.length, 0);
+  for (let i = 0; i < aCocher; i++) {
+    assert.equal(await p.locator('.verrou.ouvert').count(), 0, `verrou fermé avant la case ${i + 1}`);
+    await p.locator('.case-controle input:not([disabled]):not(:checked)').first().check();
   }
   assert.ok(await p.locator('.verrou.ouvert').count(), 'verrou ouvert');
+  assert.equal(await p.locator('.controle.bloque').count(), 0, 'C8 et C9 accessibles');
   await cases.first().uncheck();
   assert.equal(await p.locator('.verrou.ouvert').count(), 0, 'verrou refermé');
+});
+
+// ---------- état incomplet ou abîmé (SOU-06) ----------
+for (const [nom, abime] of [
+  ['posees: null', { posees: null }],
+  ['controles: null', { controles: null }],
+  ['pasRecues en texte, posees absent', { posees: undefined, pasRecues: 'R1' }],
+  ['controles en tableau, entree en nombre', { controles: [true], entree: 3 }],
+]) {
+  test(`état abîmé dans le stockage (${nom}) : la page s'ouvre et marche`, async (t) => {
+    const p = await page(t);
+    await semer(p, { [cle('msp1', 7)]: { ...etatCarte('msp1', 7), ...abime } });
+    await p.goto(`${base}/souder/msp1/?carte=7`);
+    await p.locator('.barre-prog').waitFor();
+    assert.match(await barre(p), /^0\/86 · prochaine : /);
+    await bouton(p).click();
+    assert.match(await barre(p), /^1\/86/);
+    await p.getByRole('button', { name: 'Contrôles', exact: true }).click();
+    await p.locator('.case-controle input').first().check();
+    const e = await lire(p);
+    assert.equal(e.posees.length, 1);
+    assert.deepEqual(e.pasRecues, []);
+    assert.equal(e.controles['C1.0'], true);
+  });
+}
+
+test('état incomplet reçu d’ailleurs (avancement:maj, autre onglet) : remis en forme, la page ne casse pas', async (t) => {
+  const p = await page(t);
+  await semer(p, { [cle('msp1', 7)]: etatCarte('msp1', 7, { posees: ['D5'], maj: '2020-01-01T00:00:00.000Z' }) });
+  await p.goto(`${base}/souder/msp1/?carte=7`);
+  await p.locator('.barre-prog').waitFor();
+  assert.match(await barre(p), /^1\/86/);
+  // état plus récent, sans listes ni cases (serveur ou ancien onglet)
+  await p.evaluate(() => window.dispatchEvent(new CustomEvent('avancement:maj', { detail: { profil: 'msp1', carte: 7, depart: true, maj: '2999-01-01T00:00:00.000Z' } })));
+  await p.waitForFunction(() => /^0\/86/.test(document.querySelector('.barre-prog').innerText));
+  await bouton(p).click();
+  assert.match(await barre(p), /^1\/86/);
+  // autre profil, autre carte, état plus ancien ou illisible : ignorés
+  await p.evaluate(() => {
+    for (const detail of [null, 'texte', { profil: 'n3pp', carte: '7', posees: ['D5', 'D11'], maj: '2999-02-01T00:00:00.000Z' }, { profil: 'msp1', carte: '8', posees: ['D5', 'D11'], maj: '2999-02-01T00:00:00.000Z' }, { profil: 'msp1', carte: '7', posees: [], maj: '2000-01-01T00:00:00.000Z' }]) {
+      window.dispatchEvent(new CustomEvent('avancement:maj', { detail }));
+    }
+  });
+  await p.waitForTimeout(100);
+  assert.match(await barre(p), /^1\/86/, 'rien n’a changé');
+});
+
+test('compteur borné : références inconnues ou en double ne comptent pas, jamais plus que le total', async (t) => {
+  const p = await page(t);
+  const d = donnees('msp1');
+  await semer(p, { [cle('msp1', 7)]: etatCarte('msp1', 7, { posees: ['D5', 'D5', 'ZZ9', 'R999', 'D11'] }) });
+  await p.goto(`${base}/souder/msp1/?carte=7`);
+  await p.locator('.barre-prog').waitFor();
+  assert.match(await barre(p), /^2\/86/, 'deux pièces réellement posées');
+  await semer(p, { [cle('msp1', 7)]: etatCarte('msp1', 7, { posees: [...refsDe(d), 'ZZ9', 'R999'] }) });
+  await p.goto(`${base}/souder/msp1/?carte=7`);
+  await p.locator('.barre-prog').waitFor();
+  assert.match(await barre(p), /^86\/86 · tout est posé/);
+  assert.equal(await p.locator('.jauge i').evaluate((i) => i.style.width), '100%');
+});
+
+test('« Reprendre » : une entrée illisible du stockage ne masque pas les autres cartes', async (t) => {
+  const p = await page(t);
+  // des entrées illisibles avant et après la bonne, quel que soit l'ordre dans lequel le navigateur les rend
+  const illisibles = Object.fromEntries(['0', 'aaa', 'f', 'msp1', 'n3pa', 'n3pq', 'zzz'].map((x, i) => [cle(x, i), i % 2 ? '{illisible' : '[1, 2']));
+  await semer(p, { ...illisibles, [cle('msp1', 3)]: 'null', [cle('n3pp', 4)]: etatCarte('n3pp', 4, { posees: ['D5'] }), 'buildiot:v1:sans-numero': '{}' });
+  await p.goto(`${base}/souder/`);
+  const tuiles = p.locator('[x-data] .tuile');
+  await tuiles.first().waitFor();
+  assert.equal(await tuiles.count(), 1);
+  assert.match(await tuiles.first().getAttribute('href'), /^\/souder\/n3pp\/\?carte=4$/);
+});
+
+// ---------- Avancement.bilan : fonction pure, sans navigateur (SOU-12) ----------
+test('Avancement.bilan : compteur, prochaine pièce, pièces d’alimentation selon l’entrée, verrou', () => {
+  const rien = { addEventListener() {} };
+  const ctx = { window: { ...rien }, document: { ...rien }, localStorage: {}, CustomEvent: class {}, console };
+  vm.runInNewContext(readFileSync(join(SITE, 'js', 'avancement.js'), 'utf8'), ctx);
+  const { bilan, normaliser } = ctx.window.Avancement;
+  const d = donnees('n3pp');
+  const toutes = refsDe(d);
+  const cases = Object.fromEntries(d.controles.filter((c) => !c.sousTension).flatMap((c) => c.cases.map((_, i) => [`${c.id}.${i}`, true])));
+  const sans = (t, ...r) => t.filter((x) => !r.includes(x));
+
+  let b = bilan(d, etatCarte('n3pp', 1));
+  assert.deepEqual([b.fait, b.total, b.prochaine, b.verrouOuvert], [0, d.quantite, toutes[0], false]);
+  assert.ok(b.alimRefs.includes('J1') && b.alimRefs.includes('J2'), 'sans réponse : J1 et J2 comptent');
+  assert.deepEqual([...b.controlesAFaire], ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7']);
+
+  // état vide ou incomplet : même résultat, sans erreur
+  for (const e of [null, undefined, {}, { posees: null, controles: null }]) assert.equal(bilan(d, e).fait, 0);
+
+  // entrée : j2 ne demande que J2, j1 que J1, « je ne sais pas » ou une réponse inconnue les deux
+  assert.deepEqual(['J1', 'J2'].map((r) => bilan(d, { entree: 'j2' }).alimRefs.includes(r)), [false, true]);
+  assert.deepEqual(['J1', 'J2'].map((r) => bilan(d, { entree: 'j1' }).alimRefs.includes(r)), [true, false]);
+  for (const entree of ['inconnu', 'nimporte', null]) assert.deepEqual(['J1', 'J2'].map((r) => bilan(d, { entree }).alimRefs.includes(r)), [true, true]);
+
+  // références inconnues ou en double : pas comptées
+  b = bilan(d, { posees: ['D5', 'D5', 'ZZ9', 'D11'] });
+  assert.equal(b.fait, 2);
+  assert.equal(bilan(d, { posees: [...toutes, 'ZZ9', 'R999'] }).fait, d.quantite);
+
+  // prochaine : saute les pièces posées et les pièces pas reçues
+  assert.equal(bilan(d, { posees: [toutes[0]], pasRecues: [toutes[1]] }).prochaine, toutes[2]);
+  assert.equal(bilan(d, { posees: toutes }).prochaine, null);
+
+  // verrou : toutes les pièces d'alimentation posées et C1 à C7 cochés
+  b = bilan(d, { entree: 'j2', posees: toutes, controles: cases });
+  assert.deepEqual([b.verrouOuvert, b.alimManquantes.length, b.controlesAFaire.length], [true, 0, 0]);
+  // J1 absent avec l'entrée j2 : le verrou reste ouvert ; avec j1 ou sans réponse, il se ferme
+  assert.equal(bilan(d, { entree: 'j2', posees: sans(toutes, 'J1'), controles: cases }).verrouOuvert, true);
+  b = bilan(d, { entree: 'j1', posees: sans(toutes, 'J1'), controles: cases });
+  assert.deepEqual([b.verrouOuvert, [...b.alimManquantes]], [false, ['J1']]);
+  assert.equal(bilan(d, { posees: sans(toutes, 'J1'), controles: cases }).verrouOuvert, false);
+  // une pièce d'alimentation pas reçue bloque, une pièce ordinaire non
+  b = bilan(d, { entree: 'j2', posees: sans(toutes, 'U1'), pasRecues: ['U1'], controles: cases });
+  assert.deepEqual([b.verrouOuvert, [...b.alimManquantes], b.prochaine], [false, ['U1'], null]);
+  const ordinaire = toutes.find((r) => !bilan(d, {}).alimRefs.includes(r));
+  assert.equal(bilan(d, { entree: 'j2', posees: sans(toutes, ordinaire), controles: cases }).verrouOuvert, true);
+  // une case de C1 à C7 manquante bloque ; les cases de C8 et C9 ne comptent pas
+  b = bilan(d, { entree: 'j2', posees: toutes, controles: { ...cases, 'C3.0': false } });
+  assert.deepEqual([b.verrouOuvert, [...b.controlesAFaire]], [false, ['C3']]);
+  // un point non décidé qui bloque la mise sous tension ferme le verrou
+  const avecPoint = { ...d, points: [...d.points, { id: 'essai', statut: 'a-trancher', refs: [], question: 'Essai', bloque_mise_sous_tension: true }] };
+  b = bilan(avecPoint, { entree: 'j2', posees: toutes, controles: cases });
+  assert.deepEqual([b.verrouOuvert, b.pointsBloquants.map((x) => x.id)], [false, ['essai']]);
+
+  // normaliser : listes sans doublon, « pas reçues » privées de ce qui est posé, rien d'inventé
+  const n = normaliser({ profil: 'n3pp', carte: 7, posees: ['D5', 'D5', 4, null], pasRecues: ['D5', 'R1', 'R1'], controles: { 'C1.0': 1, 'C1.1': 0 }, autre: 'gardé' });
+  assert.deepEqual(JSON.parse(JSON.stringify(n)), { profil: 'n3pp', carte: '7', posees: ['D5'], pasRecues: ['R1'], controles: { 'C1.0': true, 'C1.1': false }, autre: 'gardé', v: 1, depart: false, entree: null, maj: '1970-01-01T00:00:00.000Z' });
+  for (const x of [null, 'texte', 12, [], {}, { profil: 'n3pp' }, { carte: 7 }]) assert.equal(normaliser(x), null);
+  assert.equal(normaliser({}, 'msp1', 7).carte, '7');
 });

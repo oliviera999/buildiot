@@ -12,7 +12,7 @@ souder: true
       <template x-for="c in cartes" :key="c.profil + c.carte">
         <a class="tuile" :data-guide="c.profil" :href="`/souder/${c.profil}/?carte=${encodeURIComponent(c.carte)}`">
           <img :src="`/img/logos/n3-${c.profil}.png`" alt="" width="48" height="52">
-          <span><b x-text="`${c.profil} · carte ${c.carte}`"></b><span x-text="`${c.posees.length} pièces posées`"></span></span>
+          <span><b x-text="`${c.profil} · carte ${c.carte}`"></b><span x-text="`${(c.posees || []).length} pièces posées`"></span></span>
         </a>
       </template>
     </div>
