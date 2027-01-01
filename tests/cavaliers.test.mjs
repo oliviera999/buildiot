@@ -194,7 +194,7 @@ test('/cavaliers/ : les quatre profils et le rappel du guide commun', async (t) 
     assert.equal(await tuile.count(), 1, id);
     assert.match(await tuile.innerText(), new RegExp(`${profil(id).nbCapuchons} capuchons à poser, sur ${profil(id).nbEmbases} embases`), id);
   }
-  assert.match(await p.locator('.cav-rappel').innerText(), /« sans cavalier » est une position comme une autre/);
+  assert.match(await p.locator('.cav-rappel').innerText(), /«\ssans cavalier\s» est une position comme une autre/);
   // Vue d'ensemble : une ligne par cavalier, une colonne par carte, chaque case mène à la ligne du cavalier.
   const caseDe = (ref, id) => p.locator('.cav-table-ensemble tbody tr', { has: p.locator('th', { hasText: new RegExp(`^${ref}$`) }) }).locator('td').nth(PROFILS.indexOf(id));
   assert.match(await caseDe('JP1', 'msp1').innerText(), /^2-3/);

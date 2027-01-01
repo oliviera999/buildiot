@@ -34,7 +34,8 @@ test('une marque qui porte son complément dans ses crochets, ou suivie du texte
 });
 
 test('le complément rangé dans la marque disparaît du rendu, sans bout de phrase orphelin', () => {
-  assert.equal(rendreLigneBrut('Total : 24 résistances. [RELIRE OLIV : pour les rôles]'), 'Total : 24 résistances.');
+  // Le rendu pose une espace insécable avant « : » : on compare aux espaces près.
+  assert.equal(rendreLigneBrut('Total : 24 résistances. [RELIRE OLIV : pour les rôles]').replace(/\s/g, ' '), 'Total : 24 résistances.');
   assert.match(rendreLigneBrut('Total : 24 résistances. [RELIRE OLIV] pour les rôles.'), /pour les rôles/, 'ancienne écriture : le complément restait affiché');
 });
 
