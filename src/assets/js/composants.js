@@ -122,13 +122,15 @@
       const cAlt = tols
         .map((t) => (t.al ? `<details class="alt comp-alt"><summary>Alternatives <span class="comp-refs">${echapper(compresser(t.refs))}</span></summary><p>${echapper(t.al)}</p></details>` : ''))
         .join('') || '<p class="comp-alt">—</p>';
+      // data-col : nom de la colonne, affiché devant la valeur quand la ligne devient une carte (téléphone).
+      tr.setAttribute('role', 'row');
       tr.innerHTML = `
-        <td><span class="comp-valeur">${echapper(l.l)}</span><small>${echapper(l.e)}</small><small class="comp-profils">${echapper(parCarte)}</small></td>
-        <td>${cTol}</td>
-        <td>${cAlt}</td>
-        <td class="num">${l.total}</td>
-        <td class="num"><input type="number" min="0" inputmode="numeric" value="${Number(stock[l.cle]) || 0}" aria-label="J'en ai déjà : ${echapper(l.l)}"></td>
-        <td class="num fournir">${aFournir(l)}</td>`;
+        <td role="cell"><span class="comp-valeur">${echapper(l.l)}</span><small>${echapper(l.e)}</small><small class="comp-profils">${echapper(parCarte)}</small></td>
+        <td role="cell">${cTol}</td>
+        <td role="cell"${tols.some((t) => t.al) ? '' : ' class="comp-vide"'}>${cAlt}</td>
+        <td role="cell" class="num" data-col="Quantité">${l.total}</td>
+        <td role="cell" class="num" data-col="J'en ai déjà"><input type="number" min="0" inputmode="numeric" value="${Number(stock[l.cle]) || 0}" aria-label="J'en ai déjà : ${echapper(l.l)}"></td>
+        <td role="cell" class="num fournir" data-col="À se fournir">${aFournir(l)}</td>`;
       tr.querySelector('input').addEventListener('change', (ev) => {
         const n = Math.max(0, Math.floor(Number(ev.target.value) || 0));
         if (n) stock[l.cle] = n;
@@ -140,7 +142,8 @@
     }
     if (!liste.length) {
       const tr = document.createElement('tr');
-      tr.innerHTML = '<td colspan="6">Aucun composant ne correspond.</td>';
+      tr.setAttribute('role', 'row');
+      tr.innerHTML = '<td role="cell" colspan="6">Aucun composant ne correspond.</td>';
       corps.appendChild(tr);
     }
   }

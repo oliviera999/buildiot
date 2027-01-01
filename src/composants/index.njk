@@ -51,19 +51,21 @@ mode: composants
 </section>
 
 <p class="comp-resume" id="comp-resume" role="status" aria-live="polite"></p>
-<div class="defile">
-  <table class="comp-table">
-    <thead>
-      <tr>
-        <th scope="col">Composant</th>
-        <th scope="col">Précis ou tolérant</th>
-        <th scope="col">Alternatives</th>
-        <th scope="col">Quantité</th>
-        <th scope="col">J'en ai déjà</th>
-        <th scope="col">À se fournir</th>
+{# .tableau (site.css) : défile si besoin, et habillage.js le rend atteignable au clavier.
+   Sous 700 px, composants.css change chaque ligne en carte : les rôles gardent le sens du tableau. #}
+<div class="tableau comp-enveloppe">
+  <table class="comp-table" role="table">
+    <thead role="rowgroup">
+      <tr role="row">
+        <th scope="col" role="columnheader">Composant</th>
+        <th scope="col" role="columnheader">Précis ou tolérant</th>
+        <th scope="col" role="columnheader">Alternatives</th>
+        <th scope="col" role="columnheader">Quantité</th>
+        <th scope="col" role="columnheader">J'en ai déjà</th>
+        <th scope="col" role="columnheader">À se fournir</th>
       </tr>
     </thead>
-    <tbody id="comp-corps"></tbody>
+    <tbody id="comp-corps" role="rowgroup"></tbody>
   </table>
 </div>
 <p class="comp-legende"><b>Alternatives.</b> Clique sur « Alternatives » pour les voir. <i>bonne</i> : équivalente ou voisine de la valeur posée ; <i>correcte</i> : convient, avec la réserve écrite (résistances et condensateurs : dans la plage, plus éloignée) ; <i>limite</i> : au bord de la plage ou à défaut ; <i>à éviter</i> : déconseillée. Pour les résistances et les condensateurs, elles se déduisent de la plage ; pour les autres pièces, elles viennent de la liste d'achats de la carte. Chacune porte son étiquette de preuve. Une valeur précise n'a pas d'alternative.</p>

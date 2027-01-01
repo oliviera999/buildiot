@@ -11,7 +11,7 @@
 .comp-table { width: 100%; border-collapse: collapse; }
 .comp-table th, .comp-table td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--trait); }
 .comp-table td.num { text-align: right; white-space: nowrap; }
-.comp-table small { display: block; color: var(--encre-2); }
+.comp-table small { display: block; color: var(--encre-2); overflow-wrap: anywhere; }
 .comp-table .comp-valeur { font-weight: 800; font-size: 17px; }
 .comp-table .comp-tol { margin: 0 0 6px; }
 .comp-table .comp-tol b { font-weight: 700; }
@@ -21,3 +21,18 @@
 .comp-table tr.manque td.fournir { font-weight: 800; color: #9b1c1c; }
 .comp-legende { font-size: 14px; color: var(--encre-2); }
 .comp-profils { font-size: 13px; color: var(--encre-2); }
+
+/* Téléphone : chaque ligne du tableau devient une carte. Le nom de la colonne (data-col) s'affiche
+   au-dessus de chaque nombre : « J'en ai déjà » et « À se fournir » se voient sans défiler.
+   « screen » : une page imprimée (étroite elle aussi) garde le tableau. */
+@media screen and (max-width: 700px) {
+  .tableau.comp-enveloppe { overflow: visible; box-shadow: none; }
+  .tableau.comp-enveloppe .comp-table, .comp-table tbody { display: block; min-width: 0; border: 0; background: none; }
+  .comp-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .comp-table tr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 10px; margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--trait); border-radius: 12px; background: var(--carte); }
+  .comp-enveloppe .comp-table td { display: block; grid-column: 1 / -1; padding: 3px 0; border: 0; background: none; }
+  .comp-enveloppe .comp-table td.comp-vide { display: none; }
+  .comp-enveloppe .comp-table td.num { grid-column: auto; align-self: end; text-align: left; white-space: normal; font-size: 17px; font-weight: 700; }
+  .comp-table td.num::before { content: attr(data-col); display: block; font-size: 13px; font-weight: 400; color: var(--encre-2); }
+  .comp-table input[type='number'] { width: 100%; max-width: 6em; }
+}
