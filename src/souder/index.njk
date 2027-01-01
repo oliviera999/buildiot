@@ -5,14 +5,16 @@ mode: souder
 souder: true
 ---
 <h1>Souder une carte</h1>
-<div x-data="{ cartes: window.Avancement.lister() }" x-cloak>
+{# Nom, total et pièces de chaque profil : les tuiles « Reprendre » disent « ffp5cs 12 V · carte 7 », « 12/114 pièces posées ». #}
+<script type="application/json" id="donnees-profils">{ {% for g in modele.profils %}{{ g.id | json | safe }}: { "nom": {{ g.nom | json | safe }}, "quantite": {{ g.quantite }}, "refs": [{% for r, x in g.souder.pieces %}{{ r | json | safe }}{% if not loop.last %},{% endif %}{% endfor %}] }{% if not loop.last %},{% endif %}{% endfor %} }</script>
+<div x-data="reprendre" x-cloak>
   <section class="carnet" x-show="cartes.length">
     <h2>Reprendre</h2>
     <div class="tuiles">
-      <template x-for="c in cartes" :key="c.profil + c.carte">
+      <template x-for="c in cartes" :key="c.profil + ':' + c.carte">
         <a class="tuile" :data-guide="c.profil" :href="`/souder/${c.profil}/?carte=${encodeURIComponent(c.carte)}`">
           <img :src="`/img/logos/n3-${c.profil}.png`" alt="" width="48" height="52">
-          <span><b x-text="`${c.profil} · carte ${c.carte}`"></b><span x-text="`${(c.posees || []).length} pièces posées`"></span></span>
+          <span><b x-text="titre(c)"></b><span x-text="compte(c)"></span></span>
         </a>
       </template>
     </div>
@@ -28,4 +30,4 @@ souder: true
   </a>
 {% endfor %}
 </div>
-<p>Pas de compte, pas de mot de passe : l'avancement reste dans ce navigateur, rangé par numéro de carte. Si tu changes d'appareil, l'avancement ne suit pas (pour l'instant).</p>
+<p>Sans compte, l'avancement reste dans ce navigateur, rangé par numéro de carte. Connecté avec ForêtMap, il te suit d'un appareil à l'autre.</p>

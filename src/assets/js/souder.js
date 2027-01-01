@@ -5,11 +5,29 @@ document.addEventListener('alpine:init', () => {
   // carte au même endroit après un aller-retour vers une fiche ou un rechargement. Rien d'autre n'y est rangé.
   const MEMOIRE = 'buildiot:souder';
   const VUES = ['depart', 'souder', 'controles', 'reprendre'];
+  // Page /souder/ : tuiles « Reprendre » (cartes déjà commencées dans ce navigateur, tous profils).
+  // « donnees-profils » donne le nom, le total et les pièces de chaque profil.
+  window.Alpine.data('reprendre', () => ({
+    profils: JSON.parse(document.getElementById('donnees-profils').textContent),
+    cartes: [],
+    init() {
+      this.cartes = window.Avancement.lister().filter((c) => this.profils[c.profil]);
+    },
+    titre(c) {
+      return `${this.profils[c.profil].nom} · carte ${c.carte}`;
+    },
+    compte(c) {
+      const p = this.profils[c.profil];
+      const n = c.posees.filter((r) => p.refs.includes(r)).length; // pièces du profil seulement
+      return `${n}/${p.quantite} pièce${n > 1 ? 's' : ''} posée${n > 1 ? 's' : ''}`;
+    },
+  }));
   window.Alpine.data('souder', () => ({
     d: JSON.parse(document.getElementById('donnees-souder').textContent),
     vue: 'carte',
     carte: '',
     saisieCarte: '',
+    erreurCarte: '',
     cartesProfil: [], // cartes de ce profil déjà commencées dans ce navigateur
     etat: null,
     etape: 1,
@@ -22,6 +40,7 @@ document.addEventListener('alpine:init', () => {
     // 400 ms, la liste ne reçoit plus les appuis (voir .lots.garde) et poser() ne fait rien.
     garde: false,
     gardeMinuteur: null,
+    clavier: false, // dernier geste fait au clavier (et non au doigt ou à la souris)
     stockageOk: true,
     // Olu (habillage) : petite bulle brève après un lot posé, message « étape finie ».
     bulle: '',
@@ -37,6 +56,11 @@ document.addEventListener('alpine:init', () => {
       });
       this.$watch('vue', () => this.memoriser());
       this.$watch('etape', () => this.memoriser());
+      // Bandeau des étapes (il défile sur téléphone) : la puce courante reste en vue.
+      this.$watch('vue', () => this.montrerPuce());
+      this.$watch('etape', () => this.montrerPuce());
+      window.addEventListener('keydown', () => { this.clavier = true; }, true);
+      window.addEventListener('pointerdown', () => { this.clavier = false; }, true);
       this.cartesProfil = window.Avancement.lister().filter((e) => e.profil === this.d.id);
       const url = new URL(location.href);
       const memoire = this.lireMemoire();
@@ -64,6 +88,16 @@ document.addEventListener('alpine:init', () => {
       });
     },
 
+    // Formulaire « quelle carte ? » : une saisie vide (ou faite d'espaces) est dite, pas ignorée.
+    validerCarte() {
+      if (!String(this.saisieCarte).trim()) {
+        this.erreurCarte = "Écris d'abord le numéro de la carte : il est sur son étiquette.";
+        this.$refs.numCarte.focus();
+        return;
+      }
+      this.erreurCarte = '';
+      this.ouvrirCarte(this.saisieCarte);
+    },
     // memoire : ce que l'onglet affichait en dernier ; pour la même carte, on y revient.
     ouvrirCarte(carte, memoire) {
       carte = String(carte).trim().slice(0, 20);
@@ -85,6 +119,16 @@ document.addEventListener('alpine:init', () => {
         this.etape = this.etapeCourante();
       }
       this.memoriser();
+      this.montrerPuce();
+    },
+    montrerPuce() {
+      this.$nextTick(() => {
+        const nav = document.querySelector('.etapes-puces');
+        const puce = nav && nav.querySelector('.courante');
+        if (!puce) return;
+        const [n, p] = [nav.getBoundingClientRect(), puce.getBoundingClientRect()];
+        nav.scrollLeft += p.left - n.left - (n.width - p.width) / 2;
+      });
     },
     lireMemoire() {
       try {
@@ -213,6 +257,14 @@ document.addEventListener('alpine:init', () => {
     pointsDe(refs) {
       return this.d.points.filter((p) => p.statut !== 'decide' && p.refs.some((r) => refs.includes(r)));
     },
+    libellePoint(pt) {
+      return pt.statut === 'a-verifier' ? 'À vérifier' : 'À trancher';
+    },
+    // Point qui concerne plusieurs lots de l'étape affichée : son texte est dit une fois, en tête d'étape.
+    pointPartage(pt) {
+      const e = this.d.etapes.find((x) => x.n === this.etape);
+      return !!e && e.lots.filter((l) => l.refs.some((r) => pt.refs.includes(r))).length > 1;
+    },
 
     // ---------- verrou de première mise sous tension ----------
     caseCochee(id, i) {
@@ -319,6 +371,21 @@ document.addEventListener('alpine:init', () => {
         // ni après la dernière pièce (« la suivante » n'existe plus)
         this.petiteBulle();
       }
+      this.focusApresPose(suite);
+    },
+    // Le bouton touché disparaît avec son lot : sans cela, le focus repart du haut de la page à chaque
+    // pièce. Il va au bouton du premier lot restant, ou au titre de l'étape quand on en change
+    // (ou quand elle n'a plus de lot). La page ne bouge pas, sauf au clavier si le lot est hors de l'écran.
+    focusApresPose(changement) {
+      this.$nextTick(() =>
+        setTimeout(() => {
+          const bouton = changement ? null : document.querySelector('.lots .lot button.btn.grand');
+          const cible = bouton || [...document.querySelectorAll('.etape-tete h1')].find((h) => h.offsetParent);
+          if (!cible || this.vue !== 'souder') return;
+          cible.focus({ preventScroll: true });
+          if (this.clavier && bouton) bouton.closest('.lot').scrollIntoView({ block: 'nearest' });
+        }, 0),
+      );
     },
     annuler() {
       const a = this.historique.pop();

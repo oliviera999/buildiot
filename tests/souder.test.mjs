@@ -78,6 +78,11 @@ const poserVite = async (p) => {
   await p.clock.fastForward(1000);
 };
 const etapeVisible = (p) => p.locator('.etape-tete:visible .etape-num').first().innerText();
+// Alpine montre et cache les blocs (x-show) à l'image suivante, pas dans l'instant : après un geste qui
+// change d'étape ou de vue, on attend l'état voulu au lieu de lire tout de suite ce qui est visible.
+const attendreEtape = (p, n) => p.locator('.etape-tete:visible .etape-num', { hasText: new RegExp(`^${n}$`) }).waitFor();
+const attendreVisible = (l) => l.waitFor({ state: 'visible' });
+const attendreCache = (l) => l.waitFor({ state: 'hidden' });
 
 for (const profil of PROFILS) {
   test(`${profil} : carte 7, une étape avec une pièce pas reçue, rechargement`, async (t) => {
@@ -183,13 +188,13 @@ test('retour d’une fiche : la même carte, la même vue et la même étape (m�
   // carte r1 (la moins récente), étape 4 choisie à la main, puis une fiche
   await p.goto(`${base}/souder/msp1/?carte=r1`);
   await p.locator('.etapes-puces .puce', { hasText: /^4$/ }).click();
-  assert.equal(await etapeVisible(p), '4');
+  await attendreEtape(p, 4);
   await p.locator('.lots a.lien-fiche').first().click();
   await p.locator('.fiche-retour a').click(); // lien « Revenir au mode Souder » : /souder/msp1/ sans numéro
   await p.locator('.barre-prog').waitFor();
   assert.equal((await p.locator('.barre-carte').innerText()).trim(), 'carte r1', 'pas la carte r2, plus récente');
   assert.equal(new URL(p.url()).searchParams.get('carte'), 'r1');
-  assert.equal(await etapeVisible(p), '4', 'étape consultée retrouvée');
+  await attendreEtape(p, 4); // étape consultée retrouvée
   // bouton Retour du navigateur depuis une fiche, cette fois depuis l'écran des contrôles
   await p.getByRole('button', { name: 'Contrôles', exact: true }).click();
   await p.goto(`${base}/piece/msp1/D5/`);
@@ -200,7 +205,7 @@ test('retour d’une fiche : la même carte, la même vue et la même étape (m�
   await p.getByRole('link', { name: 'Changer de carte' }).click();
   await p.locator('.tuile[href="/souder/msp1/?carte=r1"]').click();
   await p.locator('.barre-prog').waitFor();
-  assert.equal(await etapeVisible(p), '1');
+  await attendreEtape(p, 1);
   // un autre onglet (autre mémoire) ouvre la carte la plus récente
   const q = await p.context().newPage();
   await q.goto(`${base}/souder/msp1/`);
@@ -250,7 +255,7 @@ test('« Remettre à poser » : après un rechargement, une pièce posée par er
   await p.locator('.lots-faits li', { hasText: 'D5' }).getByRole('button', { name: /Remettre à poser/ }).click();
   assert.match(await barre(p), /^1\/86 · prochaine : D5/);
   assert.deepEqual((await lire(p)).posees, ['D11']);
-  assert.ok(await p.locator('.lots .lot .lot-refs', { hasText: /^D5$/ }).isVisible(), 'le lot D5 est revenu dans la liste');
+  await attendreVisible(p.locator('.lots .lot .lot-refs', { hasText: /^D5$/ })); // le lot D5 est revenu dans la liste
   assert.match(await p.locator('.annonce').innerText(), /D5 : remise à poser/);
   // ce geste s'annule comme les autres
   await p.getByRole('button', { name: 'Annuler' }).click();
@@ -293,12 +298,12 @@ test('stockage plein en cours de route : le bandeau s’affiche, puis s’efface
   });
   await poser(p);
   assert.match(await barre(p), /^2\/86/, 'la pose est affichée');
-  assert.equal(await p.locator('.alerte-stockage').isVisible(), true, 'le bandeau prévient');
+  await attendreVisible(p.locator('.alerte-stockage')); // le bandeau prévient
   assert.match(await p.locator('.annonce').innerText(), /pas enregistré dans ce navigateur/);
   assert.equal((await lire(p)).posees.length, 1, 'seule la première pose est gardée');
   await p.evaluate(() => { Storage.prototype.setItem = window.__ecrire; });
   await poser(p);
-  assert.equal(await p.locator('.alerte-stockage').isVisible(), false, 'écriture réussie : bandeau effacé');
+  await attendreCache(p.locator('.alerte-stockage')); // écriture réussie : bandeau effacé
   assert.equal((await lire(p)).posees.length, 3);
 });
 
@@ -308,7 +313,7 @@ test('stockage indisponible dès l’ouverture : bandeau affiché, la page march
     Storage.prototype.setItem = function () { throw new DOMException('refusé', 'SecurityError'); };
   });
   await p.goto(`${base}/souder/msp1/?carte=7`);
-  assert.equal(await p.locator('.alerte-stockage').isVisible(), true);
+  await attendreVisible(p.locator('.alerte-stockage'));
   await p.getByRole('button', { name: "C'est parti" }).click();
   await bouton(p).click();
   assert.match(await barre(p), /^1\/86/);
@@ -346,6 +351,7 @@ test('sous l’image d’étape : les emplacements gris laissés vides sur le pr
   // étape sans emplacement vide (liste vide ou champ absent) : la phrase générale seule
   for (const n of [2, 3]) {
     await p.locator('.etapes-puces .puce', { hasText: new RegExp(`^${n}$`) }).click();
+    await attendreEtape(p, n);
     assert.equal((await note.innerText()).trim(), 'Les pièces en gris sur l\'image ne se posent pas à cette étape.');
   }
 });
@@ -370,21 +376,21 @@ test('« Annuler » : défait les poses une à une, revient à la bonne étape, 
   await p.goto(`${base}/souder/msp1/?carte=7`);
   assert.equal(await p.locator('.annonce:visible').count(), 0, 'rien à annuler : pas de barre noire');
   await bouton(p).click(); // R39 : dernière de l'étape 1
-  assert.equal(await etapeVisible(p), '2');
+  await attendreEtape(p, 2);
   await poser(p); // les huit condensateurs de l'étape 2
   assert.match(await barre(p), /^35\/86/);
-  assert.equal(await etapeVisible(p), '3');
+  await attendreEtape(p, 3);
   // une case cochée n'entre pas dans l'historique : « Annuler » défait toujours la dernière pose
   await p.getByRole('button', { name: 'Contrôles', exact: true }).click();
   await p.locator('.case-controle input').first().check();
   await p.getByRole('button', { name: 'Annuler' }).click();
   assert.match(await barre(p), /^27\/86/, 'la pose des huit condensateurs est défaite');
-  assert.equal(await etapeVisible(p), '2', 'retour à l’étape de la pose annulée');
+  await attendreEtape(p, 2); // retour à l’étape de la pose annulée
   assert.equal((await lire(p)).controles['C1.0'], true, 'la case reste cochée');
   await p.getByRole('button', { name: 'Annuler' }).click();
   assert.match(await barre(p), /^26\/86 · prochaine : R39/);
-  assert.equal(await etapeVisible(p), '1');
-  assert.equal(await p.getByRole('button', { name: 'Annuler' }).isVisible(), false, 'historique vide');
+  await attendreEtape(p, 1);
+  await attendreCache(p.getByRole('button', { name: 'Annuler' })); // historique vide
   assert.deepEqual((await lire(p)).posees, posees);
 });
 
@@ -418,7 +424,7 @@ test('« Reçue » : la pièce revient dans son étape, la barre y mène, « Ann
   await p.locator('.reprendre li', { hasText: 'U1' }).getByRole('button', { name: 'Reçue' }).click();
   // la barre annonce « prochaine : U1 » : un appui dessus montre le lot U1
   await p.locator('.barre-prog').click();
-  assert.equal(await etapeVisible(p), '6');
+  await attendreEtape(p, 6);
   assert.match(await p.locator('.lots .lot .lot-refs').first().innerText(), /^U1$/);
   await bouton(p).click();
   assert.match(await barre(p), /^86\/86 · tout est posé/);
@@ -452,13 +458,14 @@ test('étape dont des pièces attendent dans « À reprendre » : pas « finie �
   assert.deepEqual(await puce(2).evaluate((b) => [b.classList.contains('finie'), b.classList.contains('attente'), b.getAttribute('aria-label')]), [false, true, 'Étape 2, des pièces à reprendre']);
   assert.equal(await puce(1).getAttribute('aria-label'), 'Étape 1');
   await puce(2).click();
+  await attendreEtape(p, 2);
   assert.equal((await p.locator('.etape-reste:visible').innerText()).trim(), 'Plus rien à poser ici : 8 pièces dans « À reprendre ».');
-  assert.match(await p.locator('.fin-etape').innerText(), /Plus rien à poser ici : 8 pièces dans « À reprendre »\./);
+  await p.locator('.fin-etape:visible', { hasText: 'Plus rien à poser ici : 8 pièces dans « À reprendre ».' }).waitFor();
   // étape 1 vraiment finie après R39 : coche (le message d'Olu « Étape finie » est essayé dans habillage.test.mjs)
   await puce(1).click();
   await bouton(p).click();
   assert.deepEqual(await puce(1).evaluate((b) => [b.classList.contains('finie'), b.classList.contains('attente'), b.getAttribute('aria-label')]), [true, false, 'Étape 1, finie']);
-  assert.equal(await etapeVisible(p), '3', 'l’étape 2, sans rien à poser, est sautée');
+  await attendreEtape(p, 3); // l’étape 2, sans rien à poser, est sautée
   await p.waitForFunction(() => scrollY === 0); // la page remonte en douceur : on attend qu'elle soit en place
   await puce(1).click();
   await p.locator('.etape-reste:visible', { hasText: 'Étape finie.' }).waitFor();
@@ -471,7 +478,7 @@ test('dernier lot d’une étape où une pièce attend : le message le dit, Olu 
   await semer(p, { [cle('msp1', 7)]: etatCarte('msp1', 7, { posees: e1.filter((r) => !['R39', 'R57'].includes(r)), pasRecues: ['R57'] }) });
   await p.goto(`${base}/souder/msp1/?carte=7`);
   await bouton(p).click(); // R39
-  assert.equal(await etapeVisible(p), '2');
+  await attendreEtape(p, 2);
   assert.match(await p.locator('.annonce').innerText(), /R39 : posée\. Étape 1 : 1 pièce dans « À reprendre »/);
   assert.equal(await p.locator('.olu-fin').count(), 0);
 });
@@ -491,7 +498,268 @@ test('après la dernière pièce : pas de « Et hop, la suivante ! »', async (t
   assert.match(await barre(p), /^86\/86 · tout est posé/);
   await p.waitForTimeout(300);
   assert.equal(await p.evaluate(() => window.__bulles), 0, 'aucune petite bulle');
-  assert.match(await p.locator('.fin-etape').innerText(), /Toutes les pièces reçues sont posées/);
+  await p.locator('.fin-etape:visible', { hasText: 'Toutes les pièces reçues sont posées' }).waitFor();
+});
+
+// ---------- entrée choisie au départ et verrou ----------
+test('n3pp : l’entrée choisie décide des pièces d’alimentation qui tiennent le verrou', async (t) => {
+  const p = await page(t);
+  const d = donnees('n3pp');
+  const cases = Object.fromEntries(d.controles.filter((c) => !c.sousTension).flatMap((c) => c.cases.map((_, i) => [`${c.id}.${i}`, true])));
+  // tout est posé sauf le bornier J1, contrôles C1 à C7 faits, entrée par le jack J2
+  await semer(p, { [cle('n3pp', 7)]: etatCarte('n3pp', 7, { entree: 'j2', posees: refsDe(d).filter((r) => r !== 'J1'), controles: cases }) });
+  await p.goto(`${base}/souder/n3pp/?carte=7`);
+  assert.equal(await p.locator('.verrou.ouvert').count(), 1, 'entrée J2 : J1 ne bloque pas');
+  assert.equal(await p.locator('.lots .lot', { hasText: 'J1' }).first().locator('.pastille.lot-alim').isVisible(), false);
+  const choisir = async (id) => {
+    await p.getByRole('button', { name: 'Départ (entrée, pièces pas reçues)' }).click();
+    await p.locator(`.option input[value="${id}"]`).check();
+    assert.equal((await lire(p, 'n3pp')).entree, id, 'choix enregistré');
+  };
+  for (const id of ['j1', 'inconnu']) {
+    await choisir(id);
+    assert.equal(await p.locator('.verrou.ouvert').count(), 0, `entrée « ${id} » : J1 tient le verrou`);
+    await p.locator('.verrou').click();
+    assert.match(await p.locator('.verrou-panneau').innerText(), /1 pièce d'alimentation pas encore posée : J1/);
+  }
+  // le choix est gardé au rechargement, et le lot J1 porte « Touche à l'alimentation »
+  await p.reload();
+  await p.locator('.barre-prog').click();
+  assert.match((await p.locator('.lots .lot', { hasText: 'J1' }).first().locator('.pastille.lot-alim').innerText()).replace(/\s+/g, ' '), /Touche à l'alimentation/);
+  await choisir('j2');
+  assert.equal(await p.locator('.verrou.ouvert').count(), 1);
+});
+
+test('n3pp : choix de l’entrée lisible (un bouton rond et un texte par ligne)', async (t) => {
+  const p = await page(t);
+  await p.goto(`${base}/souder/n3pp/?carte=7`);
+  const options = await p.locator('label.option').evaluateAll((l) => l.map((o) => ({ enfants: [...o.children].map((e) => e.tagName), rond: o.querySelector('input').getBoundingClientRect().width, texteDirect: [...o.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) })));
+  assert.equal(options.length, 3);
+  for (const o of options) {
+    assert.deepEqual(o.enfants, ['INPUT', 'SPAN'], 'le texte tient dans un seul bloc');
+    assert.equal(o.texteDirect, false);
+    assert.equal(o.rond, 22, 'bouton rond jamais écrasé');
+  }
+});
+
+// ---------- deux onglets sur la même carte ----------
+test('deux onglets : une pose dans l’un se voit dans l’autre, qui quitte l’écran de départ', async (t) => {
+  const a = await page(t);
+  const b = await a.context().newPage();
+  await a.goto(`${base}/souder/msp1/?carte=7`);
+  await b.goto(`${base}/souder/msp1/?carte=7`);
+  await b.getByRole('button', { name: "C'est parti" }).waitFor();
+  await a.getByRole('button', { name: "C'est parti" }).click();
+  await bouton(a).click();
+  await b.waitForFunction(() => /^1\/86/.test(document.querySelector('.barre-prog')?.innerText || ''));
+  await attendreCache(b.locator('.depart-etape').first()); // l'autre onglet a quitté le départ
+  await bouton(b).click();
+  await a.waitForFunction(() => /^2\/86/.test(document.querySelector('.barre-prog').innerText));
+  // une autre carte ouverte dans le second onglet ne reçoit rien
+  await b.goto(`${base}/souder/msp1/?carte=8`);
+  await poser(a);
+  await a.waitForFunction(() => /^3\/86/.test(document.querySelector('.barre-prog').innerText));
+  assert.equal(await b.getByRole('button', { name: "C'est parti" }).isVisible(), true);
+});
+
+// ---------- bandeaux jaunes des lots (SOU-13) ----------
+test('bandeaux jaunes : « À trancher » ou « À vérifier » selon le point, un texte commun dit une seule fois', async (t) => {
+  const p = await page(t, { viewport: { width: 1280, height: 800 } });
+  await semer(p, { [cle('ffp5cs-12v', 7)]: etatCarte('ffp5cs-12v', 7), [cle('ffp5cs-230v', 7)]: etatCarte('ffp5cs-230v', 7) });
+  await p.goto(`${base}/souder/ffp5cs-12v/?carte=7`);
+  const puce = (n) => p.locator('.etapes-puces .puce', { hasText: new RegExp(`^${n}$`) });
+  // étape 5 : l'ordre de mise sous tension du 12 V concerne J26, J36 et J37
+  await puce(5).click();
+  await attendreEtape(p, 5);
+  const tete = p.locator('.bandeau-jaune[role="note"]:visible');
+  await tete.first().waitFor();
+  assert.match(await tete.first().innerText(), /^À trancher/);
+  const lots = await p.locator('.lots .lot .bandeau-jaune.petit').allInnerTexts();
+  assert.equal(lots.length, 3);
+  for (const x of lots) assert.equal(x.replace(/\s+/g, ' ').trim(), 'À trancher Voir l’encadré jaune en haut de l’étape.');
+  const texte = await p.locator('main').innerText();
+  assert.equal(texte.split('branche d\'abord le 12 V sur J26').length - 1, 1, 'le paragraphe n’est dit qu’une fois, en tête d’étape');
+  // étape 1 : D9, point « à vérifier » propre à une pièce : son texte reste dans le lot
+  await puce(1).click();
+  await attendreEtape(p, 1);
+  assert.match((await p.locator('.lots .lot', { has: p.locator('.lot-refs', { hasText: /^D9$/ }) }).locator('.bandeau-jaune.petit').innerText()).replace(/\s+/g, ' '), /^À vérifier Pas de K pour D9/);
+  // ffp5cs 230 V, JP22 : « à trancher » en tête d'étape et dans le lot
+  await p.goto(`${base}/souder/ffp5cs-230v/?carte=7`);
+  await puce(3).click();
+  await attendreEtape(p, 3);
+  assert.match(await p.locator('.lots .lot', { hasText: 'JP22' }).first().locator('.bandeau-jaune.petit').innerText(), /^À trancher/);
+});
+
+// ---------- bandeau des étapes sur téléphone (SOU-11) ----------
+test('téléphone : la puce de l’étape courante reste en vue, changer d’étape remonte en haut', async (t) => {
+  const p = await page(t);
+  const d = donnees('msp1');
+  // tout est posé sauf l'étape 8 : la page s'ouvre sur l'étape 8, dont la puce est hors de l'écran sans défilement
+  await semer(p, { [cle('msp1', 7)]: etatCarte('msp1', 7, { posees: d.etapes.filter((e) => e.n < 8).flatMap((e) => e.lots.flatMap((l) => l.refs)) }) });
+  await p.goto(`${base}/souder/msp1/?carte=7`);
+  const enVue = (sel) => p.evaluate((sel) => {
+    const [n, x] = [document.querySelector('.etapes-puces').getBoundingClientRect(), document.querySelector(sel).getBoundingClientRect()];
+    return x.left >= n.left && x.right <= n.right;
+  }, sel);
+  await p.waitForFunction(() => document.querySelector('.etapes-puces').scrollLeft > 0);
+  assert.equal(await enVue('.puce.courante'), true, 'puce 8 visible');
+  assert.equal((await p.locator('.puce.courante').innerText()).trim(), '8');
+  await p.locator('.verrou').click();
+  await p.waitForFunction(() => document.querySelector('.puce.texte.courante'));
+  assert.equal(await enVue('.puce.texte.courante'), true, 'puce « Contrôles » visible');
+  // loin dans la page, une autre étape choisie : on arrive en haut de cette étape
+  await p.evaluate(() => scrollTo(0, 2500));
+  assert.ok((await p.evaluate(() => scrollY)) > 500);
+  await p.evaluate(() => document.querySelector('.etapes-puces').scrollTo({ left: 0 }));
+  await p.locator('.etapes-puces .puce', { hasText: /^2$/ }).click();
+  await attendreEtape(p, 2);
+  assert.equal(await p.evaluate(() => scrollY), 0);
+  assert.equal(await enVue('.puce.courante'), true);
+});
+
+// ---------- clavier, lecteur d'écran, cibles tactiles (SOU-14, TRA-15) ----------
+test('clavier : après « Posée », le focus va au lot suivant ; un second Entrée immédiat ne pose rien', async (t) => {
+  const p = await page(t);
+  await semer(p, { [cle('msp1', 7)]: etatCarte('msp1', 7) });
+  await p.goto(`${base}/souder/msp1/?carte=7`);
+  await bouton(p).focus();
+  await p.keyboard.press('Enter');
+  await p.waitForFunction(() => document.activeElement?.matches('.lots .lot button.btn.grand'));
+  assert.equal(await p.evaluate(() => document.activeElement.closest('.lot').querySelector('.lot-refs').textContent.trim()), 'D11', 'focus sur le bouton du lot suivant');
+  await p.keyboard.press('Enter'); // dans les 400 ms : ignoré
+  assert.match(await barre(p), /^1\/86/);
+  await p.waitForFunction(() => !document.querySelector('.lots.garde'));
+  await p.keyboard.press('Enter');
+  assert.match(await barre(p), /^2\/86/);
+});
+
+test('clavier : en fin d’étape, le focus va au titre de l’étape suivante', async (t) => {
+  const p = await page(t);
+  const d = donnees('msp1');
+  await semer(p, { [cle('msp1', 7)]: etatCarte('msp1', 7, { posees: d.etapes[0].lots.slice(0, -1).flatMap((l) => l.refs) }) });
+  await p.goto(`${base}/souder/msp1/?carte=7`);
+  await bouton(p).focus();
+  await p.keyboard.press('Enter');
+  await p.waitForFunction(() => document.activeElement?.matches('.etape-tete h1'));
+  assert.match(await p.evaluate(() => document.activeElement.innerText.replace(/\s+/g, ' ')), /^2 /);
+});
+
+test('libellés pour lecteur d’écran : barre, verrou, pièces du départ', async (t) => {
+  const p = await page(t);
+  await semer(p, { [cle('msp1', 7)]: etatCarte('msp1', 7, { posees: ['D5'], pasRecues: ['D11'] }) });
+  await p.goto(`${base}/souder/msp1/?carte=7`);
+  assert.equal(await p.locator('.barre-prog').getAttribute('aria-label'), 'Avancement : 1 sur 86, prochaine pièce : D12');
+  assert.equal(await p.locator('.verrou').getAttribute('aria-label'), 'Mise sous tension verrouillée, 2 points à régler : voir les contrôles');
+  await p.getByRole('button', { name: 'Départ (entrée, pièces pas reçues)' }).click();
+  const bascule = (r) => p.locator('.ref-bascule', { hasText: new RegExp(`^${r}$`) }).evaluate((b) => [b.getAttribute('aria-label'), b.getAttribute('aria-pressed')]);
+  assert.deepEqual(await bascule('D5'), ['D5, déjà posée', 'false']);
+  assert.deepEqual(await bascule('D11'), ['D11 : pas encore reçue', 'true']);
+  assert.deepEqual(await bascule('D12'), ['D12 : pas encore reçue', 'false']);
+});
+
+test('cibles tactiles de 44 px : « Alternatives », liens du pied de Souder', async (t) => {
+  const p = await page(t);
+  await semer(p, { [cle('msp1', 7)]: etatCarte('msp1', 7, { pasRecues: ['D11'] }) });
+  await p.goto(`${base}/souder/msp1/?carte=7`);
+  const hauteurs = (sel) => p.locator(sel).evaluateAll((l) => l.filter((e) => e.offsetParent).map((e) => Math.round(e.getBoundingClientRect().height)));
+  for (const sel of ['.lots .lot-alt > summary', '.pied-souder a', '.pied-souder .lien']) {
+    const h = await hauteurs(sel);
+    assert.ok(h.length > 0 && h.every((x) => x >= 44), `${sel} ≥ 44 px (mesuré : ${h.join(', ')})`);
+  }
+  await p.getByRole('button', { name: /À reprendre/ }).click();
+  await p.locator('.reprendre li').first().waitFor({ state: 'visible' });
+  const reprendre = await hauteurs('.reprendre .lot-alt > summary');
+  assert.ok(reprendre.length > 0 && reprendre.every((x) => x >= 44), '« À reprendre »');
+  await p.getByRole('button', { name: 'Départ (entrée, pièces pas reçues)' }).click();
+  await p.locator('.depart-etape').first().waitFor({ state: 'visible' });
+  const depart = await hauteurs('.depart-ligne .lot-alt > summary');
+  assert.ok(depart.length > 0 && depart.every((x) => x >= 44), 'départ');
+});
+
+test('clavier : l’élément qui a le focus n’est jamais caché sous la barre du haut ni sous « Annuler »', async (t) => {
+  const p = await page(t);
+  await semer(p, { [cle('msp1', 7)]: etatCarte('msp1', 7) });
+  await p.goto(`${base}/souder/msp1/?carte=7`);
+  await bouton(p).click(); // la barre « Annuler » est affichée en bas
+  await p.locator('.annonce').waitFor({ state: 'visible' });
+  const caches = [];
+  for (let i = 0; i < 45; i++) {
+    await p.keyboard.press('Tab');
+    const vu = await p.evaluate(() => {
+      const e = document.activeElement;
+      if (!e || e === document.body || e.closest('.annonce, .barre, .entete')) return null; // les barres elles-mêmes : toujours visibles
+      const r = e.getBoundingClientRect();
+      const dessus = document.elementFromPoint(r.left + Math.min(r.width, innerWidth - r.left) / 2, r.top + r.height / 2);
+      return dessus && (e.contains(dessus) || dessus.contains(e)) ? null : `${e.tagName}.${e.className} « ${e.textContent.trim().slice(0, 30)} » sous ${dessus ? dessus.className : 'rien'}`;
+    });
+    if (vu) caches.push(vu);
+  }
+  assert.deepEqual(caches, []);
+});
+
+// ---------- numéro de carte (SOU-18) ----------
+test('numéro de carte vide ou fait d’espaces : un message le dit', async (t) => {
+  const p = await page(t);
+  await p.goto(`${base}/souder/msp1/?nouvelle=1`);
+  const champ = p.getByLabel('Numéro de la carte');
+  const erreur = p.locator('.erreur-carte');
+  assert.equal(await erreur.isVisible(), false);
+  for (const saisie of ['', '   ']) {
+    await champ.fill(saisie);
+    await p.getByRole('button', { name: 'Ouvrir la carte' }).click();
+    await erreur.waitFor({ state: 'visible' }); // saisie refusée avec un message
+    assert.match(await erreur.innerText(), /numéro de la carte/);
+    assert.equal(await p.getByRole('button', { name: "C'est parti" }).count(), 0, 'aucune carte ouverte');
+    assert.equal(await p.evaluate(() => document.activeElement.id), 'num-carte', 'le champ reprend le focus');
+    await champ.fill('x');
+    await erreur.waitFor({ state: 'hidden' }); // le message part dès qu'on écrit
+  }
+  await champ.fill(' 12 ');
+  await champ.press('Enter');
+  await p.getByRole('button', { name: "C'est parti" }).waitFor();
+  assert.equal(new URL(p.url()).searchParams.get('carte'), '12');
+});
+
+// ---------- page /souder/ (SOU-17) ----------
+test('/souder/ : tuiles « Reprendre » avec le nom du profil, le total et l’accord du pluriel', async (t) => {
+  const p = await page(t);
+  await semer(p, {
+    [cle('ffp5cs-12v', 7)]: etatCarte('ffp5cs-12v', 7, { posees: ['D5', 'ZZ9'], maj: '2026-01-03T10:00:00.000Z' }),
+    [cle('msp1', 'A3')]: etatCarte('msp1', 'A3', { posees: ['D5', 'D11'], maj: '2026-01-02T10:00:00.000Z' }),
+    [cle('n3pp', 2)]: etatCarte('n3pp', 2, { depart: false, maj: '2026-01-01T10:00:00.000Z' }),
+    [cle('profil-disparu', 1)]: etatCarte('profil-disparu', 1),
+  });
+  await p.goto(`${base}/souder/`);
+  const tuiles = p.locator('[x-data] .tuile');
+  await tuiles.first().waitFor();
+  assert.deepEqual((await tuiles.allInnerTexts()).map((x) => x.replace(/\s+/g, ' ').trim()), [
+    'ffp5cs 12 V · carte 7 1/114 pièce posée',
+    'msp1 · carte A3 2/86 pièces posées',
+    'n3pp · carte 2 0/78 pièce posée',
+  ]);
+  assert.equal(await tuiles.first().getAttribute('href'), '/souder/ffp5cs-12v/?carte=7');
+  const texte = await p.locator('main').innerText();
+  assert.match(texte, /Connecté avec ForêtMap, il te suit d'un appareil à l'autre/);
+  assert.doesNotMatch(texte, /ne suit pas/);
+});
+
+// ---------- écran large ----------
+test('1280 px : pas de débordement, bandeau des étapes entier, pose et contrôles utilisables', async (t) => {
+  const p = await page(t, { viewport: { width: 1280, height: 800 } });
+  await p.goto(`${base}/souder/ffp5cs-12v/?carte=7`);
+  await p.locator('.option input').first().check();
+  await p.getByRole('button', { name: "C'est parti" }).click();
+  await p.locator('.image-etape:visible img').waitFor();
+  assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'pas de défilement horizontal');
+  const nav = await p.locator('.etapes-puces').evaluate((n) => [n.scrollWidth, n.clientWidth]);
+  assert.ok(nav[0] <= nav[1], 'toutes les puces, « Contrôles » et « À reprendre » tiennent dans le bandeau');
+  assert.ok((await p.locator('.souder').boundingBox()).width <= 760, 'colonne de lecture étroite');
+  await bouton(p).click();
+  assert.match(await barre(p), /^1\/114/);
+  assert.equal((await p.locator('.barre-carte').innerText()).trim(), 'carte 7');
+  await p.getByRole('button', { name: 'Contrôles', exact: true }).click();
+  await p.locator('.verrou-panneau').waitFor({ state: 'visible' });
+  assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 });
 
 // ---------- état incomplet ou abîmé (SOU-06) ----------
