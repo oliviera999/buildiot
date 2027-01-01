@@ -1,14 +1,11 @@
-// Habillage « atelier n³ » : bulles d'Olu, états des pièces, vue sobre, accroches (fiches, Explorer),
+// Habillage « atelier n³ » : bulles d'Olu, états des pièces, vue sobre, liens vers les fiches, accueil et menu,
 // cibles tactiles, angles. Lancer après « npm run build » : npm test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { readFile, stat, mkdtemp, symlink, cp, mkdir, writeFile, rm } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { readFile, stat } from 'node:fs/promises';
 import { join, extname, dirname } from 'node:path';
-import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { execFileSync } from 'node:child_process';
 import { chromium } from 'playwright';
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -407,43 +404,24 @@ test('sommaire de carnet : numéros en Raleway, texte du lien identique à celui
   assert.equal(await p.evaluate(() => getComputedStyle([...document.querySelectorAll('.som-txt')].find((x) => /^transistor/.test(x.textContent)), '::first-letter').textTransform), 'uppercase');
 });
 
-test('accueil : couverture de carnet, titre exact, Olu montre du doigt, trois modes, Explorer « bientôt » sans lien', async (t) => {
+test('accueil : couverture de carnet, titre exact, Olu montre du doigt, onglets Souder, Imprimer et Explorer', async (t) => {
   const p = await page(t);
   await p.goto(`${base}/`);
   assert.equal((await p.locator('h1').innerText()).trim(), 'Guides de soudure de la carte n3-universal');
   assert.ok((await p.content()).includes('<h1 id="titre-accueil">Guides de soudure de la carte n3-universal</h1>'), 'titre conservé tel quel');
   assert.equal(await p.locator('.couverture .olu-montre').getAttribute('src'), '/img/olu/montre.png');
   assert.ok((await p.locator('.couverture-logo').boundingBox()).width >= 80, 'logo agrandi');
-  const explorerPresent = existsSync(join(SITE, 'explorer', 'index.html'));
-  assert.deepEqual(await p.locator('.onglets > *').evaluateAll((l) => l.map((e) => e.querySelector('b').textContent.replace(/\s+/g, ' ').trim())), ['Souder', 'Imprimer', explorerPresent ? 'Explorer' : 'Explorer bientôt']);
-  if (explorerPresent) assert.equal(await p.locator('a[href="/explorer/"]').count() > 0, true, 'Explorer actif : lien présent');
-  if (!explorerPresent) {
-    assert.equal(await p.locator('a[href="/explorer/"]').count(), 0, 'pas de lien mort vers /explorer/');
-    assert.equal(await p.locator('.onglet-bientot').count(), 1);
-    assert.equal(await p.locator('.nav-bientot').count(), 1);
-  }
+  // la liste exacte des onglets, chacun avec son lien
+  assert.deepEqual(
+    await p.locator('.onglets > *').evaluateAll((l) => l.map((e) => [e.querySelector('b').textContent.trim(), e.getAttribute('href')])),
+    [['Souder', '/souder/'], ['Imprimer', '/imprimer/'], ['Explorer', '/explorer/']],
+  );
+  // le menu de l'en-tête, dans l'ordre
+  assert.deepEqual(
+    await p.locator('.entete nav a').evaluateAll((l) => l.map((a) => [a.textContent.trim(), a.getAttribute('href')])),
+    [['Souder', '/souder/'], ['Imprimer', '/imprimer/'], ['Composants', '/composants/'], ['Explorer', '/explorer/'], ['Glossaire', '/glossaire/']],
+  );
+  assert.equal((await p.request.get(`${base}/explorer/`)).status(), 200, 'la page /explorer/ existe');
   assert.equal(await p.locator('.tuile[data-guide]').count(), 5, 'cinq tuiles de guides');
   for (const e of await p.locator('.tuile').all()) assert.notEqual(await e.evaluate((x) => getComputedStyle(x).borderLeftWidth), '0px', 'bande de couleur');
-});
-
-test('accroche Explorer : actif dès qu\'une page /explorer/ existe (build d\'essai hors du dépôt)', { timeout: 240000 }, async (t) => {
-  const tmp = await mkdtemp(join(tmpdir(), 'buildiot-explorer-'));
-  t.after(() => rm(tmp, { recursive: true, force: true }));
-  for (const d of ['lib', 'data', 'source', 'node_modules']) await symlink(join(RACINE, d), join(tmp, d));
-  await cp(join(RACINE, 'src'), join(tmp, 'src'), { recursive: true });
-  for (const f of ['eleventy.config.js', 'package.json']) await cp(join(RACINE, f), join(tmp, f));
-  await mkdir(join(tmp, 'deploy'));
-  await cp(join(RACINE, 'deploy', '.htaccess'), join(tmp, 'deploy', '.htaccess'));
-  // page factice, seulement si le chantier Explorer n'a pas déjà apporté la sienne
-  await mkdir(join(tmp, 'src', 'explorer'), { recursive: true });
-  if (!existsSync(join(tmp, 'src', 'explorer', 'index.njk'))) {
-    await writeFile(join(tmp, 'src', 'explorer', 'index.njk'), '---\nlayout: base.njk\ntitre: Explorer\nmode: explorer\n---\n<h1>Explorer (page factice d\'essai)</h1>\n');
-  }
-  execFileSync(process.execPath, [join(RACINE, 'node_modules', '@11ty', 'eleventy', 'cmd.cjs')], { cwd: tmp, stdio: 'pipe' });
-  const accueil = await readFile(join(tmp, '_site', 'index.html'), 'utf8');
-  assert.equal((accueil.match(/href="\/explorer\/"/g) || []).length, 2, 'lien Explorer dans le menu et dans les onglets');
-  assert.ok(!accueil.includes('onglet-bientot') && !accueil.includes('nav-bientot'), 'plus de « bientôt »');
-  const souder = await readFile(join(tmp, '_site', 'souder', 'index.html'), 'utf8');
-  assert.match(souder, /<a href="\/explorer\/" ?>Explorer<\/a>/, 'le menu de toutes les pages suit la même règle');
-  assert.ok(!souder.includes('nav-bientot'));
 });

@@ -1,7 +1,7 @@
 // Contrôles du chantier « habillage atelier n³ » (lancés par scripts/verifier.mjs).
 //  1. le décor d'écran (angles, papier ligné, rubans…) est dans @media screen : le PDF ne le voit pas ;
 //  2. aucune image d'Olu de plus de 100 Ko, et la pose « montre » existe ;
-//  3. l'accueil garde son titre exact, et « Explorer » n'a jamais de lien mort ;
+//  3. l'accueil garde son titre exact ; l'accueil et le menu lient /explorer/, et la page existe ;
 //  4. les polices viennent du site (aucune adresse externe dans les feuilles de style).
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -62,24 +62,14 @@ export default function ({ RACINE, SITE, err, info }) {
   }
   if (!existsSync(join(dossierOlu, 'montre.png'))) err('habillage : src/assets/img/olu/montre.png est absent (pose « montre du doigt »)');
 
-  // ---- 3. accueil et accroche Explorer ----
+  // ---- 3. accueil : titre exact, et l'Explorer est lié depuis l'accueil et le menu ----
   const accueil = join(SITE, 'index.html');
   if (existsSync(accueil)) {
     const html = readFileSync(accueil, 'utf8');
     if (!html.includes('Guides de soudure de la carte n3-universal')) err('habillage : le titre « Guides de soudure de la carte n3-universal » a disparu de l\'accueil (une vérification de déploiement le cherche)');
-    const explorer = existsSync(join(SITE, 'explorer', 'index.html'));
-    const lien = /href="\/explorer\/"/.test(html);
-    if (lien && !explorer) err('habillage : l\'accueil lie /explorer/ alors que la page n\'existe pas (lien mort)');
-    if (!lien && explorer) err('habillage : la page /explorer/ existe mais l\'accueil ne la propose pas');
-    if (!lien && !/bientôt/.test(html)) err('habillage : Explorer devrait être marqué « bientôt » tant que /explorer/ n\'existe pas');
-    // le menu des autres pages (ici une page de guide) suit la même règle
-    const guide = join(SITE, 'guide', 'msp1', 'index.html');
-    if (existsSync(guide)) {
-      const menu = readFileSync(guide, 'utf8');
-      const lienMenu = /<nav aria-label="Modes">[\s\S]*?href="\/explorer\/"[\s\S]*?<\/nav>/.test(menu);
-      if (lienMenu !== explorer) err(`habillage : le menu d'une page de guide ${lienMenu ? 'lie' : 'ne lie pas'} /explorer/ alors que la page ${explorer ? 'existe' : 'n\'existe pas'}`);
-    }
-    info(`habillage : Explorer ${explorer ? 'actif' : '« bientôt »'} (accueil et menu)`);
+    if (!existsSync(join(SITE, 'explorer', 'index.html'))) err('habillage : la page /explorer/ n\'existe pas alors que l\'accueil et le menu y mènent (lien mort)');
+    if (!/<nav class="onglets"[\s\S]*?href="\/explorer\/"[\s\S]*?<\/nav>/.test(html)) err('habillage : l\'accueil ne propose pas l\'onglet /explorer/');
+    if (!/<nav aria-label="Modes">[\s\S]*?href="\/explorer\/"[\s\S]*?<\/nav>/.test(html)) err('habillage : le menu ne lie pas /explorer/');
   }
 
   // ---- 4. polices et feuilles de style : rien d'externe ----
