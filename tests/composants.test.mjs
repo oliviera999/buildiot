@@ -334,3 +334,54 @@ test('données : seuls les champs lus par la page partent au navigateur', async 
   assert.deepEqual([...champs].sort(), ['al', 'e', 'f', 'l', 'n', 'ref', 't', 'tp', 'v']);
   assert.equal(d.profils.reduce((s, x) => s + x.pieces.length, 0), 374);
 });
+
+test('recherche : accents, majuscules, unités collées, virgule ou point, nom de famille, repère entier', async (t) => {
+  const p = await ouvrir(t);
+  const chercher = async (texte) => {
+    await filtre(p, 'texte').fill(texte);
+    return noms(p);
+  };
+  const resistances = ['220 Ω', '470 Ω', '1 kΩ', '2 kΩ', '4,7 kΩ', '10 kΩ', '18 kΩ', '100 kΩ'];
+  // Nom de la famille, avec ou sans accent, en entier ou en partie.
+  // (La recherche ramène aussi la LED et l'IRF4905 : leurs alternatives parlent de résistance.)
+  for (const q of ['resistance', 'Résistances', 'RESIST']) {
+    const trouves = await chercher(q);
+    assert.deepEqual(trouves.slice(0, 8), resistances, `« ${q} » trouve toutes les résistances`);
+    assert.ok(trouves.length <= 10, `« ${q} » : ${trouves.join(', ')}`);
+  }
+  assert.equal((await chercher('condensateur')).length, 8);
+  assert.deepEqual(await chercher('diode'), ['1.5KE6.8A', '1.5KE18A', '1N4744A', '1N5822', 'BAT85', 'verte']);
+  // Valeur : unité collée ou non, virgule ou point, µ de toutes les formes.
+  for (const q of ['4,7kΩ', '4,7 kΩ', '4.7k', '4,7 KΩ']) assert.ok((await chercher(q)).includes('4,7 kΩ'), `« ${q} » trouve 4,7 kΩ`);
+  for (const q of ['100nF', '100 nf', '100n']) assert.ok((await chercher(q)).includes('100 nF'), `« ${q} » trouve 100 nF`);
+  for (const q of ['uF', 'µF', 'μF']) {
+    const trouves = await chercher(q);
+    assert.ok(trouves.includes('10 µF / 25 V'), `« ${q} » trouve les condensateurs en µF`);
+    assert.ok(!trouves.includes('10 kΩ'), `« ${q} » ne trouve pas « 5 % suffit »`);
+  }
+  // Un nombre n'est pas coupé : 100 ne trouve ni 1000 µF ni l'empreinte « P10.16mm ».
+  const cent = await chercher('100');
+  assert.ok(cent.includes('100 kΩ') && cent.includes('100 nF') && !cent.includes('1000 µF / 16 V'));
+  assert.ok(!(await chercher('10')).includes('220 Ω'));
+  // Classe, sans accent.
+  assert.ok((await chercher('tolerant')).length > 5);
+  assert.ok((await chercher('precis')).length > 2);
+  // Repère par mot entier : R1 ne ramène pas R13, R14…
+  assert.deepEqual(await chercher('R1'), ['470 Ω']);
+  assert.deepEqual(await chercher('r39'), ['18 kΩ']);
+  assert.deepEqual(await chercher('R21'), ['220 Ω'], 'un repère caché dans « R20, R21 » ou « R5 à R8 » est trouvé');
+  assert.deepEqual(await chercher('r7'), ['10 kΩ']);
+  // Plusieurs mots : tous doivent être dans la ligne.
+  // (4,7 kΩ est trouvé aussi : une de ses plages va jusqu'à 10 kΩ.)
+  assert.deepEqual(await chercher('resistance 10k'), ['4,7 kΩ', '10 kΩ']);
+  assert.deepEqual(await chercher('10k precis'), ['10 kΩ']);
+  assert.deepEqual(await chercher('bornier_5.08'), ['Bornier_5.08', 'Bornier_5.08', 'Bornier_5.08']);
+  assert.equal((await chercher('cavalier')).length, 8, 'toute la famille « Borniers et cavaliers »');
+  assert.deepEqual(await chercher('4905'), ['IRF4905']);
+  assert.deepEqual(await chercher('+5v'), ['+5V']);
+  // Rien ne correspond : message clair, résumé à zéro.
+  assert.deepEqual(await chercher('zzz'), []);
+  assert.equal(await p.locator(LIGNES).count(), 1);
+  assert.equal((await p.locator(LIGNES).textContent()).trim(), 'Aucun composant ne correspond.');
+  assert.equal((await chiffres(p)).composants, 0);
+});

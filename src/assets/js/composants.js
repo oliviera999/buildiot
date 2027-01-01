@@ -126,13 +126,43 @@
 
   const aFournir = (l) => Math.max(0, l.total - (Number(stock[l.cle]) || 0));
 
+  /** Texte prêt pour la recherche : sans accents ni majuscules, µ et μ → u, « 4.7 » = « 4,7 », « 4,7 kΩ » = « 4,7kΩ ». */
+  const simplifier = (t) =>
+    String(t)
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[µμ]/g, 'u')
+      .replace(/(\d)[.,](?=\d)/g, '$1,')
+      .replace(/(\d)\s+(?=(?:[a-zω]{1,3}|%)(?![a-zω\d]))/g, '$1');
+  const LETTRE = /[a-zω]/;
+  const CHIFFRE = /\d/;
+  /**
+   * Le mot est-il dans le texte sans couper un mot ni un nombre ? Un mot peut être tapé en partie
+   * (« resist »), mais « r1 » ne trouve pas « r13 », « uf » ne trouve pas « suffit » et « 1k » ne
+   * trouve pas « 5,1k ».
+   */
+  function contient(texte, mot) {
+    for (let i = texte.indexOf(mot); i >= 0; i = texte.indexOf(mot, i + 1)) {
+      const avant = texte[i - 1] || ' ';
+      const apres = texte[i + mot.length] || ' ';
+      const debut = LETTRE.test(mot[0]) ? !LETTRE.test(avant) : CHIFFRE.test(mot[0]) ? !(CHIFFRE.test(avant) || (avant === ',' && CHIFFRE.test(texte[i - 2] || ' '))) : true;
+      const fin = CHIFFRE.test(mot[mot.length - 1]) ? !(CHIFFRE.test(apres) || (apres === ',' && CHIFFRE.test(texte[i + mot.length + 1] || ' '))) : true;
+      if (debut && fin) return true;
+    }
+    return false;
+  }
+  const titreFamille = Object.fromEntries(d.familles.map((f) => [f.id, f.titre]));
+
   function visible(l) {
     const fam = filtre('famille').value;
     if (fam && l.f !== fam) return false;
-    const q = filtre('texte').value.trim().toLowerCase();
-    if (q) {
-      const dans = `${l.l} ${l.v} ${l.e} ${l.groupes.flatMap((g) => g.refs).join(' ')} ${l.groupes.map((g) => `${g.t} ${g.al}`).join(' ')}`.toLowerCase();
-      if (!dans.includes(q)) return false;
+    // Recherche : tous les mots tapés doivent se trouver dans la ligne (nom, valeur, empreinte,
+    // famille, repères, tolérances, alternatives).
+    const mots = simplifier(filtre('texte').value).split(/\s+/).filter(Boolean);
+    if (mots.length) {
+      const texte = simplifier([l.l, l.v, l.e, titreFamille[l.f] || '', ...l.groupes.flatMap((g) => [...g.refs, g.t, g.al])].join(' | '));
+      if (!mots.every((mot) => contient(texte, mot))) return false;
     }
     if (filtre('manque').checked && aFournir(l) === 0) return false;
     return true;
@@ -276,7 +306,6 @@
   document.querySelector('[data-action="csv"]').addEventListener('click', () => {
     const cel = (t) => (typeof t === 'number' ? String(t) : `"${String(t).replace(/^(?=[=+\-@\t\r])/, "'").replace(/"/g, '""')}"`);
     const choisies = d.profils.filter((p) => nbDe(p.id) > 0);
-    const titreFamille = Object.fromEntries(d.familles.map((f) => [f.id, f.titre]));
     const lignes = [
       ['Famille', 'Composant', 'Empreinte', 'Repères', 'Précis ou tolérant', 'Alternatives', ...choisies.map((p) => `${p.nom} (${nbDe(p.id)} carte${nbDe(p.id) > 1 ? 's' : ''})`), 'Quantité', "J'en ai déjà", 'À se fournir'],
     ];
