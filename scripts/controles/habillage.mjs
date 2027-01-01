@@ -71,6 +71,8 @@ export default function ({ RACINE, SITE, err, info }) {
     if (!existsSync(join(SITE, 'explorer', 'index.html'))) err('habillage : la page /explorer/ n\'existe pas alors que l\'accueil et le menu y mènent (lien mort)');
     if (!/<nav class="onglets"[\s\S]*?href="\/explorer\/"[\s\S]*?<\/nav>/.test(html)) err('habillage : l\'accueil ne propose pas l\'onglet /explorer/');
     if (!/<nav aria-label="Modes">[\s\S]*?href="\/explorer\/"[\s\S]*?<\/nav>/.test(html)) err('habillage : le menu ne lie pas /explorer/');
+    // le pied de page donne la révision de la carte telle qu'elle est dans les données (« 0.3.0 »), sans chemin de fichier
+    if (!/Carte n3-universal rev \d+(\.\d+)+ ·/.test(html)) err('habillage : le pied de page ne donne plus la révision de la carte sous la forme « rev 0.3.0 »');
   }
 
   // ---- 4. métadonnées de chaque page : description, couleur du navigateur, aperçu de partage ----
