@@ -199,7 +199,7 @@ export default function controleFiches({ modele, RACINE, SITE, err, avert, info,
         const a = donnees.pieces[ref];
         const b = explorer.pieces[ref];
         if (!a || !b) { err(`${p.id} ${ref} : absente des données de Souder ou de l'Explorer`); continue; }
-        for (const [champ, nom] of [['v', 'valeur'], ['r', 'rôle'], ['a', 'drapeau « alimentation »'], ['f', 'adresse de la fiche'], ['t', 'tolérance'], ['al', 'alternatives']]) {
+        for (const [champ, nom] of [['e', 'étape'], ['v', 'valeur'], ['r', 'rôle'], ['p', 'drapeau « polarisée »'], ['s', 'sens'], ['a', 'drapeau « alimentation »'], ['f', 'adresse de la fiche'], ['t', 'tolérance'], ['al', 'alternatives']]) {
           if (JSON.stringify(a[champ]) !== JSON.stringify(b[champ])) err(`${p.id} ${ref} : ${nom} différent(e) entre Souder et l'Explorer`);
         }
         if (a.a !== alims.has(ref)) err(`${p.id} ${ref} : drapeau « alimentation » de Souder différent de la fiche`);

@@ -36,7 +36,8 @@ async function page(t) {
 
 /** Un lien interne mène-t-il à une page (et à son ancre) du site construit ? */
 async function lienValide(p, href) {
-  const [chemin, ancre] = href.split('#');
+  const [adresse, ancre] = href.split('#');
+  const chemin = adresse.split('?')[0]; // « /explorer/msp1/?ref=R24 » : la page est /explorer/msp1/
   let f = join(SITE, chemin || '/');
   if (existsSync(f) && statSync(f).isDirectory()) f = join(f, 'index.html');
   if (!existsSync(f)) return false;
