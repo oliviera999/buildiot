@@ -8,21 +8,21 @@ le compte rendu de l'audit dans [`docs/rapports/audit-2026-12.md`](docs/rapports
 
 ## Où on en est
 
-- Les PR n° 1 à 18 sont **toutes fusionnées**. La n° 18 (01/01/2027) est la première partie de
-  l'audit du site : corrections, vues des cavaliers, contrôle de sécurité figé.
-- **La PR n° 19** (celle qui apporte ce document) porte la suite de l'audit : corrections de
-  l'Explorer, comptes et synchronisation refaits (fusion des états au lieu de « le plus récent
-  gagne »), import de la carte durci, serveur commun des tests, documentation refaite. Détail :
-  [`CHANGELOG.md`](CHANGELOG.md).
-- Ce qui est **en ligne** : le 01/01/2027, `https://buildiot.olution.info/version.txt` rendait le
-  commit de fusion de la n° 18 (`89122f4`), cinq minutes après la fusion. La suite de l'audit sera
-  en ligne à la fusion de la PR n° 19.
-- La suite de vérification est verte sur la branche de cette PR : build, cinq PDF, `verifier`
-  (0 erreur, 1 avertissement), 321 tests sur 321.
+- Les PR n° 1 à 19 sont **toutes fusionnées**. La n° 18 (01/01/2027) est la première partie de
+  l'audit du site : corrections, vues des cavaliers, contrôle de sécurité figé. La n° 19
+  (01/01/2027) en est la suite : corrections de l'Explorer, comptes et synchronisation refaits
+  (fusion des états au lieu de « le plus récent gagne »), import de la carte durci, serveur commun
+  des tests, documentation refaite. Détail : [`CHANGELOG.md`](CHANGELOG.md).
+- Ce qui est **en ligne** : chaque fusion dans `main` publie le site (la publication de la n° 19 a
+  réussi le 01/01/2027). Pour savoir quel commit est en ligne :
+  `https://buildiot.olution.info/version.txt` (la tâche planifiée du serveur met environ cinq
+  minutes à le récupérer).
+- La suite de vérification est verte : build, cinq PDF, `verifier` (0 erreur, 1 avertissement),
+  321 tests sur 321.
 
 ## Chiffres (01/01/2027)
 
-Mesurés sur la branche de la PR qui suit la n° 18. Pour les refaire : la commande de la colonne de
+Mesurés après la PR n° 19. Pour les refaire : la commande de la colonne de
 droite, après `npm run build && npm run pdf`.
 
 | Quoi | Valeur | Comment le refaire |
@@ -75,8 +75,8 @@ droite, après `npm run build && npm run pdf`.
      fusionnée ; trois commits ajoutés après, dont le correctif du menu, repris par la PR n° 13) et
      `claude/keen-allen-m3tliz` (un seul commit du 08/12/2026, une ancienne version du plan, jamais
      en PR) ;
-   - `claude/charming-johnson-to7vf6` est la branche de travail de l'audit : à garder tant que la PR
-     suivante n'est pas fusionnée ;
+   - `claude/charming-johnson-to7vf6`, la branche de travail de l'audit, pourra être supprimée une
+     fois sa dernière PR fusionnée ;
    - protéger `main` si voulu : aujourd'hui rien n'empêche un push direct.
 6. **Sur un vrai téléphone** (non fait par l'audit, qui n'avait que Chromium) : l'accueil, Souder
    (étape, double appui, verrou), une image d'étape, `/explorer/msp1/`, une fiche, le plan des
@@ -393,5 +393,5 @@ identiques à ceux importés (vérifié le 01/01/2027, commit `079c145`). `gsv.p
 | J4 Comptes (ForêtMap) | ✅ PR n° 8, fusionnée le 09/12/2026 ; côté ForêtMap : à confirmer par Oliv |
 | Tolérances, Composants, alternatives, glossaire | ✅ PR n° 9 à 16, fusionnées le 10/12/2026 |
 | Message « régler l'heure » | ✅ PR n° 17, fusionnée le 27/12/2026 |
-| Audit de décembre 2026 | ✅ première partie : PR n° 18, fusionnée le 01/01/2027 ; suite (Explorer, comptes, import, documentation) : PR n° 19 |
+| Audit de décembre 2026 | ✅ première partie : PR n° 18, fusionnée le 01/01/2027 ; suite (Explorer, comptes, import, documentation) : PR n° 19, fusionnée le 01/01/2027 |
 | J5 Recette et ouverture | après les essais à l'établi, sur un vrai téléphone et sur une vraie carte |
