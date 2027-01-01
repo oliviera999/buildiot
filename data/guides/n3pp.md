@@ -446,7 +446,7 @@ Les capuchons se posent maintenant, d'après le tableau de l'ouverture.
 
 Quatre capuchons. Garde-en deux de rechange. [RELIRE POLARITÉ — OPUS : pour JP1, JP12 et JP22]
 
-- ☐ J'ai vérifié chaque cavalier avec la section 5 du Guide commun et le tableau de l'ouverture.
+- ☐ J'ai vérifié chaque cavalier avec le contrôle C5 du Guide commun et le tableau de l'ouverture.
 - ☐ JP22 est posé : j'ai collé sur le boîtier l'étiquette « débrancher le chargeur avant l'USB ». [à vérifier : étiquette proposée dans le dépôt, pas encore faite]
 
 ### Les entretoises

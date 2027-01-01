@@ -476,7 +476,7 @@ Les capuchons se posent maintenant, d'après le tableau de l'ouverture.
 
 Cinq capuchons au départ. Garde-en deux de rechange. [RELIRE POLARITÉ — OPUS : pour JP1 et JP22]
 
-- ☐ J'ai vérifié chaque cavalier avec la section 5 du Guide commun et le tableau de l'ouverture.
+- ☐ J'ai vérifié chaque cavalier avec le contrôle C5 du Guide commun et le tableau de l'ouverture.
 - ☐ JP22 reste sans cavalier tant que la tension du bloc n'est pas mesurée.
 - ☐ JP5 à JP10 restent sans cavalier : un cavalier ici force un relais, donc une pompe, une lumière ou un chauffage.
 
