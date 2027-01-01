@@ -4,7 +4,8 @@
   size: A4;
   margin: 16mm 14mm 18mm 16mm;
   @top-left { content: string(titre-guide); font: 600 8.5pt Cabin, sans-serif; color: #555; }
-  @top-right { content: 'n3-universal rev 0.3'; font: 8.5pt Cabin, sans-serif; color: #555; }
+  /* Révision de la carte : prise dans la page (.rev-carte). Un navigateur qui ne connaît pas string() garde la première ligne. */
+  @top-right { content: 'n3-universal'; content: 'n3-universal rev ' string(revision-carte); font: 8.5pt Cabin, sans-serif; color: #555; }
   @bottom-left { content: string(provenance); font: 7.5pt Cabin, sans-serif; color: #777; }
   @bottom-right { content: counter(page) ' / ' counter(pages); font: 600 8.5pt Cabin, sans-serif; color: #555; }
 }
@@ -25,6 +26,7 @@ a { color: inherit; text-decoration: none; }
 .guide-entete img { width: 30mm; height: auto; margin-bottom: 6mm; }
 .guide-entete h1 { font-size: 26pt; string-set: titre-guide content(); }
 .guide-entete p { font-size: 11pt; color: #444; }
+.rev-carte { string-set: revision-carte content(); }
 .guide-entete .ecran-seul { display: none; }
 .provenance-pdf { display: block !important; string-set: provenance content(); font-size: 9pt; color: #666; margin-top: 3mm; }
 

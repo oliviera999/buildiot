@@ -51,6 +51,10 @@ export default function (eleventyConfig) {
     return contenu.replace(/(<main\b[^>]*>)([\s\S]*?)(<\/main>)/, (_, a, b, c) => a + lierTermes(b) + c);
   });
   eleventyConfig.addFilter('ligne', (t) => rendreLigne(t));
+  // Révision de la carte comme elle s'écrit partout (« 0.3.0 » dans les données → « 0.3 » ; « 0.3.1 » reste « 0.3.1 »).
+  eleventyConfig.addFilter('revision', (v) => String(v).replace(/^(\d+\.\d+)\.0$/, '$1'));
+  // Poids maximal d'un PDF, annoncé à côté des liens ; scripts/controles/publication.mjs vérifie que c'est vrai.
+  eleventyConfig.addGlobalData('plafondPdfMo', 4);
   // Encadrés d'Olu d'un texte rendu (consignes visibles en tête d'étape du mode Souder).
   eleventyConfig.addFilter('olus', (html) => (String(html).match(/<aside class="olu">[\s\S]*?<\/aside>/g) || []).join('\n'));
   eleventyConfig.addFilter('json', (v) => JSON.stringify(v).replace(/</g, '\\u003c'));
