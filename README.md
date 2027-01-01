@@ -5,7 +5,7 @@ Guides de soudure interactifs de la carte **n3-universal** (projet n³, lycée L
 
 C'est un site statique : le serveur ne calcule rien. On s'en sert sans compte : l'avancement d'une
 carte reste dans le navigateur, rangé par profil et par numéro de carte. Une connexion facultative
-par ForêtMap le recopie d'un appareil à l'autre.
+par ForêtMap le réunit d'un appareil à l'autre, sans rien écraser.
 
 La carte existe en quatre **profils** (msp1, n3pp, ffp5cs 230 V, ffp5cs 12 V). Chaque profil a son
 guide ; un guide commun explique les gestes et les contrôles.
@@ -24,7 +24,9 @@ Le menu du haut a cinq entrées :
 - **Composants** (`/composants/`) : toutes les pièces des cartes choisies, avec leur tolérance et
   leurs alternatives. Filtres, stock personnel gardé dans le navigateur, export CSV.
 - **Explorer** (`/explorer/<profil>/`) : la carte en 3D. Toucher une pièce donne sa référence,
-  son rôle, son étape et son sens.
+  son rôle, son étape et son sens, avec un lien vers sa fiche. Des boutons repèrent les pièces qui
+  ont un sens, celles d'alimentation et les cavaliers. La liste des pièces marche aussi sans la 3D.
+  Chaque fiche mène à sa pièce sur la carte (`/explorer/<profil>/?ref=R24`).
 - **Glossaire** (`/glossaire/`) : les mots des guides, expliqués. Partout sur le site, un mot
   souligné en pointillés ouvre sa définition sur la page en cours. Sans JavaScript, le lien mène à
   la page du glossaire.
@@ -35,7 +37,9 @@ S'y ajoutent, sans entrée dans le menu :
   deux niveaux (un texte court, puis « Pour aller plus loin ») ;
 - les **vues des cavaliers** (`/cavaliers/<profil>/`) : un plan de la carte vue de dessus, avec la
   position du capuchon et le rôle de chaque cavalier ; une page A4 à imprimer par profil ;
-- le **compte** : bouton « Se connecter avec ForêtMap », affiché seulement quand ForêtMap répond ;
+- le **compte** : bouton « Se connecter avec ForêtMap », affiché seulement quand ForêtMap répond.
+  Connecté, l'avancement de la carte ouverte est fusionné avec celui du serveur : ce qui a été fait
+  sur un autre appareil s'ajoute, au lieu d'être écrasé ;
 - la **vue enseignant** (`/compte/cartes/`) : pour un compte enseignant connecté, l'avancement de
   chaque carte (pièces posées, verrou, pièces à reprendre). Chaque ligne ouvre la carte dans Souder.
 
@@ -94,6 +98,10 @@ npm run chrono     # nombre d'appuis du mode Souder, par profil
 npm test           # tests, avec et sans navigateur (après build et pdf)
 ```
 
+Les tests dans le navigateur passent par un serveur local commun (`tests/_outils.mjs`), qui sert
+le site avec la politique de sécurité (CSP) du site publié. ForêtMap y est simulé : aucun appel
+réel.
+
 `npm run dev` sert le site en local et le reconstruit à chaque changement. En local, le bouton de
 connexion reste masqué : c'est voulu (ForêtMap n'est appelé que depuis le site publié).
 
@@ -103,8 +111,8 @@ Rien n'est recopié à la main d'un endroit à l'autre : chaque information a un
 
 | Quoi | Où | Règle |
 |---|---|---|
-| Pièces, étapes, images d'étape, planche des bagues | `source/n3u/<profil>/etapes.json`, `*.png`, `source/n3u/couleurs-resistances.svg` | Copie **intacte** des sorties du dépôt de la carte, `n3_firmwires` (`hardware/n3-universal/exports/`). Jamais modifiée à la main : `node scripts/importer-n3u.mjs ../n3_firmwires`. Les empreintes sont dans `source/n3u/PROVENANCE.json` et contrôlées. |
-| Modèles 3D | `source/n3u/<profil>/n3u-<profil>.glb` | Modèles de `n3_firmwires`, compressés à l'import (meshopt, sans simplification). L'en-tête du modèle donne aussi le contour de la carte et la broche 1 des cavaliers. |
+| Pièces, étapes, images d'étape, planche des bagues | `source/n3u/<profil>/etapes.json`, `*.png`, `source/n3u/couleurs-resistances.svg` | Copie **intacte** des sorties du dépôt de la carte, `n3_firmwires` (`hardware/n3-universal/exports/`). Jamais modifiée à la main : `node scripts/importer-n3u.mjs ../n3_firmwires` (options `--glb-seulement`, `--accepter-etapes`). Le script n'écrit rien dans `source/n3u/` avant d'avoir tout préparé. Les empreintes sont dans `source/n3u/PROVENANCE.json` et contrôlées. |
+| Modèles 3D | `source/n3u/<profil>/n3u-<profil>.glb` | Modèles de `n3_firmwires`, compressés à l'import (meshopt, sans simplification). L'en-tête du modèle donne aussi le contour de la carte et la broche 1 des cavaliers. L'adresse publiée porte le début de l'empreinte du fichier (`?v=…`). |
 | Place des pièces | `source/n3u/<profil>/n3u-<profil>.boites.json` | Fichier **dérivé** : boîtes mesurées sur le modèle d'origine au moment de l'import. Il n'existe pas dans `n3_firmwires`. |
 | Tolérances | champs `classe`, `plage`, `plage_condition`, `plage_tag`, `bagues` de `etapes.json` | Mis en forme par `lib/tolerances.mjs`, jamais ressaisis. |
 | Alternatives | résistances et condensateurs : calculées depuis la plage ; autres pièces : `data/alternatives.yml` | Forme décrite en tête du fichier. Chaque entrée porte son étiquette de preuve. |

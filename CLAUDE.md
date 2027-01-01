@@ -46,7 +46,7 @@ npm run build && npm run pdf && npm run verifier && npm run chrono && npm test
 
 - `npm run verifier` a besoin du site **et** des PDF : sans `npm run pdf`, il rend des erreurs
   « PDF absent ».
-- `npm test` a besoin du site, des PDF et de Chromium. Il dure un peu plus de 3 minutes (269 tests le
+- `npm test` a besoin du site, des PDF et de Chromium. Il dure près de 5 minutes (321 tests le
   01/01/2027) et lance un navigateur.
 - Une erreur de `verifier` bloque la PR. Un avertissement passe, mais il se lit.
 - WeasyPrint demande des bibliothèques du système : voir `README.md`.
@@ -95,16 +95,30 @@ npm run build && npm run pdf && npm run verifier && npm run chrono && npm test
 **Navigateur**
 
 - Ne pas renommer les clés de stockage : `buildiot:v1:<profil>:<carte>` (avancement),
+  `buildiot:sync:v1:<profil>:<carte>` (dernier état commun avec le serveur),
   `buildiot-composants-stock` et `buildiot-composants-cartes` (page Composants). Ce que les
-  utilisateurs ont déjà enregistré en dépend.
+  utilisateurs ont déjà enregistré en dépend. La liste complète est dans `docs/architecture.md`.
+- La synchronisation est une **fusion à trois états** ; l'en-tête de `src/assets/js/avancement.js`
+  en est la référence écrite. Une page qui reçoit l'évènement `avancement:maj` doit adopter l'état
+  reçu : sinon son prochain enregistrement efface ce qui vient d'arriver.
 - `compte.js` et `avancement.js` : pas de `console.*`, jamais de jeton dans un stockage, un cookie
   ou l'adresse (contrôle `comptes.mjs`).
 - L'API ForêtMap n'est appelée que depuis `https://buildiot.olution.info`. En local, le bouton de
-  connexion reste masqué : c'est normal. Les tests ouvrent une porte avec `window.__buildiotApi`.
+  connexion reste masqué : c'est normal. Les tests ouvrent une porte avec `window.__buildiotApi`,
+  qui n'existe que sur une copie locale (`localhost`), jamais sur le site publié.
 - Tout décor d'écran va dans `@media screen` (contrôle `habillage.mjs`) : le PDF ne doit pas le voir.
 - Un lien de glossaire n'est jamais posé dans un libellé de formulaire, un bouton, un titre, une
   pastille (règles dans `data/glossaire/LISEZMOI.md`).
 - model-viewer est épinglé en 4.4.0 : la surbrillance de l'Explorer passe par sa scène interne.
+- Chaque fiche mène à `/explorer/<profil>/?ref=<référence>` et l'Explorer ouvre sur cette pièce.
+  Changer cette adresse d'un côté demande de la changer de l'autre (`src/piece/fiche.njk`,
+  `src/assets/js/explorer.js`).
+- L'adresse du modèle 3D porte le début de son empreinte (`?v=…`) ; `verifier` contrôle qu'elle est
+  à jour.
+- Dans l'Explorer, « le panneau » est le cadre de la pièce choisie. Le glossaire lie « panneau » au
+  panneau solaire, sauf dans la phrase exacte « dans le panneau et sur la carte » (champ `sauf` de
+  l'entrée `panneau-solaire`). Réécrire cette phrase de `src/explorer/profil.njk` ferait revenir un
+  lien à contresens : adapter alors le `sauf`.
 - La politique de sécurité du contenu (CSP) est dans `deploy/.htaccess`, sur une seule ligne : des
   tests et des contrôles la lisent là.
 
@@ -115,6 +129,9 @@ npm run build && npm run pdf && npm run verifier && npm run chrono && npm test
   page : voir `poser` et `poserVite` dans `tests/souder.test.mjs`.
 - Alpine montre et cache les blocs (`x-show`) **à l'image suivante**, pas dans l'instant. Après un
   geste qui change d'étape ou de vue, un test attend l'état voulu au lieu de lire tout de suite.
+- Un test dans le navigateur se sert du serveur commun de `tests/_outils.mjs` (`demarrerServeur`) :
+  il sert `_site/` avec la CSP du site publié et sa page 404. Ne pas recréer un serveur dans un
+  fichier de test. Une page qui charge une ressource refusée par la CSP fait donc échouer le test.
 - Les tests tournent un fichier après l'autre (`--test-concurrency=1`). Ne pas lancer plusieurs
   suites de tests ni plusieurs sessions lourdes en même temps sur la même machine (leçon de l'audit
   de décembre 2026).
