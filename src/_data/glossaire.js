@@ -50,7 +50,7 @@ export default function () {
   for (const p of m.profils) {
     for (const x of Object.values(p.pieces)) {
       if (!refs.has(x.ref)) refs.set(x.ref, { ref: x.ref, prefixe: x.ref.match(/^[A-Z]+/)[0], profils: [] });
-      refs.get(x.ref).profils.push({ id: p.id, nom: p.nom, valeur: x.valeur, url: fiches.has(`${p.id}/${x.ref}`) ? urlFiche(p.id, x.ref) : '' });
+      refs.get(x.ref).profils.push({ id: p.id, nom: p.nom, valeur: x.valeurLisible || x.valeur, url: fiches.has(`${p.id}/${x.ref}`) ? urlFiche(p.id, x.ref) : '' });
     }
   }
   const index = [...refs.values()].sort(
