@@ -22,11 +22,11 @@ mode: cavaliers
     <h2 id="cav-plan-titre">Où sont les cavaliers</h2>
     <p class="cav-ecran">Carte vue de dessus, dans le même sens que les images du guide. Touche un cavalier : tu arrives sur sa ligne dans le tableau.</p>
     <ul class="cav-legende" aria-label="Légende du plan">
-      <li><svg viewBox="0 0 26 12" width="39" height="18" aria-hidden="true"><rect class="cav-embase" x="1" y="2" width="24" height="8" rx="1.5"/><rect class="cav-capuchon" x="1" y="1" width="16.5" height="10" rx="2"/></svg> capuchon posé, sur les deux broches écrites (1-2 ou 2-3)</li>
-      <li><svg viewBox="0 0 26 12" width="39" height="18" aria-hidden="true"><rect class="cav-embase" x="1" y="2" width="24" height="8" rx="1.5"/><circle class="cav-broche" cx="5" cy="6" r="1.6"/><circle class="cav-broche" cx="13" cy="6" r="1.6"/><circle class="cav-broche" cx="21" cy="6" r="1.6"/></svg> embase sans capuchon</li>
-      {% if p.aDecider %}<li><svg viewBox="0 0 26 12" width="39" height="18" aria-hidden="true"><rect class="cav-embase cav-embase-a-decider" x="1" y="2" width="24" height="8" rx="1.5"/></svg> <b>?</b> à décider : lis sa ligne dans le tableau</li>{% endif %}
-      {% if p.aUn %}<li><b class="cav-legende-un">1</b> côté de la broche 1 (embases à 3 broches)</li>{% endif %}
-      <li><svg viewBox="0 0 26 12" width="39" height="18" aria-hidden="true"><rect class="cav-piece" x="1" y="1" width="24" height="10" rx="1.5"/></svg> les autres pièces posées, pour te repérer</li>
+      <li><svg viewBox="0 0 26 12" width="39" height="18" aria-hidden="true"><rect class="cav-embase" x="1" y="2" width="24" height="8" rx="1.5"/><rect class="cav-capuchon" x="1" y="1" width="16.5" height="10" rx="2"/></svg> <span>capuchon posé, sur les deux broches écrites (1-2 ou 2-3)</span></li>
+      <li><svg viewBox="0 0 26 12" width="39" height="18" aria-hidden="true"><rect class="cav-embase" x="1" y="2" width="24" height="8" rx="1.5"/><circle class="cav-broche" cx="5" cy="6" r="1.6"/><circle class="cav-broche" cx="13" cy="6" r="1.6"/><circle class="cav-broche" cx="21" cy="6" r="1.6"/></svg> <span>embase sans capuchon</span></li>
+      {% if p.aDecider %}<li><svg viewBox="0 0 26 12" width="39" height="18" aria-hidden="true"><rect class="cav-embase cav-embase-a-decider" x="1" y="2" width="24" height="8" rx="1.5"/></svg> <span><b>?</b> à décider : lis sa ligne dans le tableau</span></li>{% endif %}
+      {% if p.aUn %}<li><b class="cav-legende-un">1</b> <span>côté de la broche 1 (embases à 3 broches)</span></li>{% endif %}
+      <li><svg viewBox="0 0 26 12" width="39" height="18" aria-hidden="true"><rect class="cav-piece" x="1" y="1" width="24" height="10" rx="1.5"/></svg> <span>les autres pièces posées, pour te repérer</span></li>
     </ul>
     <div class="cav-plan">
       <svg class="cav-svg" viewBox="0 0 {{ p.carte.largeur }} {{ p.carte.hauteur }}" width="{{ p.carte.largeur }}" height="{{ p.carte.hauteur }}" role="group" aria-label="Plan de la carte {{ p.nom }} vue de dessus : {{ p.nbEmbases }} embases de cavaliers, {{ p.nbCapuchons }} capuchons posés. Chaque cavalier mène à sa ligne dans le tableau.">

@@ -133,3 +133,198 @@ test('un écart entre le guide et les données est nommé', () => {
   assert.ok(de('JP22').includes('position-differente'));
   assert.deepEqual(de('JP12'), []);
 });
+
+// ---------- Les pages, dans un vrai navigateur ----------
+
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.pdf': 'application/pdf', '.glb': 'model/gltf-binary', '.json': 'application/json' };
+// La CSP finale vient de deploy/.htaccess (jamais recopiée ici) et est injectée par une route.
+const CSP = readFileSync(join(RACINE, 'deploy/.htaccess'), 'utf8').match(/Content-Security-Policy "([^"]+)"/)[1];
+let serveur, base, navigateur;
+
+before(async () => {
+  serveur = createServer(async (req, res) => {
+    let f = join(SITE, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+    try {
+      if ((await stat(f)).isDirectory()) f = join(f, 'index.html');
+      res.writeHead(200, { 'content-type': TYPES[extname(f)] || 'application/octet-stream', 'content-security-policy': CSP });
+      res.end(await readFile(f));
+    } catch {
+      res.writeHead(404).end();
+    }
+  });
+  await new Promise((r) => serveur.listen(0, r));
+  base = `http://localhost:${serveur.address().port}`;
+  navigateur = await chromium.launch();
+});
+after(async () => {
+  await navigateur?.close();
+  serveur?.close();
+});
+
+/** Page neuve ; à la fin du test, aucune erreur console, aucune erreur JavaScript, aucune requête échouée. */
+async function page(t, options = {}) {
+  const ctx = await navigateur.newContext({ viewport: { width: 390, height: 844 }, ...options });
+  const p = await ctx.newPage();
+  const erreurs = [];
+  p.on('pageerror', (e) => erreurs.push(`pageerror : ${e.message}`));
+  p.on('console', (m) => { if (m.type() === 'error') erreurs.push(`console : ${m.text()}`); });
+  p.on('requestfailed', (r) => erreurs.push(`requête échouée : ${r.url()}`));
+  p.on('response', (r) => { if (r.status() >= 400) erreurs.push(`HTTP ${r.status()} : ${r.url()}`); });
+  t.after(async () => {
+    assert.deepEqual(erreurs, [], 'aucune erreur console (CSP comprise)');
+    await ctx.close();
+  });
+  return p;
+}
+const sansDebordement = async (p, quoi) => {
+  const [large, vue] = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+  assert.ok(large <= vue, `${quoi} : la page ne déborde pas de côté (${large} px pour ${vue} px)`);
+};
+const dansLaVue = (p, selecteur) =>
+  p.locator(selecteur).evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    return r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;
+  });
+
+test('/cavaliers/ : les quatre profils et le rappel du guide commun', async (t) => {
+  const p = await page(t);
+  await p.goto(`${base}/cavaliers/`);
+  for (const id of PROFILS) {
+    const tuile = p.locator(`a.tuile[href="/cavaliers/${id}/"]`);
+    assert.equal(await tuile.count(), 1, id);
+    assert.match(await tuile.innerText(), new RegExp(`${profil(id).nbCapuchons} capuchons à poser, sur ${profil(id).nbEmbases} embases`), id);
+  }
+  assert.match(await p.locator('.cav-rappel').innerText(), /« sans cavalier » est une position comme une autre/);
+  await sansDebordement(p, '/cavaliers/');
+});
+
+test('chaque profil, sur téléphone : pas d’erreur, pas de débordement, autant de cavaliers sur le plan que de lignes', async (t) => {
+  const p = await page(t);
+  for (const id of PROFILS) {
+    await p.goto(`${base}/cavaliers/${id}/`);
+    await p.waitForLoadState('networkidle');
+    const attendu = profil(id).nbEmbases;
+    assert.equal(await p.locator('.cav-svg a.cav-jp').count(), attendu, `${id} : cavaliers sur le plan`);
+    assert.equal(await p.locator('.cav-table tbody tr').count(), attendu, `${id} : lignes du tableau`);
+    assert.equal(await p.locator('.cav-svg a.cav-jp .cav-capuchon').count(), profil(id).nbCapuchons, `${id} : capuchons dessinés`);
+    await sansDebordement(p, id);
+    // Le glossaire pose ses liens dans le texte, jamais dans le plan ; les étiquettes du plan restent entières.
+    assert.equal(await p.locator('.cav-svg a.gl').count(), 0, `${id} : aucun lien de glossaire dans le plan`);
+    for (const c of profil(id).cavaliers) {
+      assert.equal((await p.locator(`#plan-${c.ref} .cav-nom`).textContent()).trim(), c.plan.texte, `${id} ${c.ref} : étiquette du plan`);
+      const ligne = await p.locator(`#cav-${c.ref}`).innerText();
+      if (c.donnee) assert.ok(ligne.includes(c.donnee), `${id} ${c.ref} : la ligne écrit ${c.donnee}`);
+      if (c.etat === 'libre') assert.match(ligne, /sans cavalier/, `${id} ${c.ref} : la ligne écrit « sans cavalier »`);
+      assert.equal(await p.locator(`#cav-${c.ref} .fiche-alim`).count(), c.alim ? 1 : 0, `${id} ${c.ref} : étiquette d'alimentation`);
+      assert.equal(await p.locator(`#cav-${c.ref} a[href="/piece/${id}/${c.ref}/"]`).count(), 1, `${id} ${c.ref} : lien vers sa fiche`);
+    }
+    // Les étiquettes de preuve du guide sont gardées.
+    if (profil(id).cavaliers.some((c) => /\[simulé\]/.test(c.pourquoi))) assert.ok(await p.locator('.cav-table .preuve').count(), `${id} : étiquette [simulé] gardée`);
+    assert.match(await p.locator('.cav-tableau-bloc').innerText(), /Une barrette sans capuchon est une position valide, pas un oubli\./, id);
+    assert.match(await p.locator('.cav-absents').first().innerText(), new RegExp(profil(id).absents.join(', ')), `${id} : emplacements sans embase`);
+    assert.equal(await p.locator('.cav-images img').count(), 2, `${id} : deux images de la carte`);
+    assert.ok((await p.locator('.cav-images img').first().getAttribute('alt')).length > 60, `${id} : texte alternatif utile`);
+  }
+});
+
+test('téléphone : chaque cavalier du plan est une cible d’au moins 44 px, sans chevauchement', async (t) => {
+  const p = await page(t);
+  for (const id of PROFILS) {
+    await p.goto(`${base}/cavaliers/${id}/`);
+    const cibles = await p.locator('.cav-svg .cav-cible').evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, l: r.width, h: r.height }; }));
+    for (const c of cibles) assert.ok(c.l >= 44 && c.h >= 44, `${id} : cible de ${c.l.toFixed(1)} × ${c.h.toFixed(1)} px`);
+    for (let i = 0; i < cibles.length; i++) {
+      for (let j = i + 1; j < cibles.length; j++) {
+        const [a, b] = [cibles[i], cibles[j]];
+        assert.ok(a.x + a.l <= b.x + 0.5 || b.x + b.l <= a.x + 0.5 || a.y + a.h <= b.y + 0.5 || b.y + b.h <= a.y + 0.5, `${id} : deux cibles se chevauchent`);
+      }
+    }
+  }
+});
+
+test('toucher un cavalier du plan mène à sa ligne, mise en évidence ; « Voir sur le plan » y ramène', async (t) => {
+  const p = await page(t, { hasTouch: true });
+  await p.goto(`${base}/cavaliers/msp1/`);
+  await p.locator('#plan-JP19').tap(); // hors de l'écran au départ : le plan défile de côté
+  await p.waitForURL(/#cav-JP19$/);
+  assert.ok(await dansLaVue(p, '#cav-JP19'), 'la ligne de JP19 est à l’écran');
+  assert.ok(await p.locator('#cav-JP19').evaluate((el) => el.matches(':target') && getComputedStyle(el).outlineStyle === 'solid'), 'la ligne est mise en évidence');
+  assert.ok(!(await p.locator('#cav-JP1').evaluate((el) => el.matches(':target'))));
+  await p.locator('#cav-JP19 a[href="#plan-JP19"]').tap();
+  await p.waitForURL(/#plan-JP19$/);
+  assert.ok(await dansLaVue(p, '#plan-JP19 .cav-embase'), 'JP19 est à l’écran sur le plan');
+  assert.ok((await p.locator('.cav-plan').evaluate((el) => el.scrollLeft)) > 100, 'le plan a défilé jusqu’à JP19');
+});
+
+test('clavier : un cavalier du plan prend le focus et Entrée mène à sa ligne', async (t) => {
+  const p = await page(t, { viewport: { width: 1280, height: 800 } });
+  await p.goto(`${base}/cavaliers/ffp5cs-12v/`);
+  await p.locator('#plan-JP12').focus();
+  assert.equal(await p.evaluate(() => document.activeElement.id), 'plan-JP12');
+  assert.match(await p.locator('#plan-JP12').getAttribute('aria-label'), /^JP12 : capuchon en 1-2\./);
+  await p.keyboard.press('Enter');
+  await p.waitForURL(/#cav-JP12$/);
+  assert.ok(await dansLaVue(p, '#cav-JP12'));
+  // Sur grand écran, le plan tient en entier : rien à faire défiler.
+  const [large, vue] = await p.locator('.cav-plan').evaluate((el) => [el.scrollWidth, el.clientWidth]);
+  assert.ok(large <= vue + 1, `le plan tient dans la page (${large} px pour ${vue} px)`);
+  await sansDebordement(p, 'ffp5cs-12v à 1280 px');
+});
+
+test('ffp5cs 230 V : JP22 « à décider » est dessiné à part, avec le texte du guide et le renvoi', async (t) => {
+  const p = await page(t);
+  await p.goto(`${base}/cavaliers/ffp5cs-230v/`);
+  assert.equal(await p.locator('#plan-JP22 .cav-embase-a-decider').count(), 1);
+  assert.equal(await p.locator('#plan-JP22 .cav-capuchon').count(), 0);
+  const ligne = await p.locator('#cav-JP22').innerText();
+  assert.match(ligne, /à décider après une mesure du bloc/);
+  assert.match(ligne, /sans cavalier tant que Oliv n'a pas mesuré/);
+  assert.equal(await p.locator('#cav-JP22 a[href^="/guide/ffp5cs-230v/#ouverture"]').count(), 1, 'renvoi vers l’ouverture du guide');
+  assert.match(await p.locator('.cav-legende').innerText(), /à décider/);
+});
+
+test('la règle USB de JP22 est celle du guide commun, mot pour mot', async (t) => {
+  const p = await page(t);
+  await p.goto(`${base}/cavaliers/n3pp/`);
+  const propre = (s) => s.replace(/\s+/g, ' ').trim();
+  const regle = 'Le câble USB du DevKit ne se branche pas en même temps que la source quand JP22 est posé. simulé Dans ce cas, les deux sources se retrouvent reliées à travers la seule diode du DevKit. Quand JP22 est ôté et la source à 5,2 V, l’USB est permis en même temps. Le guide de ton profil dit lequel des deux cas s’applique.';
+  const commun = readFileSync(join(RACINE, 'data/guides/commun.md'), 'utf8');
+  assert.ok(commun.includes(regle.replace(' simulé ', ' [simulé] ').replace(/’/g, "'")), 'le test cite bien le guide commun');
+  assert.ok(propre(await p.locator('.fiche-avertissement').innerText()).replace(/'/g, '’').includes(regle), 'règle reprise telle quelle');
+});
+
+test('sans JavaScript : plan, tableau et liens restent là', async (t) => {
+  const p = await page(t, { javaScriptEnabled: false });
+  await p.goto(`${base}/cavaliers/n3pp/`);
+  assert.equal(await p.locator('.cav-svg a.cav-jp').count(), profil('n3pp').nbEmbases);
+  assert.ok(await p.locator('#cav-JP22').isVisible());
+  assert.ok(await p.locator('[data-imprimer]').isHidden(), 'le bouton Imprimer, qui a besoin du script, reste caché');
+  await p.locator('#plan-JP22').click();
+  await p.waitForURL(/#cav-JP22$/);
+  assert.ok(await p.locator('#cav-JP22').isVisible());
+});
+
+test('avec JavaScript : le bouton « Imprimer cette page » apparaît', async (t) => {
+  const p = await page(t);
+  await p.goto(`${base}/cavaliers/n3pp/`);
+  assert.ok(await p.locator('[data-imprimer] button').isVisible());
+});
+
+test('impression : le plan et le tableau groupé, sur une seule page A4', async (t) => {
+  const p = await page(t, { viewport: { width: 1280, height: 800 } });
+  for (const id of PROFILS) {
+    await p.goto(`${base}/cavaliers/${id}/`);
+    await p.emulateMedia({ media: 'print' });
+    assert.ok(await p.locator('.cav-svg').isVisible(), `${id} : plan imprimé`);
+    assert.ok(await p.locator('.cav-table-papier').isVisible(), `${id} : tableau imprimé`);
+    assert.ok(await p.locator('.cav-table').isHidden(), `${id} : le tableau d'écran n'est pas imprimé deux fois`);
+    assert.ok(await p.locator('.cav-images').isHidden());
+    const papier = await p.locator('.cav-papier').innerText();
+    for (const c of profil(id).cavaliers) if (c.donnee) assert.ok(papier.includes(c.donnee), `${id} : ${c.donnee} imprimé`);
+    assert.match(papier, /Une barrette sans capuchon est une position valide, pas un oubli\./, id);
+    const pdf = await p.pdf({ preferCSSPageSize: true, printBackground: true });
+    const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length;
+    assert.equal(pages, 1, `${id} : une seule page`);
+    await p.emulateMedia({ media: null });
+  }
+});
