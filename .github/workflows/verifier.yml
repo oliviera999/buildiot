@@ -43,8 +43,11 @@ jobs:
         run: npm run verifier
       - name: Touches du mode Souder
         run: npm run chrono
-      # Chromium est gardé d'une PR à l'autre tant que package-lock.json ne change pas.
-      # L'étape suivante ne le retélécharge pas s'il est déjà là ; elle installe toujours ses bibliothèques système.
+      # Chromium est gardé en cache tant que package-lock.json ne change pas : l'étape suivante ne le
+      # retélécharge pas s'il est déjà là (elle installe toujours ses bibliothèques système).
+      # GitHub ne partage un cache entre les PR que s'il a été créé sur main : lancer une fois ce workflow
+      # à la main sur main (« Run workflow ») après un changement de package-lock.json. Sinon le cache
+      # ne sert qu'aux lancements suivants de la même PR.
       - name: Cache du navigateur des tests
         uses: actions/cache@v4
         with:
