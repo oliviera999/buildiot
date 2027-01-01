@@ -1,0 +1,25 @@
+---
+layout: base.njk
+permalink: /cavaliers/
+titre: Cavaliers
+mode: cavaliers
+---
+<link rel="stylesheet" href="/css/cavaliers.css">
+<h1>Où sont les cavaliers, à quoi ils servent</h1>
+<p>Un plan de la carte vue de dessus montre chaque cavalier, la position de son capuchon et son rôle. Les positions changent d'un modèle de carte à l'autre : choisis le tien.</p>
+<h2>Choisis le modèle de ta carte</h2>
+<div class="tuiles">
+{% for p in cavaliers.profils %}
+  <a class="tuile" data-guide="{{ p.id }}" href="/cavaliers/{{ p.id }}/">
+    <img src="/img/logos/n3-{{ p.id }}.png" alt="" width="48" height="52">
+    <span><b>{{ p.nom }}</b>{{ p.nbCapuchons }} capuchons à poser, sur {{ p.nbEmbases }} embases de cavaliers soudées.</span>
+  </a>
+{% endfor %}
+</div>
+{% if cavaliers.rappel %}
+<section class="carnet cav-rappel" aria-labelledby="cav-rappel-titre">
+  <h2 id="cav-rappel-titre">Un cavalier, c'est quoi ?</h2>
+  {{ cavaliers.rappel.html | safe }}
+  <p class="cav-source">Texte du <a href="/guide/commun/#{{ cavaliers.rappel.sectionId }}">guide commun, « {{ cavaliers.rappel.titre }} »</a>.</p>
+</section>
+{% endif %}

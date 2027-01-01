@@ -10,8 +10,7 @@ import { join, extname, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { charger } from '../lib/modele.mjs';
-import { cavaliers, cavaliersDuProfil, lirePosition, contourCarte, GROSSISSEMENT } from '../lib/cavaliers.mjs';
-import { sources } from '../src/_data/cavaliers.js';
+import { cavaliers, cavaliersDuProfil, lireSources, lirePosition, contourCarte, GROSSISSEMENT } from '../lib/cavaliers.mjs';
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = join(RACINE, '_site');
@@ -20,7 +19,7 @@ const PROFILS = ['msp1', 'n3pp', 'ffp5cs-230v', 'ffp5cs-12v'];
 // ---------- Le calcul, sans navigateur ----------
 
 const modele = charger();
-const lues = sources(PROFILS, RACINE);
+const lues = lireSources(PROFILS);
 const donnees = cavaliers(modele, lues);
 const profil = (id) => donnees.profils.find((p) => p.id === id);
 const cav = (id, ref) => profil(id).cavaliers.find((c) => c.ref === ref);

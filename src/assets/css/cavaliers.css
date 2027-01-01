@@ -1,0 +1,98 @@
+/* Vues des cavaliers (/cavaliers/). Charte : variables de site.css (--guide, --guide-pale…).
+   Le plan est un SVG dont l'unité est le millimètre de carte. Le bleu des capuchons est celui des
+   images du guide (« cavaliers du profil en bleu »). */
+.cav { --capuchon: #1a3ea0; }
+.cav-chapeau { font-size: 18px; }
+.cav-actions { margin: 0 0 12px; }
+
+/* ---------- plan ---------- */
+.cav-legende { list-style: none; padding: 0; margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 15px; color: var(--encre-2); }
+.cav-legende li { display: flex; align-items: center; gap: 6px; }
+.cav-legende svg { flex: none; }
+.cav-legende-un { display: inline-block; min-width: 39px; text-align: center; color: #b42318; font-family: Raleway, Cabin, sans-serif; font-weight: 800; }
+.cav-plan { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; border-radius: 8px; }
+.cav-svg { display: block; width: 100%; height: auto; }
+.cav-glisse { display: none; margin: 6px 0 0; font-size: 14px; color: var(--encre-2); }
+/* Sur un écran étroit, le plan garde une taille lisible (un cavalier = une cible de 44 px au moins) et se fait défiler. */
+@media screen and (max-width: 1150px) {
+  .cav-svg { width: 1090px; max-width: none; }
+  .cav-glisse { display: block; }
+}
+.cav-carte { fill: #fbf9f3; stroke: #57524a; stroke-width: 0.5; }
+.cav-piece { fill: #ebe6da; stroke: #c9c1ae; stroke-width: 0.25; }
+.cav-piece-nom { font: 700 3px Cabin, system-ui, sans-serif; fill: #6b655a; text-anchor: middle; dominant-baseline: central; }
+.cav-jp { text-decoration: none; cursor: pointer; }
+.cav-cible { fill: transparent; stroke: none; }
+.cav-embase { fill: #fff; stroke: #1f1e1b; stroke-width: 0.45; }
+.cav-embase-a-decider { stroke-dasharray: 1.2 0.9; }
+.cav-broche { fill: #1f1e1b; }
+.cav-capuchon { fill: var(--capuchon); stroke: #fff; stroke-width: 0.4; }
+.cav-un { font: 800 2.6px Raleway, Cabin, sans-serif; fill: #b42318; text-anchor: middle; dominant-baseline: central; }
+.cav-nom { font: 800 3.4px Raleway, Cabin, sans-serif; fill: #1f1e1b; paint-order: stroke; stroke: #fff; stroke-width: 1; stroke-linejoin: round; }
+.cav-pose .cav-nom { fill: var(--capuchon); }
+.cav-jp:hover .cav-cible, .cav-jp:focus-visible .cav-cible, .cav-jp:target .cav-cible { fill: var(--guide-pale); stroke: var(--guide-fonce); stroke-width: 0.6; }
+.cav-jp:focus-visible { outline: none; }
+.cav-jp:focus-visible .cav-cible { stroke-width: 1; }
+.cav-jp:target .cav-cible { stroke-dasharray: 2 1; }
+
+/* ---------- tableau ---------- */
+.cav-table { margin: 12px 0; }
+.cav-table th[scope='row'] { background: var(--carte); font-family: inherit; white-space: nowrap; }
+.cav-ref { font-family: Raleway, Cabin, sans-serif; font-weight: 800; font-size: 18px; color: var(--guide-fonce); }
+.cav-broches { display: block; font-size: 13px; font-weight: 400; color: var(--encre-2); }
+.cav-table .etiquette { white-space: normal; margin-top: 4px; }
+.cav-position { font-weight: 600; }
+.cav-complement, .cav-comme { display: block; margin-top: 4px; font-size: 14px; color: var(--encre-2); }
+.cav-liens a { display: flex; align-items: center; min-height: 44px; white-space: nowrap; }
+.cav-ligne { scroll-margin-top: 12px; }
+.cav-ligne:target { outline: 3px solid var(--guide-fonce); outline-offset: -3px; }
+.cav-ligne:target > * { background: var(--guide-pale); }
+.cav-absents, .cav-source { font-size: 14px; color: var(--encre-2); }
+.cav-papier { display: none; }
+
+/* Sur téléphone, chaque ligne du tableau devient une petite fiche : rien à faire défiler de côté. */
+@media screen and (max-width: 760px) {
+  .cav-table, .cav-table tbody, .cav-table tr, .cav-table th, .cav-table td { display: block; }
+  .cav-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .cav-table { background: none; }
+  .cav-table tr { background: var(--carte); border: 1px solid var(--trait); border-left: 6px solid var(--trait); border-radius: 10px; margin: 10px 0; padding: 8px 12px; }
+  .cav-table tr.cav-pose { border-left-color: var(--capuchon); }
+  .cav-table th, .cav-table td { border: 0; padding: 3px 0; }
+  .cav-table th[scope='row'] { background: none; white-space: normal; }
+  .cav-broches { display: inline; margin-left: 6px; }
+  .cav-table td[data-th]::before { content: attr(data-th) ' : '; font-weight: 700; color: var(--encre-2); }
+  .cav-table td:empty { display: none; }
+  .cav-liens { display: flex; flex-wrap: wrap; gap: 0 18px; }
+  .cav-ligne:target > * { background: none; }
+  .cav-ligne:target { background: var(--guide-pale); outline-offset: 0; }
+}
+
+/* ---------- suite ---------- */
+.cav-suite ul { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 10px; }
+.cav-autres a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }
+.cav-images h3 { margin-top: 1em; }
+
+/* ---------- impression : une page A4 couchée, le plan puis le tableau groupé ---------- */
+@media print {
+  @page { size: A4 landscape; margin: 10mm 11mm 12mm; }
+  .cav-ecran { display: none !important; }
+  .cav h1 { font-size: 17pt; margin: 0 0 1.5mm; }
+  .cav-chapeau { font-size: 9.5pt; margin: 0 0 2mm; }
+  .cav .carnet { box-shadow: none; padding: 0; margin: 0; background: none; }
+  .cav-plan-bloc h2 { display: none; }
+  .cav-legende { font-size: 8pt; gap: 0 5mm; margin: 0 0 1.5mm; color: #333; }
+  .cav-legende svg { width: 8mm; height: auto; }
+  .cav-legende-un { min-width: 0; }
+  .cav-plan { overflow: visible; }
+  .cav-svg { width: 100%; max-height: 88mm; }
+  .cav-carte { fill: #fff; }
+  .cav-capuchon { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .cav-papier { display: block; margin-top: 2.5mm; }
+  .cav-table-papier { font-size: 8.5pt; }
+  .cav-table-papier th, .cav-table-papier td { padding: 0.8mm 1.6mm; }
+  .cav-table-papier tbody th { background: none; white-space: nowrap; font-size: 9.5pt; }
+  .cav-table-papier .etiquette { display: block; white-space: normal; font-size: 7.5pt; padding: 0; background: none; color: #1d1d1b; }
+  .cav-papier .cav-complement { display: inline; font-size: 8pt; color: #333; }
+  .cav-papier p { font-size: 8.5pt; margin: 1.5mm 0 0; }
+  .cav-papier .cav-source, .cav-papier .cav-absents { font-size: 7.5pt; color: #555; }
+}
