@@ -149,7 +149,8 @@
 
 - id: panneau-solaire
   terme: panneau solaire
-  lier: ["panneau solaire"]
+  lier: ["panneau solaire", "panneau"]
+  sauf: ["dans le panneau et sur la carte"]   # le panneau « Pièce choisie » de l'Explorer, pas le panneau solaire
   prio: 3
   court: "Le panneau qui recharge la pile (msp1) ou la batterie (ffp5cs 12 V). Il ne se branche jamais directement sur la carte."
   voir: [pile-18650, batterie-agm]
