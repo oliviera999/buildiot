@@ -135,11 +135,12 @@
 
   /**
    * Repères d'un groupe ; un repère dont la tolérance change selon la carte nomme ses cartes :
-   * « R39 (ffp5cs 12 V) ». rendu : ce qui s'écrit pour un repère (lui-même, ou son lien).
+   * « R39 (ffp5cs 12 V) ». Rend du texte ; avec rendu (ce qui s'écrit pour un repère : son lien) et
+   * texte (echapper), rend du HTML.
    */
-  function reperes(g, rendu = (r) => r) {
+  function reperes(g, rendu = (r) => r, texte = (t) => t) {
     const cartesDe = (r) => d.profils.filter((p) => (g.parProfil[p.id] || []).includes(r)).map((p) => p.nom).join(', ');
-    return [compresser(g.refs.filter((r) => !g.partages.includes(r)), rendu), ...g.partages.map((r) => `${rendu(r)} (${cartesDe(r)})`)].filter(Boolean).join(', ');
+    return [compresser(g.refs.filter((r) => !g.partages.includes(r)), rendu), ...g.partages.map((r) => `${rendu(r)} (${texte(cartesDe(r))})`)].filter(Boolean).join(', ');
   }
   /**
    * Lien d'un repère vers sa fiche : celle de la première carte choisie où ce groupe pose la pièce
@@ -247,8 +248,8 @@
       vues.push(vue);
       if (aFournir(l) > 0) tr.className = 'manque';
       const parCarte = d.profils.filter((p) => l.parCarte[p.id]).map((p) => `${p.nom} : ${l.parCarte[p.id]}`).join(' · ');
-      // Chaque repère mène à sa fiche (reperes() ne rend ici que du texte déjà échappé).
-      const suite = (g) => `<span class="comp-refs">${[reperes(g, (r) => lienFiche(g, r)), nombreDe(l, g)].filter(Boolean).join(' · ')}</span>`;
+      // Chaque repère mène à sa fiche.
+      const suite = (g) => `<span class="comp-refs">${[reperes(g, (r) => lienFiche(g, r), echapper), nombreDe(l, g)].filter(Boolean).join(' · ')}</span>`;
       const cTol = l.groupes
         .map((g) =>
           g.t

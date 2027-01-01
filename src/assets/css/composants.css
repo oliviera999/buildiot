@@ -15,7 +15,6 @@
 .comp-table small { display: block; color: var(--encre-2); overflow-wrap: anywhere; }
 .comp-table .comp-valeur { font-weight: 800; font-size: 17px; }
 .comp-table .comp-tol { margin: 0 0 6px; }
-.comp-table .comp-tol b { font-weight: 700; }
 .comp-table .comp-refs { color: var(--encre-2); font-size: 13px; }
 .comp-table .comp-refs a { color: inherit; }
 .comp-table .comp-alt { margin: 0 0 6px; font-size: 13px; color: var(--encre-2); }
