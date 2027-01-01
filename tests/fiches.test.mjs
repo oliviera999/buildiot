@@ -178,3 +178,99 @@ test('mode Souder, contrôles : un appui sur le texte d’une case la coche (pas
   }
   assert.equal(await p.locator('.gl-volet:visible, [role="dialog"]:visible').count(), 0, 'aucune définition ouverte');
 });
+
+test('fiche : valeur lisible dans le titre et « Voir aussi », étiquettes de preuve en pastille', async (t) => {
+  const p = await page(t);
+  await p.goto(`${base}/piece/msp1/R24/`);
+  const titre = await p.locator('.fiche-tete h1').innerText();
+  assert.match(titre, /R24\s+4,7 kΩ/);
+  assert.doesNotMatch(titre, /4\.7k|\[estimé\]/);
+  assert.equal(await p.locator('.fiche-tete h1 .preuve').innerText(), 'estimé');
+  assert.equal(await p.locator('.fiche-tolerance .preuve').innerText(), 'estimé');
+  await p.locator('details.fiche-alt summary').click();
+  assert.ok(await p.locator('details.fiche-alt .preuve').count(), 'alternatives : étiquette en pastille');
+  assert.doesNotMatch(await p.locator('main').innerText(), /\[(estimé|calculé|simulé|mesuré|à vérifier)\]/);
+  // « Voir aussi » : même écriture des valeurs.
+  await p.goto(`${base}/piece/msp1/R43/`);
+  const voir = await p.locator('.fiche-voir').innerText();
+  assert.match(voir, /R50\s+1 kΩ/);
+  assert.doesNotMatch(voir, /\b1k\b|100n\b/);
+  // « à vérifier » : surligné, dans le titre comme dans l'encadré.
+  assert.equal(await p.locator('.fiche-tete h1 mark.a-verifier').count(), 1);
+  assert.equal(await p.locator('.fiche-tolerance mark.a-verifier').count(), 1);
+  // Aucun lien dans le titre ni dans les liens de « Voir aussi » (pas de lien dans un lien).
+  assert.equal(await p.locator('.fiche-tete h1 a, .fiche-voir a a').count(), 0);
+});
+
+test('fiche : une note de travail des données n’est pas affichée', async (t) => {
+  const p = await page(t);
+  for (const adresse of ['/piece/ffp5cs-12v/LED5/', '/piece/ffp5cs-230v/LED5/', '/piece/n3pp/J2/', '/piece/ffp5cs-230v/J2/']) {
+    await p.goto(`${base}${adresse}`);
+    await p.locator('details.fiche-plus-loin summary').click();
+    const texte = await p.locator('main').innerText();
+    assert.doesNotMatch(texte, /prompt|à trancher|à confirmer par les guides/i, adresse);
+    assert.match(await p.locator('.fiche-donnees').innerText(), /^Empreinte \S+$/, `${adresse} : l'empreinte reste`);
+  }
+});
+
+test('fiche d’un condensateur précis : légende sans « résistance » ; résistance précise : légende d’origine', async (t) => {
+  const p = await page(t);
+  await p.goto(`${base}/piece/msp1/C2/`);
+  const condensateur = await p.locator('.fiche-tol-legende').innerText();
+  assert.doesNotMatch(condensateur, /résistance/);
+  assert.doesNotMatch(condensateur, /\d/, 'phrase sans chiffre');
+  assert.match(condensateur, /Respecte cette valeur/);
+  await p.goto(`${base}/piece/msp1/R38/`);
+  assert.match(await p.locator('.fiche-tol-legende').innerText(), /le rapport avec une autre résistance/);
+  await p.goto(`${base}/piece/msp1/R24/`);
+  assert.match(await p.locator('.fiche-tol-legende').innerText(), /Une valeur voisine/);
+});
+
+test('alternatives : la source n’est citée que pour une étiquette « estimé »', async (t) => {
+  const p = await page(t);
+  await p.goto(`${base}/piece/msp1/J1/`);
+  const bornier = await p.locator('details.fiche-alt p').first().textContent();
+  assert.match(bornier, /KF301/);
+  assert.doesNotMatch(bornier, /COMMANDE|prix\.py/);
+  await p.goto(`${base}/piece/msp1/D5/`);
+  assert.match(await p.locator('details.fiche-alt p').first().textContent(), /d'après COMMANDE\.md et achats\/prix\.py de la carte/);
+});
+
+// Contraste de deux couleurs « rgb(r, g, b) » (WCAG 2).
+const contraste = (a, b) => {
+  const lum = (c) => {
+    const [r, g, bl] = c.match(/\d+/g).slice(0, 3).map((v) => { const x = v / 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  };
+  const [haut, bas] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (haut + 0.05) / (bas + 0.05);
+};
+
+for (const profil of PROFILS) {
+  test(`${profil} : liste des pièces sur téléphone (valeurs lisibles, rien ne déborde, étiquettes lisibles)`, async (t) => {
+    const p = await page(t);
+    for (const largeur of [390, 320]) {
+      await p.setViewportSize({ width: largeur, height: 844 });
+      await p.goto(`${base}/piece/${profil}/`);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${largeur} px : pas de défilement horizontal`);
+      // La tolérance ne se tasse plus dans une colonne d'un mot par ligne.
+      const blocs = await p.locator('.fiches-tol').evaluateAll((e) => e.map((x) => { const r = x.getBoundingClientRect(); return { l: r.width, h: r.height }; }));
+      assert.ok(blocs.length > 20);
+      for (const b of blocs) assert.ok(b.l >= 150 && b.h <= 70, `${largeur} px : bloc de tolérance ${Math.round(b.l)}×${Math.round(b.h)}`);
+    }
+    const valeurs = await p.locator('.fiches-valeur').allInnerTexts();
+    for (const v of valeurs) assert.doesNotMatch(v, /^\d+(\.\d+)?(k|[nu](\/\d+V)?)?$/, `valeur « ${v} » lisible`);
+    assert.ok(valeurs.includes('100 nF') && valeurs.some((v) => / kΩ$/.test(v)));
+    assert.doesNotMatch(await p.locator('main').innerText(), /\[(estimé|calculé|simulé|mesuré|à vérifier)\]/);
+    assert.ok(await p.locator('.fiches-liste .preuve').count() > 20, 'étiquettes en pastille');
+    assert.equal(await p.locator('.fiches-liste a a').count(), 0, 'pas de lien dans un lien');
+    // Étiquette « polarisée » : contraste AA (4,5) sur les quatre profils.
+    const c = await p.locator('.etiquette.fiche-polarisee').first().evaluate((e) => { const s = getComputedStyle(e); return [s.color, s.backgroundColor]; });
+    assert.ok(contraste(c[0], c[1]) >= 4.5, `contraste de « polarisée » : ${contraste(c[0], c[1]).toFixed(2)}`);
+    // Fil d'Ariane : des cibles d'au moins 44 px de haut, sur la liste comme sur une fiche.
+    for (const adresse of [`/piece/${profil}/`, `/piece/${profil}/R57/`]) {
+      await p.goto(`${base}${adresse}`);
+      for (const h of await p.locator('.fiche-fil a').evaluateAll((e) => e.map((x) => x.getBoundingClientRect().height))) assert.ok(h >= 44, `${adresse} : lien du fil de ${h} px`);
+    }
+  });
+}

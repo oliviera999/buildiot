@@ -17,7 +17,8 @@
 //  - chaque étape de Souder liste ses emplacements laissés vides (`vides`) ;
 //  - le texte des cases des contrôles de Souder n'a pas de lien (un appui sur le texte coche la case) ;
 //  - aucune page /piece/** ne montre une note de travail (« prompt », « à trancher avec ») ni une valeur
-//    cassée (undefined, NaN, [object) ; la valeur d'une résistance ou d'un condensateur y est écrite en clair.
+//    cassée (undefined, NaN, [object) ; la valeur d'une résistance ou d'un condensateur y est écrite en clair,
+//    et les étiquettes de preuve y sont rendues comme dans les guides (jamais entre crochets).
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { GUIDES, PROFILS } from '../../lib/modele.mjs';
 import { join } from 'node:path';
@@ -39,6 +40,8 @@ function donneesPage(fichier, id) {
 }
 /** Ce qu'une page ne doit jamais montrer : note de travail du générateur, valeur cassée. */
 const INTERDITS = [/\bprompt\b/i, /à trancher avec/i, /à confirmer par les guides/i, /\bundefined\b/, /\bNaN\b/, /\[object\b/];
+/** Étiquette de preuve restée entre crochets : elle doit être rendue en pastille (ou surlignée pour « à vérifier »). */
+const CROCHETS = /\[(?:mesuré|simulé|estimé|calculé|(?:ATTENTION )?(?:à vérifier|À VÉRIFIER|À CONFIRMER))[^\]]*\]/;
 /** Valeur en notation des données (« 4.7k », « 100n », « 1000u/16V ») : l'élève doit lire « 4,7 kΩ », « 100 nF ». */
 const NOTATION_BRUTE = /^\d+(?:\.\d+)?(?:[kM]|[pnuµ](?:\/\d+(?:\.\d+)?V)?)?$/;
 
@@ -167,6 +170,8 @@ export default function controleFiches({ modele, RACINE, SITE, err, avert, info 
       const m = sansScript(html).match(re);
       if (m) err(`${url} : « ${m[0]} » dans la page (note de travail ou valeur cassée)`);
     }
+    const brut = sansScript(html).match(CROCHETS);
+    if (brut) err(`${url} : étiquette « ${brut[0]} » affichée entre crochets (attendu : pastille, comme dans les guides)`);
   };
   for (const p of modele.profils) {
     const alims = piecesAlim(p);
