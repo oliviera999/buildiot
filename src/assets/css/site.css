@@ -316,5 +316,7 @@ details.alt > p { margin: 4px 0 6px; }
    La mise en page du papier elle-même est dans imprimer.css.
    ===================================================================== */
 @media print {
-  .evitement { display: none !important; }
+  /* Lien d'évitement, boutons d'action (.btn) et liens en pastille : inutiles sur le papier.
+     Un bouton dont le texte est un contenu (repère d'une pièce…) n'a pas la classe .btn : il reste. */
+  .evitement, .btn, .actions-tuile { display: none !important; }
 }

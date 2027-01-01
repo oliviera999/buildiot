@@ -501,3 +501,23 @@ test('impression : les blocs repliés s\'ouvrent pour le papier, puis se referme
   await p.evaluate(() => { window.dispatchEvent(new Event('beforeprint')); window.dispatchEvent(new Event('beforeprint')); window.dispatchEvent(new Event('afterprint')); });
   assert.deepEqual(await etat(), [true, false]);
 });
+
+test('impression : ni lien d\'évitement, ni bouton d\'action, ni lien en pastille sur le papier (tous les modes)', async (t) => {
+  const p = await page(t);
+  const visibles = (sel) => p.locator(sel).evaluateAll((l) => l.filter((e) => e.getClientRects().length).length);
+  for (const [url, sel, min] of [['/piece/msp1/R24/', '.btn', 1], ['/composants/', '.btn', 1], ['/imprimer/', '.actions-tuile, .lien-pastille', 2], ['/explorer/msp1/', '.evitement', 1]]) {
+    await p.emulateMedia({ media: 'screen' });
+    await p.goto(`${base}${url}`);
+    await p.locator(sel).first().waitFor({ state: 'attached' });
+    assert.ok(await visibles(sel) >= min, `${url} : « ${sel} » présent à l'écran`);
+    await p.emulateMedia({ media: 'print' });
+    assert.equal(await visibles('.evitement, .btn, .actions-tuile, .lien-pastille'), 0, `${url} : rien de tout cela à l'impression`);
+    assert.equal(await visibles('.entete, .pied'), 0, `${url} : ni en-tête ni pied`);
+  }
+  // mode Souder en cours : les boutons de pose disparaissent, le texte de l'étape reste
+  await p.emulateMedia({ media: 'screen' });
+  await demarrer(p);
+  await p.emulateMedia({ media: 'print' });
+  assert.equal(await visibles('.btn'), 0, 'Souder : aucun bouton d\'action à l\'impression');
+  assert.ok(await visibles('.lots .lot') >= 1, 'Souder : les pièces de l\'étape restent imprimées');
+});
