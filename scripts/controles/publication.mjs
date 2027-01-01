@@ -2,7 +2,8 @@
 //  1. deploy/.htaccess : cache des fichiers de texte, page 404, formulaires ;
 //  2. les PDF : nombre de pages, poids annoncé dans les pages, aucun lien vers l'hôte fictif de scripts/pdf.py,
 //     sommaire de la première page sans double numérotation ;
-//  3. aucune feuille de style de src/assets/css/ ne charge de ressource hors du site.
+//  3. aucune feuille de style de src/assets/css/ ne charge de ressource hors du site ;
+//  4. images d'étape : toute image citée par une page est publiée (liste IMAGES_CONVERTIES d'eleventy.config.js).
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { inflateSync } from 'node:zlib';
@@ -104,4 +105,29 @@ export default function ({ modele, RACINE, SITE, err, info }) {
     for (const a of adressesExternesCss(readFileSync(join(dossierCss, f), 'utf8'))) err(`publication : ${f} charge une ressource hors du site : ${a}`);
   }
   info(`publication : .htaccess en ordre (cache revalidé, page 404) ; ${feuilles.length} feuilles de style sans adresse externe`);
+
+  // ---- 4. Images d'étape : citées = publiées ----
+  // eleventy.config.js ne convertit que les images de sa liste IMAGES_CONVERTIES. Une page qui en cite une autre
+  // (src, href, srcset) afficherait un trou ; le mode Souder fabrique ses adresses dans le navigateur à partir de
+  // l'image de chaque étape, que le contrôle des liens de verifier ne voit donc pas.
+  if (existsSync(join(SITE, 'img'))) {
+    const citees = new Set();
+    // Adresse d'une image d'étape dans une page : « /img/<profil>/<nom>-<largeur>.webp ».
+    const IMAGE_CITEE = new RegExp(`/img/(?:${modele.profils.map((p) => p.id).join('|')})/[a-z0-9-]+-\\d+\\.webp`, 'g');
+    for (const f of readdirSync(SITE, { recursive: true })) {
+      if (!f.endsWith('.html')) continue;
+      for (const m of readFileSync(join(SITE, f), 'utf8').matchAll(IMAGE_CITEE)) citees.add(m[0].slice(1));
+    }
+    for (const p of modele.profils) {
+      for (const e of p.etapes) if (e.image) for (const l of [800, 1600]) citees.add(`img/${p.id}/${e.image.replace(/\.png$/, '')}-${l}.webp`);
+    }
+    const manquantes = [...citees].filter((c) => !existsSync(join(SITE, c))).sort();
+    for (const c of manquantes) err(`publication : image /${c} citée par une page mais pas publiée (ajouter son nom à IMAGES_CONVERTIES dans eleventy.config.js)`);
+    const enTrop = modele.profils.flatMap((p) => {
+      const dossier = join(SITE, 'img', p.id);
+      return existsSync(dossier) ? readdirSync(dossier).filter((f) => f.endsWith('.webp')).map((f) => `img/${p.id}/${f}`).filter((c) => !citees.has(c)) : [];
+    });
+    const noms = [...new Set(enTrop.map((c) => c.split('/').pop().replace(/-\d+\.webp$/, '')))].sort();
+    info(`publication : ${citees.size - manquantes.length} images d'étape publiées et citées${noms.length ? ` ; converties mais citées par aucune page : ${noms.join(', ')}` : ''}`);
+  }
 }

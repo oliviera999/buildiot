@@ -81,6 +81,17 @@ test('révision de la carte : lue dans les données, écrite de la même façon 
   assert.match(css, /string\(revision-carte\)/);
 });
 
+test('images d\'étape : toutes celles que les pages citent sont publiées (src, href et srcset)', () => {
+  for (const g of GUIDES.filter((x) => x !== 'commun')) {
+    const html = readFileSync(join(SITE, 'guide', g, 'index.html'), 'utf8');
+    const citees = new Set([...html.matchAll(new RegExp(`/img/${g}/[a-z0-9-]+-\\d+\\.webp`, 'g'))].map((m) => m[0]));
+    assert.ok(citees.size >= 20, `/guide/${g}/ cite ${citees.size} images d'étape`);
+    // La page Cavaliers cite aussi la carte terminée vue de dessus et l'image de l'étape 8.
+    for (const nom of ['carte-terminee-dessus', 'etape-8-devkit-cavaliers-entretoises']) for (const l of [800, 1600]) citees.add(`/img/${g}/${nom}-${l}.webp`);
+    for (const c of citees) assert.ok(statSync(join(SITE, c), { throwIfNoEntry: false })?.isFile(), `${c} publiée`);
+  }
+});
+
 // ---------- dans le navigateur ----------
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.pdf': 'application/pdf', '.json': 'application/json', '.svg': 'image/svg+xml', '.txt': 'text/plain' };

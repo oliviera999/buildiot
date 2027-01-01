@@ -5,6 +5,25 @@ import { PROFILS } from './lib/modele.mjs';
 import { rendreLigne } from './lib/rendu.mjs';
 import { lierTermes } from './lib/glossaire.mjs';
 
+// Images de source/n3u/<profil>/ converties en WebP (800 et 1600 px) et publiées : seulement celles qu'une page
+// affiche. Chaque ligne est un nom de fichier sans « .png », ou un motif. Pour afficher une autre image dans une
+// page, ajoute une ligne ici (sinon « npm run verifier » signale une image manquante). Les autres images restent
+// dans source/n3u/ (rien n'y est retiré), elles ne sont simplement pas publiées.
+const IMAGES_CONVERTIES = [
+  // Image de chaque étape, ouverture comprise (« etape-0-ouverture », « etape-1-resistances-diodes »…) :
+  // guides, Souder, fiches, Cavaliers. Le motif laisse de côté « etape-<n>-a-reprendre » et « etape-<n>-polarite ».
+  /^etape-\d+-(?!a-reprendre$|polarite$)/,
+  // Guides : contrôles avant mise sous tension.
+  'controles',
+  // Guides : page « À reprendre ».
+  'etape-1-a-reprendre',
+  // Page Cavaliers.
+  'carte-terminee-dessus',
+  // Pas encore affichées, donc pas converties : « etape-2-a-reprendre » à « etape-8-a-reprendre »,
+  // « etape-<n>-polarite », « carte-terminee ».
+];
+const estConvertie = (nom) => IMAGES_CONVERTIES.some((m) => (typeof m === 'string' ? m === nom : m.test(nom)));
+
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ 'src/assets/img': 'img' });
   eleventyConfig.addPassthroughCopy({ 'src/assets/css': 'css' });
@@ -28,11 +47,12 @@ export default function (eleventyConfig) {
     }
   }
 
-  // Images d'étape : PNG 3168 px de n3_firmwires → WebP 800 et 1600 px (mis en cache).
+  // Images d'étape : PNG 3168 px de n3_firmwires → WebP 800 et 1600 px (liste IMAGES_CONVERTIES en tête de fichier).
+  // Une image déjà convertie dans _site n'est pas refaite.
   eleventyConfig.on('eleventy.before', async ({ directories }) => {
     for (const p of PROFILS) {
       const dir = path.join('source/n3u', p);
-      for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.png'))) {
+      for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.png') && estConvertie(path.basename(x, '.png')))) {
         await Image(path.join(dir, f), {
           widths: [800, 1600],
           formats: ['webp'],
