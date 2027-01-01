@@ -233,3 +233,81 @@ test('« Précis seulement » et « Tolérant seulement » : on ne voit et on ne
   assert.ok(precises > 0 && precises < touteLaLigne, `${precises} précises sur ${touteLaLigne}`);
   assert.equal(Number(await ligne(p, '100 kΩ').locator('.fournir').textContent()), precises);
 });
+
+/** Télécharge le CSV : rend le texte brut et ses lignes découpées en cellules (« ; », guillemets doublés). */
+async function csv(p) {
+  const [envoi] = await Promise.all([p.waitForEvent('download'), p.locator('[data-action="csv"]').click()]);
+  assert.equal(envoi.suggestedFilename(), 'composants-n3-universal.csv');
+  const brut = readFileSync(await envoi.path(), 'utf8');
+  const lignes = brut.replace(/^\ufeff/, '').split('\r\n').filter(Boolean).map((ligne) => {
+    const cellules = [];
+    let m;
+    const motif = /"((?:[^"]|"")*)"|([^;"]*)(?=;|$)/y;
+    let i = 0;
+    while (i <= ligne.length) {
+      motif.lastIndex = i;
+      m = motif.exec(ligne);
+      assert.ok(m, `cellule lisible dans : ${ligne}`);
+      cellules.push(m[1] !== undefined ? m[1].replace(/""/g, '"') : m[2]);
+      i = motif.lastIndex + 1;
+    }
+    return cellules;
+  });
+  return { brut, lignes };
+}
+
+test('CSV : BOM, point-virgule, colonnes, repères, aucune cellule lue comme une formule', async (t) => {
+  const p = await ouvrir(t, ORDINATEUR, { acceptDownloads: true });
+  await carte(p, 'msp1').fill('2');
+  await ligne(p, '10 kΩ').locator('input[type="number"]').fill('7');
+  await ligne(p, '10 kΩ').locator('input[type="number"]').press('Tab');
+  const { brut, lignes } = await csv(p);
+  assert.equal(brut.charCodeAt(0), 0xfeff, 'BOM UTF-8 en tête');
+  assert.ok(brut.includes('\r\n') && !/[^\r]\n/.test(brut), 'fins de ligne CRLF');
+  const [enTete, ...reste] = lignes;
+  const note = reste.pop();
+  assert.deepEqual(enTete, ['Famille', 'Composant', 'Empreinte', 'Repères', 'Précis ou tolérant', 'Alternatives', 'msp1 (2 cartes)', 'n3pp (1 carte)', 'ffp5cs 230 V (1 carte)', 'ffp5cs 12 V (1 carte)', 'Quantité', "J'en ai déjà", 'À se fournir']);
+  assert.equal(reste.length, await p.locator(LIGNES).count(), 'une ligne par ligne du tableau');
+  const col = Object.fromEntries(enTete.map((nom, i) => [nom, i]));
+  for (const l of reste) {
+    assert.equal(l.length, enTete.length, `autant de cellules que de colonnes : ${l.join(' ; ')}`);
+    for (const c of l) assert.doesNotMatch(c, /^[=+\-@\t\r]/, `cellule qu'un tableur lirait comme une formule : ${c}`);
+    assert.notEqual(l[col['Repères']], '', `repères de ${l[col.Composant]}`);
+    assert.notEqual(l[col.Famille], '');
+    // Les nombres par carte font la quantité ; le reste à fournir suit le stock.
+    const parCarte = ['msp1 (2 cartes)', 'n3pp (1 carte)', 'ffp5cs 230 V (1 carte)', 'ffp5cs 12 V (1 carte)'].reduce((s, nom) => s + Number(l[col[nom]]), 0);
+    assert.equal(parCarte, Number(l[col['Quantité']]));
+    assert.equal(Number(l[col['À se fournir']]), Math.max(0, Number(l[col['Quantité']]) - Number(l[col["J'en ai déjà"]])));
+  }
+  // Les nombres sont écrits sans guillemets (le tableur les additionne).
+  assert.match(brut, /;\d+;\d+;\d+\r\n/);
+  // « +5V » est gardé, protégé par une apostrophe.
+  assert.ok(reste.some((l) => l[col.Composant] === "'+5V"), 'le point de test +5V est protégé');
+  assert.ok(brut.includes(`"'+5V"`));
+  const dixK = reste.find((l) => l[col.Composant] === '10 kΩ');
+  assert.equal(dixK[col.Famille], 'Résistances');
+  assert.equal(dixK[col["J'en ai déjà"]], '7');
+  assert.match(dixK[col['Repères']], /R5 à R8/);
+  assert.match(dixK[col['Précis ou tolérant']], /R23, R47, \d+ pièces : tolérant : 4,7–10 kΩ \[estimé\]/);
+  // Les trous de fixation et les points de test gardent leurs repères.
+  assert.match(reste.find((l) => l[col.Composant] === 'M3')[col['Repères']], /^H1 à H4/);
+  // Dernière ligne : les cartes et les filtres.
+  assert.equal(note.length, 1);
+  assert.equal(note[0], 'Liste faite pour : msp1 × 2, n3pp × 1, ffp5cs 230 V × 1, ffp5cs 12 V × 1. Aucun filtre : tous les composants.');
+});
+
+test('CSV filtré : seules les lignes affichées, et la dernière ligne nomme les filtres', async (t) => {
+  const p = await ouvrir(t, ORDINATEUR, { acceptDownloads: true });
+  await carte(p, 'n3pp').fill('0');
+  await filtre(p, 'famille').selectOption('resistances');
+  await filtre(p, 'classe').selectOption('precis');
+  await filtre(p, 'texte').fill('100k');
+  await filtre(p, 'manque').check();
+  const { lignes } = await csv(p);
+  const [enTete, ...reste] = lignes;
+  const note = reste.pop();
+  assert.ok(!enTete.some((c) => c.startsWith('n3pp')), 'pas de colonne pour une carte non choisie');
+  assert.deepEqual(reste.map((l) => l[1]), ['100 kΩ']);
+  assert.doesNotMatch(reste[0][4], /tolérant/, 'seuls les groupes précis sont écrits');
+  assert.equal(note[0], 'Liste faite pour : msp1 × 1, ffp5cs 230 V × 1, ffp5cs 12 V × 1. Filtres : famille « Résistances », précis seulement, recherche « 100k », seulement ce qui manque.');
+});

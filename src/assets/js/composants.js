@@ -255,22 +255,48 @@
   });
   for (const nom of ['famille', 'classe', 'texte', 'manque']) filtre(nom).addEventListener('input', afficher);
 
+  /** Filtres en cours, en clair (dernière ligne du CSV). */
+  function filtresActifs() {
+    const liste = [];
+    const fam = d.familles.find((f) => f.id === filtre('famille').value);
+    if (fam) liste.push(`famille « ${fam.titre} »`);
+    if (filtre('classe').value) liste.push(filtre('classe').value === 'precis' ? 'précis seulement' : 'tolérant seulement');
+    if (filtre('texte').value.trim()) liste.push(`recherche « ${filtre('texte').value.trim()} »`);
+    if (filtre('manque').checked) liste.push('seulement ce qui manque');
+    return liste;
+  }
+
+  // Export CSV pour tableur français : BOM UTF-8, « ; », une ligne par ligne affichée. Les nombres
+  // sont écrits tels quels ; un texte qui commence par = + - @ reçoit une apostrophe, sinon le
+  // tableur le prendrait pour une formule (« +5V »). La dernière ligne dit pour quelles cartes et
+  // avec quels filtres la liste a été faite.
   document.querySelector('[data-action="csv"]').addEventListener('click', () => {
-    const cel = (t) => `"${String(t).replace(/"/g, '""')}"`;
-    const lignes = [['Composant', 'Empreinte', 'Précis ou tolérant', 'Alternatives', 'Quantité', "J'en ai déjà", 'À se fournir'].map(cel).join(';')];
-    for (const l of calculer().filter(visible)) {
+    const cel = (t) => (typeof t === 'number' ? String(t) : `"${String(t).replace(/^(?=[=+\-@\t\r])/, "'").replace(/"/g, '""')}"`);
+    const choisies = d.profils.filter((p) => nbDe(p.id) > 0);
+    const titreFamille = Object.fromEntries(d.familles.map((f) => [f.id, f.titre]));
+    const lignes = [
+      ['Famille', 'Composant', 'Empreinte', 'Repères', 'Précis ou tolérant', 'Alternatives', ...choisies.map((p) => `${p.nom} (${nbDe(p.id)} carte${nbDe(p.id) > 1 ? 's' : ''})`), 'Quantité', "J'en ai déjà", 'À se fournir'],
+    ];
+    for (const { l } of vues.filter((v) => !v.tr.hidden)) {
       lignes.push([
+        titreFamille[l.f] || l.f,
         l.l,
         l.e,
-        l.groupes.map((g) => (g.t ? `${reperes(g)} : ${g.t}` : '')).filter(Boolean).join(' / '),
+        compresser(l.groupes.flatMap((g) => g.refs)),
+        l.groupes.map((g) => (g.t ? `${[reperes(g), nombreDe(l, g)].filter(Boolean).join(', ')} : ${g.t}` : '')).filter(Boolean).join(' / '),
         l.groupes.map((g) => (g.al ? `${reperes(g)} : ${g.al}` : '')).filter(Boolean).join(' / '),
+        ...choisies.map((p) => l.parCarte[p.id] || 0),
         l.total,
         Number(stock[l.cle]) || 0,
         aFournir(l),
-      ].map(cel).join(';'));
+      ]);
     }
+    const filtres = filtresActifs();
+    lignes.push([
+      `Liste faite pour : ${choisies.map((p) => `${p.nom} × ${nbDe(p.id)}`).join(', ') || 'aucune carte'}. ${filtres.length ? `Filtres : ${filtres.join(', ')}.` : 'Aucun filtre : tous les composants.'}`,
+    ]);
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob(['﻿' + lignes.join('\n')], { type: 'text/csv;charset=utf-8' }));
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + lignes.map((ligne) => ligne.map(cel).join(';')).join('\r\n') + '\r\n'], { type: 'text/csv;charset=utf-8' }));
     a.download = 'composants-n3-universal.csv';
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
