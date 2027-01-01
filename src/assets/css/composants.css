@@ -1,23 +1,50 @@
 /* Page « Composants » : cartes à construire, filtres, tableau de synthèse. */
 .comp-cartes { display: flex; flex-wrap: wrap; gap: 10px; }
 .comp-carte { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 10px; background: var(--guide-pale); min-height: 44px; }
-.comp-carte input { width: 4.5em; min-height: 36px; font: inherit; }
+.comp-carte input { width: 4.5em; min-height: 44px; font: inherit; }
 .comp-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .comp-outils { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: end; }
 .comp-outils label { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
-.comp-outils select, .comp-outils input[type='search'] { min-height: 40px; font: inherit; }
-.comp-case { flex-direction: row !important; align-items: center; gap: 6px !important; min-height: 40px; }
+.comp-outils select, .comp-outils input[type='search'] { min-height: 44px; font: inherit; }
+.comp-case { flex-direction: row !important; align-items: center; gap: 6px !important; min-height: 44px; }
 .comp-resume { font-weight: 700; }
+.comp-impression { display: none; }
 .comp-table { width: 100%; border-collapse: collapse; }
 .comp-table th, .comp-table td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--trait); }
 .comp-table td.num { text-align: right; white-space: nowrap; }
-.comp-table small { display: block; color: var(--encre-2); }
+.comp-table small { display: block; color: var(--encre-2); overflow-wrap: anywhere; }
 .comp-table .comp-valeur { font-weight: 800; font-size: 17px; }
 .comp-table .comp-tol { margin: 0 0 6px; }
-.comp-table .comp-tol b { font-weight: 700; }
 .comp-table .comp-refs { color: var(--encre-2); font-size: 13px; }
+.comp-table .comp-refs a { color: inherit; }
 .comp-table .comp-alt { margin: 0 0 6px; font-size: 13px; color: var(--encre-2); }
-.comp-table input[type='number'] { width: 4.5em; min-height: 36px; font: inherit; }
+.comp-table input[type='number'] { width: 4.5em; min-height: 44px; font: inherit; }
+.comp-table tr[hidden] { display: none; }
 .comp-table tr.manque td.fournir { font-weight: 800; color: #9b1c1c; }
 .comp-legende { font-size: 14px; color: var(--encre-2); }
 .comp-profils { font-size: 13px; color: var(--encre-2); }
+
+/* Téléphone : chaque ligne du tableau devient une carte. Le nom de la colonne (data-col) s'affiche
+   au-dessus de chaque nombre : « J'en ai déjà » et « À se fournir » se voient sans défiler.
+   « screen » : une page imprimée (étroite elle aussi) garde le tableau. */
+@media screen and (max-width: 700px) {
+  .tableau.comp-enveloppe { overflow: visible; box-shadow: none; }
+  .tableau.comp-enveloppe .comp-table, .comp-table tbody { display: block; min-width: 0; border: 0; background: none; }
+  .comp-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .comp-table tr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 10px; margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--trait); border-radius: 12px; background: var(--carte); }
+  .comp-enveloppe .comp-table td { display: block; grid-column: 1 / -1; padding: 3px 0; border: 0; background: none; }
+  .comp-enveloppe .comp-table td.comp-vide { display: none; }
+  .comp-enveloppe .comp-table td.num { grid-column: auto; align-self: end; text-align: left; white-space: normal; font-size: 17px; font-weight: 700; }
+  .comp-table td.num::before { content: attr(data-col); display: block; font-size: 13px; font-weight: 400; color: var(--encre-2); }
+  .comp-table input[type='number'] { width: 100%; max-width: 6em; }
+  /* « Alternatives » : assez haut pour le doigt. */
+  .comp-table details.alt > summary { padding: 12px 0; }
+  .comp-table details.alt { margin: 0; }
+}
+
+/* Sur papier : ni boutons ni filtres (le nombre de cartes reste, les filtres en cours sont écrits sous le résumé). */
+@media print {
+  .comp-actions, .comp-filtrer, .comp-export { display: none !important; }
+  .comp-impression:not(:empty) { display: block; }
+  .comp-table tr { break-inside: avoid; }
+}
