@@ -53,7 +53,13 @@ async function demarrer(p, profil = 'msp1') {
   await p.getByRole('button', { name: "C'est parti" }).click();
   await p.locator('.lots .lot button.btn.grand').first().waitFor({ state: 'visible', timeout: 5000 });
 }
-const poserLot = (p, sel = '.lots .lot:not(.alim) button.btn.grand') => p.locator(sel).first().click();
+// Après une pose, Souder ignore les appuis pendant 400 ms (garde contre le double appui) : on attend
+// la fin de cette garde avant de cliquer, sinon Playwright réessaie avec des pauses de plus en plus longues.
+const sansGarde = (p) => p.waitForFunction(() => !document.querySelector('.lots.garde'));
+const poserLot = async (p, sel = '.lots .lot:not(.alim) button.btn.grand') => {
+  await sansGarde(p);
+  await p.locator(sel).first().click();
+};
 // Pose des lots (hors alimentation) l'un après l'autre jusqu'à ce que la bulle d'Olu apparaisse.
 // La bulle est volontairement retenue quand elle recouvrirait un avertissement : selon la mise en page
 // (lien « Fiche » présent ou non, taille de l'écran), elle peut venir au 1er ou au 5e lot.
@@ -122,6 +128,7 @@ test('la petite bulle ne recouvre jamais « Touche à l\'alimentation », « Sen
   for (let i = 0; i < 60; i++) {
     const b = p.locator('.lots .lot button.btn.grand').first();
     if (!(await b.isVisible())) break;
+    await sansGarde(p);
     await b.click();
     await p.waitForTimeout(120);
     bulles += await p.locator('.olu-bulle').count();
@@ -192,6 +199,7 @@ test('étape finie : Olu montre du doigt « Étape finie. Prochaine : N. », pui
     if (await p.locator('.olu-fin').count()) break;
     const b = p.locator('.lots .lot button.btn.grand').first();
     if (!(await b.isVisible())) break;
+    await sansGarde(p);
     await b.click();
   }
   const fin = p.locator('.olu-fin');

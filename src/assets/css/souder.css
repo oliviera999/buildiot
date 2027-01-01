@@ -13,7 +13,7 @@ html { scroll-padding-top: 150px; scroll-padding-bottom: 96px; }
 .cartes-commencees ul { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .cartes-commencees .btn span { font-weight: 400; }
 .erreur-carte { margin: 0; padding: 8px 12px; border-radius: 8px; background: var(--jaune-fond); border-left: 6px solid var(--jaune); }
-.form-carte input { font: inherit; font-size: 24px; padding: 10px 14px; min-height: 56px; border: 2px solid var(--trait); border-radius: 12px; }
+.form-carte input { font: inherit; font-size: 24px; padding: 10px 14px; min-height: 56px; border: 2px solid var(--trait-fort); border-radius: 12px; }
 
 /* ---------- barre toujours visible ---------- */
 .barre { position: sticky; top: 0; z-index: 10; background: var(--carte); margin: 0 -16px 12px; padding: 8px 16px 6px; box-shadow: 0 6px 14px -12px rgba(0, 0, 0, 0.5); border-bottom: 1px solid var(--trait); }
@@ -32,7 +32,7 @@ html { scroll-padding-top: 150px; scroll-padding-bottom: 96px; }
 .barre-carte b { color: var(--encre); }
 .jauge i { display: block; height: 100%; background: var(--guide); transition: width 0.3s; }
 .etapes-puces { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
-.puce { flex: none; min-width: 44px; min-height: 44px; border-radius: 10px; border: 2px solid var(--trait); background: var(--papier); font-family: Raleway, Cabin, sans-serif; font-weight: 800; color: var(--encre); padding: 0 6px; }
+.puce { flex: none; min-width: 44px; min-height: 44px; border-radius: 10px; border: 2px solid var(--trait-fort); background: var(--papier); font-family: Raleway, Cabin, sans-serif; font-weight: 800; color: var(--encre); padding: 0 6px; }
 .puce.texte { padding: 0 12px; font-family: Cabin, sans-serif; font-weight: 600; }
 .puce.finie { background: var(--guide-pale); border-color: var(--guide); color: var(--guide-fonce); }
 .puce.finie:not(.texte)::after { content: ' ✓'; color: var(--vert); }
@@ -54,13 +54,13 @@ html { scroll-padding-top: 150px; scroll-padding-bottom: 96px; }
 /* juste après une pose (400 ms) : le lot qui remonte sous le doigt ne reçoit pas le second appui */
 .lots.garde { pointer-events: none; }
 .lot { background: var(--carte); border-radius: var(--rayon); box-shadow: var(--ombre); padding: 14px; border-left: 8px solid var(--guide); }
-.lot.polarise { border-left-color: #e67e22; }
-.lot.alim { border-left-color: var(--rouge); }
+.lot.polarise { border-left-color: var(--pol-trait); }
+.lot.alim { border-left-color: var(--alim); }
 .lot-tete { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
 .lot-refs { font-family: Raleway; font-weight: 800; font-size: clamp(26px, 6vw, 34px); line-height: 1.1; }
 .lot-valeur { font-size: 19px; font-weight: 700; color: var(--encre-2); }
 .lot-role { margin: 8px 0; }
-.lot-sens { background: #fff1e0; border: 2px solid #e67e22; border-radius: 8px; padding: 8px 10px; margin: 8px 0; font-size: 17px; }
+.lot-sens { background: var(--pol-fond); border: 2px solid var(--pol-trait); border-radius: 8px; padding: 8px 10px; margin: 8px 0; font-size: 17px; }
 .lot .btn.grand { margin-top: 10px; min-height: 64px; font-size: 20px; }
 .lot-detail { margin: 6px 0 0; padding-left: 18px; font-size: 15px; }
 .lot-detail li { margin: 6px 0; }
@@ -78,7 +78,7 @@ html { scroll-padding-top: 150px; scroll-padding-bottom: 96px; }
 .depart-etape h4 { margin: 14px 0 6px; font-size: 16px; }
 .depart-ligne { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0; }
 .depart-ligne .valeur { color: var(--encre-2); font-size: 14px; margin-left: 4px; }
-.ref-bascule { min-height: 44px; min-width: 52px; border-radius: 10px; border: 2px solid var(--trait); background: var(--carte); font-family: Raleway, Cabin, sans-serif; font-weight: 800; }
+.ref-bascule { min-height: 44px; min-width: 52px; border-radius: 10px; border: 2px solid var(--trait-fort); background: var(--carte); font-family: Raleway, Cabin, sans-serif; font-weight: 800; }
 .ref-bascule.manque { background: #6b6b6b; border-color: #6b6b6b; color: #fff; text-decoration: line-through; }
 
 /* ---------- contrôles ---------- */
@@ -123,9 +123,9 @@ html { scroll-padding-top: 150px; scroll-padding-bottom: 96px; }
 /* ---------- D. Pièces en étiquettes ---------- */
 .pastilles { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 6px 0 0; }
 .pastille { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 2px 12px; border-radius: 999px; font-size: 14px; font-weight: 700; line-height: 1.2; }
-.pastille.sens { background: #fff1e0; border: 2px solid #e67e22; color: #7a3f00; }
+.pastille.sens { background: var(--pol-fond); border: 2px solid var(--pol-trait); color: var(--pol); }
 .pastille.sens::before { content: '↻'; font-weight: 800; font-size: 16px; }
-.pastille.lot-alim { background: #fdecea; border: 2px solid var(--rouge); color: var(--rouge); }
+.pastille.lot-alim { background: var(--alim-fond); border: 2px solid var(--alim); color: var(--alim); }
 .eclair { flex: none; width: 12px; height: 16px; background: currentColor; clip-path: polygon(60% 0, 8% 58%, 44% 58%, 32% 100%, 92% 38%, 56% 38%); }
 
 /* pièce posée : coche verte, fond pâle de la couleur du guide, bordure pleine */

@@ -140,6 +140,8 @@ souder: true
             <template x-if="e.vides && e.vides.length"><span><b>En gris sur l'image et pas dans la liste ?</b> Ces emplacements restent vides sur {{ p.nom }} : <b class="image-vides" x-text="plage(trier(e.vides))"></b>. Les autres pièces grises se posent à une autre étape.</span></template>
             <template x-if="!(e.vides && e.vides.length)"><span>Les pièces en gris sur l'image ne se posent pas à cette étape.</span></template>
           </p>
+          {# Étape des capuchons : le plan à plat des cavaliers (où ils sont, dans quelle position). #}
+          {% for c in cavaliers.profils %}{% if c.id == p.id and c.etapeCapuchons %}<p class="image-gris" x-show="e.n === {{ c.etapeCapuchons }}"><a href="/cavaliers/{{ p.id }}/">Plan des cavaliers de {{ p.nom }}</a> : où ils sont, dans quelle position, à quoi ils servent.</p>{% endif %}{% endfor %}
         </div>
       </template>
 
@@ -247,6 +249,7 @@ souder: true
             </label>
           </template>
           <p class="propre" x-show="c.propre"><b>Pour {{ p.nom }} :</b> <span x-html="c.propre"></span></p>
+          <p x-show="c.id === 'C5'"><a href="/cavaliers/{{ p.id }}/">Voir où sont les cavaliers de {{ p.nom }} et leur position</a></p>
         </article>
       </template>
       <section class="carnet regles">

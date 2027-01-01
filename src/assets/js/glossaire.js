@@ -226,7 +226,7 @@
       var reseau = navigator.connection;
       if ((reseau && reseau.saveData) || !document.querySelector('a.gl[data-gl]')) return;
       charger().catch(function () {});
-    });
+    }, { timeout: 4000 }); // page très occupée : au plus tard après 4 s
   }
 
   // ---------- Page /glossaire/ : recherche ----------
