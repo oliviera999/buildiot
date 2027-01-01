@@ -305,13 +305,13 @@ test('titres d\'étape entiers dans les puces, au téléphone comme sur grand é
 
 // ---------- Étiquettes posées sur la carte 3D ----------
 
-/** Étiquettes visibles dans le cadre et que rien ne recouvre en leur centre. */
-const etiquettesLibres = (p, selecteur) => p.evaluate((sel) => {
+/** Étiquettes posées dans le cadre 3D (centre, taille, référence, opacité). */
+const etiquettesDansCadre = (p, selecteur) => p.evaluate((sel) => {
   const v = document.querySelector('#ex-viewer').getBoundingClientRect();
   return [...document.querySelectorAll(sel)].map((e) => {
     const r = e.getBoundingClientRect();
-    return { e, x: r.left + r.width / 2, y: r.top + r.height / 2, l: r.width, h: r.height, ref: e.slot.replace('hotspot-', ''), opacite: getComputedStyle(e).opacity };
-  }).filter((c) => c.x > v.left + 30 && c.x < v.right - 30 && c.y > v.top + 30 && c.y < v.bottom - 30 && document.elementFromPoint(c.x, c.y) === c.e).map(({ e, ...c }) => c);
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2, l: r.width, h: r.height, ref: e.slot.replace('hotspot-', ''), opacite: getComputedStyle(e).opacity };
+  }).filter((c) => c.x > v.left + 30 && c.x < v.right - 30 && c.y > v.top + 30 && c.y < v.bottom - 30);
 }, selecteur);
 
 test('msp1 : une étiquette posée sur la carte se clique, bien visible, avec une zone de 44 px', async (t) => {
@@ -322,7 +322,7 @@ test('msp1 : une étiquette posée sur la carte se clique, bien visible, avec un
   await p.locator('.ex-filtre[data-filtre="a"]').click();
   await p.waitForTimeout(1500);
   await p.locator('#ex-viewer').scrollIntoViewIfNeeded();
-  const [cible] = await etiquettesLibres(p, '.ex-etiquette.alim');
+  const [cible] = await etiquettesDansCadre(p, '.ex-etiquette.alim');
   assert.ok(cible, 'une étiquette ⚡ est visible dans le cadre');
   assert.equal(cible.opacite, '1', 'étiquette à pleine opacité quand elle fait face');
   await p.mouse.click(cible.x, cible.y);
@@ -334,12 +334,22 @@ test('msp1 : une étiquette posée sur la carte se clique, bien visible, avec un
   await p.waitForTimeout(1500);
   await p.locator('#ex-viewer').scrollIntoViewIfNeeded();
   assert.equal((await p.locator('.ex-etiquette.choisie').innerText()).replace(/\s+/g, ' '), 'R24 · 4,7 kΩ · étape 1');
-  const [c] = await etiquettesLibres(p, '.ex-etiquette.choisie');
+  let [c] = await etiquettesDansCadre(p, '.ex-etiquette.choisie');
   assert.ok(c, 'étiquette de R24 dans le cadre');
-  const touche = await p.evaluate(({ x, y, l }) => [[0, -21], [0, 21], [-Math.max(21, l / 2 + 2), 0], [Math.max(21, l / 2 + 2), 0]].map(([dx, dy]) => document.elementFromPoint(x + dx, y + dy)?.className), c);
-  assert.deepEqual(touche, Array(4).fill('ex-etiquette choisie'), 'la zone de toucher dépasse l\'étiquette : 44 px au moins');
-  await p.mouse.click(c.x, c.y - 20);
-  assert.equal(await p.locator('#ex-panneau .ex-ref-gros').count(), 0, 'un clic sur l\'étiquette choisie lâche la pièce');
+  assert.ok(c.h < 44, 'l\'étiquette est plus petite que sa zone de toucher');
+  // Un glisser qui part de l'étiquette fait tourner la carte, sans lâcher la pièce.
+  const theta = () => p.evaluate(() => document.querySelector('model-viewer').getCameraOrbit().theta);
+  const avant = await theta();
+  await p.mouse.move(c.x, c.y);
+  await p.mouse.down();
+  await p.mouse.move(c.x + 70, c.y, { steps: 6 });
+  await p.mouse.up();
+  await p.waitForTimeout(800);
+  assert.notEqual(await theta(), avant, 'la carte a tourné');
+  assert.equal(await p.locator('#ex-panneau .ex-ref-gros').innerText(), 'R24', 'la pièce est toujours choisie');
+  [c] = await etiquettesDansCadre(p, '.ex-etiquette.choisie');
+  await p.mouse.click(c.x, c.y - 21);
+  assert.equal(await p.locator('#ex-panneau .ex-ref-gros').count(), 0, 'zone de toucher de 44 px : un clic à 21 px du centre lâche la pièce');
 });
 
 test('msp1 au téléphone : toucher une étiquette posée sur la carte choisit sa pièce', async (t) => {
@@ -350,7 +360,7 @@ test('msp1 au téléphone : toucher une étiquette posée sur la carte choisit s
   await p.locator('#ex-vues [data-vue="dessus"]').click();
   await p.waitForTimeout(1500);
   await p.locator('#ex-viewer').scrollIntoViewIfNeeded();
-  const [cible] = await etiquettesLibres(p, '.ex-etiquette.pol');
+  const [cible] = await etiquettesDansCadre(p, '.ex-etiquette.pol');
   assert.ok(cible, 'une étiquette ± est visible dans le cadre');
   await p.touchscreen.tap(cible.x, cible.y);
   assert.equal(await p.locator('#ex-panneau .ex-ref-gros').innerText(), cible.ref);

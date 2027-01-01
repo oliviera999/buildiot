@@ -82,16 +82,14 @@
 
 /* ---------- étiquettes posées sur la carte 3D ---------- */
 /* model-viewer centre déjà l'étiquette sur son point d'ancrage : on la remonte seulement, pour laisser voir la pièce.
-   Pas de « all: unset » : il annulait ce que model-viewer règle sur ses étiquettes (clic et toucher actifs,
-   étiquette estompée quand elle passe derrière la carte) et l'étiquette ne répondait plus ni à la souris ni au doigt. */
-.ex-etiquette { position: relative; box-sizing: border-box; appearance: none; margin: 0; cursor: pointer; display: inline-flex; gap: 4px; align-items: center; justify-content: center; min-width: 36px; min-height: 28px; padding: 2px 8px; border-radius: 999px; font: 700 13px/1 Cabin, system-ui, sans-serif; color: #fff; background: #1f1e1b; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45); transform: translateY(-100%); white-space: nowrap; }
+   pointer-events: none : un glisser qui part d'une étiquette fait tourner la carte comme ailleurs. Le toucher court
+   (souris ou doigt) est reconnu par explorer.js, avec une zone de 44 px au moins ; au clavier, c'est un bouton. */
+.ex-etiquette { pointer-events: none; box-sizing: border-box; appearance: none; margin: 0; display: inline-flex; gap: 4px; align-items: center; justify-content: center; min-width: 36px; min-height: 28px; padding: 2px 8px; border-radius: 999px; font: 700 13px/1 Cabin, system-ui, sans-serif; color: #fff; background: #1f1e1b; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45); transform: translateY(-100%); white-space: nowrap; }
 .ex-etiquette:focus-visible { outline: 3px solid #1f1e1b; outline-offset: 2px; }
 .ex-etiquette.alim { background: var(--alim); }
 .ex-etiquette.pol { background: var(--pol); }
 .ex-etiquette.choisie { background: var(--choisie); font-size: 15px; }
 .ex-etiquette.choisie b { font-weight: 800; }
-/* Zone de toucher de 44 px au moins, même si l'étiquette est plus petite. */
-.ex-etiquette::after { content: ''; position: absolute; inset: -10px -6px; }
 
 @media (max-width: 560px) {
   .ex-ref-gros { font-size: 32px; }

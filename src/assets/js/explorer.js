@@ -156,9 +156,9 @@ function demarrer(racine) {
   const EMISSION = { choisie: ['#00e5ff', 1], alim: ['#ff3d2e', 0.75], pol: ['#ff9100', 0.65], etape: ['#2f80ed', 0.4] };
 
   function creerMoteurSansScene() {
-    $('#ex-vues').hidden = false;
-    const f = creerEtiquettes();
-    return { appliquer: () => { f.maj(); }, viser: (r) => visee(r) };
+    const etiquettes = creerEtiquettes();
+    ecouterToucher(null, etiquettes);
+    return { appliquer: etiquettes.maj, viser: visee };
   }
 
   function creerMoteur(scene) {
@@ -208,24 +208,31 @@ function demarrer(racine) {
       etiquettes.maj();
     }
 
-    // Toucher la carte : quelle pièce est sous le doigt ?
+    ecouterToucher(scene, etiquettes);
+    return { appliquer, viser: visee };
+  }
+
+  // ---------- Toucher la carte ----------
+  /** Un toucher court (pas un glisser) choisit l'étiquette touchée, sinon la pièce sous le doigt. */
+  function ecouterToucher(scene, etiquettes) {
     let appui = null;
     mv.addEventListener('pointerdown', (e) => { appui = { x: e.clientX, y: e.clientY, t: performance.now() }; });
     mv.addEventListener('pointerup', (e) => {
-      if (!appui || e.target.closest?.('.ex-etiquette')) { appui = null; return; }
-      const court = Math.hypot(e.clientX - appui.x, e.clientY - appui.y) < 8 && performance.now() - appui.t < 700;
+      const court = appui && Math.hypot(e.clientX - appui.x, e.clientY - appui.y) < 8 && performance.now() - appui.t < 700;
       appui = null;
       if (!court) return;
+      const etiquette = etiquettes.sous(e.clientX, e.clientY);
+      if (etiquette) return choisir(etiquette);
+      if (!scene) return;
       const impact = scene.hitFromPoint(scene.getNDC(e.clientX, e.clientY));
       let o = impact && impact.object;
       while (o && !(o.name && d.pieces[o.name])) o = o.parent;
       if (o && o.name !== etat.choisie) choisir(o.name);
     });
-
-    return { appliquer, viser: visee };
   }
 
   // ---------- Étiquettes sur la carte : ± ou ⚡ avec le mot, pas seulement une couleur ----------
+  const ZONE = 44; // côté minimal, en pixels, de la zone de toucher d'une étiquette
   function creerEtiquettes() {
     const posees = new Map(); // référence → { b : le bouton, cle : ce qu'il affiche }
     /** Pose l'étiquette d'une pièce, ou change celle qui y est déjà (le bouton reste : le focus clavier aussi). */
@@ -239,7 +246,7 @@ function demarrer(racine) {
         b.slot = `hotspot-${ref}`;
         b.dataset.position = `${x[0]}m ${d.pieces[ref].h + 0.002}m ${x[2]}m`;
         b.dataset.normal = '0m 1m 0m';
-        b.addEventListener('click', () => choisir(ref));
+        b.addEventListener('click', () => choisir(ref)); // clavier (Entrée, Espace) ; souris et doigt : voir ecouterToucher
         mv.appendChild(b);
         posees.set(ref, (e = { b, cle: '' }));
       }
@@ -270,6 +277,18 @@ function demarrer(racine) {
           posees.delete(r);
         }
         for (const [r, v] of voulues) poser(r, v);
+      },
+      /** Référence de l'étiquette touchée en (x, y), ou null. Zone de 44 px au moins ; si plusieurs se recouvrent, la plus proche. */
+      sous(x, y) {
+        let mieux = null;
+        for (const [r, { b }] of posees) {
+          const c = b.getBoundingClientRect();
+          const dx = Math.abs(x - (c.left + c.width / 2));
+          const dy = Math.abs(y - (c.top + c.height / 2));
+          if (dx > Math.max(c.width, ZONE) / 2 || dy > Math.max(c.height, ZONE) / 2) continue;
+          if (!mieux || dx + dy < mieux.d) mieux = { r, d: dx + dy };
+        }
+        return mieux && mieux.r;
       },
     };
   }
