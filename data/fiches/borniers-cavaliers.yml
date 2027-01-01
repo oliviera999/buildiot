@@ -297,7 +297,7 @@ J25:
     plus_loin: |-
       **À quoi il est relié.** Borne 1 : `VBAT_SENSE`. Borne 2 : `GND`. De là, R38 (100 kΩ) descend vers un pont avec R58 (100 kΩ), choisi par JP12 en 2-3 : la tension est divisée par deux. R49 (1 kΩ) et C13 (100 nF) filtrent ce signal avant l'entrée analogique du DevKit, et D11 le protège en le limitant au +3V3.
 
-      **Comment ça marche.** Une pile 18650 pleine fait 4,2 V, qui donnent 2,10 V sur l'entrée analogique [simulé] : sous les 3,3 V que cette entrée supporte. R39 (18 kΩ) est posée mais inactive : JP12 en 2-3 l'ignore.
+      **Comment ça marche.** Une pile 18650 pleine fait 4,2 V, qui donnent 2,10 V sur l'entrée analogique [calculé] : sous les 3,3 V que cette entrée supporte. R39 (18 kΩ) est posée mais inactive : JP12 en 2-3 l'ignore.
 
       **À ne jamais faire.** Le guide : « Le panneau ne se branche jamais sur J25 : J25 lit la tension de la pile, il ne la charge pas. La diode D11 limite les dégâts d'une erreur, elle ne l'autorise pas. »
 
@@ -1000,7 +1000,7 @@ JP12:
     plus_loin: |-
       **À quoi il est relié.** La broche 1 va en bas de R39 (18 kΩ) ; son signal garde un ancien nom, d'avant la rev 0.2.2, où R39 avait une autre valeur. La broche 3 va à `VBAT_100K`, en bas de R58 (100 kΩ). La broche 2 est `VBAT_DIV`, le point milieu : R38 (100 kΩ) arrive du `VBAT_SENSE` de J25, et la mesure repart vers l'entrée analogique `ADC_VBAT` par R49 (1 kΩ), avec C13 (100 nF) et la diode D11 qui protègent l'entrée.
 
-      **Comment ça marche.** Capuchon en 2-3 : R38 et R58 font moitié-moitié, et une cellule pleine à 4,2 V arrive à 2,10 V sur l'entrée [simulé]. Capuchon en 1-2 : R39 prendrait la place de R58, pour un rapport adapté à une batterie de 12 V. Sur msp1, R39 est posée mais inactive : JP12 en 2-3 l'ignore.
+      **Comment ça marche.** Capuchon en 2-3 : R38 et R58 font moitié-moitié, et une cellule pleine à 4,2 V arrive à 2,10 V sur l'entrée [calculé]. Capuchon en 1-2 : R39 prendrait la place de R58, pour un rapport adapté à une batterie de 12 V. Sur msp1, R39 est posée mais inactive : JP12 en 2-3 l'ignore.
 
       **Sans lui.** Sans cavalier du tout, le point milieu `VBAT_DIV` n'aurait plus de bas de pont : la lecture n'aurait plus de sens.
 
