@@ -30,9 +30,9 @@ export default function () {
         ...(x.alt ? { al: x.alt.texte } : {}),
         // f : adresse de la fiche de la pièce, quand elle existe (comme dans les données de Souder).
         ...(variante ? { f: urlFiche(p.id, x.ref) } : {}),
-        // Centre (x) et hauteur du dessus (h), en mètres dans le repère du modèle : absents
-        // pour H* et TP*, qui ne sont pas dessinés dans le modèle 3D.
-        ...(boites[x.ref] ? { x: boites[x.ref].centre, h: boites[x.ref].centre[1] + boites[x.ref].taille[1] / 2 } : {}),
+        // Boîte englobante de la pièce, en mètres dans le repère du modèle : centre (x) et taille (b), dans
+        // l'ordre largeur, hauteur, profondeur. Absents pour H* et TP*, qui ne sont pas dessinés dans le modèle 3D.
+        ...(boites[x.ref] ? { x: boites[x.ref].centre, b: boites[x.ref].taille } : {}),
       };
     }
     const refs = Object.keys(pieces);

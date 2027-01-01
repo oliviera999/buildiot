@@ -138,6 +138,7 @@ function demarrer(racine) {
       moteur.appliquer();
       if (etat.choisie) moteur.viser(etat.choisie);
     }, { once: true });
+    mv.cameraOrbit = orbiteDepart();
     mv.src = d.glb;
   }
 
@@ -223,12 +224,45 @@ function demarrer(racine) {
       if (!court) return;
       const etiquette = etiquettes.sous(e.clientX, e.clientY);
       if (etiquette) return choisir(etiquette);
-      if (!scene) return;
-      const impact = scene.hitFromPoint(scene.getNDC(e.clientX, e.clientY));
-      let o = impact && impact.object;
+      // Lancer de rayon sur la géométrie, puis remontée jusqu'au nœud qui porte une référence.
+      let o = scene && scene.hitFromPoint(scene.getNDC(e.clientX, e.clientY))?.object;
       while (o && !(o.name && d.pieces[o.name])) o = o.parent;
-      if (o && o.name !== etat.choisie) choisir(o.name);
+      const ref = o ? o.name : pieceDansBoite(e.clientX, e.clientY);
+      if (ref && ref !== etat.choisie) choisir(ref);
     });
+  }
+
+  /**
+   * Pièce dont la boîte englobante (élargie de 1 mm) est traversée par le rayon du toucher, la plus proche
+   * de l'œil. Sert quand le rayon passe entre les broches d'une pièce fine ou creuse (A1, J17, J20…) et ne
+   * rencontre que la carte : toucher dans l'emprise de la pièce suffit.
+   */
+  function pieceDansBoite(x, y) {
+    const sol = mv.positionAndNormalFromPoint(x, y)?.position; // point touché sur la carte, repère du modèle
+    if (!sol) return null;
+    // Œil : l'orbite (theta, phi, rayon) autour de la cible de la caméra.
+    const o = mv.getCameraOrbit();
+    const c = mv.getCameraTarget();
+    const oeil = [c.x + o.radius * Math.sin(o.phi) * Math.sin(o.theta), c.y + o.radius * Math.cos(o.phi), c.z + o.radius * Math.sin(o.phi) * Math.cos(o.theta)];
+    const dir = [sol.x - oeil[0], sol.y - oeil[1], sol.z - oeil[2]];
+    let mieux = null;
+    for (const r of toutes) {
+      const p = d.pieces[r];
+      if (!p.x) continue;
+      // Le segment œil → carte traverse-t-il la boîte ? Axe par axe, on garde la part du segment (de t0 à t1) qui est dedans.
+      let t0 = 0;
+      let t1 = 1;
+      for (let i = 0; i < 3 && t0 <= t1; i++) {
+        const demi = p.b[i] / 2 + 0.001;
+        if (Math.abs(dir[i]) < 1e-9) { if (Math.abs(oeil[i] - p.x[i]) > demi) t1 = -1; continue; }
+        const a = (p.x[i] - demi - oeil[i]) / dir[i];
+        const b = (p.x[i] + demi - oeil[i]) / dir[i];
+        t0 = Math.max(t0, Math.min(a, b));
+        t1 = Math.min(t1, Math.max(a, b));
+      }
+      if (t0 <= t1 && (!mieux || t0 < mieux.t)) mieux = { r, t: t0 };
+    }
+    return mieux && mieux.r;
   }
 
   // ---------- Étiquettes sur la carte : ± ou ⚡ avec le mot, pas seulement une couleur ----------
@@ -244,7 +278,7 @@ function demarrer(racine) {
         const b = document.createElement('button');
         b.type = 'button';
         b.slot = `hotspot-${ref}`;
-        b.dataset.position = `${x[0]}m ${d.pieces[ref].h + 0.002}m ${x[2]}m`;
+        b.dataset.position = `${x[0]}m ${x[1] + d.pieces[ref].b[1] / 2 + 0.002}m ${x[2]}m`; // 2 mm au-dessus de la pièce
         b.dataset.normal = '0m 1m 0m';
         b.addEventListener('click', () => choisir(ref)); // clavier (Entrée, Espace) ; souris et doigt : voir ecouterToucher
         mv.appendChild(b);
@@ -303,10 +337,14 @@ function demarrer(racine) {
     mv.cameraOrbit = `${o.theta}rad ${o.phi}rad 0.07m`;
     sauter();
   }
-  const VUES = { dessus: '0deg 1deg auto', biais: '-25deg 55deg auto', recentrer: '0deg 28deg 88%' };
+  // Vue de départ, la même pour « Recentrer » : la carte de près (88 %) quand le cadre est large ; toute la carte
+  // (« auto », calculé par model-viewer) quand il est presque carré ou plus haut que large, comme sur un téléphone
+  // tenu droit, où 88 % rognait la carte à gauche et à droite.
+  function orbiteDepart() { return `0deg 28deg ${viewer.clientWidth < 1.25 * viewer.clientHeight ? 'auto' : '88%'}`; }
+  const VUES = { dessus: () => '0deg 1deg auto', biais: () => '-25deg 55deg auto', recentrer: orbiteDepart };
   $$('#ex-vues button').forEach((b) => b.addEventListener('click', () => {
     mv.cameraTarget = 'auto auto auto';
-    mv.cameraOrbit = VUES[b.dataset.vue];
+    mv.cameraOrbit = VUES[b.dataset.vue]();
     mv.fieldOfView = 'auto';
     sauter();
   }));

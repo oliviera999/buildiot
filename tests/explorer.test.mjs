@@ -148,10 +148,10 @@ test('msp1 : repérer polarisées et alimentation, avec l\'éclair et le mot', a
 const positionEcran = (p, ref) => p.evaluate(async (r) => {
   const mv = document.querySelector('model-viewer');
   const d = JSON.parse(document.getElementById('donnees-explorer').textContent);
-  const [x, , z] = d.pieces[r].x;
+  const [x, y, z] = d.pieces[r].x;
   const rep = document.createElement('div');
   rep.slot = 'hotspot-repere';
-  rep.dataset.position = `${x}m ${d.pieces[r].h}m ${z}m`;
+  rep.dataset.position = `${x}m ${y + d.pieces[r].b[1] / 2}m ${z}m`;
   rep.style.pointerEvents = 'none';
   mv.appendChild(rep);
   await new Promise((ok) => setTimeout(ok, 600));
@@ -389,3 +389,91 @@ test('clavier : Entrée sur une étiquette garde le focus dans la carte ; model-
   await p.keyboard.press('ArrowUp');
   await p.waitForFunction(() => /^Vue /.test(document.querySelector('model-viewer').shadowRoot.querySelector('#status').textContent), null, { timeout: 5000 });
 });
+
+// ---------- Toucher une pièce fine ou creuse, cadrage de départ ----------
+
+test('msp1 : toucher au milieu d\'une pièce creuse ou fine (A1, J17, J20) la choisit ; la carte nue ne choisit rien', async (t) => {
+  const p = await page(t, { viewport: { width: 1200, height: 850 } });
+  await p.goto(`${base}/explorer/msp1/`);
+  await pret(p);
+  for (const vue of ['recentrer', 'dessus']) {
+    for (const ref of ['A1', 'J17', 'J20']) {
+      await p.locator(`#ex-vues [data-vue="${vue}"]`).click();
+      await p.waitForTimeout(1500);
+      await p.locator('#ex-viewer').scrollIntoViewIfNeeded();
+      const point = await positionEcran(p, ref);
+      await p.mouse.click(point.x, point.y);
+      assert.equal(await p.locator('#ex-panneau .ex-ref-gros').innerText().catch(() => ''), ref, `vue « ${vue} » : toucher le milieu de ${ref}`);
+    }
+  }
+  // Un coin de carte sans pièce : rien ne change.
+  await p.locator('#ex-vues [data-vue="dessus"]').click();
+  await p.waitForTimeout(1500);
+  await p.locator('#ex-viewer').scrollIntoViewIfNeeded();
+  const vide = await p.evaluate(async () => {
+    const mv = document.querySelector('model-viewer');
+    const d = JSON.parse(document.getElementById('donnees-explorer').textContent);
+    const c = mv.getBoundingBoxCenter();
+    const t = mv.getDimensions();
+    // Point de la carte le plus loin de toute pièce (quadrillage de 2 mm), à 3 mm au moins du bord.
+    let mieux = null;
+    for (let x = c.x - t.x / 2 + 0.003; x < c.x + t.x / 2 - 0.003; x += 0.002) {
+      for (let z = c.z - t.z / 2 + 0.003; z < c.z + t.z / 2 - 0.003; z += 0.002) {
+        const ecart = Math.min(...Object.values(d.pieces).filter((q) => q.x).map((q) => Math.max(Math.abs(x - q.x[0]) - q.b[0] / 2, Math.abs(z - q.x[2]) - q.b[2] / 2)));
+        if (!mieux || ecart > mieux.ecart) mieux = { x, z, ecart };
+      }
+    }
+    const rep = document.createElement('div');
+    rep.slot = 'hotspot-vide';
+    rep.dataset.position = `${mieux.x}m 0m ${mieux.z}m`;
+    rep.style.pointerEvents = 'none';
+    mv.appendChild(rep);
+    await new Promise((ok) => setTimeout(ok, 600));
+    const q = mv.queryHotspot('hotspot-vide').canvasPosition;
+    rep.remove();
+    const b = mv.getBoundingClientRect();
+    return { x: b.left + q.x, y: b.top + q.y, ecart: mieux.ecart };
+  });
+  assert.ok(vide.ecart > 0.004, `un endroit de la carte à plus de 4 mm de toute pièce existe (${(vide.ecart * 1000).toFixed(1)} mm)`);
+  await p.mouse.click(vide.x, vide.y);
+  assert.equal(await p.locator('#ex-panneau .ex-ref-gros').innerText(), 'J20', 'toucher la carte nue ne change pas la pièce choisie');
+});
+
+/** Bords (en pixels du cadre) de la boîte englobante de la carte entière, projetée à l'écran. */
+const bordsCarte = (p) => p.evaluate(async () => {
+  const mv = document.querySelector('model-viewer');
+  const c = mv.getBoundingBoxCenter();
+  const t = mv.getDimensions();
+  const reps = [];
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {
+    const e = document.createElement('div');
+    e.slot = `hotspot-coin${reps.length}`;
+    e.dataset.position = `${c.x + (sx * t.x) / 2}m ${c.y + (sy * t.y) / 2}m ${c.z + (sz * t.z) / 2}m`;
+    e.style.pointerEvents = 'none';
+    mv.appendChild(e);
+    reps.push(e);
+  }
+  await new Promise((ok) => setTimeout(ok, 600));
+  const pts = reps.map((e) => { const q = mv.queryHotspot(e.slot).canvasPosition; e.remove(); return q; });
+  return { gauche: Math.min(...pts.map((q) => q.x)), droite: Math.max(...pts.map((q) => q.x)), haut: Math.min(...pts.map((q) => q.y)), bas: Math.max(...pts.map((q) => q.y)), l: mv.clientWidth, h: mv.clientHeight };
+});
+
+for (const [l, h] of [[390, 844], [360, 800], [1280, 800]]) {
+  test(`${l}×${h} : la carte entière tient dans le cadre au chargement et après « Recentrer »`, async (t) => {
+    const p = await page(t, { viewport: { width: l, height: h } });
+    await p.goto(`${base}/explorer/msp1/`);
+    await pret(p);
+    await p.waitForTimeout(800);
+    const dedans = (b, quand) => assert.ok(b.gauche >= 0 && b.droite <= b.l && b.haut >= 0 && b.bas <= b.h, `${quand} : carte de ${Math.round(b.gauche)} à ${Math.round(b.droite)} px dans un cadre de ${b.l} px`);
+    const depart = await bordsCarte(p);
+    dedans(depart, 'au chargement');
+    await p.locator('#ex-vues [data-vue="biais"]').click();
+    await p.waitForTimeout(1200);
+    await p.locator('#ex-vues [data-vue="recentrer"]').click();
+    await p.waitForTimeout(2000);
+    const retour = await bordsCarte(p);
+    dedans(retour, 'après « Recentrer »');
+    assert.ok(Math.abs(retour.gauche - depart.gauche) < 3 && Math.abs(retour.droite - depart.droite) < 3, '« Recentrer » redonne la vue de départ');
+    if (l < 560) assert.ok(depart.h <= h * 0.45, `cadre moins haut sur téléphone (${depart.h} px)`);
+  });
+}

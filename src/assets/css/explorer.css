@@ -92,6 +92,8 @@
 .ex-etiquette.choisie b { font-weight: 800; }
 
 @media (max-width: 560px) {
+  /* Téléphone tenu droit : la carte est bien plus large que haute, un cadre moins haut laisse voir la suite. */
+  .ex-viewer { height: clamp(240px, 40vh, 560px); }
   .ex-ref-gros { font-size: 32px; }
   .ex-groupe ul { grid-template-columns: minmax(0, 1fr); }
 }
