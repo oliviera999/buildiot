@@ -1,3 +1,11 @@
+> **Rapport figé (09/12/2026).** Rapport de fin du chantier de l'habillage (PR n° 7). Il n'est plus tenu à
+> jour : les chiffres (pages des PDF, tests) et les demandes « à l'orchestrateur » décrivent l'état de ce
+> jour-là. Ce qui restait ouvert est repris dans [`ETAT.md`](../../ETAT.md) (mise à jour du 01/01/2027). Le site
+> d'aujourd'hui est décrit dans [`docs/architecture.md`](../architecture.md), la suite de l'histoire dans
+> [`CHANGELOG.md`](../../CHANGELOG.md). Les captures de `docs/captures/habillage/` datent du 09/12/2026 : elles
+> montrent le site avant la page Composants, le glossaire et l'Explorer (« Explorer bientôt »). Le fichier
+> `docs/orchestration.md` cité plus bas est aujourd'hui dans `docs/archives/2026-12-chantiers-paralleles/`.
+
 # Rapport — chantier H : habillage « atelier n³ »
 
 Branche `claude/habillage-atelier`, partie du socle `be420be`. PR en brouillon vers `main` (voir le message à l'orchestrateur).

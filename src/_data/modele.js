@@ -115,7 +115,8 @@ export default function () {
   for (const p of m.profils) {
     const alims = piecesAlim(p);
     // Valeur affichée d'un lot : la valeur lisible de ses pièces (« 4,7 kΩ » au lieu de « 4.7k »).
-    // La clé `cle` du lot ne change pas : l'avancement enregistré chez les élèves en dépend.
+    // La clé `cle` du lot ne change pas : elle sert de repère stable à l'affichage (Alpine). L'avancement
+    // enregistré, lui, ne garde que des références de pièces.
     for (const e of p.etapes) for (const l of e.lots) l.valeur = valeurLisible(l.refs[0], l.valeur);
     // Données compactes du mode Souder (lues par Alpine dans la page).
     // f : adresse de la fiche de la pièce quand elle existe (accroche F → H).

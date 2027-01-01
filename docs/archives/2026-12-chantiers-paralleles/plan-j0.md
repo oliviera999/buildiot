@@ -1,3 +1,8 @@
+> **Document historique (08/12/2026).** Plan écrit avant le code (PR n° 1). Plusieurs choix ont été réalisés autrement : la structure réelle du dépôt est dans `docs/architecture.md`. Il ne décrit plus les règles en vigueur : voir
+> [`CLAUDE.md`](../../../CLAUDE.md) et [`docs/architecture.md`](../../architecture.md). Il est gardé pour mémoire et
+> n'est pas tenu à jour. Les chemins `docs/orchestration.md`, `docs/briefs/` et `docs/plan-j0.md` qu'il cite
+> désignent aujourd'hui les fichiers de `docs/archives/2026-12-chantiers-paralleles/`.
+
 # Plan J0 — site buildiot (guides de soudure n3-universal rev 0.3.0)
 
 Rédigé le 08/12/2026, complété le même soir. Sources lues : `oliviera999/n3_firmwires`, commit

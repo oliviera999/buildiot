@@ -2,17 +2,15 @@
 // Lancer après « npm run build » et « npm run pdf » : npm test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { createServer } from 'node:http';
-import { readFile, stat } from 'node:fs/promises';
 import { readFileSync, statSync } from 'node:fs';
-import { join, extname, dirname } from 'node:path';
+import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { demarrerServeur, GUIDES } from './_outils.mjs';
 import { controlerHtaccess, controlerPremierePage, adressesExternesCss, fluxDuPdf } from '../scripts/controles/publication.mjs';
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = join(RACINE, '_site');
-const GUIDES = ['commun', 'msp1', 'n3pp', 'ffp5cs-230v', 'ffp5cs-12v'];
 const HTACCESS = readFileSync(join(RACINE, 'deploy/.htaccess'), 'utf8');
 
 // ---------- sans navigateur ----------
@@ -108,32 +106,18 @@ test('licences : /licences.txt cite chaque fichier tiers servi et donne les text
 
 // ---------- dans le navigateur ----------
 
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.pdf': 'application/pdf', '.json': 'application/json', '.svg': 'image/svg+xml', '.txt': 'text/plain' };
 const CSP = HTACCESS.match(/Content-Security-Policy "([^"]+)"/)[1];
 let serveur, base, navigateur;
 
 before(async () => {
-  // Comme Apache avec « ErrorDocument 404 /404.html » : une adresse inconnue rend la page 404 du site, code 404.
-  serveur = createServer(async (req, res) => {
-    let f = join(SITE, decodeURIComponent(new URL(req.url, 'http://x').pathname));
-    let code = 200;
-    try {
-      if ((await stat(f)).isDirectory()) f = join(f, 'index.html');
-      await stat(f);
-    } catch {
-      f = join(SITE, '404.html');
-      code = 404;
-    }
-    res.writeHead(code, { 'content-type': TYPES[extname(f)] || 'application/octet-stream', 'content-security-policy': CSP });
-    res.end(await readFile(f));
-  });
-  await new Promise((r) => serveur.listen(0, r));
-  base = `http://localhost:${serveur.address().port}`;
+  // Serveur commun (tests/_outils.mjs) : site construit, CSP de deploy/.htaccess, page 404 du site.
+  serveur = await demarrerServeur();
+  base = serveur.base;
   navigateur = await chromium.launch();
 });
 after(async () => {
   await navigateur?.close();
-  serveur?.close();
+  await serveur?.fermer();
 });
 
 test('page 404 : une adresse inconnue donne la page du site, avec menu et liens de retour qui marchent', async (t) => {

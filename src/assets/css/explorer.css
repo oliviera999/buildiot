@@ -1,5 +1,14 @@
-/* Mode Explorer (3D). Couleurs d'état : jamais seules, toujours doublées d'un signe et d'un mot. */
-.explorer { --pol: #b85c00; --pol-fond: #fff0dc; --alim: #b71c1c; --alim-fond: #fde8e6; --choisie: #006d7c; }
+/* Mode Explorer (3D). Couleurs d'état : jamais seules, toujours doublées d'un signe et d'un mot.
+   « Polarisée » (--pol…) et « alimentation » (--alim…) : couleurs partagées, déclarées dans site.css.
+   Les classes d'ici commencent par « ex- » : une classe sans préfixe (.marque, .pastille) toucherait
+   l'en-tête du site ou une autre feuille. */
+/* --lueur-… : couleur d'une pièce allumée dans la scène 3D (lue par explorer.js) et dans la légende. */
+.explorer { --choisie: #006d7c; --cav: #5b2a91; --lueur-choisie: #00e5ff; --lueur-etape: #2f80ed; --lueur-pol: #ff9100; --lueur-alim: #ff3d2e; --lueur-cav: #d05cff; }
+/* Sans JavaScript, le contenu de <noscript> devient de vrais éléments : on retire alors ce qui ne marche qu'avec
+   le script (carte 3D, pièce choisie, réglages) et les boutons de la liste redeviennent du texte. Avec le script,
+   rien n'apparaît ni ne disparaît au chargement (une classe posée par le script ferait sauter la page). */
+.explorer:has(noscript > *) :is(.ex-grille, .ex-reglages, .ex-liste-aide) { display: none; }
+.explorer:has(noscript > *) .ex-ref { pointer-events: none; border-color: transparent; padding-left: 0; }
 .note-explorer { background: var(--guide-pale); border-radius: var(--rayon); padding: 10px 14px; }
 .intro-explorer { max-width: 70ch; }
 
@@ -11,7 +20,7 @@
 }
 .ex-viewer { position: relative; background: radial-gradient(ellipse at 50% 40%, #ffffff, #e9e3d3); border-radius: var(--rayon); box-shadow: var(--ombre); overflow: hidden; height: clamp(280px, 52vh, 560px); }
 .ex-viewer[hidden] { display: none; }
-.ex-viewer model-viewer { width: 100%; height: 100%; --poster-color: transparent; background: transparent; }
+.ex-viewer model-viewer { width: 100%; height: 100%; --poster-color: transparent; background: transparent; --min-hotspot-opacity: 0.4; }
 .ex-chargement { position: absolute; inset: auto 12px 12px 12px; background: var(--carte); border-radius: 10px; padding: 8px 12px; box-shadow: var(--ombre); display: grid; gap: 6px; font-size: 15px; }
 .ex-chargement[hidden] { display: none; }
 .ex-chargement progress { width: 100%; height: 10px; accent-color: var(--guide); }
@@ -28,33 +37,36 @@
 .ex-ref-gros { font: 800 38px/1 Raleway, sans-serif; margin: 0; color: var(--guide-fonce); }
 .ex-valeur { font-weight: 700; font-size: 19px; margin: 2px 0 10px; }
 .ex-role-panneau { margin-bottom: 10px; }
-.marque { display: inline-flex; gap: 6px; align-items: baseline; border-radius: 8px; padding: 2px 10px; font-size: 14px; font-weight: 700; margin: 0 6px 6px 0; }
-.marque.pol { background: var(--pol-fond); color: var(--pol); border: 1.5px solid var(--pol); }
-.marque.alim { background: var(--alim-fond); color: var(--alim); border: 1.5px solid var(--alim); }
-.marque.hors { background: var(--papier-2); color: var(--encre-2); border: 1.5px dashed var(--trait); }
-.ex-panneau .marque { display: flex; font-size: 16px; padding: 6px 10px; margin: 0 0 8px; font-weight: 400; }
-.ex-panneau .marque b:first-child { font-size: 1.2em; }
-.ex-sens { margin: -2px 0 10px; padding-left: 10px; border-left: 4px solid var(--pol); }
+.ex-marque { display: inline-flex; gap: 6px; align-items: baseline; border-radius: 8px; padding: 2px 10px; font-size: 14px; font-weight: 700; }
+.ex-marque.pol { background: var(--pol-fond); color: var(--pol); border: 1.5px solid var(--pol-trait); }
+.ex-marque.alim { background: var(--alim-fond); color: var(--alim); border: 1.5px solid var(--alim); }
+.ex-marque.hors { background: var(--papier-2); color: var(--encre-2); border: 1.5px dashed var(--trait-fort); }
+.ex-panneau .ex-marque { display: flex; font-size: 16px; padding: 6px 10px; margin: 0 0 8px; font-weight: 400; }
+.ex-panneau .ex-marque > b:first-child { font-size: 1.2em; }
+.ex-sens { margin: -2px 0 10px; padding-left: 10px; border-left: 4px solid var(--pol-trait); }
 .ex-liens { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
 .ex-liens .btn { min-height: 44px; font-size: 15px; }
 .ex-legende { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 15px; }
-.pastille { display: inline-block; width: 16px; height: 16px; border-radius: 4px; vertical-align: -2px; margin-right: 6px; border: 2px solid currentColor; }
-.pastille.choisie { background: #00e5ff; color: var(--choisie); }
-.pastille.etape { background: #2f80ed; color: #1b4f9b; }
-.pastille.polarisee { background: #ff9100; color: var(--pol); }
-.pastille.alim { background: #ff3d2e; color: var(--alim); }
+.ex-pastille { display: inline-block; width: 16px; height: 16px; border-radius: 4px; vertical-align: -2px; margin-right: 6px; border: 2px solid currentColor; }
+.ex-pastille.choisie { background: var(--lueur-choisie); color: var(--choisie); }
+.ex-pastille.etape { background: var(--lueur-etape); color: #1b4f9b; }
+.ex-pastille.polarisee { background: var(--lueur-pol); color: var(--pol); }
+.ex-pastille.alim { background: var(--lueur-alim); color: var(--alim); }
+.ex-pastille.cav { background: var(--lueur-cav); color: var(--cav); }
 
 /* ---------- réglages ---------- */
 .ex-reglages h2 { margin-top: 0; font-size: 22px; }
 .ex-aide { margin: 8px 0 6px; font-weight: 600; }
 .ex-etapes, .ex-filtres { display: flex; flex-wrap: wrap; gap: 8px; }
 .ex-puce { display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; text-align: left; padding: 4px 14px; }
-.ex-puce small { font-weight: 400; font-size: 12px; color: var(--encre-2); max-width: 22ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ex-puce[aria-pressed='true'], .ex-filtre[aria-pressed='true'] { background: var(--guide); border-color: var(--guide); color: var(--guide-encre); }
+/* Le titre de l'étape s'écrit en entier, sur deux lignes s'il le faut (au doigt, pas d'infobulle). */
+.ex-puce small { font-weight: 400; font-size: 12px; line-height: 1.25; color: var(--encre-2); max-width: 26ch; }
+.ex-puce[aria-pressed='true'], .ex-filtre[aria-pressed='true'] { background: var(--guide-plein); border-color: var(--guide-plein); color: var(--guide-encre); }
 .ex-puce[aria-pressed='true'] small { color: inherit; }
 .ex-filtre b { font-size: 1.15em; margin-right: 4px; }
 .ex-filtre[data-filtre='p'][aria-pressed='true'] { background: var(--pol); border-color: var(--pol); color: #fff; }
 .ex-filtre[data-filtre='a'][aria-pressed='true'] { background: var(--alim); border-color: var(--alim); color: #fff; }
+.ex-filtre[data-filtre='c'][aria-pressed='true'] { background: var(--cav); border-color: var(--cav); color: #fff; }
 .ex-compte { margin: 10px 0 0; color: var(--encre-2); }
 
 /* ---------- liste HTML des pièces ---------- */
@@ -62,29 +74,40 @@
 .ex-groupe[hidden], .ex-piece[hidden] { display: none; }
 .ex-groupe h3 { font-size: 18px; margin: 0 0 6px; }
 .ex-groupe ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
-.ex-piece { background: var(--carte); border-radius: 10px; box-shadow: var(--ombre); padding: 6px 10px 8px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; align-items: center; border-left: 6px solid var(--trait); }
-.ex-piece[data-pol='1'] { border-left-color: var(--pol); }
+/* Une pièce : bouton (référence, valeur, tolérance), marques, puis rôle sur toute la largeur. En flex
+   avec retour à la ligne : une tolérance longue ne pousse plus les marques hors de la carte. */
+.ex-piece { background: var(--carte); border-radius: 10px; box-shadow: var(--ombre); padding: 6px 10px 8px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; align-content: flex-start; border-left: 6px solid var(--trait); }
+.ex-piece[data-pol='1'] { border-left-color: var(--pol-trait); }
 .ex-piece[data-alim='1'] { border-left-color: var(--alim); }
 .ex-piece.choisie { outline: 3px solid var(--choisie); }
-.ex-ref { grid-column: 1; min-height: 44px; min-width: 44px; padding: 0 12px; border-radius: 10px; border: 2px solid var(--guide-fonce); background: var(--carte); color: var(--encre); display: inline-flex; gap: 8px; align-items: center; text-align: left; }
+/* En tête de carte : le bouton de la pièce, qui rétrécit (sa tolérance passe à la ligne), et le lien « Fiche ». */
+.ex-tete { flex-basis: 100%; min-width: 0; display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; }
+.ex-fiche { flex: none; }
+.ex-ref { flex: 0 1 auto; min-height: 44px; min-width: 44px; padding: 4px 12px; border-radius: 10px; border: 2px solid var(--guide-fonce); background: var(--carte); color: var(--encre); display: inline-flex; flex-wrap: wrap; gap: 0 8px; align-items: center; text-align: left; }
 .ex-ref b { font-family: Raleway, sans-serif; font-weight: 800; font-size: 18px; color: var(--guide-fonce); }
 .ex-ref .valeur { font-size: 14px; color: var(--encre-2); }
 .ex-ref[aria-pressed='true'] { background: var(--guide-pale); }
-.ex-marques { grid-column: 2; display: flex; flex-wrap: wrap; }
-.ex-role { grid-column: 1 / -1; font-size: 14px; color: var(--encre-2); line-height: 1.35; }
+.ex-marques { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.ex-marques:empty { display: none; }
+.ex-role, .ex-sens-ligne { flex-basis: 100%; font-size: 14px; color: var(--encre-2); line-height: 1.35; }
+.ex-sens-ligne { padding-left: 8px; border-left: 4px solid var(--pol-trait); }
 
 /* ---------- étiquettes posées sur la carte 3D ---------- */
-.ex-etiquette { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; gap: 4px; align-items: center; min-height: 28px; padding: 2px 8px; border-radius: 999px; font: 700 13px/1 Cabin, system-ui, sans-serif; color: #fff; background: #1f1e1b; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45); transform: translate(-50%, -100%); white-space: nowrap; }
+/* model-viewer centre déjà l'étiquette sur son point d'ancrage : on la remonte seulement, pour laisser voir la pièce.
+   pointer-events: none : un glisser qui part d'une étiquette fait tourner la carte comme ailleurs. Le toucher court
+   (souris ou doigt) est reconnu par explorer.js, avec une zone de 44 px au moins ; au clavier, c'est un bouton. */
+.ex-etiquette { pointer-events: none; box-sizing: border-box; appearance: none; margin: 0; display: inline-flex; gap: 4px; align-items: center; justify-content: center; min-width: 36px; min-height: 28px; padding: 2px 8px; border-radius: 999px; font: 700 13px/1 Cabin, system-ui, sans-serif; color: #fff; background: #1f1e1b; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45); transform: translateY(-100%); white-space: nowrap; }
 .ex-etiquette:focus-visible { outline: 3px solid #1f1e1b; outline-offset: 2px; }
 .ex-etiquette.alim { background: var(--alim); }
 .ex-etiquette.pol { background: var(--pol); }
+.ex-etiquette.cav { background: var(--cav); }
 .ex-etiquette.choisie { background: var(--choisie); font-size: 15px; }
-.ex-etiquette:not([data-visible]) { opacity: 0.4; }
-/* Zone de toucher de 44 px au moins, même si l'étiquette est plus petite. */
-.ex-etiquette::after { content: ''; position: absolute; inset: -8px -6px; }
+.ex-etiquette.choisie b { font-weight: 800; }
 
 @media (max-width: 560px) {
+  /* Téléphone tenu droit : la carte est bien plus large que haute, un cadre moins haut laisse voir la suite. */
+  .ex-viewer { height: clamp(240px, 40vh, 560px); }
   .ex-ref-gros { font-size: 32px; }
   .ex-groupe ul { grid-template-columns: minmax(0, 1fr); }
 }
-@media print { .ex-viewer, .ex-vues, .ex-reglages, .ex-panneau { display: none !important; } }
+@media print { .ex-viewer, .ex-vues, .ex-reglages, .ex-panneau, .ex-fiche, .ex-liste-aide { display: none !important; } }

@@ -15,14 +15,18 @@
   text-underline-offset: 2px;
 }
 .connexion-nom { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--encre, #1f1e1b); }
-.connexion-temoin { width: 10px; height: 10px; border-radius: 50%; background: var(--vert, #1b6e45); flex: none; }
-.connexion[data-sync='attente'] .connexion-temoin { background: var(--jaune, #ffe14d); box-shadow: 0 0 0 1px var(--encre-2, #57524a) inset; }
-.connexion[data-sync='erreur'] .connexion-temoin { background: var(--rouge, #b71c1c); }
+/* Témoin de synchronisation : l'état se lit à la forme autant qu'à la couleur (point plein : enregistré ;
+   anneau : en cours ; pastille « ! » : pas encore envoyé), et en mots dans l'infobulle (compte.js). */
+.connexion-temoin { width: 12px; height: 12px; border-radius: 50%; background: var(--vert, #1b6e45); flex: none; }
+.connexion[data-sync='attente'] .connexion-temoin { background: var(--jaune, #ffe14d); box-shadow: 0 0 0 3px var(--encre-2, #57524a) inset; }
+.connexion[data-sync='erreur'] .connexion-temoin { display: inline-grid; place-content: center; width: 18px; height: 18px; background: var(--rouge, #b71c1c); }
+.connexion[data-sync='erreur'] .connexion-temoin::after { content: '!'; color: #fff; font-size: 13px; font-weight: 800; line-height: 1; }
 .connexion form label { font-size: 14px; }
 .connexion form input {
   width: 8.5em; min-height: 44px; padding: 0 10px; font: inherit; font-size: 18px; letter-spacing: 0.08em;
-  border: 2px solid var(--trait, #ddd5c4); border-radius: 10px; background: var(--carte, #fff);
+  border: 2px solid var(--trait-fort, #8a826e); border-radius: 10px; background: var(--carte, #fff);
 }
+.connexion .btn:disabled { opacity: 0.55; cursor: default; }
 .connexion-message {
   flex-basis: 100%; margin: 0; padding: 6px 10px; border-radius: 8px;
   background: var(--jaune-fond, #fff6c2); color: var(--encre, #1f1e1b); font-size: 14px;
@@ -31,8 +35,9 @@
 /* ---------- vue enseignant ---------- */
 .compte-cartes .outils { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; margin: 12px 0; }
 .compte-cartes .outils label { display: flex; flex-direction: column; font-size: 14px; font-weight: 600; }
-.compte-cartes select { min-height: 44px; font: inherit; padding: 0 8px; border: 2px solid var(--trait, #ddd5c4); border-radius: 10px; background: var(--carte, #fff); }
-.compte-cartes .defile { overflow-x: auto; }
+.compte-cartes select { min-height: 44px; font: inherit; padding: 0 8px; border: 2px solid var(--trait-fort, #8a826e); border-radius: 10px; background: var(--carte, #fff); }
+.compte-cartes [data-etat='erreur'] p { margin: 0 0 10px; }
+/* Le tableau défile dans « .tableau » (site.css), rendu atteignable au clavier par habillage.js. */
 .compte-cartes table { width: 100%; border-collapse: collapse; background: var(--carte, #fff); border-radius: var(--rayon, 12px); }
 .compte-cartes th,
 .compte-cartes td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--trait, #ddd5c4); }
@@ -46,4 +51,7 @@
 .compte-cartes .verrou { font-weight: 700; }
 .compte-cartes .verrou.ouvert { color: var(--vert, #1b6e45); }
 .compte-cartes .verrou.ferme { color: var(--rouge, #b71c1c); }
-.compte-cartes td a { display: inline-block; padding: 6px 0; }
+/* Liens « profil » et « numéro » : une cible d'au moins 44 px, comme les boutons du site. */
+.compte-cartes td a { display: inline-flex; align-items: flex-start; min-width: 44px; min-height: 44px; }
+/* « À reprendre » : assez large pour qu'une valeur et sa tolérance se lisent, même quand le tableau défile. */
+.compte-cartes th:nth-child(5) { min-width: 15em; }

@@ -1,3 +1,10 @@
+> **Rapport figé (09/12/2026).** Rapport de fin du chantier des fiches pièces (PR n° 5). Il n'est plus tenu à
+> jour : les chiffres (nombre de pages des PDF, de tests), la PR « en brouillon » et les demandes « à
+> l'orchestrateur » décrivent l'état de ce jour-là. Ce qui restait ouvert est repris dans
+> [`ETAT.md`](../../ETAT.md) (mise à jour du 01/01/2027). Le site d'aujourd'hui est décrit dans
+> [`docs/architecture.md`](../architecture.md), la suite de l'histoire dans
+> [`CHANGELOG.md`](../../CHANGELOG.md).
+
 # Rapport du chantier F — fiches pièces à deux niveaux (jalon J2)
 
 _09/12/2026 · branche `claude/j2-fiches` · [PR n° 5](https://github.com/oliviera999/buildiot/pull/5) (brouillon vers `main`)._

@@ -1,24 +1,32 @@
 /* Connexion par ForêtMap (jalon J4) : facultative. Le site marche sans.
  *
- * - Le bouton « Se connecter avec ForêtMap » reste masqué tant que l'API ne répond pas.
+ * - Le bloc de connexion reste masqué tant que l'API n'a pas répondu et que l'on ne sait pas si
+ *   une session est déjà ouverte : un élève connecté ne voit jamais « Se connecter ».
  * - La connexion passe par le rebond Google de ForêtMap. Au retour, ForêtMap a posé un cookie
  *   httpOnly sur son propre domaine (illisible ici) et renvoie « #foretmap=connecte », sans
  *   aucun secret dans l'adresse. Ce script demande alors un jeton court (1 h) à l'API.
  * - Le jeton reste EN MÉMOIRE seulement : jamais dans l'adresse, jamais dans localStorage ni
  *   sessionStorage, jamais dans la console. Fermer l'onglet l'oublie ; la page suivante en
  *   redemande un (le cookie de ForêtMap dure une journée de cours, « Se déconnecter » le ferme).
- * - Il expose window.CompteForetmap (requêtes authentifiées) à avancement.js, et prévient par
- *   l'évènement « compte:change » ({ connecte, utilisateur }).
- * - Sur /compte/cartes/, il remplit la vue enseignant (avancement par carte).
+ * - Une panne passagère de ForêtMap (erreur 5xx, 429, réseau) ne déconnecte pas. Une vraie fin
+ *   de session est dite à l'élève par un message qui reste affiché.
+ * - Il expose window.CompteForetmap ({ connecte, requete, signalerSync }) à avancement.js, et
+ *   prévient par l'évènement « compte:change » ({ connecte, utilisateur }).
+ * - Si un geste du mode Souder attend encore son envoi quand on change de page, il charge
+ *   avancement.js sur la page suivante pour que l'envoi reprenne (reprendreEnvoi).
+ * - Sur /compte/cartes/, il remplit la vue enseignant (avancement par carte), avec la même règle
+ *   de compteur et de verrou que le mode Souder (Avancement.bilan, dans avancement.js).
  */
 (function () {
   const racine = document.getElementById('connexion');
   if (!racine) return;
   // L'API n'est appelée que depuis le site publié : ailleurs (copie locale, tests des autres
   // pages), aucune requête ne part. Les tests de ce module ouvrent une porte explicite en posant
-  // window.__buildiotApi avant le chargement de la page.
+  // window.__buildiotApi avant le chargement de la page ; cette porte n'existe que sur une copie
+  // locale, jamais sur le site publié.
   const ORIGINES_SITE = ['https://buildiot.olution.info'];
-  const forcee = typeof window.__buildiotApi === 'string' ? window.__buildiotApi : '';
+  const COPIE_LOCALE = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  const forcee = COPIE_LOCALE && typeof window.__buildiotApi === 'string' ? window.__buildiotApi : '';
   const API = (forcee || (ORIGINES_SITE.includes(location.origin) ? racine.dataset.api || '' : '')).replace(/\/+$/, '');
   const CLE_RETOUR = 'buildiot:compte:retour'; // page à rouvrir après Google (pas un secret)
   const CLE_EVT = 'buildiot:compte:evenement'; // retour en attente (connecte, code, erreur)
@@ -38,6 +46,13 @@
     oauth_google_refused: 'Connexion annulée.',
     oauth_invalid_state: 'La connexion a expiré : recommence.',
   };
+  // Infobulle du témoin de synchronisation : l'état se lit aussi en mots, pas seulement à la couleur.
+  const TITRES_SYNC = {
+    '': "Connecté avec ForêtMap : l'avancement des cartes se synchronise",
+    attente: 'Synchronisation avec ForêtMap en cours…',
+    ok: 'Avancement enregistré sur ForêtMap',
+    erreur: "Avancement pas encore envoyé à ForêtMap : il reste dans ce navigateur et repartira",
+  };
 
   // ---------- petits outils ----------
   function lireSession(cle) {
@@ -55,6 +70,7 @@
       /* stockage indisponible : on fait sans */
     }
   }
+  // Requête vers l'API, abandonnée après « delai » millisecondes sans réponse.
   async function appel(chemin, options = {}, delai = 6000) {
     const ctrl = new AbortController();
     const minuteur = setTimeout(() => ctrl.abort(), delai);
@@ -64,16 +80,27 @@
       clearTimeout(minuteur);
     }
   }
-  function message(texte) {
+  // Message sous le bloc. Une information s'efface seule après 8 s ; un message à garder (erreur,
+  // fin de session) reste jusqu'à la prochaine action dans le bloc.
+  function message(texte, garder) {
     const m = $('[data-message]');
     if (!m) return;
     m.textContent = texte || '';
     m.hidden = !texte;
     clearTimeout(message.minuteur);
-    if (texte) message.minuteur = setTimeout(() => (m.hidden = true), 8000);
+    if (texte && !garder) message.minuteur = setTimeout(() => (m.hidden = true), 8000);
   }
   function prevenir() {
     window.dispatchEvent(new CustomEvent('compte:change', { detail: { connecte: !!jeton, utilisateur } }));
+  }
+  // Un geste fait juste avant de quitter le mode Souder attend peut-être encore son envoi
+  // (avancement.js le note dans la mémoire de l'onglet) : sur une page qui n'a pas avancement.js,
+  // on le charge, et il reprend l'envoi. Sans geste en attente, rien n'est chargé.
+  function reprendreEnvoi() {
+    if (window.Avancement || !lireSession('buildiot:sync:attente')) return;
+    const script = document.createElement('script');
+    script.src = '/js/avancement.js';
+    document.head.appendChild(script);
   }
 
   // ---------- affichage de l'en-tête ----------
@@ -93,45 +120,62 @@
   // ---------- session ----------
   function ouvrir(corps) {
     if (!corps || !corps.connecte || !corps.jeton) return false;
+    const avant = jeton ? JSON.stringify(utilisateur) : null;
     jeton = corps.jeton;
     expireA = Date.now() + Math.max(60, Number(corps.expireDans) || 3600) * 1000 - 60000;
     utilisateur = corps.utilisateur || { prenom: '', enseignant: false };
     afficher('dedans');
-    prevenir();
+    // Un simple renouvellement du jeton (même personne) ne change rien pour le reste de la page.
+    if (avant !== JSON.stringify(utilisateur)) {
+      message('');
+      prevenir();
+      reprendreEnvoi();
+    }
     return true;
   }
-  function fermer() {
+  // dire : la session s'est finie sans que l'élève le demande, on le lui dit.
+  function fermer(dire) {
     const etaitConnecte = !!jeton;
     jeton = null;
     expireA = 0;
     utilisateur = null;
     afficher('hors');
-    if (etaitConnecte) prevenir();
+    if (!etaitConnecte) return;
+    prevenir();
+    if (dire) message('Ta connexion ForêtMap est terminée : reconnecte-toi pour envoyer ton avancement.', true);
   }
   // Demande un jeton à l'API grâce au cookie httpOnly de ForêtMap (même site).
+  // La session n'est fermée que si ForêtMap le dit (réponse « pas connecté », 401 ou 403) : une
+  // panne passagère (5xx, 429, réseau, réponse illisible) laisse tout en l'état.
   function renouveler() {
     if (renouvellement) return renouvellement;
     renouvellement = appel('/api/buildiot/session', { method: 'POST', credentials: 'include' })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((corps) => {
-        if (!ouvrir(corps)) fermer();
-        return !!jeton;
+      .then(async (r) => {
+        if (r.status === 401 || r.status === 403) return fermer(true);
+        const corps = r.ok ? await r.json().catch(() => null) : null;
+        if (corps && !ouvrir(corps)) fermer(true);
       })
-      .catch(() => !!jeton)
+      .catch(() => {})
+      .then(() => !!jeton)
       .finally(() => (renouvellement = null));
     return renouvellement;
   }
 
   // Requête authentifiée vers l'API buildiot (renouvelle le jeton si besoin, une fois sur 401).
+  // Abandonnée après 10 s sans réponse : avancement.js réessaiera.
   async function requete(chemin, options = {}) {
     if (!jeton) return null;
     if (Date.now() > expireA) await renouveler();
     if (!jeton) return null;
     const faire = () =>
-      fetch(API + chemin, {
-        ...options,
-        headers: { ...(options.headers || {}), Authorization: `Bearer ${jeton}`, ...(options.body ? { 'Content-Type': 'application/json' } : {}) },
-      });
+      appel(
+        chemin,
+        {
+          ...options,
+          headers: { ...(options.headers || {}), Authorization: `Bearer ${jeton}`, ...(options.body ? { 'Content-Type': 'application/json' } : {}) },
+        },
+        10000,
+      );
     let r = await faire();
     if (r.status === 401) {
       await renouveler();
@@ -147,7 +191,14 @@
     location.assign(url);
   }
   async function deconnecter() {
+    const bouton = $('[data-action="deconnecter"]');
+    if (bouton.disabled) return;
+    bouton.disabled = true;
+    // Le dernier geste attend peut-être encore son envoi : il part d'abord (3 s au plus).
+    const avancement = window.Avancement;
+    if (avancement && avancement.vider) await Promise.race([avancement.vider(), new Promise((r) => setTimeout(r, 3000))]);
     fermer();
+    bouton.disabled = false;
     try {
       await appel('/api/buildiot/session', { method: 'DELETE', credentials: 'include' });
     } catch (e) {
@@ -155,11 +206,16 @@
     }
     message('Déconnecté. L’avancement reste dans ce navigateur.');
   }
+  let codeEnCours = false; // un seul envoi du code à la fois (double appui sur « Valider »)
   async function envoyerCode(ev) {
     ev.preventDefault();
     const champ = $('[data-code] input');
+    const bouton = $('[data-code] button[type="submit"]');
     const code = champ.value.replace(/\s+/g, '');
-    if (!code) return;
+    if (!code || codeEnCours) return;
+    codeEnCours = true;
+    bouton.disabled = true;
+    message('');
     try {
       const r = await appel('/api/buildiot/session/code', {
         method: 'POST',
@@ -172,12 +228,16 @@
       if (ouvrir(corps)) return;
       if (r.status === 401 && corps && corps.code === 'MFA_TOKEN_INVALID') {
         afficher('hors');
-        message('La connexion a expiré : recommence.');
+        message('La connexion a expiré : recommence.', true);
       } else {
-        message((corps && corps.error) || 'Code refusé.');
+        message((corps && corps.error) || 'Code refusé.', true);
       }
     } catch (e) {
-      message('ForêtMap ne répond pas : réessaie.');
+      message('ForêtMap ne répond pas : réessaie.', true);
+    } finally {
+      codeEnCours = false;
+      bouton.disabled = false;
+      if (!$('[data-code]').hidden) champ.focus(); // code refusé : le champ est prêt pour un nouvel essai
     }
   }
 
@@ -191,6 +251,16 @@
     if (p.get('oauth_error')) return `erreur:${p.get('oauth_error')}`;
     return p.get('foretmap') === 'code' ? 'code' : 'connecte';
   }
+  // Page d'où l'on est parti, seulement si elle est bien sur ce site. L'adresse est résolue comme
+  // le fera le navigateur (« /\hôte » ou « //hôte » mènent ailleurs : refusés).
+  function pageDeRetour(retour) {
+    try {
+      const u = new URL(retour, location.origin);
+      return u.origin === location.origin ? u.pathname + u.search : null;
+    } catch (e) {
+      return null;
+    }
+  }
 
   // Retour de Google : traité tout de suite (on efface le fragment, on rouvre la page de départ).
   function retourImmediat() {
@@ -199,9 +269,10 @@
       // ForêtMap renvoie à la racine : on rouvre la page d'où l'on est parti.
       const retour = lireSession(CLE_RETOUR);
       ecrireSession(CLE_RETOUR, null);
-      if (retour && retour !== location.pathname + location.search && /^\/(?!\/)/.test(retour)) {
+      const page = retour ? pageDeRetour(retour) : null;
+      if (page && page !== location.pathname + location.search) {
         ecrireSession(CLE_EVT, evt);
-        location.replace(retour);
+        location.replace(page);
         return { redirige: true };
       }
       return { evt };
@@ -214,42 +285,38 @@
   // Appels réseau : seulement une fois la page chargée, pour ne rien disputer à la page
   // (images d'étape, mode Souder). Le site reste entièrement utilisable pendant ce temps.
   async function demarrer(evt) {
-    if (!API) {
-      // Hors du site publié : pas de connexion proposée, aucune requête.
-      racine.hidden = true;
-      window.dispatchEvent(new CustomEvent('compte:indisponible'));
-      return;
-    }
-    try {
-      const r = await appel('/api/buildiot/etat', {}, 4000);
-      const etat = r.ok ? await r.json() : null;
-      disponible = !!(etat && etat.ok);
-      if (disponible && etat.google === false) racine.dataset.google = 'non';
-    } catch (e) {
-      disponible = false;
+    // Hors du site publié (pas d'API) : pas de connexion proposée, aucune requête.
+    if (API) {
+      try {
+        const r = await appel('/api/buildiot/etat', {}, 4000);
+        const etat = r.ok ? await r.json() : null;
+        disponible = !!(etat && etat.ok);
+        if (disponible && etat.google === false) racine.dataset.google = 'non';
+      } catch (e) {
+        disponible = false;
+      }
     }
     if (!disponible) {
       racine.hidden = true;
-      window.dispatchEvent(new CustomEvent('compte:indisponible'));
       return;
     }
-    afficher('hors');
-    if (evt === 'code') {
-      afficher('code');
-    } else {
-      await renouveler();
-      if (evt && evt.startsWith('erreur:')) {
-        const code = evt.slice(7);
-        message(ERREURS[code] || `La connexion n'a pas abouti (${code}).`);
-      } else if (evt === 'connecte' && !jeton) {
-        message("La connexion n'a pas abouti : réessaie.");
-      }
-      // Connexion Google fermée par ForêtMap : sans session ouverte, rien à proposer.
-      if (!jeton && racine.dataset.google === 'non') racine.hidden = true;
+    if (evt === 'code') return afficher('code');
+    // Le bloc ne s'affiche qu'une fois la session connue : un élève déjà connecté ne voit pas
+    // passer le bouton « Se connecter ».
+    await renouveler();
+    if (!jeton) afficher('hors');
+    if (evt && evt.startsWith('erreur:')) {
+      // Seuls les messages prévus s'affichent : jamais le texte porté par l'adresse.
+      message(ERREURS[evt.slice(7)] || "La connexion n'a pas abouti : réessaie.", true);
+    } else if (evt === 'connecte' && !jeton) {
+      message("La connexion n'a pas abouti : réessaie.", true);
     }
-    window.dispatchEvent(new CustomEvent('compte:pret', { detail: { connecte: !!jeton, utilisateur } }));
+    // Connexion Google fermée par ForêtMap : sans session ouverte, rien à proposer.
+    if (!jeton && racine.dataset.google === 'non') racine.hidden = true;
   }
 
+  // Toute action dans le bloc efface le message affiché (avant que l'action n'en pose un autre).
+  racine.addEventListener('click', (ev) => ev.target.closest('button') && message(''), true);
   $('[data-action="connecter"]').addEventListener('click', connecter);
   $('[data-action="deconnecter"]').addEventListener('click', deconnecter);
   $('[data-action="annuler-code"]').addEventListener('click', () => afficher('hors'));
@@ -258,74 +325,67 @@
   // Témoin de synchronisation (posé par avancement.js) : attente, ok, erreur.
   function signalerSync(etat) {
     racine.dataset.sync = etat || '';
+    $('.connexion-nom').title = TITRES_SYNC[etat] || TITRES_SYNC[''];
   }
 
   window.CompteForetmap = {
     get connecte() {
       return !!jeton;
     },
-    get disponible() {
-      return disponible;
-    },
-    get utilisateur() {
-      return utilisateur;
-    },
     requete,
     signalerSync,
   };
 
-  const retour = retourImmediat();
-  if (!retour.redirige) {
-    const lancer = () => setTimeout(() => demarrer(retour.evt).then(vueEnseignant), 0);
-    if (document.readyState === 'complete') lancer();
-    else window.addEventListener('load', lancer, { once: true });
-  }
-
   // ---------- vue enseignant : /compte/cartes/ ----------
+  const zone = document.getElementById('cartes-enseignant');
+  const etatZone = (id) => {
+    for (const el of zone.querySelectorAll('[data-etat]')) el.hidden = el.dataset.etat !== id;
+  };
+  if (zone) etatZone('attente'); // « Chargement… » : affiché par ce script, donc jamais à côté du message « sans JavaScript »
+
   function vueEnseignant() {
-    const zone = document.getElementById('cartes-enseignant');
     if (!zone) return;
+    // Profils dans la même forme que « donnees-souder » : Avancement.bilan calcule « fait / total »
+    // et le verrou, exactement comme le mode Souder.
     const donnees = JSON.parse(document.getElementById('donnees-cartes').textContent);
-    const etatZone = (id) => {
-      for (const el of zone.querySelectorAll('[data-etat]')) el.hidden = el.dataset.etat !== id;
-    };
+    const ordre = Object.keys(donnees.profils);
+    const { bilan, normaliser } = window.Avancement;
+    let cartes = [];
+    let tour = 0;
     const rafraichir = async () => {
+      const ceTour = ++tour;
       if (!disponible) return etatZone('indisponible');
       if (!jeton) return etatZone('hors');
       if (!utilisateur || !utilisateur.enseignant) return etatZone('eleve');
       etatZone('chargement');
-      let r;
+      let r = null;
+      let corps = null;
       try {
         r = await requete('/api/buildiot/cartes');
+        if (r && r.ok) corps = await r.json();
       } catch (e) {
-        r = null;
+        corps = null; // pas de réponse, ou réponse illisible
       }
-      if (!r || !r.ok) return etatZone(r && r.status === 403 ? 'eleve' : 'erreur');
-      const corps = await r.json();
-      remplir(corps.cartes || []);
+      if (ceTour !== tour) return; // une demande plus récente est partie entre-temps
+      if (r && r.status === 403) return etatZone('eleve');
+      if (!corps || !Array.isArray(corps.cartes)) return etatZone('erreur');
+      cartes = corps.cartes;
+      remplir();
       etatZone('liste');
     };
-    function verrouOuvert(p, e) {
-      const posees = new Set(e.posees || []);
-      const option = (p.entree.options || []).find((o) => o.id === e.entree);
-      const entree = (option ? option.alim : p.entree.defaut_alim || []).filter((r) => p.pieces.includes(r));
-      const alim = [...p.alimFixe, ...entree];
-      if (alim.some((r) => !posees.has(r))) return false;
-      const ctl = e.controles || {};
-      const avant = p.controles.filter((c) => !c.sousTension);
-      if (avant.some((c) => !(c.n > 0 && Array.from({ length: c.n }, (_, i) => ctl[`${c.id}.${i}`]).every(Boolean)))) return false;
-      return p.pointsBloquants === 0;
-    }
-    function remplir(cartes) {
+    function remplir() {
       const corps = zone.querySelector('tbody');
       corps.textContent = '';
       const filtre = zone.querySelector('[data-filtre]').value;
-      const liste = cartes.filter((c) => donnees.profils[c.profil] && c.etat && (!filtre || c.profil === filtre));
+      // Une ligne par carte connue d'un profil du site, rangées par profil puis par numéro de carte.
+      const liste = cartes
+        .map((c) => (c && donnees.profils[c.profil] ? { ...c, etat: normaliser(c.etat, c.profil, c.carte) } : null))
+        .filter((c) => c && c.etat && (!filtre || c.profil === filtre))
+        .sort((a, b) => ordre.indexOf(a.profil) - ordre.indexOf(b.profil) || String(a.carte).localeCompare(String(b.carte), 'fr', { numeric: true }));
       zone.querySelector('[data-vide]').hidden = liste.length > 0;
       for (const c of liste) {
         const p = donnees.profils[c.profil];
-        const fait = (c.etat.posees || []).filter((r) => p.pieces.includes(r)).length;
-        const ouvert = verrouOuvert(p, c.etat);
+        const b = bilan(p, c.etat);
         const tr = document.createElement('tr');
         const cellule = (texte, cls) => {
           const td = document.createElement('td');
@@ -343,25 +403,30 @@
           td.appendChild(a);
         };
         lien(cellule(p.nom));
-        lien(cellule(c.carte, 'num'));
-        const tdFait = cellule(`${fait}/${p.quantite}`, 'num');
+        lien(cellule(String(c.carte), 'num'));
+        const tdFait = cellule(`${b.fait}/${b.total}`, 'num');
         const barre = document.createElement('span');
         barre.className = 'jauge';
-        barre.style.setProperty('--part', String(Math.round((100 * fait) / p.quantite)));
+        barre.style.setProperty('--part', String(Math.round((100 * b.fait) / b.total)));
         tdFait.appendChild(barre);
-        cellule(ouvert ? 'ouvert' : 'fermé', ouvert ? 'verrou ouvert' : 'verrou ferme');
-        // Pièces pas encore reçues : valeur, tolérance (précis / tolérant) et alternatives de chacune.
+        cellule(b.verrouOuvert ? 'ouvert' : 'fermé', b.verrouOuvert ? 'verrou ouvert' : 'verrou ferme');
+        // Pièces pas encore reçues : valeur, tolérance (précis / tolérant, avec sa couleur) et alternatives.
         const tdReprendre = cellule('');
-        const manquantes = (c.etat.pasRecues || []).filter((r) => p.pieces.includes(r));
+        const manquantes = c.etat.pasRecues.filter((r) => p.pieces[r]);
         if (!manquantes.length) tdReprendre.textContent = '—';
         for (const r of manquantes) {
-          const x = p.valeurs[r] || { v: '', t: '', al: '' };
+          const x = p.pieces[r];
           const li = document.createElement('p');
           li.className = 'reprendre-piece';
           const ref = document.createElement('b');
           ref.textContent = r;
-          li.appendChild(ref);
-          li.appendChild(document.createTextNode(` ${x.v}${x.t ? ` (${x.t})` : ''}`));
+          li.append(ref, ` ${x.v}`);
+          if (x.t) {
+            const tol = document.createElement('span');
+            tol.className = x.tp ? 'tol-precis' : 'tol-tolerant';
+            tol.textContent = `(${x.t})`;
+            li.append(' ', tol);
+          }
           if (x.al) {
             const alt = document.createElement('details');
             alt.className = 'alt';
@@ -378,11 +443,17 @@
         cellule(d && !isNaN(d) ? d.toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }) : '—');
         corps.appendChild(tr);
       }
-      remplir.dernier = cartes;
     }
-    zone.querySelector('[data-filtre]').addEventListener('change', () => remplir(remplir.dernier || []));
-    zone.querySelector('[data-action="actualiser"]').addEventListener('click', rafraichir);
+    zone.querySelector('[data-filtre]').addEventListener('change', remplir);
+    for (const b of zone.querySelectorAll('[data-action="actualiser"]')) b.addEventListener('click', rafraichir);
     window.addEventListener('compte:change', rafraichir);
     rafraichir();
+  }
+
+  const retour = retourImmediat();
+  if (!retour.redirige) {
+    const lancer = () => setTimeout(() => demarrer(retour.evt).then(vueEnseignant), 0);
+    if (document.readyState === 'complete') lancer();
+    else window.addEventListener('load', lancer, { once: true });
   }
 })();

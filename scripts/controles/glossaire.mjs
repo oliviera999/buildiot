@@ -75,17 +75,7 @@ export function liensDuJson(h) {
   return { liens, attendus: h.split('\\u003ca class=\\"gl\\"').length - 1 };
 }
 
-function pages(dossier) {
-  const out = [];
-  for (const n of readdirSync(dossier)) {
-    const f = join(dossier, n);
-    if (statSync(f).isDirectory()) out.push(...pages(f));
-    else if (f.endsWith('.html')) out.push(f);
-  }
-  return out;
-}
-
-export default function controleGlossaire({ modele, SITE, err, avert, info }) {
+export default function controleGlossaire({ modele, SITE, err, avert, info, pages }) {
   const { entrees, problemes } = lireGlossaire();
   for (const p of problemes) err(`glossaire : ${p}`);
 
@@ -136,7 +126,7 @@ export default function controleGlossaire({ modele, SITE, err, avert, info }) {
   let nLiens = 0;
   let nJson = 0;
   const rencontrees = new Set(); // « id|forme » de chaque lien posé
-  for (const f of pages(SITE)) {
+  for (const f of pages) {
     const h = readFileSync(f, 'utf8');
     const ici = f.replace(SITE, '');
     const statique = liensDePage(h);
