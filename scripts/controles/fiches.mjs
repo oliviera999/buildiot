@@ -45,17 +45,6 @@ const CROCHETS = /\[(?:mesuré|simulé|estimé|calculé|(?:ATTENTION )?(?:à vé
 /** Valeur en notation des données (« 4.7k », « 100n », « 1000u/16V ») : l'élève doit lire « 4,7 kΩ », « 100 nF ». */
 const NOTATION_BRUTE = /^\d+(?:\.\d+)?(?:[kM]|[pnuµ](?:\/\d+(?:\.\d+)?V)?)?$/;
 
-const texteBrut = (html) =>
-  html
-    .replace(/<script[\s\S]*?<\/script>/g, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;|&#160;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&#x27;/g, "'");
-const normaliser = (t) => t.replace(/\*\*|__|`|\\/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().toLowerCase();
 
 /** Citations « … » qu'une fiche attribue au guide (le mot « guide » juste avant) : elles doivent y être mot pour mot. */
 export function citationsDuGuide(texte) {
@@ -96,7 +85,8 @@ function controleTolerances({ modele, err, avert }) {
   }
 }
 
-export default function controleFiches({ modele, RACINE, SITE, err, avert, info }) {
+// texteBrut et normaliser : outils communs fournis par scripts/verifier.mjs.
+export default function controleFiches({ modele, RACINE, SITE, err, avert, info, texteBrut, normaliser }) {
   controleTolerances({ modele, err, avert });
   const { variantes, problemes } = lireFiches();
   const sansMarques = (t) => normaliser(t.replace(/\[RELIRE[^\]]*\]/g, ''));

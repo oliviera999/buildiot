@@ -5,6 +5,7 @@
 //  4. chaque page a sa description, sa couleur de navigateur et ses balises de partage ;
 //  5. les polices viennent du site (aucune adresse externe dans les feuilles de style).
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { GUIDES } from '../../lib/modele.mjs';
 import { join } from 'node:path';
 
 /** Découpe un CSS en règles « à plat » avec leur contexte @media (analyse par profondeur d'accolades). */
@@ -28,7 +29,7 @@ function regles(css) {
   return out;
 }
 
-export default function ({ RACINE, SITE, err, info }) {
+export default function ({ RACINE, SITE, err, info, pages }) {
   // ---- 1. décor d'écran seulement ----
   const DECOR = /rotate\(|repeating-linear-gradient|rotate:|--ruban/;
   const PSEUDO_DECOR = /^(body|\.image-etape|\.photo|\.couverture[\w-]*)\s*::(before|after)/; // marge rouge, ruban…
@@ -50,7 +51,7 @@ export default function ({ RACINE, SITE, err, info }) {
   }
   info(`habillage : ${nbEcran} règle(s) de décor, toutes limitées à l'écran`);
 
-  for (const g of ['commun', 'msp1', 'n3pp', 'ffp5cs-230v', 'ffp5cs-12v']) {
+  for (const g of GUIDES) {
     const page = join(SITE, 'guide', g, 'index.html');
     if (existsSync(page) && readFileSync(page, 'utf8').includes('souder.css')) err(`habillage : la page du guide ${g} (base du PDF) charge souder.css`);
   }
@@ -76,13 +77,6 @@ export default function ({ RACINE, SITE, err, info }) {
   }
 
   // ---- 4. métadonnées de chaque page : description, couleur du navigateur, aperçu de partage ----
-  const pages = [];
-  (function parcourir(d) {
-    for (const f of readdirSync(d, { withFileTypes: true })) {
-      if (f.isDirectory()) parcourir(join(d, f.name));
-      else if (f.name.endsWith('.html')) pages.push(join(d, f.name));
-    }
-  })(SITE);
   const meta = (html, attribut, nom) => (html.match(new RegExp(`<meta ${attribut}="${nom}" content="([^"]*)"`)) || [])[1];
   for (const f of pages) {
     const html = readFileSync(f, 'utf8');

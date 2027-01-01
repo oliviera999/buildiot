@@ -26,7 +26,8 @@ RACINE = Path(__file__).resolve().parent.parent
 SITE = RACINE / "_site"
 HOTE = "http://buildiot.local"  # hôte fictif : sert seulement à lire les fichiers de _site
 SITE_PUBLIC = "https://buildiot.olution.info"  # les liens gardés dans le PDF mènent au vrai site
-GUIDES = ["commun", "msp1", "n3pp", "ffp5cs-230v", "ffp5cs-12v"]
+# Guides à imprimer : ceux que le site a construits (le guide commun d'abord), sans liste recopiée ici.
+GUIDES = sorted((d.name for d in (SITE / "guide").glob("*") if (d / "index.html").is_file()), key=lambda g: (g != "commun", g)) if (SITE / "guide").is_dir() else []
 
 # Images d'étape (« /img/<profil>/<nom>-1600.webp ») : WeasyPrint range un WebP sans perte dans le PDF
 # (500 à 900 Kio par image). On lui donne à la place un JPEG tiré du PNG d'origine de source/n3u/ :
@@ -108,6 +109,9 @@ def preparer(html):
 
 
 def main():
+    if not GUIDES:
+        print(f"aucun guide dans {SITE / 'guide'} : lancer « npm run build » d'abord", file=sys.stderr)
+        sys.exit(1)
     sortie = SITE / "pdf"
     sortie.mkdir(parents=True, exist_ok=True)
     journal = ErreursWeasyPrint()
