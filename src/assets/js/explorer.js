@@ -46,10 +46,10 @@ function demarrer(racine) {
     const x = d.pieces[ref];
     const e = d.etapes.find((s) => s.n === x.e);
     const marques = [];
-    if (x.p) marques.push(`<p class="ex-marque pol"><b aria-hidden="true">±</b> <b>Pièce polarisée :</b> le sens compte.</p><p class="ex-sens"><b>Sens :</b> ${etiqueter(x.s)}</p>`);
+    if (x.p) marques.push(`<p class="ex-marque pol"><b aria-hidden="true">±</b> <span><b>Pièce polarisée :</b> le sens compte.</span></p><p class="ex-sens"><b>Sens :</b> ${etiqueter(x.s)}</p>`);
     if (x.a) {
       const entree = d.entrees.includes(ref) ? ' Selon l\'entrée 5 V que tu utilises (réglage de départ du mode Souder).' : '';
-      marques.push(`<p class="ex-marque alim"><b aria-hidden="true">⚡</b> <b>Touche à l'alimentation.</b>${entree}</p>`);
+      marques.push(`<p class="ex-marque alim"><b aria-hidden="true">⚡</b> <span><b>Touche à l'alimentation.</b>${entree}</span></p>`);
     }
     if (!x.x) marques.push('<p class="ex-marque hors">Cette pièce n\'est pas dessinée dans le modèle 3D.</p>');
     const liens = [];

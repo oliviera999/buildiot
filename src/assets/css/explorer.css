@@ -42,7 +42,7 @@
 .ex-marque.alim { background: var(--alim-fond); color: var(--alim); border: 1.5px solid var(--alim); }
 .ex-marque.hors { background: var(--papier-2); color: var(--encre-2); border: 1.5px dashed var(--trait-fort); }
 .ex-panneau .ex-marque { display: flex; font-size: 16px; padding: 6px 10px; margin: 0 0 8px; font-weight: 400; }
-.ex-panneau .ex-marque b:first-child { font-size: 1.2em; }
+.ex-panneau .ex-marque > b:first-child { font-size: 1.2em; }
 .ex-sens { margin: -2px 0 10px; padding-left: 10px; border-left: 4px solid var(--pol-trait); }
 .ex-liens { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
 .ex-liens .btn { min-height: 44px; font-size: 15px; }
