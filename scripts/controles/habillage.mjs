@@ -2,7 +2,8 @@
 //  1. le décor d'écran (angles, papier ligné, rubans…) est dans @media screen : le PDF ne le voit pas ;
 //  2. aucune image d'Olu de plus de 100 Ko, et la pose « montre » existe ;
 //  3. l'accueil garde son titre exact ; l'accueil et le menu lient /explorer/, et la page existe ;
-//  4. les polices viennent du site (aucune adresse externe dans les feuilles de style).
+//  4. chaque page a sa description, sa couleur de navigateur et ses balises de partage ;
+//  5. les polices viennent du site (aucune adresse externe dans les feuilles de style).
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -72,7 +73,30 @@ export default function ({ RACINE, SITE, err, info }) {
     if (!/<nav aria-label="Modes">[\s\S]*?href="\/explorer\/"[\s\S]*?<\/nav>/.test(html)) err('habillage : le menu ne lie pas /explorer/');
   }
 
-  // ---- 4. polices et feuilles de style : rien d'externe ----
+  // ---- 4. métadonnées de chaque page : description, couleur du navigateur, aperçu de partage ----
+  const pages = [];
+  (function parcourir(d) {
+    for (const f of readdirSync(d, { withFileTypes: true })) {
+      if (f.isDirectory()) parcourir(join(d, f.name));
+      else if (f.name.endsWith('.html')) pages.push(join(d, f.name));
+    }
+  })(SITE);
+  const meta = (html, attribut, nom) => (html.match(new RegExp(`<meta ${attribut}="${nom}" content="([^"]*)"`)) || [])[1];
+  for (const f of pages) {
+    const html = readFileSync(f, 'utf8');
+    const ou = f.slice(SITE.length);
+    const description = meta(html, 'name', 'description');
+    if (!description || !description.trim()) err(`habillage : ${ou} n'a pas de description`);
+    if (!meta(html, 'name', 'theme-color')) err(`habillage : ${ou} n'a pas de balise theme-color`);
+    if (!meta(html, 'property', 'og:title')) err(`habillage : ${ou} n'a pas de titre de partage (og:title)`);
+    if (meta(html, 'property', 'og:description') !== description) err(`habillage : ${ou} : og:description diffère de la description`);
+    const image = meta(html, 'property', 'og:image') || '';
+    const chemin = image.replace(/^https:\/\/buildiot\.olution\.info/, '');
+    if (!chemin.startsWith('/') || !existsSync(join(SITE, chemin))) err(`habillage : ${ou} : image de partage (og:image) absente du site : « ${image} »`);
+  }
+  info(`habillage : ${pages.length} pages avec description, theme-color et balises de partage`);
+
+  // ---- 5. polices et feuilles de style : rien d'externe ----
   for (const f of ['site.css', 'souder.css']) {
     const css = readFileSync(join(RACINE, 'src', 'assets', 'css', f), 'utf8');
     for (const m of css.matchAll(/url\(\s*['"]?(https?:)?\/\/[^)]+\)/g)) err(`habillage : ${f} charge une ressource externe : ${m[0]}`);

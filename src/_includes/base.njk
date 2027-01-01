@@ -3,8 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{#- Variables de front matter facultatives : « description » (sinon le texte général du site)
+   et « robots » (par exemple noindex pour une page qui ne doit pas sortir dans un moteur de recherche). -#}
+{%- set _description = description or 'Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).' %}
 <title>{{ titre }} · buildiot n³</title>
-<meta name="description" content="Guides de soudure de la carte n3-universal (projet n³, lycée Lyautey).">
+<meta name="description" content="{{ _description }}">
+{% if robots %}<meta name="robots" content="{{ robots }}">
+{% endif %}<meta name="theme-color" content="#008b74">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="buildiot n³">
+<meta property="og:title" content="{{ titre }} · buildiot n³">
+<meta property="og:description" content="{{ _description }}">
+<meta property="og:image" content="https://buildiot.olution.info/img/logos/n3-{{ guide or 'commun' }}.png">
 <link rel="icon" href="/img/logos/n3-{{ guide or 'commun' }}.png">
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/glossaire.css">
