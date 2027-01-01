@@ -12,20 +12,31 @@ mode: souder
 souder: true
 ---
 <script type="application/json" id="donnees-souder">{{ p.souder | json | safe }}</script>
+{# Hors du bloc x-cloak (masqué tant qu'Alpine n'a pas démarré) : sans JavaScript, ce message doit se voir. #}
+<noscript><p class="carnet">Le mode Souder a besoin de JavaScript. Le <a href="/guide/{{ p.id }}/">guide complet</a> et son <a href="/pdf/guide-{{ p.id }}.pdf">PDF</a> marchent sans.</p></noscript>
 <div x-data="souder" x-cloak class="souder">
 
-  <noscript><p class="carnet">Le mode Souder a besoin de JavaScript. Le <a href="/guide/{{ p.id }}/">guide complet</a> et son <a href="/pdf/guide-{{ p.id }}.pdf">PDF</a> marchent sans.</p></noscript>
   <p class="alerte-stockage" x-show="!stockageOk">Ce navigateur ne garde rien (navigation privée ?) : l'avancement sera perdu en fermant la page.</p>
 
   <!-- ===== Choix de la carte ===== -->
   <section x-show="vue === 'carte'" class="carnet">
     <h1>{{ p.nom }} : quelle carte ?</h1>
     <p>Chaque carte a son numéro (étiquette ou QR collé sur la carte). L'avancement est rangé sous ce numéro, dans ce navigateur.</p>
-    <form @submit.prevent="ouvrirCarte(saisieCarte)" class="form-carte">
+    <form @submit.prevent="validerCarte()" class="form-carte" novalidate>
       <label for="num-carte">Numéro de la carte</label>
-      <input id="num-carte" x-model="saisieCarte" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="par exemple 7" required>
+      <input id="num-carte" x-ref="numCarte" x-model="saisieCarte" @input="erreurCarte = ''" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="par exemple 7" required :aria-invalid="erreurCarte ? 'true' : 'false'" aria-describedby="erreur-carte">
+      <p id="erreur-carte" class="erreur-carte" role="alert" x-show="erreurCarte" x-text="erreurCarte"></p>
       <button class="btn plein grand" type="submit">Ouvrir la carte</button>
     </form>
+    <div class="cartes-commencees" x-show="cartesProfil.length">
+      <h2>Cartes déjà commencées ici</h2>
+      <p class="note">Pour continuer une de ces cartes, touche son numéro.</p>
+      <ul>
+        <template x-for="c in cartesProfil" :key="c.carte">
+          <li><button type="button" class="btn" @click="ouvrirCarte(c.carte)"><b x-text="`carte ${c.carte}`"></b> <span x-text="`· ${faitDe(c)}/${d.quantite}`"></span></button></li>
+        </template>
+      </ul>
+    </div>
   </section>
 
   <template x-if="etat">
@@ -33,22 +44,25 @@ souder: true
     <!-- ===== Barre toujours visible ===== -->
     <div class="barre" role="region" aria-label="Avancement">
       <div class="barre-ligne">
-        <button class="barre-prog" @click="aller('souder')" :aria-label="`Avancement : ${fait} sur ${d.quantite}`">
+        <button class="barre-prog" @click="allerProchaine()" :aria-label="`Avancement : ${fait} sur ${d.quantite}, ${prochaine ? 'prochaine pièce : ' + prochaine : (pasRecuesTriees.length ? 'il reste des pièces à reprendre' : 'tout est posé')}`">
           <b x-text="`${fait}/${d.quantite}`"></b>
           <span x-show="prochaine">· prochaine : <b x-text="prochaine"></b></span>
           <span x-show="!prochaine && pasRecuesTriees.length">· reste « à reprendre »</span>
           <span x-show="!prochaine && !pasRecuesTriees.length">· tout est posé</span>
         </button>
-        <button class="verrou" :class="verrouOuvert ? 'ouvert' : ''" @click="aller('controles')">
+        <button class="verrou" :class="verrouOuvert ? 'ouvert' : ''" @click="aller('controles')" :aria-label="verrouOuvert ? 'Mise sous tension : prête. Voir les contrôles' : `Mise sous tension verrouillée, ${blocages.length} point${blocages.length > 1 ? 's' : ''} à régler : voir les contrôles`">
           <span x-text="verrouOuvert ? 'Mise sous tension : prête' : `Verrou · ${blocages.length}`"></span>
         </button>
       </div>
-      <div class="jauge" aria-hidden="true"><i :style="`width:${(100 * fait / d.quantite).toFixed(1)}%`"></i></div>
+      <div class="jauge-ligne">
+        <div class="jauge" aria-hidden="true"><i :style="`width:${(100 * fait / d.quantite).toFixed(1)}%`"></i></div>
+        <span class="barre-carte">carte <b x-text="carte"></b></span>
+      </div>
       <nav class="etapes-puces" aria-label="Étapes">
         <template x-for="e in d.etapes" :key="e.n">
           <button class="puce" @click="changerEtape(e.n)"
-            :class="{ 'courante': vue === 'souder' && etape === e.n, 'finie': resteEtape(e.n) === 0 }"
-            :aria-label="`Étape ${e.n}${resteEtape(e.n) === 0 ? ', finie' : ''}`" x-text="e.n"></button>
+            :class="{ 'courante': vue === 'souder' && etape === e.n, 'finie': etapePosee(e.n), 'attente': resteEtape(e.n) === 0 && !etapePosee(e.n) }"
+            :aria-label="`Étape ${e.n}${etapePosee(e.n) ? ', finie' : (resteEtape(e.n) === 0 ? ', des pièces à reprendre' : '')}`" x-text="e.n"></button>
         </template>
         <button class="puce texte" :class="vue === 'controles' ? 'courante' : ''" @click="aller('controles')">Contrôles</button>
         <button class="puce texte" :class="vue === 'reprendre' ? 'courante' : ''" @click="aller('reprendre')">
@@ -68,7 +82,7 @@ souder: true
         <fieldset class="choix">
           <legend>{{ p.entree.question }}</legend>
           {% for o in p.entree.options %}
-          <label class="option"><input type="radio" name="entree" value="{{ o.id }}" x-model="etat.entree" @change="sauver()"> {{ o.libelle }}</label>
+          <label class="option"><input type="radio" name="entree" value="{{ o.id }}" x-model="etat.entree" @change="sauver()"> <span>{{ o.libelle }}</span></label>
           {% endfor %}
           <p class="note">L'entrée qui sert compte comme pièce d'alimentation : elle doit être posée avant la première mise sous tension.</p>
         </fieldset>
@@ -80,7 +94,7 @@ souder: true
           <h4>Étape {{ e.n }} · {{ e.titre }}</h4>
           {% for l in e.lots %}
           <div class="depart-ligne">
-            {% for r in l.refs %}<button type="button" class="ref-bascule" :class="estPasRecue('{{ r }}') ? 'manque' : (estPosee('{{ r }}') ? 'posee' : '')" :aria-pressed="estPasRecue('{{ r }}')" @click="basculerPasRecue('{{ r }}')">{{ r }}</button>{% endfor %}
+            {% for r in l.refs %}<button type="button" class="ref-bascule" :class="estPasRecue('{{ r }}') ? 'manque' : (estPosee('{{ r }}') ? 'posee' : '')" :aria-pressed="estPasRecue('{{ r }}')" :aria-label="estPosee('{{ r }}') ? '{{ r }}, déjà posée' : '{{ r }} : pas encore reçue'" @click="basculerPasRecue('{{ r }}')">{{ r }}</button>{% endfor %}
             <span class="valeur">{{ l.valeur }}</span>
             {% if l.tol %}<span class="lot-tol">({{ l.tol }})</span>{% endif %}
             {% if l.alt %}<details class="alt lot-alt"><summary>Alternatives</summary><p>{{ l.alt }}</p></details>{% endif %}
@@ -111,16 +125,21 @@ souder: true
       <template x-for="e in d.etapes" :key="e.n">
         <div x-show="etape === e.n">
           <div class="etape-tete">
-            <h1><span class="etape-num" x-text="e.n"></span> <span x-text="e.titre"></span></h1>
-            <p class="etape-reste" x-text="resteEtape(e.n) ? `${resteEtape(e.n)} pièce${resteEtape(e.n) > 1 ? 's' : ''} à poser dans cette étape` : 'Étape finie.'"></p>
+            <h1 tabindex="-1"><span class="etape-num" x-text="e.n"></span> <span x-text="e.titre"></span></h1>
+            <p class="etape-reste" x-text="texteReste(e.n)"></p>
           </div>
           <template x-for="pt in pointsDe(e.lots.flatMap(l => l.refs))" :key="pt.id">
-            <div class="bandeau-jaune" role="note"><b x-text="pt.statut === 'a-verifier' ? 'À vérifier' : 'À trancher'"></b> <span x-html="pt.question"></span> <span x-show="pt.provisoire" x-html="pt.provisoire"></span></div>
+            <div class="bandeau-jaune" role="note"><b x-text="libellePoint(pt)"></b> <span x-html="pt.question"></span> <span x-show="pt.provisoire" x-html="pt.provisoire"></span></div>
           </template>
           <a class="image-etape photo" :href="`/img/${d.id}/${(e.image || '').replace('.png', '')}-1600.webp`" x-show="e.image">
             <img :src="`/img/${d.id}/${(e.image || '').replace('.png', '')}-800.webp`" :alt="`Étape ${e.n} : pièces de l'étape en couleur, le reste de la carte en gris`" width="800" height="309" loading="lazy">
             <span class="photo-legende" aria-hidden="true" x-text="`Étape ${e.n} : pièces de l'étape en couleur, le reste de la carte en gris`"></span>
           </a>
+          {# Les emplacements en gris ne sont pas dans la liste : vides sur ce profil (e.vides, quand les données le donnent) ou posés à une autre étape. #}
+          <p class="image-gris" x-show="e.image">
+            <template x-if="e.vides && e.vides.length"><span><b>En gris sur l'image et pas dans la liste ?</b> Ces emplacements restent vides sur {{ p.nom }} : <b class="image-vides" x-text="plage(trier(e.vides))"></b>. Les autres pièces grises se posent à une autre étape.</span></template>
+            <template x-if="!(e.vides && e.vides.length)"><span>Les pièces en gris sur l'image ne se posent pas à cette étape.</span></template>
+          </p>
         </div>
       </template>
 
@@ -131,7 +150,7 @@ souder: true
       </div>
       {% endfor %}
 
-      <div class="lots">
+      <div class="lots" :class="garde ? 'garde' : ''">
         <template x-for="lot in lotsRestants(etape)" :key="lot.cle">
           <article class="lot" :class="{ 'unitaire': lot.unitaire, 'polarise': d.pieces[lot.refs[0]].p, 'alim': lot.refs.some(r => estAlim(r)) }">
             <div class="lot-tete">
@@ -143,11 +162,14 @@ souder: true
             <p class="lot-tol-mixte" x-show="!lot.tol && attente(lot).some(r => d.pieces[r].t)">Précis ou tolérant selon la pièce : voir « Rôle de chaque pièce ».</p>
             <p class="pastilles" x-show="d.pieces[lot.refs[0]].p || lot.refs.some(r => estAlim(r))">
               <span class="pastille sens" x-show="d.pieces[lot.refs[0]].p">Sens à respecter</span>
-              <span class="pastille lot-alim" x-show="lot.refs.some(r => estAlim(r))"><span class="eclair" aria-hidden="true"></span>Touche à l'alimentation</span>
+              <span class="pastille lot-alim" x-show="lot.refs.some(r => estAlim(r))"><span class="eclair" aria-hidden="true"></span><span>Touche à l'alimentation</span></span>
             </p>
             <p class="lot-posees" x-show="lot.refs.some(r => estPosee(r))">
               <template x-for="r in lot.refs.filter(r => estPosee(r))" :key="r">
                 <span class="etiquette-posee"><span class="coche-v" aria-hidden="true"></span><b x-text="r"></b><span class="sr"> posée</span></span>
+              </template>
+              <template x-if="lot.refs.some(r => estPosee(r))">
+                <button type="button" class="lien" @click="deposer(lot.refs)">Remettre à poser<span class="sr" x-text="` ${plage(lot.refs.filter(r => estPosee(r)))}`"></span></button>
               </template>
             </p>
             <template x-if="lot.unitaire">
@@ -156,7 +178,7 @@ souder: true
                   <template x-if="d.pieces[lot.refs[0]].f"><a class="lien-fiche" :href="d.pieces[lot.refs[0]].f">Fiche<span class="sr" x-text="` de ${lot.refs[0]}`"></span></a></template></p>
                 <p class="lot-sens" x-show="d.pieces[lot.refs[0]].p"><b>Sens :</b> <span x-text="d.pieces[lot.refs[0]].s"></span></p>
                 <template x-for="pt in pointsDe(lot.refs)" :key="pt.id">
-                  <p class="bandeau-jaune petit" x-html="`<b>À vérifier</b> ${pt.provisoire || pt.question}`"></p>
+                  <p class="bandeau-jaune petit"><b x-text="libellePoint(pt)"></b> <span x-html="pointPartage(pt) ? 'Voir l’encadré jaune en haut de l’étape.' : (pt.provisoire || pt.question)"></span></p>
                 </template>
               </div>
             </template>
@@ -181,14 +203,15 @@ souder: true
       </div>
 
       <div class="carnet fin-etape" x-show="resteEtape(etape) === 0">
-        <p x-show="!toutPose">Étape finie. <button class="btn plein" @click="changerEtape(etapeCourante())">Étape suivante</button></p>
+        <p x-show="!toutPose"><span x-text="texteReste(etape)"></span> <button class="btn plein" @click="changerEtape(etapeCourante())">Étape suivante</button></p>
         <p x-show="toutPose">Toutes les pièces reçues sont posées. Passe aux <button class="btn plein" @click="aller('controles')">contrôles</button></p>
       </div>
 
       <details class="carnet lots-faits" x-show="lotsFaits(etape).length">
         <summary x-text="`Déjà posées dans cette étape (${lotsFaits(etape).flatMap(l => l.refs).filter(r => estPosee(r)).length})`"></summary>
-        <p class="note">Pour défaire la dernière action, utilise « Annuler ».</p>
-        <ul class="faits"><template x-for="l in lotsFaits(etape)" :key="l.cle"><li class="etiquette-posee"><span class="coche-v" aria-hidden="true"></span><b x-text="plage(l.refs.filter(r => estPosee(r)))"></b> <span x-text="l.valeur"></span><span class="lot-tol" x-show="l.tol" x-text="l.tol ? ` (${l.tol})` : ''"></span><span class="sr"> : posée</span></li></template></ul>
+        <p class="note">Une pièce notée posée par erreur ? « Remettre à poser » la remet dans la liste. « Annuler » défait seulement le dernier geste.</p>
+        <ul class="faits"><template x-for="l in lotsFaits(etape)" :key="l.cle"><li><span class="etiquette-posee"><span class="coche-v" aria-hidden="true"></span><b x-text="plage(l.refs.filter(r => estPosee(r)))"></b> <span x-text="l.valeur"></span><span class="lot-tol" x-show="l.tol" x-text="l.tol ? ` (${l.tol})` : ''"></span><span class="sr"> : posée</span></span>
+          <button type="button" class="lien" @click="deposer(l.refs)">Remettre à poser<span class="sr" x-text="` ${plage(l.refs.filter(r => estPosee(r)))}`"></span></button></li></template></ul>
       </details>
 
       {% for e in p.etapes %}
@@ -252,7 +275,7 @@ souder: true
     <p class="pied-souder">
       <button class="lien" @click="aller('depart')">Départ (entrée, pièces pas reçues)</button> ·
       <a href="/guide/{{ p.id }}/">Guide complet</a> ·
-      <a href="/souder/">Changer de carte</a>
+      <a href="/souder/" @click="oublierMemoire()">Changer de carte</a>
     </p>
 
     <!-- Petite bulle d'Olu : 2 s, jamais sur les contrôles ni quand une alerte est affichée -->
@@ -263,10 +286,13 @@ souder: true
       </div>
     </template>
 
-    <!-- Annulation : toujours à portée de pouce, jamais de confirmation -->
-    <div class="annonce" aria-live="polite">
-      <span x-text="message"></span>
-      <button class="btn" x-show="historique.length" @click="annuler()">Annuler</button>
+    <!-- Annulation : toujours à portée de pouce, jamais de confirmation.
+         La zone d'annonce reste en place (lecteurs d'écran) ; la barre noire ne s'affiche que s'il y a un message ou un geste à annuler. -->
+    <div class="annonce-zone" aria-live="polite">
+      <div class="annonce" x-show="message || historique.length">
+        <span x-text="message"></span>
+        <button class="btn" x-show="historique.length" @click="annuler()">Annuler</button>
+      </div>
     </div>
   </div>
   </template>

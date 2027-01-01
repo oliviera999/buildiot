@@ -1,11 +1,18 @@
 /* Mode Souder : efficacité d'un plan de travail d'établi, dans la charte du carnet.
    Gros boutons (≥ 56 px), contraste fort, rien qui oblige à chercher. */
 [x-cloak] { display: none !important; }
+/* Barre collante en haut, barre « Annuler » fixe en bas : un élément qui prend le focus au clavier
+   (ou la cible d'un lien) ne reste pas caché dessous. */
+html { scroll-padding-top: 150px; scroll-padding-bottom: 96px; }
 .souder { max-width: 760px; margin: 0 auto; padding-bottom: 96px; }
 .alerte-stockage { background: var(--jaune-fond); border: 2px solid var(--jaune); padding: 10px 14px; border-radius: var(--rayon); }
 
 .form-carte { display: grid; gap: 10px; max-width: 360px; }
 .form-carte label { font-weight: 700; }
+.cartes-commencees h2 { font-size: 18px; margin: 18px 0 2px; }
+.cartes-commencees ul { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.cartes-commencees .btn span { font-weight: 400; }
+.erreur-carte { margin: 0; padding: 8px 12px; border-radius: 8px; background: var(--jaune-fond); border-left: 6px solid var(--jaune); }
 .form-carte input { font: inherit; font-size: 24px; padding: 10px 14px; min-height: 56px; border: 2px solid var(--trait); border-radius: 12px; }
 
 /* ---------- barre toujours visible ---------- */
@@ -19,32 +26,39 @@
 .verrou::before { content: ''; display: inline-block; width: 12px; height: 14px; margin-right: 6px; vertical-align: -1px; background: currentColor; clip-path: polygon(15% 45%, 15% 25%, 30% 5%, 70% 5%, 85% 25%, 85% 45%, 100% 45%, 100% 100%, 0 100%, 0 45%, 30% 45%, 30% 28%, 40% 18%, 60% 18%, 70% 28%, 70% 45%); }
 .verrou.ouvert { background: var(--vert); }
 .verrou.ouvert::before { clip-path: polygon(0 45%, 70% 45%, 70% 28%, 60% 18%, 40% 18%, 30% 28%, 30% 33%, 15% 33%, 15% 25%, 30% 5%, 70% 5%, 85% 25%, 85% 45%, 100% 45%, 100% 100%, 0 100%); }
-.jauge { height: 6px; background: var(--papier-2); border-radius: 3px; overflow: hidden; margin: 4px 0 6px; }
+.jauge-ligne { display: flex; align-items: center; gap: 10px; margin: 2px 0 4px; }
+.jauge { flex: 1; height: 6px; background: var(--papier-2); border-radius: 3px; overflow: hidden; }
+.barre-carte { flex: none; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; line-height: 1.2; color: var(--encre-2); }
+.barre-carte b { color: var(--encre); }
 .jauge i { display: block; height: 100%; background: var(--guide); transition: width 0.3s; }
 .etapes-puces { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
 .puce { flex: none; min-width: 44px; min-height: 44px; border-radius: 10px; border: 2px solid var(--trait); background: var(--papier); font-family: Raleway, Cabin, sans-serif; font-weight: 800; color: var(--encre); padding: 0 6px; }
 .puce.texte { padding: 0 12px; font-family: Cabin, sans-serif; font-weight: 600; }
 .puce.finie { background: var(--guide-pale); border-color: var(--guide); color: var(--guide-fonce); }
 .puce.finie:not(.texte)::after { content: ' ✓'; color: var(--vert); }
+/* plus rien à poser ici, mais des pièces attendent dans « À reprendre » : pas de coche */
+.puce.attente { border-style: dashed; border-color: var(--encre-2); }
 .puce.courante { background: var(--guide-plein); border-color: var(--guide-plein); color: var(--guide-encre); }
 
 /* ---------- étape ---------- */
 .etape-tete h1 { display: flex; align-items: center; gap: 12px; font-size: clamp(24px, 5vw, 32px); margin: 8px 0 2px; }
 .etape-num { flex: none; display: grid; place-content: center; width: 48px; height: 48px; border-radius: 50%; background: var(--guide-plein); color: var(--guide-encre); font-size: 26px; }
 .etape-reste { color: var(--encre-2); margin: 0 0 8px; }
+.image-gris { margin: 6px 2px 10px; font-size: 15px; line-height: 1.35; color: var(--encre-2); }
+.image-gris b { color: var(--encre); }
 .bandeau-jaune { background: var(--jaune-fond); border-left: 6px solid var(--jaune); border-radius: 8px; padding: 10px 12px; margin: 8px 0; }
 .bandeau-jaune.petit { font-size: 15px; padding: 6px 10px; }
 
 /* ---------- lots ---------- */
 .lots { display: grid; gap: 12px; margin: 12px 0; }
+/* juste après une pose (400 ms) : le lot qui remonte sous le doigt ne reçoit pas le second appui */
+.lots.garde { pointer-events: none; }
 .lot { background: var(--carte); border-radius: var(--rayon); box-shadow: var(--ombre); padding: 14px; border-left: 8px solid var(--guide); }
 .lot.polarise { border-left-color: #e67e22; }
 .lot.alim { border-left-color: var(--rouge); }
 .lot-tete { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
 .lot-refs { font-family: Raleway; font-weight: 800; font-size: clamp(26px, 6vw, 34px); line-height: 1.1; }
 .lot-valeur { font-size: 19px; font-weight: 700; color: var(--encre-2); }
-.lot-alim { display: inline-block; margin: 6px 0 0; font-size: 14px; font-weight: 700; color: var(--rouge); }
-.lot-alim::before { content: '⚡ '; }
 .lot-role { margin: 8px 0; }
 .lot-sens { background: #fff1e0; border: 2px solid #e67e22; border-radius: 8px; padding: 8px 10px; margin: 8px 0; font-size: 17px; }
 .lot .btn.grand { margin-top: 10px; min-height: 64px; font-size: 20px; }
@@ -52,7 +66,6 @@
 .lot-detail li { margin: 6px 0; }
 .lien { background: none; border: 0; padding: 6px 0; min-height: 44px; color: var(--guide-fonce); text-decoration: underline; font-weight: 600; }
 .fin-etape .btn { margin-left: 8px; }
-.faits { columns: 2 220px; padding-left: 18px; }
 .consignes summary, .lots-faits summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
 .consignes[open] summary { margin-bottom: 8px; }
 .note { color: var(--encre-2); font-size: 15px; }
@@ -61,7 +74,7 @@
 .choix { border: 2px solid var(--trait); border-radius: var(--rayon); padding: 10px 14px; margin: 12px 0; }
 .choix legend { font-weight: 700; padding: 0 6px; }
 .option { display: flex; gap: 10px; align-items: center; min-height: 48px; font-size: 17px; }
-.option input { width: 22px; height: 22px; accent-color: var(--guide-fonce); }
+.option input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--guide-fonce); }
 .depart-etape h4 { margin: 14px 0 6px; font-size: 16px; }
 .depart-ligne { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0; }
 .depart-ligne .valeur { color: var(--encre-2); font-size: 14px; margin-left: 4px; }
@@ -93,10 +106,13 @@
 .reprendre small { display: block; color: var(--rouge); font-weight: 700; }
 
 .pied-souder { text-align: center; color: var(--encre-2); margin-top: 24px; }
+.pied-souder a { display: inline-flex; align-items: center; min-height: 44px; }
+/* « Alternatives » : cible tactile de 44 px */
+.souder details.lot-alt > summary { box-sizing: border-box; min-height: 44px; padding: 12px 0; }
 
 /* ---------- annulation ---------- */
-.annonce { min-width: min(340px, calc(100% - 24px)); justify-content: space-between; position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 20; display: flex; gap: 12px; align-items: center; max-width: calc(100% - 24px); background: var(--encre); color: #fff; border-radius: 14px; padding: 8px 8px 8px 16px; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6); }
-.annonce:not(:has(span:not(:empty))):not(:has(.btn:not([style*='none']))) { display: none; }
+.annonce-zone { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 20; display: flex; justify-content: center; pointer-events: none; }
+.annonce { pointer-events: auto; min-width: min(340px, 100%); max-width: 100%; display: flex; justify-content: space-between; gap: 12px; align-items: center; background: var(--encre); color: #fff; border-radius: 14px; padding: 8px 8px 8px 16px; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6); }
 .annonce .btn { min-height: 48px; background: #fff; color: var(--encre); border-color: #fff; }
 .olu-etape .olu { margin: 10px 0; }
 
@@ -109,17 +125,18 @@
 .pastille { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 2px 12px; border-radius: 999px; font-size: 14px; font-weight: 700; line-height: 1.2; }
 .pastille.sens { background: #fff1e0; border: 2px solid #e67e22; color: #7a3f00; }
 .pastille.sens::before { content: '↻'; font-weight: 800; font-size: 16px; }
-.pastille.lot-alim { margin: 0; background: #fdecea; border: 2px solid var(--rouge); color: var(--rouge); }
+.pastille.lot-alim { background: #fdecea; border: 2px solid var(--rouge); color: var(--rouge); }
 .eclair { flex: none; width: 12px; height: 16px; background: currentColor; clip-path: polygon(60% 0, 8% 58%, 44% 58%, 32% 100%, 92% 38%, 56% 38%); }
-.lot-alim::before { content: none; }
 
 /* pièce posée : coche verte, fond pâle de la couleur du guide, bordure pleine */
 .coche-v { flex: none; position: relative; display: inline-block; width: 20px; height: 20px; border-radius: 50%; background: var(--vert); }
 .coche-v::after { content: ''; position: absolute; left: 5px; top: 5px; width: 10px; height: 6px; border-left: 3px solid #fff; border-bottom: 3px solid #fff; transform: rotate(-45deg); }
 .etiquette-posee { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 4px 12px 4px 8px; border-radius: 10px; border: 2px solid var(--guide); background: var(--guide-pale); color: var(--encre); }
 .etiquette-posee b { font-family: Raleway, Cabin, sans-serif; font-weight: 800; }
-.lot-posees { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
-ul.faits { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; columns: auto; padding: 0; margin: 8px 0; }
+.lot-posees { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 0; }
+.lot-posees .lien { margin-left: 6px; }
+ul.faits { list-style: none; display: grid; gap: 6px; padding: 0; margin: 8px 0; }
+ul.faits li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
 .ref-bascule.posee { background: var(--guide-pale); border-color: var(--guide); border-width: 2px; color: var(--encre); }
 .ref-bascule.posee::after { content: ' ✓'; color: var(--vert); }
 .lien-fiche { display: inline-flex; align-items: center; min-height: 44px; margin-left: 8px; padding: 0 12px; border: 2px solid var(--guide-fonce); border-radius: 999px; color: var(--guide-fonce); font-weight: 700; font-size: 15px; text-decoration: none; vertical-align: middle; }
