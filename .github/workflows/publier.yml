@@ -3,11 +3,14 @@ name: Publier
 # À chaque fusion dans main : construit le site et les PDF, vérifie, puis remplace le
 # contenu de la branche « site ». Le serveur (cPanel) récupère cette branche par une tâche
 # planifiée ; il ne construit rien. Personne n'écrit sur « site » à la main.
+# Un lancement à la main ne publie que depuis main (sur une autre branche, le travail est sauté).
+# Le commit publié est écrit dans /version.txt : on peut vérifier ce qui est en ligne.
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
+# Droit d'écriture : seulement pour pousser la branche « site » (dernière étape).
 permissions:
   contents: write
 
@@ -17,10 +20,14 @@ concurrency:
 
 jobs:
   publier:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
+      # Le jeton n'est pas gardé dans .git/config : npm ci, pip install et le build tournent sans lui.
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -36,12 +43,16 @@ jobs:
       - run: npm run build
       - run: npm run pdf
       - run: npm run verifier
+      # _site devient un dépôt neuf : il ne dépend pas du jeton du checkout, l'adresse de push porte le sien.
       - name: Pousser _site sur la branche « site »
+        env:
+          JETON: ${{ github.token }}
         run: |
           cd _site
+          echo "$GITHUB_SHA" > version.txt
           git init -q -b site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -q -m "Publication de ${GITHUB_SHA::7}"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" site
+          git push -f "https://x-access-token:${JETON}@github.com/${GITHUB_REPOSITORY}.git" site
