@@ -1,3 +1,10 @@
+> **Rapport figé (09/12/2026).** Rapport de fin du chantier Explorer (PR n° 6). Il n'est plus tenu à jour : les
+> chiffres, la PR « en brouillon » et les demandes « à l'orchestrateur » décrivent l'état de ce jour-là. Ce qui
+> restait ouvert est repris dans [`ETAT.md`](../../ETAT.md) (mise à jour du 01/01/2027). Le site d'aujourd'hui
+> est décrit dans [`docs/architecture.md`](../architecture.md), la suite de l'histoire dans
+> [`CHANGELOG.md`](../../CHANGELOG.md). Des corrections d'Explorer sont en cours (audit de décembre 2026, PR
+> suivante).
+
 # Rapport — chantier X, mode Explorer en 3D (jalon J3)
 
 Branche `claude/j3-explorer`, partie du commit `be420be`. PR en brouillon vers `main`.

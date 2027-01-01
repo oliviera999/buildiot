@@ -1,3 +1,11 @@
+> **Rapport figé (09/12/2026, complété le 26/12/2026).** Rapport de fin du chantier des comptes (PR n° 8, puis
+> n° 17). Il n'est plus tenu à jour : les chiffres, les PR « en brouillon » et les demandes « à
+> l'orchestrateur » décrivent l'état de ce jour-là. Ce qui restait ouvert est repris dans
+> [`ETAT.md`](../../ETAT.md) (mise à jour du 01/01/2027). Le site d'aujourd'hui est décrit dans
+> [`docs/architecture.md`](../architecture.md), la suite de l'histoire dans
+> [`CHANGELOG.md`](../../CHANGELOG.md). La synchronisation est en cours de révision (audit de décembre 2026, PR
+> suivante).
+
 # Rapport du chantier C — Comptes via ForêtMap et avancement par carte (J4)
 
 _09/12/2026. Deux PR en brouillon : ForetMap (API, à fusionner d'abord) et buildiot (client)._

@@ -1,3 +1,11 @@
+> **Rapport figé (10/12/2026).** Rapport des chantiers « précis ou tolérant » (PR n° 9 et 11). Il n'est plus
+> tenu à jour : il décrit l'état de ce jour-là. Ce qui restait ouvert est repris dans [`ETAT.md`](../../ETAT.md)
+> (mise à jour du 01/01/2027). Le site d'aujourd'hui est décrit dans
+> [`docs/architecture.md`](../architecture.md), la suite de l'histoire dans
+> [`CHANGELOG.md`](../../CHANGELOG.md). Depuis : un quatrième niveau d'alternative, « à éviter » (PR n° 14), et
+> les alternatives des pièces autres que résistances et condensateurs sont écrites dans `data/alternatives.yml`
+> (PR n° 18).
+
 # Précis ou tolérant : les textes du site (suite de n3_firmwires, PR n° 135)
 
 Demande d'Oliv : ajouter, entre parenthèses, à côté de la valeur principale de chaque résistance et de
