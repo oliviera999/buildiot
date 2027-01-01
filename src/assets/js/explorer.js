@@ -29,12 +29,12 @@ function demarrer(racine) {
     const x = d.pieces[ref];
     const e = d.etapes.find((s) => s.n === x.e);
     const marques = [];
-    if (x.p) marques.push(`<p class="marque pol"><b aria-hidden="true">±</b> <b>Pièce polarisée :</b> le sens compte.</p><p class="ex-sens"><b>Sens :</b> ${echapper(x.s)}</p>`);
+    if (x.p) marques.push(`<p class="ex-marque pol"><b aria-hidden="true">±</b> <b>Pièce polarisée :</b> le sens compte.</p><p class="ex-sens"><b>Sens :</b> ${echapper(x.s)}</p>`);
     if (x.a) {
       const entree = ref === 'J1' || ref === 'J2' ? ' Selon l\'entrée 5 V que tu utilises (réglage de départ du mode Souder).' : '';
-      marques.push(`<p class="marque alim"><b aria-hidden="true">⚡</b> <b>Touche à l'alimentation.</b>${entree}</p>`);
+      marques.push(`<p class="ex-marque alim"><b aria-hidden="true">⚡</b> <b>Touche à l'alimentation.</b>${entree}</p>`);
     }
-    if (!x.x) marques.push('<p class="marque hors">Cette pièce n\'est pas dessinée dans le modèle 3D (elle se pose quand même, voir le guide).</p>');
+    if (!x.x) marques.push('<p class="ex-marque hors">Cette pièce n\'est pas dessinée dans le modèle 3D (elle se pose quand même, voir le guide).</p>');
     cible.innerHTML = `
       <p class="ex-ref-gros">${echapper(ref)}</p>
       <p class="ex-valeur">${echapper(x.v)}${x.t ? ` <span class="ex-tol ${x.tp ? 'tol-precis' : 'tol-tolerant'}">(${echapper(x.t)})</span>` : ''}</p>

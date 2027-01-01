@@ -141,7 +141,7 @@ test('msp1 : repérer polarisées et alimentation, avec l\'éclair et le mot', a
   const alim = await p.locator('.ex-etiquette.alim').first().innerText();
   assert.match(alim, /⚡/);
   assert.match(alim, /alim/);
-  assert.equal(await p.locator('.ex-piece[data-ref="J1"] .marque.alim').innerText().then((t) => /Alimentation/.test(t) && /⚡/.test(t)), true, 'liste : éclair et mot');
+  assert.equal(await p.locator('.ex-piece[data-ref="J1"] .ex-marque.alim').innerText().then((t) => /Alimentation/.test(t) && /⚡/.test(t)), true, 'liste : éclair et mot');
 });
 
 /** Position écran (client) du centre du dessus d'une pièce : une étiquette invisible sert de repère de projection. */
@@ -210,7 +210,7 @@ test('accessibilité : cibles de 44 px, noms accessibles, rôle de chaque pièce
   assert.ok((await p.locator('model-viewer').getAttribute('alt')).length > 20, 'alt du modèle 3D');
   const sansRole = await p.locator('.ex-piece').evaluateAll((l) => l.filter((e) => !e.querySelector('.ex-role').textContent.trim()).map((e) => e.dataset.ref));
   assert.deepEqual(sansRole, [], 'chaque pièce a son rôle en texte (le même que Souder)');
-  assert.equal(await p.locator('.ex-piece[data-ref="H1"] .marque.hors').count(), 1, 'H1 : dit qu\'elle n\'est pas dans le modèle');
+  assert.equal(await p.locator('.ex-piece[data-ref="H1"] .ex-marque.hors').count(), 1, 'H1 : dit qu\'elle n\'est pas dans le modèle');
 });
 
 test('prefers-reduced-motion : aucune animation de caméra', async (t) => {
@@ -221,4 +221,84 @@ test('prefers-reduced-motion : aucune animation de caméra', async (t) => {
   await p.locator('#ex-vues [data-vue="biais"]').click();
   const orbite = await p.evaluate(() => { const o = document.querySelector('model-viewer').getCameraOrbit(); return Math.round((o.phi * 180) / Math.PI); });
   assert.equal(orbite, 55, 'la caméra est arrivée tout de suite');
+});
+
+// ---------- Habillage : la liste, les marques et l'en-tête ----------
+
+/** Page sans WebGL : la liste et les réglages s'essaient sans attendre le modèle 3D. */
+async function pageSans3d(t, options = {}) {
+  const p = await page(t, options);
+  await p.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; });
+  return p;
+}
+
+test('les marques « Polarisée » et « Alimentation » restent dans leur carte, de 320 à 1280 px, sur les quatre profils', async (t) => {
+  const p = await pageSans3d(t);
+  for (const id of PROFILS) {
+    await p.goto(`${base}/explorer/${id}/`);
+    for (const largeur of [320, 390, 768, 1024, 1280]) {
+      await p.setViewportSize({ width: largeur, height: 800 });
+      const mesure = await p.evaluate(() => ({
+        page: document.documentElement.scrollWidth - window.innerWidth,
+        sorties: [...document.querySelectorAll('.ex-piece')].filter((li) => {
+          const c = li.getBoundingClientRect();
+          return [...li.children].some((e) => { const r = e.getBoundingClientRect(); return r.width && (r.right > c.right + 0.5 || r.left < c.left - 0.5); });
+        }).map((li) => li.dataset.ref),
+      }));
+      assert.ok(mesure.page <= 0, `${id} à ${largeur} px : la page déborde de ${mesure.page} px`);
+      assert.deepEqual(mesure.sorties, [], `${id} à ${largeur} px : rien ne sort de la carte d'une pièce`);
+    }
+  }
+});
+
+test('le logo de l\'en-tête garde son habillage sur /explorer/ et /explorer/<profil>/', async (t) => {
+  const p = await pageSans3d(t);
+  const lire = () => p.evaluate(() => {
+    const m = getComputedStyle(document.querySelector('.entete .marque'));
+    return { marge: m.margin, retrait: m.padding, graisse: getComputedStyle(document.querySelector('.entete .marque span span')).fontWeight };
+  });
+  await p.goto(`${base}/imprimer/`);
+  const reference = await lire();
+  for (const url of ['/explorer/', '/explorer/msp1/']) {
+    await p.goto(`${base}${url}`);
+    assert.deepEqual(await lire(), reference, `${url} : même logo que sur les autres pages`);
+  }
+});
+
+/** Contraste (WCAG) entre la couleur du texte et le fond d'un élément, lus dans la page. */
+const contraste = (p, selecteur) => p.locator(selecteur).first().evaluate((e) => {
+  const lum = (c) => {
+    const [r, v, b] = c.match(/[\d.]+/g).slice(0, 3).map((x) => { const s = x / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; });
+    return 0.2126 * r + 0.7152 * v + 0.0722 * b;
+  };
+  const s = getComputedStyle(e);
+  const [a, b] = [lum(s.color), lum(s.backgroundColor)].sort((x, y) => y - x);
+  return (a + 0.05) / (b + 0.05);
+});
+
+test('contrastes d\'au moins 4,5 : puce d\'étape active, filtres actifs, marques de la liste', async (t) => {
+  const p = await pageSans3d(t);
+  for (const id of PROFILS) {
+    await p.goto(`${base}/explorer/${id}/`);
+    await p.locator('.ex-filtre[data-filtre="p"]').click();
+    await p.locator('.ex-filtre[data-filtre="a"]').click();
+    for (const sel of ['.ex-puce[aria-pressed="true"]', '.ex-filtre[data-filtre="p"]', '.ex-filtre[data-filtre="a"]', '.ex-piece:not([hidden]) .ex-marque.pol', '.ex-piece:not([hidden]) .ex-marque.alim']) {
+      const c = await contraste(p, sel);
+      assert.ok(c >= 4.5, `${id} ${sel} : contraste ${c.toFixed(2)}`);
+    }
+  }
+});
+
+test('titres d\'étape entiers dans les puces, au téléphone comme sur grand écran', async (t) => {
+  const p = await pageSans3d(t);
+  for (const largeur of [390, 1280]) {
+    await p.setViewportSize({ width: largeur, height: 800 });
+    for (const id of PROFILS) {
+      await p.goto(`${base}/explorer/${id}/`);
+      const coupes = await p.locator('.ex-puce small').evaluateAll((l) => l.filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent));
+      assert.deepEqual(coupes, [], `${id} à ${largeur} px : aucun titre coupé`);
+      const debord = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      assert.ok(debord <= 0, `${id} à ${largeur} px : la page ne déborde pas`);
+    }
+  }
 });

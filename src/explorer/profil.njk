@@ -49,10 +49,10 @@ mode: explorer
       </div>
       <h3>Repères</h3>
       <ul class="ex-legende">
-        <li><span class="pastille choisie" aria-hidden="true"></span> Pièce choisie</li>
-        <li><span class="pastille etape" aria-hidden="true"></span> Pièces de l'étape</li>
-        <li><span class="pastille polarisee" aria-hidden="true"></span> <b>±</b> Polarisée : le sens compte</li>
-        <li><span class="pastille alim" aria-hidden="true"></span> <b>⚡</b> Touche à l'alimentation</li>
+        <li><span class="ex-pastille choisie" aria-hidden="true"></span> Pièce choisie</li>
+        <li><span class="ex-pastille etape" aria-hidden="true"></span> Pièces de l'étape</li>
+        <li><span class="ex-pastille polarisee" aria-hidden="true"></span> <b>±</b> Polarisée : le sens compte</li>
+        <li><span class="ex-pastille alim" aria-hidden="true"></span> <b>⚡</b> Touche à l'alimentation</li>
       </ul>
     </aside>
   </div>
@@ -63,7 +63,7 @@ mode: explorer
     <div class="ex-etapes" role="group" aria-labelledby="ex-aide-etape">
       <button type="button" class="ex-puce" data-etape="0" aria-pressed="true">Toutes</button>
       {% for e in p.etapes %}
-      <button type="button" class="ex-puce" data-etape="{{ e.n }}" aria-pressed="false" title="{{ e.titre }}">Étape {{ e.n }} <small>{{ e.titre }}</small></button>
+      <button type="button" class="ex-puce" data-etape="{{ e.n }}" aria-pressed="false">Étape {{ e.n }} <small>{{ e.titre }}</small></button>
       {% endfor %}
     </div>
     <p class="ex-aide">Repérer les pièces à ne pas rater :</p>
@@ -84,7 +84,7 @@ mode: explorer
         {% for r in e.refs %}{% set x = p.pieces[r] %}
         <li class="ex-piece" data-ref="{{ r }}" data-pol="{{ 1 if x.p else 0 }}" data-alim="{{ 1 if x.a else 0 }}">
           <button type="button" class="ex-ref" aria-pressed="false" aria-label="{{ r }}, {{ x.v }}{% if x.t %} ({{ x.t }}){% endif %}{% if x.p %}, polarisée{% endif %}{% if x.a %}, touche à l'alimentation{% endif %}"><b>{{ r }}</b> <span class="valeur">{{ x.v }}</span>{% if x.t %} <span class="ex-tol {{ 'tol-precis' if x.tp else 'tol-tolerant' }}">({{ x.t }})</span>{% endif %}</button>
-          <span class="ex-marques">{% if x.p %}<span class="marque pol"><b aria-hidden="true">±</b> Polarisée</span>{% endif %}{% if x.a %}<span class="marque alim"><b aria-hidden="true">⚡</b> Alimentation</span>{% endif %}{% if not x.x %}<span class="marque hors">Pas dans le modèle 3D</span>{% endif %}</span>
+          <span class="ex-marques">{% if x.p %}<span class="ex-marque pol"><b aria-hidden="true">±</b> Polarisée</span>{% endif %}{% if x.a %}<span class="ex-marque alim"><b aria-hidden="true">⚡</b> Alimentation</span>{% endif %}{% if not x.x %}<span class="ex-marque hors">Pas dans le modèle 3D</span>{% endif %}</span>
           <span class="ex-role">{{ x.r | safe }}</span>
         </li>
         {% endfor %}
