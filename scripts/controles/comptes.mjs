@@ -3,17 +3,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-function pages(dossier) {
-  const out = [];
-  for (const n of readdirSync(dossier)) {
-    const f = join(dossier, n);
-    if (statSync(f).isDirectory()) out.push(...pages(f));
-    else if (f.endsWith('.html')) out.push(f);
-  }
-  return out;
-}
-
-export default function ({ modele, RACINE, SITE, err, info }) {
+export default function ({ modele, RACINE, SITE, err, info, pages }) {
   const lire = (f) => readFileSync(join(RACINE, f), 'utf8');
   const compte = lire('src/assets/js/compte.js');
   const avancement = lire('src/assets/js/avancement.js');
@@ -55,7 +45,7 @@ export default function ({ modele, RACINE, SITE, err, info }) {
   if (!existsSync(SITE)) return;
   // 4. Chaque page porte le bloc de connexion, masqué tant que l'API n'a pas répondu.
   let n = 0;
-  for (const f of pages(SITE)) {
+  for (const f of pages) {
     const html = readFileSync(f, 'utf8');
     const bloc = html.match(/<div class="connexion" id="connexion"[^>]*>/);
     const ici = f.replace(SITE, '');

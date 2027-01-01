@@ -6,7 +6,7 @@ celles de la fusion (heure UTC). Chaque fusion publie le site.
 Pour ajouter une entrée : le numéro de la PR, la date de fusion, son titre, puis deux ou trois
 lignes sur ce qu'elle change pour qui se sert du site ou du dépôt.
 
-## n° … — Suite de l'audit : Explorer, comptes et synchronisation, import, documentation (date de fusion à écrire)
+## n° 19 — Suite de l'audit : Explorer, comptes et synchronisation, import, documentation (ouverte le 01/01/2027, date de fusion à écrire)
 
 _Numéro et date à remplir à la fusion. Suite de la n° 18 ; les tests passent de 269 à 321._
 

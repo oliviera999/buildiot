@@ -10,13 +10,13 @@ le compte rendu de l'audit dans [`docs/rapports/audit-2026-12.md`](docs/rapports
 
 - Les PR n° 1 à 18 sont **toutes fusionnées**. La n° 18 (01/01/2027) est la première partie de
   l'audit du site : corrections, vues des cavaliers, contrôle de sécurité figé.
-- **La PR suivante** (celle qui apporte ce document) porte la suite de l'audit : corrections de
+- **La PR n° 19** (celle qui apporte ce document) porte la suite de l'audit : corrections de
   l'Explorer, comptes et synchronisation refaits (fusion des états au lieu de « le plus récent
   gagne »), import de la carte durci, serveur commun des tests, documentation refaite. Détail :
   [`CHANGELOG.md`](CHANGELOG.md).
 - Ce qui est **en ligne** : le 01/01/2027, `https://buildiot.olution.info/version.txt` rendait le
   commit de fusion de la n° 18 (`89122f4`), cinq minutes après la fusion. La suite de l'audit sera
-  en ligne à la fusion de la PR suivante.
+  en ligne à la fusion de la PR n° 19.
 - La suite de vérification est verte sur la branche de cette PR : build, cinq PDF, `verifier`
   (0 erreur, 1 avertissement), 321 tests sur 321.
 
@@ -393,5 +393,5 @@ identiques à ceux importés (vérifié le 01/01/2027, commit `079c145`). `gsv.p
 | J4 Comptes (ForêtMap) | ✅ PR n° 8, fusionnée le 09/12/2026 ; côté ForêtMap : à confirmer par Oliv |
 | Tolérances, Composants, alternatives, glossaire | ✅ PR n° 9 à 16, fusionnées le 10/12/2026 |
 | Message « régler l'heure » | ✅ PR n° 17, fusionnée le 27/12/2026 |
-| Audit de décembre 2026 | ✅ première partie : PR n° 18, fusionnée le 01/01/2027 ; suite (Explorer, comptes, import, documentation) : PR suivante |
+| Audit de décembre 2026 | ✅ première partie : PR n° 18, fusionnée le 01/01/2027 ; suite (Explorer, comptes, import, documentation) : PR n° 19 |
 | J5 Recette et ouverture | après les essais à l'établi, sur un vrai téléphone et sur une vraie carte |
