@@ -5,8 +5,8 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import controleContenu, { complementsHorsCrochets, crochetsBruts, EN_ATTENTE_OLIV } from '../scripts/controles/contenu.mjs';
-import { GUIDES } from '../lib/modele.mjs';
+import controleContenu, { complementsHorsCrochets, crochetsBruts, oubliesLaisseVide, EN_ATTENTE_OLIV } from '../scripts/controles/contenu.mjs';
+import { GUIDES, charger } from '../lib/modele.mjs';
 import { rendreLigneBrut } from '../lib/rendu.mjs';
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -47,11 +47,19 @@ test('un crochet resté dans le texte d’une page est signalé, avec sa nature'
   assert.equal(crochetsBruts('fin de note] suite')[0].nature, 'crochet fermant seul');
 });
 
+test('une pièce laissée vide ici et posée ailleurs doit être dans la colonne « Laissé vide »', () => {
+  const profil = (ligne) => ({ nonPoses: ['R40', 'C5', 'JP2'], ouverture: { md: `| Zone | Posé sur msp1 | Laissé vide sur msp1 |\n|---|---|---|\n${ligne}` } });
+  const ailleurs = new Set(['R40', 'C5', 'Q11']);
+  assert.deepEqual(oubliesLaisseVide(profil('| 12 V | rien | J26, Q11, D8, D9 |'), ailleurs), ['R40', 'C5']);
+  assert.deepEqual(oubliesLaisseVide(profil('| 12 V | R40 | J26, Q11, D8, D9, C5 |'), ailleurs), ['R40'], 'cité dans une autre colonne : ne compte pas');
+  assert.deepEqual(oubliesLaisseVide(profil('| 12 V | rien | J26, Q11, D8, D9, R40, C5 |'), ailleurs), [], 'JP2, posé nulle part, n’est pas exigé');
+});
+
 test('les cinq guides et leurs pages passent le contrôle ; les exceptions laissées à Oliv servent encore', () => {
   const erreurs = [];
   const avertissements = [];
   const infos = [];
-  controleContenu({ RACINE, SITE, err: (m) => erreurs.push(m), avert: (m) => avertissements.push(m), info: (m) => infos.push(m) });
+  controleContenu({ modele: charger(), RACINE, SITE, err: (m) => erreurs.push(m), avert: (m) => avertissements.push(m), info: (m) => infos.push(m) });
   assert.deepEqual(erreurs, []);
   assert.deepEqual(avertissements, [], 'une exception de EN_ATTENTE_OLIV ne sert plus : la retirer');
   assert.match(infos[0], new RegExp(`${EN_ATTENTE_OLIV.length} ligne\\(s\\) en attente`));

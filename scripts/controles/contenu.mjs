@@ -5,10 +5,12 @@
 //    il doit entrer dans les crochets (« [RELIRE OLIV : pour les rôles] ») ;
 //  - le texte d'une page de guide construite ne garde aucun crochet : une étiquette connue est rendue en
 //    pastille et perd ses crochets. Un crochet qui reste est une étiquette mal écrite, ou une note de
-//    fabrication qui n'a rien à faire sous les yeux de l'élève.
+//    fabrication qui n'a rien à faire sous les yeux de l'élève ;
+//  - la colonne « Laissé vide » de l'ouverture d'un guide cite chaque pièce que ce profil ne pose pas alors
+//    qu'un autre profil la pose (audit CON-13) : sinon l'élève cherche une pièce qu'il n'a pas à poser.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { GUIDES } from '../../lib/modele.mjs';
+import { GUIDES, developperRefs, tableaux } from '../../lib/modele.mjs';
 
 // Lignes laissées telles quelles en attendant une décision d'Oliv (audit CON-02 : la liste des pièces
 // d'alimentation est-elle validée ?). La phrase affichée dépend de sa réponse, et la première ligne est dans un
@@ -54,6 +56,16 @@ export function crochetsBruts(texte) {
   });
 }
 
+/** Pièces laissées vides sur un profil, posées sur un autre, et absentes de la colonne « Laissé vide » de l'ouverture. */
+export function oubliesLaisseVide(profil, poseesAilleurs) {
+  const cites = new Set();
+  for (const t of tableaux(profil.ouverture?.md || '')) {
+    const i = t.entetes.findIndex((h) => /^Laissé vide/.test(h));
+    if (i >= 0) for (const l of t.lignes) for (const r of developperRefs(l[i] || '')) cites.add(r);
+  }
+  return profil.nonPoses.filter((r) => poseesAilleurs.has(r) && !cites.has(r));
+}
+
 const texteBrut = (html) =>
   html
     .replace(/<script[\s\S]*?<\/script>/g, ' ')
@@ -68,8 +80,14 @@ const texteBrut = (html) =>
     .replace(/&#91;/g, '[')
     .replace(/&#93;/g, ']');
 
-export default function controleContenu({ RACINE, SITE, err, avert, info }) {
+export default function controleContenu({ modele, RACINE, SITE, err, avert, info }) {
   let attente = 0;
+  // Une pièce posée sur aucun profil (JP2 à JP4, JP11, J35, A2) n'est pas exigée ici : ce qu'en dire est à décider avec Oliv.
+  const posees = new Set(modele.profils.flatMap((p) => Object.keys(p.pieces)));
+  for (const p of modele.profils) {
+    const oublies = oubliesLaisseVide(p, posees);
+    if (oublies.length) err(`${p.id}.md : colonne « Laissé vide » de l'ouverture incomplète, il manque ${oublies.join(', ')} (non posé sur ce profil, posé sur un autre)`);
+  }
   for (const g of GUIDES) {
     const md = readFileSync(join(RACINE, 'data', 'guides', `${g}.md`), 'utf8');
     for (const c of complementsHorsCrochets(md)) {
@@ -86,5 +104,5 @@ export default function controleContenu({ RACINE, SITE, err, avert, info }) {
       err(`/guide/${g}/ : crochet affiché tel quel à l'élève : « ${c.brut.slice(0, 90)} » : ${c.nature}`);
     }
   }
-  info(`contenu : aucun complément de relecture hors crochets, aucun crochet brut dans les ${GUIDES.length} guides (${attente} ligne(s) en attente d'une décision d'Oliv, tolérée(s))`);
+  info(`contenu : aucun complément de relecture hors crochets, aucun crochet brut dans les ${GUIDES.length} guides, colonnes « Laissé vide » complètes (${attente} ligne(s) en attente d'une décision d'Oliv, tolérée(s))`);
 }

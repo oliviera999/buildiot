@@ -37,7 +37,7 @@ Consigne : la carte reste hors tension tant que tu n'as pas fini les contrôles.
 | Servos | J15, J16, R20, R21, C2 (470 µF) | rien |
 | Six canaux de relais | J39 à J44, JP5 à JP10, R1 à R4, R28, R31, R5 à R8, R29, R32 | rien |
 | Sondes HC-SR04 | J7, J8, J9, R14 à R19, JP13 à JP15 | rien |
-| Autres capteurs | J10, J11, J12, J13, J14, R23, R24, R25, R26, R27, R54, C3, C4, C10 | J21, J22, J25, J28 à J34, R38, R39, R43 à R47, R49 à R53, R58, C13, C6 à C9, D11 |
+| Autres capteurs | J10, J11, J12, J13, J14, R23, R24, R25, R26, R27, R54, C3, C4, C10 | J21, J22, J25, J28 à J34, R38, R39, R43 à R47, R49 à R53, R58, C13, C6 à C9, D11, JP12 |
 | Rail et service | J17, J18, J19, J20, TP1 à TP4, LED5, R13 | rien |
 | Bus 12 V | rien | J26, J36, J37, Q11, D8, D9, R40, C5 |
 

@@ -26,7 +26,7 @@ Une station météo qui dort presque tout le temps et se réveille pour mesurer.
 | Mesure de la cellule | J25, R38, R58, R39, R49, C13, D11, JP12 | — |
 | Capteurs | J10, J11, J12, J13, J21, J29, J30, J31 à J34, R23, R24, R25, R26, R43 à R47, R50 à R54, C3, C4, C6 à C10 | R27 (LDR de la serre), J14, J22, J28 |
 | Rail et service | J17, J18, J19, J20, TP1 à TP4 | — |
-| Relais, sondes HC-SR04, 12 V | rien | J39 à J44, JP5 à JP10, R1 à R8, R28, R29, R31, R32, J7 à J9, R14 à R19, J26, J36, J37, Q11, D8, D9, LED5, R13 |
+| Relais, sondes HC-SR04, 12 V | rien | J39 à J44, JP5 à JP10, R1 à R8, R28, R29, R31, R32, J7 à J9, R14 à R19, J26, J36, J37, Q11, D8, D9, R40, C5, LED5, R13 |
 
 msp1 n'a aucun relais. Les six canaux de commande de la carte restent vides. [RELIRE OLIV]
 

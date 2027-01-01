@@ -26,7 +26,7 @@ Une serre qui a soif et qui le dit. Sa carte porte 78 repères à poser.
 | Capteurs | J10, J12, J31 à J34, J13, J21, R23, R25, R26, R27, R50 à R54, C3, C4, C6 à C10 | R24, R43 à R47, J11, J14, J22, J28, J29, J30 |
 | Rail et service | J17, J18, J19, J20, TP1 à TP4 | rien |
 | Commande de la pompe (canal K1) | J39, R1, R5, embase JP5 | canaux K2 à K6 : J40 à J44, JP6 à JP10, R2 à R4, R6 à R8, R28, R29, R31, R32 |
-| Servos, sondes HC-SR04, 12 V, LED | rien | J15, J16, R20, R21, C2, J7 à J9, R13 à R19, J26, J36, J37, Q11, D8, D9, LED5 |
+| Servos, sondes HC-SR04, 12 V, LED | rien | J15, J16, R20, R21, C2, J7 à J9, R13 à R19, J26, J36, J37, Q11, D8, D9, R40, C5, LED5 |
 
 n3pp commande un seul relais, le canal K1 (pompe d'arrosage). Les cinq autres canaux restent vides. [RELIRE OLIV]
 
