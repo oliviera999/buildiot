@@ -558,3 +558,33 @@ test('bordures : --trait-fort fait au moins 3 pour 1 sur la carte et sur le papi
   assert.ok(contraste(v.bord, v.fond) >= 3, `bord d'un onglet sur son fond : ${contraste(v.bord, v.fond).toFixed(2)}`);
   assert.ok(contraste(v.bord, v.page) >= 3, `bord d'un onglet sur le papier : ${contraste(v.bord, v.page).toFixed(2)}`);
 });
+
+test('couleurs partagées (polarisée, alimentation, précis, tolérant) : les variables de site.css sont celles du mode Souder', async (t) => {
+  const p = await page(t);
+  await demarrer(p);
+  const v = await p.evaluate(() => {
+    // valeur d'une variable, rendue par le navigateur (« rgb(…) »)
+    const sonde = document.body.appendChild(document.createElement('span'));
+    const lire = (n) => { sonde.style.color = `var(${n})`; return getComputedStyle(sonde).color; };
+    const noms = ['--pol', '--pol-trait', '--pol-fond', '--alim', '--alim-fond', '--precis', '--precis-fond', '--tolerant', '--tolerant-fond'];
+    const variables = Object.fromEntries(noms.map((n) => [n, lire(n)]));
+    sonde.remove();
+    const st = (sel) => { const s = getComputedStyle(document.querySelector(sel)); return { texte: s.color, fond: s.backgroundColor, trait: s.borderLeftColor }; };
+    return { variables, sens: st('.pastille.sens'), alim: st('.pastille.lot-alim'), lotPol: st('.lot.polarise:not(.alim)').trait, lotAlim: st('.lot.alim').trait };
+  });
+  assert.deepEqual(v.variables, {
+    '--pol': 'rgb(122, 63, 0)', '--pol-trait': 'rgb(230, 126, 34)', '--pol-fond': 'rgb(255, 241, 224)',
+    '--alim': 'rgb(183, 28, 28)', '--alim-fond': 'rgb(253, 236, 234)',
+    '--precis': 'rgb(155, 28, 28)', '--precis-fond': 'rgb(253, 226, 225)',
+    '--tolerant': 'rgb(29, 92, 43)', '--tolerant-fond': 'rgb(217, 240, 217)',
+  });
+  assert.deepEqual(v.sens, { texte: v.variables['--pol'], fond: v.variables['--pol-fond'], trait: v.variables['--pol-trait'] }, 'pastille « Sens à respecter »');
+  assert.deepEqual(v.alim, { texte: v.variables['--alim'], fond: v.variables['--alim-fond'], trait: v.variables['--alim'] }, 'pastille « Touche à l\'alimentation »');
+  assert.equal(v.lotPol, v.variables['--pol-trait'], 'bande d\'un lot polarisé');
+  assert.equal(v.lotAlim, v.variables['--alim'], 'bande d\'un lot d\'alimentation');
+  // précis / tolérant : les étiquettes de site.css passent par les variables, sans changer de couleur
+  await p.goto(`${base}/composants/`);
+  await p.locator('.etiquette.tol-precis').first().waitFor({ state: 'visible' });
+  const e = await p.evaluate(() => Object.fromEntries(['.etiquette.tol-precis', '.etiquette.tol-tolerant'].map((sel) => { const x = document.querySelector(sel); const s = x && getComputedStyle(x); return [sel, s && [s.color, s.backgroundColor]]; })));
+  assert.deepEqual(e, { '.etiquette.tol-precis': ['rgb(155, 28, 28)', 'rgb(253, 226, 225)'], '.etiquette.tol-tolerant': ['rgb(29, 92, 43)', 'rgb(217, 240, 217)'] });
+});

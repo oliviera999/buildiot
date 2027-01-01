@@ -28,6 +28,11 @@
   --guide-encre: #ffffff;
   --guide-pale: #e3f3ef;
   --guide-plein: #00826d; /* remplissage des boutons et onglets actifs : contraste AA avec le texte blanc */
+  /* Couleurs de sens, les mêmes sur toutes les surfaces (valeurs du mode Souder) : texte, bordure, fond. */
+  --pol: #7a3f00; --pol-trait: #e67e22; --pol-fond: #fff1e0; /* pièce polarisée (orange) */
+  --alim: var(--rouge); --alim-fond: #fdecea; /* pièce qui touche à l'alimentation (rouge) */
+  --precis: #9b1c1c; --precis-fond: #fde2e1; /* valeur précise (rouge pâle) */
+  --tolerant: #1d5c2b; --tolerant-fond: #d9f0d9; /* valeur tolérante (vert pâle) */
   --rayon: 12px;
   --ombre: 0 1px 0 rgba(60, 40, 10, 0.08), 0 8px 22px -14px rgba(60, 40, 10, 0.35);
 }
@@ -82,12 +87,12 @@ button { font: inherit; cursor: pointer; }
 .carnet > :is(h1, h2, h3):first-child { margin-top: 0; }
 .etiquette { display: inline-block; font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--guide-pale); color: var(--guide-fonce); }
 /* Précis ou tolérant : la classe se lit au texte, la couleur ne fait que l'appuyer (rouge pâle = précis, vert pâle = tolérant). */
-.etiquette.tol-precis { background: #fde2e1; color: #9b1c1c; }
-.etiquette.tol-tolerant { background: #d9f0d9; color: #1d5c2b; }
+.etiquette.tol-precis { background: var(--precis-fond); color: var(--precis); }
+.etiquette.tol-tolerant { background: var(--tolerant-fond); color: var(--tolerant); }
 .fiches-tol, .ex-tol, .lot-tol, .lot-tol-ref { font-size: 13px; font-weight: 600; }
 .lot-tol-mixte { font-size: 14px; color: var(--encre-2); margin: 4px 0 0; }
-.tol-precis:not(.etiquette) { color: #9b1c1c; }
-.tol-tolerant:not(.etiquette) { color: #1d5c2b; }
+.tol-precis:not(.etiquette) { color: var(--precis); }
+.tol-tolerant:not(.etiquette) { color: var(--tolerant); }
 .olu { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; align-items: center; background: var(--guide-pale); border-radius: var(--rayon); padding: 10px 14px; margin: 14px 0; }
 .olu-portrait { width: 72px; height: auto; border-radius: 50%; background: #fff; border: 3px solid #fff; box-shadow: 0 3px 8px -4px rgba(0, 0, 0, 0.4); }
 .olu-texte p { margin: 0; font-family: Raleway; font-style: italic; font-weight: 500; font-size: 17px; }
