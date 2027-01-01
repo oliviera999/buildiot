@@ -385,3 +385,60 @@ test('recherche : accents, majuscules, unités collées, virgule ou point, nom d
   assert.equal((await p.locator(LIGNES).textContent()).trim(), 'Aucun composant ne correspond.');
   assert.equal((await chiffres(p)).composants, 0);
 });
+
+test('nombres bornés : le champ montre le nombre retenu, cartes de 0 à 50, stock de 0 à 9999', async (t) => {
+  const p = await ouvrir(t);
+  for (const [saisie, retenu] of [['-2', '0'], ['2.7', '2'], ['999', '50'], ['', '0'], ['7', '7']]) {
+    await carte(p, 'msp1').fill(saisie);
+    await carte(p, 'msp1').press('Tab');
+    assert.equal(await carte(p, 'msp1').inputValue(), retenu, `cartes : « ${saisie} » → ${retenu}`);
+    assert.equal((await chiffres(p)).cartes, 3 + Number(retenu));
+  }
+  const champ = ligne(p, '10 kΩ').locator('input[type="number"]');
+  for (const [saisie, retenu] of [['-5', '0'], ['3.9', '3'], ['99999999999999999999', '9999'], ['12', '12']]) {
+    await champ.fill(saisie);
+    await champ.press('Enter');
+    assert.equal(await champ.inputValue(), retenu, `stock : « ${saisie} » → ${retenu}`);
+  }
+  assert.deepEqual(await p.evaluate(() => JSON.parse(localStorage.getItem('buildiot-composants-cartes'))), { msp1: 7, n3pp: 1, 'ffp5cs-230v': 1, 'ffp5cs-12v': 1 });
+  assert.deepEqual(Object.values(await p.evaluate(() => JSON.parse(localStorage.getItem('buildiot-composants-stock')))), [12]);
+});
+
+test('stockage abîmé : les nombres lus sont bornés, la page marche et enregistre de nouveau', async (t) => {
+  const p = await ouvrir(t);
+  const cle = await p.evaluate(() => {
+    const premiere = document.querySelector('#comp-corps tr input');
+    premiere.value = 3;
+    premiere.dispatchEvent(new Event('change', { bubbles: true }));
+    return Object.keys(JSON.parse(localStorage.getItem('buildiot-composants-stock')))[0];
+  });
+  assert.match(cle, /^resistances\|220\|R_Axial/, 'clé de stock : famille|valeur|empreinte');
+  // Valeurs absurdes dans les deux clés.
+  await p.evaluate((c) => {
+    localStorage.setItem('buildiot-composants-cartes', '{"msp1":"abc","n3pp":-4,"ffp5cs-230v":1e9,"ffp5cs-12v":2.5,"inconnu":12}');
+    localStorage.setItem('buildiot-composants-stock', JSON.stringify({ [c]: 1e20, autre: 'abc', negatif: -3 }));
+  }, cle);
+  await p.reload();
+  await p.locator(LIGNES).first().waitFor();
+  assert.deepEqual(
+    await p.locator('[data-carte]').evaluateAll((champs) => champs.map((i) => [i.dataset.carte, i.value])),
+    [['msp1', '1'], ['n3pp', '0'], ['ffp5cs-230v', '50'], ['ffp5cs-12v', '2']],
+  );
+  assert.equal((await chiffres(p)).cartes, 53);
+  assert.equal(await p.locator(LIGNES).first().locator('input[type="number"]').inputValue(), '9999');
+  assert.doesNotMatch(await p.locator('#contenu').textContent(), /NaN|undefined|Infinity|e\+\d/);
+  // Stock ou cartes enregistrés sous une autre forme (tableau, texte, JSON illisible) : repart de zéro, puis enregistre.
+  for (const abime of ['[1,2,3]', '"texte"', '{oups', 'null', '12']) {
+    await p.evaluate((v) => {
+      localStorage.setItem('buildiot-composants-stock', v);
+      localStorage.setItem('buildiot-composants-cartes', v);
+    }, abime);
+    await p.reload();
+    await p.locator(LIGNES).first().waitFor();
+    assert.deepEqual(await chiffres(p), { cartes: 4, composants: 46, pieces: 374, fournir: 374 }, `stockage « ${abime} »`);
+    const champ = p.locator(LIGNES).first().locator('input[type="number"]');
+    await champ.fill('2');
+    await champ.press('Tab');
+    assert.deepEqual(await p.evaluate(() => JSON.parse(localStorage.getItem('buildiot-composants-stock'))), { [cle]: 2 }, `après « ${abime} », la saisie est enregistrée`);
+  }
+});

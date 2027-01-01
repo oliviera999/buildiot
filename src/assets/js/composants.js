@@ -1,7 +1,12 @@
 // Page « Composants » : synthèse de ce qui se pose sur les cartes choisies (une de chaque par défaut),
 // avec la tolérance (précis / tolérant), les alternatives, le stock de l'utilisateur et ce qu'il
 // reste à se procurer. Les données viennent du modèle du site (src/_data/composants.js) : rien n'est
-// recopié à la main. Le stock est gardé dans ce navigateur seulement (localStorage).
+// recopié à la main.
+//
+// Mémoire : dans ce navigateur seulement (localStorage), sous deux clés à ne jamais renommer (ce que
+// les utilisateurs ont déjà saisi en dépend) :
+//   buildiot-composants-stock  : { "<famille>|<valeur>|<empreinte>": nombre de pièces déjà en stock }
+//   buildiot-composants-cartes : { "<profil>": nombre de cartes à construire }
 (function () {
   const racine = document.getElementById('composants');
   if (!racine) return;
@@ -10,12 +15,18 @@
   const resume = document.getElementById('comp-resume');
   const CLE_STOCK = 'buildiot-composants-stock';
   const CLE_CARTES = 'buildiot-composants-cartes';
+  const MAX_CARTES = 50;
+  const MAX_STOCK = 9999;
 
-  const lire = (cle, defaut) => {
+  /** Nombre entier entre 0 et max ; tout le reste (texte, vide, négatif) vaut 0. */
+  const borner = (n, max) => Math.max(0, Math.min(max, Math.floor(Number(n)) || 0));
+  /** Objet lu dans le stockage ; {} s'il est absent, illisible ou d'une autre forme (tableau, texte…). */
+  const lire = (cle) => {
     try {
-      return JSON.parse(localStorage.getItem(cle)) || defaut;
+      const v = JSON.parse(localStorage.getItem(cle));
+      return v && typeof v === 'object' && !Array.isArray(v) ? v : {};
     } catch (e) {
-      return defaut;
+      return {};
     }
   };
   const ecrire = (cle, valeur) => {
@@ -27,10 +38,16 @@
   };
   const echapper = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-  const stock = lire(CLE_STOCK, {});
-  const cartes = Object.assign(Object.fromEntries(d.profils.map((p) => [p.id, 1])), lire(CLE_CARTES, {}));
+  // Ce qui vient du stockage est borné comme une saisie : un nombre abîmé ne fausse pas les totaux.
+  const stock = {};
+  for (const [cle, n] of Object.entries(lire(CLE_STOCK))) if (borner(n, MAX_STOCK) > 0) stock[cle] = borner(n, MAX_STOCK);
+  const cartesLues = lire(CLE_CARTES);
+  // Une carte de chaque par défaut (profil absent du stockage, ou valeur qui n'est pas un nombre).
+  const cartes = Object.fromEntries(
+    d.profils.map((p) => [p.id, cartesLues[p.id] == null || Number.isNaN(Number(cartesLues[p.id])) ? 1 : borner(cartesLues[p.id], MAX_CARTES)]),
+  );
   const champs = Object.fromEntries([...racine.querySelectorAll('[data-carte]')].map((i) => [i.dataset.carte, i]));
-  for (const [id, i] of Object.entries(champs)) i.value = cartes[id] ?? 1;
+  for (const [id, i] of Object.entries(champs)) i.value = cartes[id];
   const filtre = (nom) => racine.querySelector(`[data-filtre="${nom}"]`);
 
   const numero = (r) => Number(r.replace(/\D+/g, '')) || 0;
@@ -49,7 +66,6 @@
     return out.join(', ');
   }
 
-  const nbDe = (id) => Number(cartes[id]) || 0;
   /** Le filtre « Précis ou tolérant » garde-t-il ce groupe ? Une pièce sans tolérance n'est ni l'un ni l'autre. */
   function deLaClasse(g) {
     const cl = filtre('classe').value;
@@ -65,7 +81,7 @@
   function calculer() {
     const lignes = new Map();
     for (const p of d.profils) {
-      if (nbDe(p.id) <= 0) continue;
+      if (cartes[p.id] <= 0) continue;
       for (const x of p.pieces) {
         const cle = `${x.f}|${x.v}|${x.e}`;
         let l = lignes.get(cle);
@@ -101,8 +117,8 @@
         g.partages = g.refs.filter((r) => nbGroupes[r] > 1);
         g.n = 0;
         for (const [id, refs] of Object.entries(g.parProfil)) {
-          g.n += refs.length * nbDe(id);
-          l.parCarte[id] = (l.parCarte[id] || 0) + refs.length * nbDe(id);
+          g.n += refs.length * cartes[id];
+          l.parCarte[id] = (l.parCarte[id] || 0) + refs.length * cartes[id];
         }
         l.total += g.n;
       }
@@ -124,7 +140,7 @@
   /** « 3 pièces » : dit seulement quand la ligne a plusieurs groupes (sinon c'est la quantité de la ligne). */
   const nombreDe = (l, g) => (l.plusieurs ? `${g.n} pièce${g.n > 1 ? 's' : ''}` : '');
 
-  const aFournir = (l) => Math.max(0, l.total - (Number(stock[l.cle]) || 0));
+  const aFournir = (l) => Math.max(0, l.total - (stock[l.cle] || 0));
 
   /** Texte prêt pour la recherche : sans accents ni majuscules, µ et μ → u, « 4.7 » = « 4,7 », « 4,7 kΩ » = « 4,7kΩ ». */
   const simplifier = (t) =>
@@ -191,7 +207,7 @@
 
   function resumer() {
     const liste = vues.filter((v) => !v.tr.hidden).map((v) => v.l);
-    const nbCartes = Object.values(cartes).reduce((s, n) => s + (Number(n) || 0), 0);
+    const nbCartes = Object.values(cartes).reduce((s, n) => s + n, 0);
     const pieces = liste.reduce((s, l) => s + l.total, 0);
     const manque = liste.reduce((s, l) => s + aFournir(l), 0);
     resume.textContent = nbCartes
@@ -236,7 +252,7 @@
         <td role="cell">${cTol}</td>
         <td role="cell"${l.groupes.some((g) => g.al) ? '' : ' class="comp-vide"'}>${cAlt}</td>
         <td role="cell" class="num" data-col="Quantité">${l.total}</td>
-        <td role="cell" class="num" data-col="J'en ai déjà"><input type="number" min="0" inputmode="numeric" value="${Number(stock[l.cle]) || 0}" aria-label="J'en ai déjà : ${echapper(l.l)}"></td>
+        <td role="cell" class="num" data-col="J'en ai déjà"><input type="number" min="0" max="${MAX_STOCK}" inputmode="numeric" value="${stock[l.cle] || 0}" aria-label="J'en ai déjà : ${echapper(l.l)}"></td>
         <td role="cell" class="num fournir" data-col="À se fournir">${aFournir(l)}</td>`;
       for (const el of tr.querySelectorAll('details.alt')) {
         const cle = `${l.cle}|${l.groupes[el.dataset.groupe].cle}`;
@@ -244,7 +260,8 @@
         el.open = toutOuvert !== exceptions.has(cle);
       }
       tr.querySelector('input').addEventListener('change', (ev) => {
-        const n = Math.max(0, Math.floor(Number(ev.target.value) || 0));
+        const n = borner(ev.target.value, MAX_STOCK);
+        ev.target.value = n; // le champ montre le nombre retenu (« -2 » → 0, « 2,7 » → 2)
         if (n) stock[l.cle] = n;
         else delete stock[l.cle];
         ecrire(CLE_STOCK, stock);
@@ -262,9 +279,13 @@
 
   for (const [id, i] of Object.entries(champs)) {
     i.addEventListener('input', () => {
-      cartes[id] = Math.max(0, Math.min(50, Math.floor(Number(i.value) || 0)));
+      cartes[id] = borner(i.value, MAX_CARTES);
       ecrire(CLE_CARTES, cartes);
       afficher();
+    });
+    // En quittant le champ, il montre le nombre retenu (« 999 » → 50, « -2 » → 0, vide → 0).
+    i.addEventListener('change', () => {
+      i.value = cartes[id];
     });
   }
   racine.querySelector('[data-action="toutes"]').addEventListener('click', () => {
@@ -305,9 +326,9 @@
   // avec quels filtres la liste a été faite.
   document.querySelector('[data-action="csv"]').addEventListener('click', () => {
     const cel = (t) => (typeof t === 'number' ? String(t) : `"${String(t).replace(/^(?=[=+\-@\t\r])/, "'").replace(/"/g, '""')}"`);
-    const choisies = d.profils.filter((p) => nbDe(p.id) > 0);
+    const choisies = d.profils.filter((p) => cartes[p.id] > 0);
     const lignes = [
-      ['Famille', 'Composant', 'Empreinte', 'Repères', 'Précis ou tolérant', 'Alternatives', ...choisies.map((p) => `${p.nom} (${nbDe(p.id)} carte${nbDe(p.id) > 1 ? 's' : ''})`), 'Quantité', "J'en ai déjà", 'À se fournir'],
+      ['Famille', 'Composant', 'Empreinte', 'Repères', 'Précis ou tolérant', 'Alternatives', ...choisies.map((p) => `${p.nom} (${cartes[p.id]} carte${cartes[p.id] > 1 ? 's' : ''})`), 'Quantité', "J'en ai déjà", 'À se fournir'],
     ];
     for (const { l } of vues.filter((v) => !v.tr.hidden)) {
       lignes.push([
@@ -319,13 +340,13 @@
         l.groupes.map((g) => (g.al ? `${reperes(g)} : ${g.al}` : '')).filter(Boolean).join(' / '),
         ...choisies.map((p) => l.parCarte[p.id] || 0),
         l.total,
-        Number(stock[l.cle]) || 0,
+        stock[l.cle] || 0,
         aFournir(l),
       ]);
     }
     const filtres = filtresActifs();
     lignes.push([
-      `Liste faite pour : ${choisies.map((p) => `${p.nom} × ${nbDe(p.id)}`).join(', ') || 'aucune carte'}. ${filtres.length ? `Filtres : ${filtres.join(', ')}.` : 'Aucun filtre : tous les composants.'}`,
+      `Liste faite pour : ${choisies.map((p) => `${p.nom} × ${cartes[p.id]}`).join(', ') || 'aucune carte'}. ${filtres.length ? `Filtres : ${filtres.join(', ')}.` : 'Aucun filtre : tous les composants.'}`,
     ]);
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['\ufeff' + lignes.map((ligne) => ligne.map(cel).join(';')).join('\r\n') + '\r\n'], { type: 'text/csv;charset=utf-8' }));
