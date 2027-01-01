@@ -59,9 +59,15 @@
 
   // Un <details> fermé n'imprime que son titre : on ouvre tout avant l'impression,
   // puis on referme ceux qui étaient fermés (ceux que l'élève avait ouverts le restent).
+  // Exception : dans une zone marquée data-impression="tel-quel" (tableau de Composants, des dizaines
+  // de blocs « Alternatives »), le papier garde ce qui est ouvert à l'écran.
   var fermes = [];
   window.addEventListener('beforeprint', function () {
-    document.querySelectorAll('details:not([open])').forEach(function (d) { d.open = true; fermes.push(d); });
+    document.querySelectorAll('details:not([open])').forEach(function (d) {
+      if (d.closest('[data-impression="tel-quel"]')) return;
+      d.open = true;
+      fermes.push(d);
+    });
   });
   window.addEventListener('afterprint', function () {
     fermes.forEach(function (d) { d.open = false; });
