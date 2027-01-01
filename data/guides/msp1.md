@@ -95,7 +95,7 @@ Coche la case de chaque résistance dans les tableaux. Une résistance qui manqu
 | 100 kΩ (précis : 100 kΩ ±1 % conseillé [calculé]) | R38, R58 | 2 | Diviseur 100 k / 100 k : la tension de la cellule 4,2 V devient 2,10 V pour l'ADC [calculé] | ☐ | ☐ |
 | 100 kΩ (tolérant : 47–470 kΩ [estimé]) | R57 | 1 | Tient la grille de Q12 (protection contre l'inversion) à la masse | ☐ | ☐ |
 
-Total : 2 + 7 + 3 + 7 + 1 + 4 = 24 résistances. [RELIRE OLIV] pour les rôles.
+Total : 2 + 7 + 3 + 7 + 1 + 4 = 24 résistances. [RELIRE OLIV : pour les rôles]
 
 **Pourquoi ces valeurs ?** Les valeurs banales (1 kΩ en série, 4,7 kΩ et 10 kΩ en rappel) sont des usages courants. Une valeur compte vraiment : le diviseur R38 / R58, parce que l'entrée analogique de l'ESP32 ne doit pas voir plus de 3,3 V. La cellule monte à 4,2 V, le diviseur la ramène à la moitié. [RELIRE OLIV]
 
@@ -179,7 +179,7 @@ Pour chaque condensateur :
 | C10 | 100 nF (tolérant : 100–470 nF [estimé]) | Filtre l'entrée analogique E (module d'humidité du sol) | ☐ | ☐ |
 | C13 | 100 nF (tolérant : 100–470 nF [estimé]) | Filtre la mesure de la cellule (ADC_VBAT) | ☐ | ☐ |
 
-Total : 1 + 1 + 4 + 1 + 1 = 8 condensateurs. [RELIRE OLIV] pour les rôles.
+Total : 1 + 1 + 4 + 1 + 1 = 8 condensateurs. [RELIRE OLIV : pour les rôles]
 
 **Pourquoi 100 nF ?** C'est la valeur habituelle d'un découplage ou d'un filtre sur une entrée analogique. Aucun calcul spécifique n'est noté dans le dépôt. [RELIRE OLIV]
 
@@ -316,13 +316,13 @@ Pour chaque bornier :
 | J30 | 3 | 3V3_SW, DATA, GND | le DHT extérieur | ☐ | ☐ |
 | J31, J32, J33, J34 | 3 chacun | 3V3_SW, SIG, GND | les quatre LDR du tracker | ☐ | ☐ |
 
-[RELIRE OLIV] pour les rôles. J1 est le seul bornier qui touche à l'alimentation. J25 : il ne doit jamais recevoir le panneau (voir l'ouverture).
+[RELIRE OLIV : pour les rôles] J1 est le seul bornier qui touche à l'alimentation. J25 : il ne doit jamais recevoir le panneau (voir l'ouverture).
 
 ![Étape 5 : borniers à vis](etape-5-borniers.png)
 
 ## Étape 6 : Q7, Q12 et U1 (boîtiers TO-220)
 
-[RELIRE POLARITÉ — OPUS] Toute cette étape. Lis d'abord la section 5.3 du Guide commun.
+[RELIRE POLARITÉ — OPUS : toute cette étape] Lis d'abord la section 5.3 du Guide commun.
 
 Trois pièces de même forme (un petit bloc noir avec une languette métallique) : deux MOSFET IRF4905 (Q7 et Q12) et un régulateur LD1117V33 (U1). **Elles se ressemblent. Lis le texte imprimé sur chaque pièce avant de la poser.**
 
@@ -357,7 +357,7 @@ Q7 et Q12 portent le même texte, mais ils ne se posent pas au même endroit. Re
 
 ## Étape 7 : condensateurs électrolytiques
 
-[RELIRE POLARITÉ — OPUS] Toute cette étape. Lis d'abord la section 5.2 du Guide commun.
+[RELIRE POLARITÉ — OPUS : toute cette étape] Lis d'abord la section 5.2 du Guide commun.
 
 Cinq petits cylindres. Ce sont les pièces les plus hautes de la carte, d'où leur place ici. Un électrolytique a un + et un −.
 
@@ -383,7 +383,7 @@ Pour chaque condensateur :
 |---|---|---|---|---|
 | C11 | 10 µF / 25 V (tolérant : 10–100 µF [estimé]) | Entrée du régulateur 3,3 V U1 | ☐ | ☐ |
 | C12 | 100 µF / 16 V (tolérant : 22–470 µF, ≥ 10 µF imposé [estimé]) | Sortie du régulateur U1 : un LD1117 exige au moins 10 µF en électrolytique pour rester stable | ☐ | ☐ |
-| C2 | **100 µF / 16 V** (précis : 100 µF, ne pas augmenter [simulé]) | Réservoir des servos du tracker. La sérigraphie de la carte indique « 470u/16V » : sur msp1, tu poses un 100 µF / 16 V [signalé par la session des visuels 3D, 07/12/2026] | ☐ | ☐ |
+| C2 | **100 µF / 16 V** (précis : 100 µF, ne pas augmenter [simulé]) | Réservoir des servos du tracker. La sérigraphie de la carte indique « 470u/16V » : sur msp1, tu poses un 100 µF / 16 V [RELIRE — signalé par la session des visuels 3D, 07/12/2026] | ☐ | ☐ |
 | C14 | 220 µF / 16 V (tolérant : 100–470 µF [estimé]) | Tient le DevKit pendant les creux du rail 5 V, à la fermeture de Q7 [simulé] | ☐ | ☐ |
 | C1 | 1000 µF / 16 V (tolérant : 470–1000 µF [estimé]) | Réservoir du rail 5 V (le plus haut) | ☐ | ☐ |
 
@@ -437,7 +437,7 @@ Les capuchons se posent maintenant, d'après le tableau de l'ouverture.
 | JP21 | fermé (1-2) | ☐ | ☐ |
 | JP13, JP14, JP15, JP20, JP22 | **aucun cavalier** | ☐ j'ai vérifié | — |
 
-Sept capuchons. Garde-en deux de rechange. [RELIRE POLARITÉ — OPUS] pour JP1, JP12 et JP22.
+Sept capuchons. Garde-en deux de rechange. [RELIRE POLARITÉ — OPUS : pour JP1, JP12 et JP22]
 
 - ☐ J'ai vérifié chaque cavalier avec la section 5 du Guide commun et le tableau de l'ouverture.
 - ☐ **JP22 reste sans cavalier.**
@@ -453,7 +453,7 @@ Six trous M3 aux coins et sur les bords. Chaque trou reçoit une vis M3 et une e
 
 ## Contrôles avant mise sous tension, version msp1
 
-Les contrôles C1 à C9 sont décrits dans la section 7 du **Guide commun**. Fais-les dans l'ordre. Voici ce qui change pour msp1. [RELIRE POLARITÉ — OPUS] pour C2, C3, C4, C5 et C7.
+Les contrôles C1 à C9 sont décrits dans la section 7 du **Guide commun**. Fais-les dans l'ordre. Voici ce qui change pour msp1. [RELIRE POLARITÉ — OPUS : pour C2, C3, C4, C5 et C7]
 
 :::olu grave
 Consigne : la carte reste débranchée tant que C1 à C9 ne sont pas cochés et que la page « À reprendre » ne contient aucune pièce qui touche à l'alimentation. Dans l'ordre : C1 à C7 carte débranchée, puis C8 et C9 carte branchée, sous la surveillance d'un adulte.

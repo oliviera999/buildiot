@@ -97,7 +97,7 @@ Coche la case de chaque résistance dans les tableaux. Une résistance qui manqu
 | 100 kΩ (précis : 100 kΩ ±1 % conseillé [calculé]) | R38, R58 | 2 | Diviseur 100 k / 100 k de la mesure de tension | ☐ | ☐ |
 | 100 kΩ (tolérant : 47–470 kΩ [estimé]) | R57 | 1 | Tient la grille de Q12 (protection contre l'inversion) à la masse | ☐ | ☐ |
 
-Total : 1 + 1 + 1 + 4 + 1 + 2 + 1 + 1 + 1 + 1 + 1 + 1 + 2 + 1 = 19 résistances. [RELIRE OLIV] pour les rôles.
+Total : 1 + 1 + 1 + 4 + 1 + 2 + 1 + 1 + 1 + 1 + 1 + 1 + 2 + 1 = 19 résistances. [RELIRE OLIV : pour les rôles]
 
 **Pourquoi ces valeurs ?** Les valeurs banales (1 kΩ en série, 4,7 kΩ et 10 kΩ en rappel) sont des usages courants. Le diviseur R38 / R58 compte vraiment : l'entrée analogique de l'ESP32 ne doit pas voir plus de 3,3 V, et il divise la tension par deux. Sur n3pp, J25 reçoit le 5 V par un fil (voir l'étape 5), donc l'entrée lit 2,5 V [calculé]. [RELIRE OLIV]
 
@@ -179,7 +179,7 @@ Pour chaque condensateur :
 | C10 | 100 nF (tolérant : 100–470 nF [estimé]) | Filtre l'entrée analogique E (la cellule de lumière sur J12) | ☐ | ☐ |
 | C13 | 100 nF (tolérant : 100–470 nF [estimé]) | Filtre la mesure de tension (ADC_VBAT) | ☐ | ☐ |
 
-Total : 1 + 1 + 4 + 1 + 1 = 8 condensateurs. [RELIRE OLIV] pour les rôles.
+Total : 1 + 1 + 4 + 1 + 1 = 8 condensateurs. [RELIRE OLIV : pour les rôles]
 
 **Pourquoi 100 nF ?** C'est la valeur habituelle d'un découplage ou d'un filtre sur une entrée analogique. Aucun calcul spécifique n'est noté dans le dépôt. [RELIRE OLIV]
 
@@ -313,7 +313,7 @@ Pour chaque bornier :
 | J31, J32, J33, J34 | 3 chacun | 3V3_SW, SIG, GND | les quatre sondes de sol [à vérifier avec les sondes réelles] | ☐ | ☐ |
 | J39 | 3 | 1 = GND, 2 = +5V, 3 = S (sérigraphié S / +5V / GND vu du bord haut) | le module relais K1 (pompe d'arrosage) : actif à l'état haut seulement | ☐ | ☐ |
 
-Total : 1 + 1 + 1 + 1 + 1 + 1 + 4 + 1 = 11 borniers. [RELIRE OLIV] pour les rôles. J1 est le seul bornier qui touche à l'alimentation (avec J2 ci-dessous).
+Total : 1 + 1 + 1 + 1 + 1 + 1 + 4 + 1 = 11 borniers. [RELIRE OLIV : pour les rôles] J1 est le seul bornier qui touche à l'alimentation (avec J2 ci-dessous).
 
 **J25 sur n3pp.** n3pp n'a pas de batterie. Le firmware lit la tension sur J25 et croit sinon que la batterie est vide : il partirait en veille d'urgence. Le dépôt prévoit un fil qui relie J25-1 au +5V de J18-1, ou de désactiver la clé serveur 112. Tu poses le fil après les contrôles, pas avant. [à vérifier au premier allumage]
 
@@ -333,7 +333,7 @@ J2 est la prise du chargeur (5,5 × 2,1 mm). C'est la pièce la plus massive de 
 
 ## Étape 6 : Q7, Q12 et U1 (boîtiers TO-220)
 
-[RELIRE POLARITÉ — OPUS] Toute cette étape. Lis d'abord la section 5.3 du Guide commun.
+[RELIRE POLARITÉ — OPUS : toute cette étape] Lis d'abord la section 5.3 du Guide commun.
 
 Trois pièces de même forme (un petit bloc noir avec une languette métallique) : deux MOSFET IRF4905 (Q7 et Q12) et un régulateur LD1117V33 (U1). Elles se ressemblent. Lis le texte imprimé sur chaque pièce avant de la poser.
 
@@ -368,7 +368,7 @@ Q7 et Q12 portent le même texte, mais ils ne se posent pas au même endroit. Re
 
 ## Étape 7 : condensateurs électrolytiques
 
-[RELIRE POLARITÉ — OPUS] Toute cette étape. Lis d'abord la section 5.2 du Guide commun.
+[RELIRE POLARITÉ — OPUS : toute cette étape] Lis d'abord la section 5.2 du Guide commun.
 
 Quatre petits cylindres. Ce sont les pièces les plus hautes de la carte, d'où leur place ici. Un électrolytique a un + et un −.
 
@@ -444,7 +444,7 @@ Les capuchons se posent maintenant, d'après le tableau de l'ouverture.
 | JP22 | posé (1-2) : jamais d'USB avec le chargeur | ☐ | ☐ |
 | JP5, JP13, JP14, JP15, JP16, JP17, JP18, JP19, JP21 | aucun cavalier | ☐ j'ai vérifié | — |
 
-Quatre capuchons. Garde-en deux de rechange. [RELIRE POLARITÉ — OPUS] pour JP1, JP12 et JP22.
+Quatre capuchons. Garde-en deux de rechange. [RELIRE POLARITÉ — OPUS : pour JP1, JP12 et JP22]
 
 - ☐ J'ai vérifié chaque cavalier avec la section 5 du Guide commun et le tableau de l'ouverture.
 - ☐ JP22 est posé : j'ai collé sur le boîtier l'étiquette « débrancher le chargeur avant l'USB ». [à vérifier : étiquette proposée dans le dépôt, pas encore faite]
@@ -460,7 +460,7 @@ Six trous M3 aux coins et sur les bords. Chaque trou reçoit une vis M3 et une e
 
 ## Contrôles avant mise sous tension, version n3pp
 
-Les contrôles C1 à C9 sont décrits dans la section 7 du Guide commun. Fais-les dans l'ordre. Voici ce qui change pour n3pp. [RELIRE POLARITÉ — OPUS] pour C2, C3, C4, C5 et C7.
+Les contrôles C1 à C9 sont décrits dans la section 7 du Guide commun. Fais-les dans l'ordre. Voici ce qui change pour n3pp. [RELIRE POLARITÉ — OPUS : pour C2, C3, C4, C5 et C7]
 
 :::olu grave
 Consigne : la carte reste débranchée tant que C1 à C9 ne sont pas cochés et que la page « À reprendre » ne contient aucune pièce qui touche à l'alimentation. Dans l'ordre : C1 à C7 carte débranchée, puis C8 et C9 carte branchée, sous la surveillance d'un adulte.

@@ -19,7 +19,7 @@ Ce guide sert à toutes les cartes. Chaque profil (msp1, n3pp, ffp5cs 230 V, ffp
 
 **Une règle qui ne se négocie pas.** Les contrôles avant mise sous tension (section 7) ne se sautent pas. Tant qu'une pièce d'alimentation est dans « À reprendre », on ne branche pas la carte (section 8).
 
-**Les étiquettes.** [mesuré] : mesuré sur une vraie pièce. [simulé] : calculé par simulation. [estimé] : ordre de grandeur. [à vérifier] : pas encore contrôlé. [RELIRE OLIV] et [RELIRE POLARITÉ — OPUS] sont des marques de relecture pour l'enseignant : elles disparaîtront du guide imprimé.
+**Les étiquettes.** [mesuré] : mesuré sur une vraie pièce. [simulé] : calculé par simulation. [estimé] : ordre de grandeur. [à vérifier] : pas encore contrôlé. [RELIRE OLIV : marque de relecture pour l'enseignant, retirée du guide] [RELIRE POLARITÉ — OPUS : idem]
 
 :::olu point
 Une case, un geste. Quand tout est coché, tu avances ; quand une pièce manque, tu la notes et tu continues.
@@ -29,7 +29,7 @@ Une case, un geste. Quand tout est coché, tu avances ; quand une pièce manque,
 
 ## 2. Outillage et sécurité de l'atelier
 
-[RELIRE OLIV] Liste de départ, à compléter avec le matériel réel de l'atelier.
+[RELIRE OLIV : liste de départ, à compléter avec le matériel réel de l'atelier]
 
 | Outil | À quoi il sert |
 |---|---|
@@ -117,7 +117,7 @@ Une résistance, trois bagues de valeur, une bague dorée. Si tu hésites, le mu
 
 ## 5. Les pièces qui ont un sens
 
-[RELIRE POLARITÉ — OPUS] Toute cette section. Les repères de la carte viennent des empreintes du dépôt ; les marques des pièces sont les conventions habituelles. Rien n'est encore vérifié sur les pièces et la carte réelles : chaque ligne marquée [à vérifier] attend une photo d'Oliv.
+[RELIRE POLARITÉ — OPUS : toute cette section] Les repères de la carte viennent des empreintes du dépôt ; les marques des pièces sont les conventions habituelles. Rien n'est encore vérifié sur les pièces et la carte réelles : chaque ligne marquée [à vérifier] attend une photo d'Oliv.
 
 Une pièce « polarisée » ne marche pas à l'envers, et elle peut être abîmée. Pour chaque pièce de cette section, fais trois gestes avant de souder : ☐ repérer la marque sur la carte, ☐ repérer la marque sur la pièce, ☐ enfiler la pièce pour que les deux marques soient du même côté.
 
@@ -211,7 +211,7 @@ Une barrette est bien soudée quand elle est droite. Soude une broche, regarde, 
 
 ## 7. Contrôles avant mise sous tension
 
-**Ces contrôles ne se sautent pas.** Tant que tous ne sont pas cochés, la carte n'est reliée à aucune source et le DevKit n'est pas enfiché. [RELIRE POLARITÉ — OPUS] pour C2, C3, C4 et C7.
+**Ces contrôles ne se sautent pas.** Tant que tous ne sont pas cochés, la carte n'est reliée à aucune source et le DevKit n'est pas enfiché. [RELIRE POLARITÉ — OPUS : pour C2, C3, C4 et C7]
 
 **Dans quel ordre.** C1 à C7 se font carte débranchée, sans DevKit : ils sont tous cochés avant la première mise sous tension. C8 et C9 se font ensuite, carte branchée, sous la surveillance d'un adulte : ce sont les deux seuls contrôles faits carte branchée (C8 sans DevKit, C9 avec le DevKit), dans les conditions décrites plus bas.
 
