@@ -1,0 +1,23 @@
+---
+permalink: /licences.txt
+eleventyExcludeFromCollections: true
+---
+{#- Fichier texte publié à /licences.txt. La liste vient de TIERS (eleventy.config.js) ; les textes de licence sont
+    lus dans node_modules au moment du build, jamais recopiés ici. -#}
+FICHIERS TIERS SERVIS PAR BUILDIOT, ET LEURS LICENCES
+======================================================
+
+Le site buildiot sert lui-même ces fichiers (aucun CDN). Chaque texte de licence ci-dessous est repris
+tel quel du paquet npm installé pour construire le site.
+
+{% for l in licences -%}
+{{ loop.index }}. {{ l.nom | safe }}{% if l.sert %} {{ l.version }}{% endif %} : licence {{ l.licence }}{% if l.sert %} (fichier servi : {{ l.sert | safe }}){% endif %}{% if l.dans %} (regroupé dans {{ l.dans | safe }}){% endif %}
+{% endfor %}
+{% for l in licences %}
+----------------------------------------------------------------------
+{{ loop.index }}. {{ l.nom | safe }}{% if l.sert %} {{ l.version }}{% endif %} (paquet npm « {{ l.paquet | safe }} ») : licence {{ l.licence }}
+----------------------------------------------------------------------
+
+{% if l.texte %}{{ l.texte | safe }}{% else %}Le paquet npm ne contient pas de fichier de licence. Son fichier package.json déclare : licence {{ l.licence }}{% if l.auteur %}, auteur {{ l.auteur | safe }}{% endif %}.{% endif %}
+
+{% endfor -%}

@@ -92,6 +92,18 @@ test('images d\'étape : toutes celles que les pages citent sont publiées (src,
   }
 });
 
+test('licences : /licences.txt cite chaque fichier tiers servi et donne les textes de licence', () => {
+  const texte = readFileSync(join(SITE, 'licences.txt'), 'utf8');
+  for (const f of ['/js/alpine.min.js', '/js/model-viewer.min.js', '/js/meshopt_decoder.js', '/polices/cabin-latin-*.woff2', '/polices/raleway-latin-*.woff2']) {
+    assert.ok(texte.includes(f), `${f} cité`);
+    assert.ok(statSync(join(SITE, f.replace('*', '400-normal').replace('raleway-latin-400', 'raleway-latin-500')), { throwIfNoEntry: false })?.isFile(), `${f} servi par le site`);
+  }
+  for (const mot of ['Apache License', 'SIL OPEN FONT LICENSE', 'The Cabin Project Authors', 'The Raleway Project Authors', 'three.js authors', 'BSD 3-Clause License', 'Arseny Kapoulkine']) {
+    assert.ok(texte.includes(mot), `texte de licence : « ${mot} »`);
+  }
+  assert.ok(!/&[a-z]+;|&#\d+;/.test(texte), 'texte brut, sans entité HTML');
+});
+
 // ---------- dans le navigateur ----------
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.pdf': 'application/pdf', '.json': 'application/json', '.svg': 'image/svg+xml', '.txt': 'text/plain' };

@@ -3,7 +3,8 @@
 //  2. les PDF : nombre de pages, poids annoncé dans les pages, aucun lien vers l'hôte fictif de scripts/pdf.py,
 //     sommaire de la première page sans double numérotation ;
 //  3. aucune feuille de style de src/assets/css/ ne charge de ressource hors du site ;
-//  4. images d'étape : toute image citée par une page est publiée (liste IMAGES_CONVERTIES d'eleventy.config.js).
+//  4. images d'étape : toute image citée par une page est publiée (liste IMAGES_CONVERTIES d'eleventy.config.js) ;
+//  5. /licences.txt : les licences des fichiers tiers servis par le site (scripts, polices) sont publiées.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { inflateSync } from 'node:zlib';
@@ -129,5 +130,22 @@ export default function ({ modele, RACINE, SITE, err, info }) {
     });
     const noms = [...new Set(enTrop.map((c) => c.split('/').pop().replace(/-\d+\.webp$/, '')))].sort();
     info(`publication : ${citees.size - manquantes.length} images d'étape publiées et citées${noms.length ? ` ; converties mais citées par aucune page : ${noms.join(', ')}` : ''}`);
+  }
+
+  // ---- 5. Licences des fichiers tiers ----
+  // Tout script ou toute police de _site qui ne vient pas de src/assets/ est un fichier tiers : /licences.txt doit le citer.
+  if (existsSync(join(SITE, 'js'))) {
+    const licences = existsSync(join(SITE, 'licences.txt')) ? readFileSync(join(SITE, 'licences.txt'), 'utf8') : '';
+    if (!licences) err('publication : _site/licences.txt absent (licences des fichiers tiers)');
+    else {
+      const aNous = new Set(readdirSync(join(RACINE, 'src', 'assets', 'js')));
+      const tiers = [
+        ...readdirSync(join(SITE, 'js')).filter((f) => !aNous.has(f)).map((f) => `/js/${f}`),
+        ...(existsSync(join(SITE, 'polices')) ? [...new Set(readdirSync(join(SITE, 'polices')).map((f) => `/polices/${f.replace(/-latin-.*$/, '-latin-*.woff2')}`))] : []),
+      ];
+      for (const f of tiers) if (!licences.includes(f)) err(`publication : ${f} est un fichier tiers servi par le site, mais /licences.txt ne le cite pas (liste TIERS d'eleventy.config.js)`);
+      for (const mot of ['Apache License', 'SIL OPEN FONT LICENSE', 'Permission is hereby granted']) if (!licences.includes(mot)) err(`publication : /licences.txt ne contient plus le texte « ${mot} »`);
+      info(`publication : licences de ${tiers.length} fichiers tiers publiées dans /licences.txt`);
+    }
   }
 }
