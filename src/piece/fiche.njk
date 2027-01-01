@@ -19,6 +19,8 @@ mode: souder
     <p class="fiche-infos">
       {{ f.profilNom }}{% if f.etape %} · <a href="/guide/{{ f.profil }}/#{{ f.etape.sectionId }}">étape {{ f.etape.n }} : {{ f.etape.titre }}</a>{% endif %}
     </p>
+    {# Les cavaliers (JP1 à JP22) ont leur plan à plat : où ils sont, dans quelle position. #}
+    {% if f.ref.slice(0, 2) == 'JP' %}<p class="fiche-renvoi"><a href="/cavaliers/{{ f.profil }}/#cav-{{ f.ref }}">Voir {{ f.ref }} sur le plan des cavaliers</a></p>{% endif %}
     <p class="fiche-etiquettes">
       {% if f.polarise %}<span class="etiquette fiche-polarisee">polarisée</span>{% endif %}
       {% if f.alim %}<span class="etiquette fiche-alim">alimentation</span>{% endif %}
