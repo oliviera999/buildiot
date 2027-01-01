@@ -254,12 +254,14 @@
     if (etat == null) return null; // le serveur n'a rien pour cette carte
     const e = normaliser(etat);
     if (!e || !Array.isArray(etat.posees) || e.profil !== profil || e.carte !== String(carte)) throw new Error('état reçu illisible');
+    e.maj = new Date(heure(e)).toISOString(); // même écriture de la date que les états d'ici (la page les compare)
     return e;
   }
 
   let courante = null; // { profil, carte } de la carte ouverte
   let aEnvoyer = null; // { profil, carte } : carte dont l'état d'ici attend d'être envoyé
   let gestes = 0; // nombre de gestes enregistrés (pour savoir si un échange a tout pris)
+  let partis = -1; // valeur de « gestes » au dernier envoi lancé (pas deux envois pour le même geste)
   let minuteur = null; // délai après un geste
   let prochainEssai = null; // nouvel essai après un échec
   let echecs = 0; // échecs de suite
@@ -347,6 +349,7 @@
         signaler('ok');
       } catch (e) {
         // Hors ligne, serveur indisponible : l'état reste ici, on réessaie un peu plus tard.
+        partis = -1;
         echecs += 1;
         signaler('erreur');
         if (!compte()) return;
@@ -362,7 +365,9 @@
   function envoyer(options) {
     clearTimeout(minuteur);
     minuteur = null;
-    return aEnvoyer ? synchroniser(aEnvoyer, options) : file;
+    if (!aEnvoyer || partis === gestes) return file; // rien à envoyer, ou déjà en route
+    partis = gestes;
+    return synchroniser(aEnvoyer, options);
   }
 
   function programmer(etat) {

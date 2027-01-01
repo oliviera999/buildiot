@@ -52,4 +52,6 @@
 .compte-cartes .verrou.ouvert { color: var(--vert, #1b6e45); }
 .compte-cartes .verrou.ferme { color: var(--rouge, #b71c1c); }
 /* Liens « profil » et « numéro » : une cible d'au moins 44 px, comme les boutons du site. */
-.compte-cartes td a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+.compte-cartes td a { display: inline-flex; align-items: flex-start; min-width: 44px; min-height: 44px; }
+/* « À reprendre » : assez large pour qu'une valeur et sa tolérance se lisent, même quand le tableau défile. */
+.compte-cartes th:nth-child(5) { min-width: 15em; }

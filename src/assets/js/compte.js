@@ -68,10 +68,10 @@
       /* stockage indisponible : on fait sans */
     }
   }
-  // Requête vers l'API, abandonnée après « delai » millisecondes (0 : pas de limite).
+  // Requête vers l'API, abandonnée après « delai » millisecondes sans réponse.
   async function appel(chemin, options = {}, delai = 6000) {
     const ctrl = new AbortController();
-    const minuteur = delai ? setTimeout(() => ctrl.abort(), delai) : null;
+    const minuteur = setTimeout(() => ctrl.abort(), delai);
     try {
       return await fetch(API + chemin, { ...options, signal: ctrl.signal });
     } finally {
@@ -150,7 +150,7 @@
   }
 
   // Requête authentifiée vers l'API buildiot (renouvelle le jeton si besoin, une fois sur 401).
-  // Abandonnée après 10 s sans réponse, sauf l'envoi fait en quittant la page (keepalive).
+  // Abandonnée après 10 s sans réponse : avancement.js réessaiera.
   async function requete(chemin, options = {}) {
     if (!jeton) return null;
     if (Date.now() > expireA) await renouveler();
@@ -162,7 +162,7 @@
           ...options,
           headers: { ...(options.headers || {}), Authorization: `Bearer ${jeton}`, ...(options.body ? { 'Content-Type': 'application/json' } : {}) },
         },
-        options.keepalive ? 0 : 10000,
+        10000,
       );
     let r = await faire();
     if (r.status === 401) {
