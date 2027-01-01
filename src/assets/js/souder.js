@@ -114,7 +114,9 @@ document.addEventListener('alpine:init', () => {
     },
 
     sauver() {
-      window.Avancement.enregistrer(this.etat);
+      // Écriture refusée (stockage plein, navigation privée) : le bandeau « ce navigateur ne garde rien »
+      // s'affiche, et s'efface à la prochaine écriture réussie.
+      this.stockageOk = window.Avancement.enregistrer(this.etat) !== false;
     },
 
     // ---------- lecture de l'état ----------
@@ -263,7 +265,8 @@ document.addEventListener('alpine:init', () => {
     noter(texte, annulation) {
       this.historique.push(annulation);
       if (this.historique.length > 50) this.historique.shift();
-      this.message = texte;
+      // le bandeau du stockage est en haut de page : on le redit ici, sous le pouce
+      this.message = this.stockageOk ? texte : `${texte} · pas enregistré dans ce navigateur`;
       clearTimeout(this.minuteur);
       this.minuteur = setTimeout(() => (this.message = ''), 6000);
     },

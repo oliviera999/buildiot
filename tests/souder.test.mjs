@@ -276,6 +276,44 @@ test('« Remettre à poser » dans un lot en partie posé (« Poser X seule »)'
   assert.deepEqual((await lire(p)).posees, ['D5', 'D11', 'D12']);
 });
 
+// ---------- stockage plein ou indisponible (SOU-07) ----------
+test('stockage plein en cours de route : le bandeau s’affiche, puis s’efface quand l’écriture remarche', async (t) => {
+  const p = await page(t);
+  await p.goto(`${base}/souder/msp1/?carte=7`);
+  await p.getByRole('button', { name: "C'est parti" }).click();
+  await bouton(p).click();
+  assert.equal(await p.locator('.alerte-stockage').isVisible(), false);
+  // à partir de maintenant, le navigateur refuse d'écrire l'avancement
+  await p.evaluate(() => {
+    window.__ecrire = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (k, v) {
+      if (this === localStorage) throw new DOMException('plein', 'QuotaExceededError');
+      return window.__ecrire.call(this, k, v);
+    };
+  });
+  await poser(p);
+  assert.match(await barre(p), /^2\/86/, 'la pose est affichée');
+  assert.equal(await p.locator('.alerte-stockage').isVisible(), true, 'le bandeau prévient');
+  assert.match(await p.locator('.annonce').innerText(), /pas enregistré dans ce navigateur/);
+  assert.equal((await lire(p)).posees.length, 1, 'seule la première pose est gardée');
+  await p.evaluate(() => { Storage.prototype.setItem = window.__ecrire; });
+  await poser(p);
+  assert.equal(await p.locator('.alerte-stockage').isVisible(), false, 'écriture réussie : bandeau effacé');
+  assert.equal((await lire(p)).posees.length, 3);
+});
+
+test('stockage indisponible dès l’ouverture : bandeau affiché, la page marche en mémoire', async (t) => {
+  const p = await page(t);
+  await p.addInitScript(() => {
+    Storage.prototype.setItem = function () { throw new DOMException('refusé', 'SecurityError'); };
+  });
+  await p.goto(`${base}/souder/msp1/?carte=7`);
+  assert.equal(await p.locator('.alerte-stockage').isVisible(), true);
+  await p.getByRole('button', { name: "C'est parti" }).click();
+  await bouton(p).click();
+  assert.match(await barre(p), /^1\/86/);
+});
+
 // ---------- état incomplet ou abîmé (SOU-06) ----------
 for (const [nom, abime] of [
   ['posees: null', { posees: null }],
